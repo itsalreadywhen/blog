@@ -153,7 +153,7 @@ Tick items off here as they ship. One item at a time: this pipeline auto-commits
 ---
 
 ### G7. Own domain and a real blog site ★★★ · M · 👤
-- [x] Domain bought (you, 2026-12-01: itsalreadywhen.com + itsalreadywhen.ai at GoDaddy) · [x] Site moved to the domain (me, 2026-12-01) · [ ] "Real blog site" scope decided (you + me)
+- [x] Domain bought (you, 2026-12-01: itsalreadywhen.com + itsalreadywhen.ai at GoDaddy) · [x] Site moved to the domain (me, 2026-12-01) · [x] "Real blog site" scope decided (2026-12-01: upgrade the current Jekyll site, no Ghost)
 - **Done 2026-12-01:** GoDaddy DNS: 4 GitHub Pages A records on `@`, `www` CNAME to the GitHub Pages host, the parked record removed; itsalreadywhen.ai forwards (301, HTTPS) to https://itsalreadywhen.com. GitHub Pages custom domain set, certificate issued, HTTPS enforced. Commit 32d07d2: site url/baseurl, posters, workflow live checks, `_BASEURL`, README/CLAUDE.md, Mastodon `rel="me"`; retrofit rewrote 1,192 internal links in 192 posts. Checked: all 191 posts and 172 distinct internal links return 200 on the new domain; old github.io URLs 301 to the same path; www and .ai land on the .com. Search Console: new property https://itsalreadywhen.com/ verified (token swapped in `_config.yml`, commit cc5e7c0), sitemap accepted. Buttondown: new feed https://itsalreadywhen.com/feed.xml active (draft mode, skip old items, Rich template), old github.io feed turned off, no stray drafts.
 - **Repo moved, 2026-12-01:** the code now lives in `itsalreadywhen/blog`, owned by its own `itsalreadywhen` GitHub account, with a fresh history (no personal names or emails). Pages, the custom domain and HTTPS moved with it; `www` now points at `itsalreadywhen.github.io`. All publishing secrets were re-added; the manual **Account and key check** workflow tests every one without posting (all passed). The article DB was carried over through the `db-backup` release. The old repo is private with its workflows off, and its github.io address now returns 404 by design. Daily audit reviews now live outside this repo.
 - **Left for you:** update the blog link in the X, Bluesky and Mastodon bios and the GA4 web stream URL; then on Mastodon add the site as a profile link to get the verified tick (the `rel="me"` link is live). GoDaddy asks for an emailed code on every DNS save.
@@ -166,6 +166,18 @@ Tick items off here as they ship. One item at a time: this pipeline auto-commits
   - Also move: Buttondown RSS feed URL and signup form, a new Search Console property (Domain type) plus a change-of-address, GA4 stream URL, X / Bluesky / Mastodon bio links, and Mastodon profile link verification (rel="me").
 - **Step 2, "real blog site" (decide what it means):** options to weigh together: (a) stay on Jekyll + GitHub Pages and invest in a proper theme, search, tags and archive pages (no new cost, keeps the automation as is); (b) move to a hosted platform such as Ghost, which adds built-in newsletter and memberships but means rewiring the generators to its API and a monthly fee. Recommendation to start: do Step 1 now, then (a), and only consider (b) if paid subscriptions become a goal.
 - **Acceptance:** every post, feed and the Subscribe form work on the new domain; old github.io links redirect; a full Field Note / RTFM / Issue cycle publishes and posts correctly from the new URL.
+
+### G8. Site upgrade: look and read like a publication ★★★ · L
+Decided 2026-12-01 (G7): keep Jekyll + GitHub Pages and the automation; upgrade the site itself. Shipped in phases, each previewed from a branch before it goes live (`preview.yml` builds a branch without publishing).
+- [ ] **U1. Design refresh.** Readable type (18px body, ~70ch column), AA contrast (the old grey-on-black failed), light theme for readers who prefer it, clear type badges (Issue / Field Note / RTFM), a real header with a logo mark, mobile nav, better footer.
+- [ ] **U2. Home page.** Latest Issue up top, then latest Field Notes and RTFM side by side, an email signup band, then recent Issues. The full Issue list moves to `/issues/`.
+- [ ] **U3. Post pages.** Type badge, reading time, previous / next within the same series, cleaner header.
+- [ ] **U4. Logo and favicon.** SVG mark + favicon + Apple touch icon (the site has none).
+- [ ] **U5. Search.** `/search/` with a static JSON index of every post (no server, no third party).
+- [ ] **U6. Archive.** `/archive/` by month across all three series.
+- [ ] **U7. Topics.** A fixed topic list (ransomware, zero-days, supply chain, identity, cloud, AI, crypto, nation-state...), assigned deterministically by keyword in the generators and retrofitted to every post; a page per topic.
+- **Order:** U1-U4 together (one look), then U5 + U6, then U7 (touches the generators, so after the Sunday Issue).
+- **Never break:** URLs, feeds, sitemap, Search Console tag, Buttondown form, the post footer and disclaimer, the generators' front matter.
 
 ## Phase 3: Publishing cadence and topics
 
