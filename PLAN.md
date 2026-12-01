@@ -173,6 +173,7 @@ Decided 2026-12-01 (G7): keep Jekyll + GitHub Pages and the automation; upgrade 
 - [ ] **U2. Home page.** Latest Issue up top, then latest Field Notes and RTFM side by side, an email signup band, then recent Issues. The full Issue list moves to `/issues/`.
 - [ ] **U3. Post pages.** Type badge, reading time, previous / next within the same series, cleaner header.
 - [ ] **U4. Logo and favicon.** SVG mark + favicon + Apple touch icon (the site has none).
+- [ ] **U8. Bring readers back and convert them (the point of G8).** Your words: "polish and good strong UX that will bring visitors back and get subs". Signup on the home page, at the end of every post and after the TL;DR of Issues (one quiet box, never a pop-up); concrete promise ("a new Issue every Sunday, Field Notes most weekdays, free, one click to leave"); a **Start here** page for first-time visitors; **Read next** on every post (next in series + best related); fast, clean mobile. Measure with GA4 (signups per visit, pages per visit) and Buttondown subscriber count.
 - [ ] **U5. Search.** `/search/` with a static JSON index of every post (no server, no third party).
 - [ ] **U6. Archive.** `/archive/` by month across all three series.
 - [ ] **U7. Topics.** A fixed topic list (ransomware, zero-days, supply chain, identity, cloud, AI, crypto, nation-state...), assigned deterministically by keyword in the generators and retrofitted to every post; a page per topic.
