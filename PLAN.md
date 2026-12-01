@@ -26,7 +26,7 @@ Tick items off here as they ship. One item at a time: this pipeline auto-commits
 ## Phase 1: Fix what readers see (content quality)
 
 ### F1. Real headlines for Field Notes ★★★ · S
-- [x] Generator (commit c26b25a) · [x] Retrofit: all 147 notes retitled · [ ] First live run checked (2026-12-01 14:00 UTC)
+- [x] Generator (commit c26b25a) · [x] Retrofit: all 147 notes retitled · [x] First live run checked (2026-12-01: "WP Rocket CVE-2026-125812 Exploited Days After Patch", a real headline)
 - **Problem:** all 147 Field Notes are titled `Field Note — <date>`. That is the title in search results, RSS readers, link previews and the archive. Nobody clicks a date.
 - **Design:** `field_note.py:205` hard-codes the title. Add a `HEADLINE:` line to the prompt output (same contract `digest.py` already uses: 40 to 70 chars, lead with the single most concrete thing, no date). Parse it; fall back to the date title only if missing. The page header already shows the date and "Field Note", so nothing is lost. URLs are built from the filename (`/field-notes/:year/:month/:day/field-note/`), so **no links break**.
 - **Acceptance:** a `workflow_dispatch` run produces a note whose title names the actual story; the tweet and feed entry show it.
@@ -47,7 +47,7 @@ Tick items off here as they ship. One item at a time: this pipeline auto-commits
 - **Retrofit:** done. #003 and #004 retitled. **#018 was not just mistitled: its whole body was an echoed instruction line** ("HEADLINE and SUMMARY first, then the digest."). Rebuilt it as the week in Field Notes (Oct 18 to 24) with a verdict and Patch Now list drawn only from those notes. `digest.py` now refuses to publish a digest missing its Verdict / Patch Now sections or under 400 words, and retries once for a missing headline.
 
 ### F4. Cite sources in Issues and Field Notes ★★★ · M
-- [x] Generator (commit d8d411d) · [x] Retrofit: 163 of 169 posts, 641 links · [ ] First live Field Note / Issue checked
+- [x] Generator (commit d8d411d) · [x] Retrofit: 163 of 169 posts, 641 links · [x] First live Field Note checked (2026-12-01: five cited sources) · [ ] First live Issue checked (Sunday 2026-12-06)
 - **Problem:** claims like the FBI's crime database being "reportedly hacked" or "CrowdStrike buying Zscaler for $44B" have no link. Hurts trust, and is a legal exposure for an anonymous publisher.
 - **Design:** keep the "never let the LLM emit a URL" rule. The prompt already numbers the source articles; ask the model to end with `SOURCES: 3, 7, 12` (indices only). Code maps indices to the DB `url`/`source`/`title` and appends a `## Sources` list via `resources.insert_before_signoff`. Drop any index out of range.
 - **Acceptance:** every new Issue and Field Note ends with 3+ real source links; none appear in the model output itself.
@@ -55,7 +55,7 @@ Tick items off here as they ship. One item at a time: this pipeline auto-commits
 - **Retrofit result:** done. Matched against the live DB (exported via the new manual `export-articles-db.yml` workflow): a CVE ID shared with the post, or 2+ distinctive names shared with the article title, within 1 day (Field Notes) or 8 days (Issues) before the post. One article per story cluster, max 4 per note / 8 per Issue. 6 notes had no confident match and got none (Jul 6, 12, 24, 27, Sep 21, Nov 8). #000 and the rebuilt #018 skipped. Only lines were added. **Incident:** the first back-fill put the Sources block inside the front matter of 19 Issues (the Issue kicker line right after `---` looked like the footer), which broke their YAML and moved every Issue URL for ~15 min (19:27 to ~19:42 UTC, 2026-11-30). Fixed in 290bafe; all 24 Issue URLs verified 200. H7 below stops this class of mistake shipping silently. Spotted on review: the Aug 2 note says Coldcard lost $70M while a source says ~$88M. Checked 2026-11-30: not an error. $70.2M was the single 41-minute sweep (reported Aug 1); $88.6M was a later estimate of total losses (published after the note). Added a dated update line to the note and Issue #007 instead of changing the figure.
 
 ### F5. Kill the repeated AI-sounding phrasing ★★ · S
-- [x] Generators · [x] Retrofit (61 posts) · [ ] Next 4 Field Notes and 2 RTFM checked for zero hits
+- [x] Generators · [x] Retrofit (61 posts) · [ ] Next 4 Field Notes and 2 RTFM checked for zero hits (1 of 4 Field Notes clean: 2026-12-01)
 - **Problem:** "not just" appears in 39 Field Notes and 12 RTFM pieces; all 20 RTFM pieces have a "The Bottom Line" heading; one RTFM quotes a NIST "Section 3.1" that may be invented.
 - **Design:** add "not just / isn't just" to the hedge/filler check in `note_quality.py` and the equivalent RTFM check; in `rtfm.py`, vary the closing heading (or drop it), and instruct: "never cite section or page numbers of a standard."
 - **Acceptance:** next 4 Field Notes and 2 RTFM pieces have zero hits.
@@ -125,7 +125,7 @@ Tick items off here as they ship. One item at a time: this pipeline auto-commits
 - **To switch to automatic sending:** after a Sunday draft or two look right, change the feed behavior from "Create a draft" to sending immediately in Buttondown, Feeds.
 
 ### G2. Cross-post to Bluesky and Mastodon ★★★ · M · 👤
-- [x] Accounts created (you, 2026-11-30: @itsalreadywhen@mastodon.social + Bluesky; both sign in via social-check.yml) · [x] Posting added (me, 2026-11-30) · [ ] First live posts checked
+- [x] Accounts created (you, 2026-11-30: @itsalreadywhen@mastodon.social + Bluesky; both sign in via social-check.yml) · [x] Posting added (me, 2026-11-30) · [x] First live posts checked (2026-12-01 Field Note went out on Bluesky, Mastodon and X)
 - **Shipped:** `scraper/post_social.py field_note|rtfm|issue`, a step before "Post to X" in all three publishing workflows (`continue-on-error`, so it never blocks X). One post per network with the link in it (neither network penalises links): Bluesky gets a link card with the X thumbnail and clickable tags; Mastodon gets the URL and builds its own card. UTM source is `bluesky` / `mastodon`. Each network stays off until its secrets exist: `BLUESKY_HANDLE`, `BLUESKY_APP_PASSWORD`, `MASTODON_INSTANCE`, `MASTODON_ACCESS_TOKEN`. Dry-run with `SOCIAL_DRY_RUN=1`.
 - **Why:** much of the infosec community now lives on Bluesky and infosec.exchange.
 - **Design:** add `post_to_bluesky.py` / `post_to_mastodon.py` mirroring the X posters (same hook + link reply pattern, reuse `x_thumbnail.py`). Each runs as a separate, failure-tolerant workflow step so an outage on one network never blocks the others.
