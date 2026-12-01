@@ -143,6 +143,10 @@ main { padding: 2.5rem 0 4rem; }
 .hero-card h1 a:hover { color: var(--accent); text-decoration: none; }
 .hero-card .lede { color: var(--text2); font-size: 1.08rem; }
 .hero-card .read-link { font-weight: 600; margin-top: auto; }
+.hero-tldr { border-top: 1px solid var(--border); padding-top: 0.9rem; }
+.hero-tldr ul { list-style: none; display: grid; gap: 0.55rem; margin-top: 0.5rem; }
+.hero-tldr li { position: relative; padding-left: 1.1rem; color: var(--text2); font-size: 0.98rem; line-height: 1.5; }
+.hero-tldr li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
 .promise {
   border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem;

@@ -15,6 +15,13 @@ layout: default
       </div>
       <h1><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h1>
       {% if latest.summary %}<p class="lede">{{ latest.summary }}</p>{% endif %}
+      {%- if latest.content contains 'id="tldr"' -%}
+        {%- assign tl = latest.content | split: 'id="tldr"' | last | split: '</ul>' | first | split: '<ul>' | last | split: '</li>' -%}
+      <div class="hero-tldr">
+        <span class="eyebrow">TL;DR</span>
+        <ul>{% for item in tl limit:3 %}{% assign it = item | strip %}{% if it != "" %}{{ it }}</li>{% endif %}{% endfor %}</ul>
+      </div>
+      {%- endif %}
       <a class="read-link" href="{{ latest.url | relative_url }}">Read the Issue &rarr;</a>
     </article>
 
