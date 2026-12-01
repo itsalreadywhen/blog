@@ -1,0 +1,29 @@
+name: Preview build
+
+# Manual: builds any branch with the same Jekyll as the live site and uploads
+# the result as an artifact. Publishes nothing. Used to review design changes
+# (PLAN.md G8) before they reach main.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Branch to build"
+        required: true
+        default: "redesign"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-preview
+          path: _site
+          retention-days: 3
