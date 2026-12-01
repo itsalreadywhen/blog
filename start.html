@@ -1,0 +1,43 @@
+---
+layout: default
+title: "Start here"
+permalink: /start/
+description: "New to It's Already When.? What it is, what to read first, and how to get it every week."
+---
+{%- assign issues = site.posts | where_exp: "p", "p.slug != 'issue-000'" -%}
+{%- assign latest = issues | first -%}
+{%- assign picks = "incident-response-plans-nobody-has-run,mfa-fatigue-and-push-bombing,least-privilege-actually-enforced,backup-integrity-vs-backup-existence" | split: "," -%}
+<div class="reading prose">
+  <span class="eyebrow">New here?</span>
+  <h1>Start here</h1>
+  <p><strong>It's Already When.</strong> is cybersecurity news for people who know how this ends. It skips the vendor hype and the "CRITICAL ZERO-DAY" panic, and tells you what actually happened, why it matters, and what to do about it on Monday.</p>
+
+  <h2>Three formats, one rhythm</h2>
+  <table>
+    <thead><tr><th>Format</th><th>When</th><th>What it is</th></tr></thead>
+    <tbody>
+      <tr><td><a href="{{ '/issues/' | relative_url }}">Issues</a></td><td>Sundays</td><td>The week's verdict, the breaches worth understanding, and a "Patch. Now." list you can hand your team.</td></tr>
+      <tr><td><a href="{{ '/field-notes/' | relative_url }}">Field Notes</a></td><td>Most weekdays</td><td>One short, tactical note on what landed in the last 24 hours. No note if nothing clears the bar.</td></tr>
+      <tr><td><a href="{{ '/rtfm/' | relative_url }}">RTFM</a></td><td>Wednesdays</td><td>Evergreen pieces on the basics programs still skip, grounded in NIST, CIS and OWASP.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Read these first</h2>
+  <p><strong>This week's Issue:</strong> <a href="{{ latest.url | relative_url }}">{{ latest.title }}</a>. It's the fastest way to see whether this is for you.</p>
+  <p><strong>Four RTFM pieces people keep coming back to:</strong></p>
+  <ul>
+    {%- for slug in picks -%}
+      {%- assign a = site.rtfm | where_exp: "d", "d.url contains slug" | first -%}
+      {%- if a %}
+    <li><a href="{{ a.url | relative_url }}">{{ a.title }}</a>{% if a.summary %}. {{ a.summary | truncatewords: 22 }}{% endif %}</li>
+      {%- endif -%}
+    {%- endfor %}
+  </ul>
+
+  <h2>Get it every week</h2>
+  {% include newsletter-signup.html id="start" %}
+  <p>Prefer a feed reader or social? <a href="{{ '/subscribe/' | relative_url }}">Every way to follow</a>.</p>
+
+  <h2>Who writes this</h2>
+  <p>Written by a CISO, developer and operator who's been executing way too long. Anonymous by design; views are my own. <a href="{{ '/about/' | relative_url }}">More about the publication</a>.</p>
+</div>

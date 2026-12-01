@@ -1,19 +1,94 @@
 ---
 layout: default
-title: "All Issues"
 ---
-<p style="margin-bottom: 2rem;"><a href="{{ '/feed.xml' | relative_url }}" style="font-family: var(--font-mono); font-size: 0.8rem;">Subscribe via RSS &rarr;</a></p>
-<ul class="post-list">
-  {% for post in site.posts %}
-  <li>
-    <div class="post-meta">{{ post.date | date: "%B %d, %Y" }}{% if post.issue %} &mdash; Issue #{{ post.issue | prepend: "00" | slice: -3, 3 }}{% endif %}</div>
-    <div class="post-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></div>
-    {% if post.summary %}<div class="post-excerpt">{{ post.summary }}</div>{% endif %}
-  </li>
-  {% endfor %}
-  {% if site.posts.size == 0 %}
-  <li style="padding: 3rem 0; color: var(--muted); font-family: var(--font-mono); font-size: 0.85rem;">
-    // first issue incoming.
-  </li>
-  {% endif %}
-</ul>
+{%- assign issues = site.posts | where_exp: "p", "p.slug != 'issue-000'" -%}
+{%- assign latest = issues | first -%}
+{%- assign notes = site.field_notes | sort: 'date' | reverse -%}
+{%- assign rtfm = site.rtfm | sort: 'date' | reverse -%}
+<div class="wrap">
+
+  <section class="hero" aria-label="Latest Issue">
+    <article class="hero-card">
+      <div class="post-meta">
+        <span class="badge badge-issue">This week's Issue{% if latest.issue %} #{{ latest.issue | prepend: "00" | slice: -3, 3 }}{% endif %}</span>
+        <time datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: "%B %-d, %Y" }}</time>
+      </div>
+      <h1><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h1>
+      {% if latest.summary %}<p class="lede">{{ latest.summary }}</p>{% endif %}
+      <a class="read-link" href="{{ latest.url | relative_url }}">Read the Issue &rarr;</a>
+    </article>
+
+    <aside class="promise">
+      <span class="eyebrow">Cybersecurity, minus the hype</span>
+      <h2>What actually mattered this week, and what to patch first.</h2>
+      <ul>
+        <li><span class="badge badge-issue">Sundays</span><span>The Issue: the week's verdict and a "Patch. Now." list.</span></li>
+        <li><span class="badge badge-note">Weekdays</span><span>Field Notes: one short, tactical note when something lands.</span></li>
+        <li><span class="badge badge-rtfm">Wednesdays</span><span>RTFM: the basics programs still skip, and why.</span></li>
+      </ul>
+      {% include newsletter-signup.html id="home-hero" heading="Get the Issue every Sunday" pitch="Free. No sponsors. One click to leave." %}
+    </aside>
+  </section>
+
+  <div class="columns">
+    <section aria-labelledby="h-notes">
+      <div class="section-head">
+        <h2 id="h-notes">Latest Field Notes</h2>
+        <a class="more" href="{{ '/field-notes/' | relative_url }}">All {{ notes.size }} &rarr;</a>
+      </div>
+      <ul class="post-list compact">
+        {% for note in notes limit:5 %}
+        <li>
+          <div class="post-meta"><time datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: "%b %-d" }}</time></div>
+          <div class="post-title"><a href="{{ note.url | relative_url }}">{{ note.title }}</a></div>
+          {% if note.summary %}<div class="post-excerpt">{{ note.summary }}</div>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section aria-labelledby="h-rtfm">
+      <div class="section-head">
+        <h2 id="h-rtfm">RTFM</h2>
+        <a class="more" href="{{ '/rtfm/' | relative_url }}">All {{ rtfm.size }} &rarr;</a>
+      </div>
+      <ul class="post-list compact">
+        {% for a in rtfm limit:4 %}
+        <li>
+          <div class="post-meta"><time datetime="{{ a.date | date_to_xmlschema }}">{{ a.date | date: "%b %-d" }}</time></div>
+          <div class="post-title"><a href="{{ a.url | relative_url }}">{{ a.title }}</a></div>
+          {% if a.summary %}<div class="post-excerpt">{{ a.summary }}</div>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+
+  <section class="signup-band" aria-label="Subscribe">
+    <div>
+      <h2>Monday morning, already briefed.</h2>
+      <p>One email every Sunday: the breaches worth understanding, the vulnerabilities worth patching, and a list you can hand your team. New here? <a href="{{ '/start/' | relative_url }}">Start here</a>.</p>
+    </div>
+    {% include newsletter-signup.html id="home-band" heading="Your email" pitch="Free, every Sunday." %}
+  </section>
+
+  <section aria-labelledby="h-issues">
+    <div class="section-head">
+      <h2 id="h-issues">Recent Issues</h2>
+      <a class="more" href="{{ '/issues/' | relative_url }}">All {{ issues.size }} Issues &rarr;</a>
+    </div>
+    <ul class="post-list">
+      {% for post in issues offset:1 limit:5 %}
+      <li>
+        <div class="post-meta">
+          <span class="badge badge-issue">#{{ post.issue | prepend: "00" | slice: -3, 3 }}</span>
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+        </div>
+        <div class="post-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></div>
+        {% if post.summary %}<div class="post-excerpt">{{ post.summary }}</div>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+</div>

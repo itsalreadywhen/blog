@@ -1,18 +1,20 @@
 {%- comment -%}
-  Email signup (PLAN.md G1). Renders nothing until site.newsletter.form_action
-  is set in _config.yml to the form "action" URL shown on
-  buttondown.com/settings/embedding. Buttondown requires a plain HTML form
-  post to that endpoint (not fetch), so this is a normal form that opens
-  Buttondown's confirmation page in a new tab.
+  Email signup (PLAN.md G1, G8 U8). Renders nothing until site.newsletter.form_action
+  is set in _config.yml to the Buttondown embed-subscribe URL. Buttondown needs a
+  plain HTML form post (not fetch), so this opens its confirmation page in a new tab.
   Usage: {% include newsletter-signup.html id="footer" %}
+         optional: heading="..." pitch="..."
 {%- endcomment -%}
 {%- if site.newsletter.form_action and site.newsletter.form_action != "" -%}
-<form class="newsletter-form" action="{{ site.newsletter.form_action }}" method="post" target="_blank" rel="noopener">
-  <label for="newsletter-email-{{ include.id | default: 'main' }}">Get each weekly Issue by email</label>
+{%- assign fid = include.id | default: 'main' -%}
+<form class="newsletter-form" action="{{ site.newsletter.form_action }}" method="post" target="_blank" rel="noopener"
+      onsubmit="if(window.gtag){gtag('event','sign_up',{method:'buttondown',form_location:'{{ fid }}'});}">
+  <label for="newsletter-email-{{ fid }}">{{ include.heading | default: "Get the Sunday Issue by email" }}</label>
+  <p class="newsletter-pitch">{{ include.pitch | default: "The week's breaches, what to patch first, and one verdict. Every Sunday, free." }}</p>
   <div class="newsletter-row">
-    <input type="email" name="email" id="newsletter-email-{{ include.id | default: 'main' }}" required placeholder="you@example.com" autocomplete="email">
+    <input type="email" name="email" id="newsletter-email-{{ fid }}" required placeholder="you@example.com" autocomplete="email">
     <button type="submit">Subscribe</button>
   </div>
-  <p class="newsletter-note">Free. Unsubscribe from any email.{% if site.newsletter.archive_url and site.newsletter.archive_url != "" %} <a href="{{ site.newsletter.archive_url }}">Past emails</a>.{% endif %}</p>
+  <p class="newsletter-note">No spam, no sponsors. One click to unsubscribe.{% if site.newsletter.archive_url and site.newsletter.archive_url != "" %} <a href="{{ site.newsletter.archive_url }}">See past emails</a>.{% endif %}</p>
 </form>
 {%- endif -%}

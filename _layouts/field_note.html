@@ -1,18 +1,11 @@
 ---
 layout: default
 ---
-<article>
-  <div class="post-header">
-    <div class="post-meta">
-      {{ page.date | date: "%B %d, %Y" }} &mdash; Field Note
-    </div>
-    <h1>{{ page.title }}</h1>
-    {% if page.summary %}
-    <p style="color: var(--muted); font-size: 0.95rem; margin-top: 0.5rem;">{{ page.summary }}</p>
-    {% endif %}
-  </div>
+<article class="reading">
+  {% include post-header.html kind="note" %}
   <div class="post-content">
     {{ content }}
   </div>
+  {% include read-next.html label="Field Note" %}
   {% include post-footer.html %}
 </article>

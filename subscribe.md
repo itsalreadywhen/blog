@@ -1,12 +1,17 @@
 ---
-layout: default
+layout: page
 title: Subscribe
 permalink: /subscribe/
 ---
 
-## Subscribe
+# Subscribe
+
+The easiest way: one email every Sunday with the week's verdict and the "Patch. Now." list. Free, no sponsors, one click to leave.
 
 {% include newsletter-signup.html id="subscribe" %}
+
+<a id="rss"></a>
+## RSS feeds
 
 Pick the cadence you want. Each feed works in any RSS reader (Feedly, Inoreader, NetNewsWire, Outlook, Thunderbird).
 

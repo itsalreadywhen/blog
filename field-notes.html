@@ -2,21 +2,24 @@
 layout: default
 title: "Field Notes"
 permalink: /field-notes/
+description: "Short, tactical cybersecurity notes on what landed in the last 24 hours and what to do about it."
 ---
-<p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 0.5rem;">Short, tactical, daily. The weekly Issues are the verdict — these are the notes scrawled in between.</p>
-<p style="margin-bottom: 2rem;"><a href="{{ '/field-notes-feed.xml' | relative_url }}" style="font-family: var(--font-mono); font-size: 0.8rem;">Subscribe via RSS &rarr;</a></p>
-<ul class="post-list">
-  {% assign notes = site.field_notes | sort: 'date' | reverse %}
-  {% for note in notes %}
-  <li>
-    <div class="post-meta">{{ note.date | date: "%B %d, %Y" }} &mdash; Field Note</div>
-    <div class="post-title"><a href="{{ note.url | relative_url }}">{{ note.title }}</a></div>
-    {% if note.summary %}<div class="post-excerpt">{{ note.summary }}</div>{% endif %}
-  </li>
-  {% endfor %}
-  {% if notes.size == 0 %}
-  <li style="padding: 3rem 0; color: var(--muted); font-family: var(--font-mono); font-size: 0.85rem;">
-    // first field note incoming.
-  </li>
-  {% endif %}
-</ul>
+{%- assign notes = site.field_notes | sort: 'date' | reverse -%}
+<div class="reading">
+  <div class="page-head">
+    <span class="eyebrow">Most weekdays</span>
+    <h1>Field Notes</h1>
+    <p>Short and tactical. What landed in the last 24 hours and what to do about it. The Sunday Issue is the verdict; these are the notes in between.</p>
+    <p><a class="feed-link" href="{{ '/field-notes-feed.xml' | relative_url }}">RSS feed &rarr;</a></p>
+  </div>
+  <ul class="post-list">
+    {% for note in notes %}
+    <li>
+      <div class="post-meta"><time datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: "%A, %B %-d, %Y" }}</time></div>
+      <div class="post-title"><a href="{{ note.url | relative_url }}">{{ note.title }}</a></div>
+      {% if note.summary %}<div class="post-excerpt">{{ note.summary }}</div>{% endif %}
+    </li>
+    {% if forloop.index == 8 %}<li style="border:0">{% include newsletter-signup.html id="notes-list" %}</li>{% endif %}
+    {% endfor %}
+  </ul>
+</div>

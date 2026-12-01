@@ -1,0 +1,21 @@
+{%- comment -%} Shared post header. include.kind: issue | note | rtfm {%- endcomment -%}
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign minutes = words | divided_by: 230 | plus: 1 -%}
+<header class="post-header">
+  <div class="post-meta">
+    {%- if include.kind == "issue" -%}
+      <span class="badge badge-issue">Issue{% if page.issue %} #{{ page.issue | prepend: "00" | slice: -3, 3 }}{% endif %}</span>
+    {%- elsif include.kind == "note" -%}
+      <span class="badge badge-note">Field Note</span>
+    {%- else -%}
+      <span class="badge badge-rtfm">RTFM</span>
+    {%- endif %}
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+    <span>&middot; {{ minutes }} min read</span>
+  </div>
+  <h1>{{ page.title }}</h1>
+  {% if page.summary %}<p class="lede">{{ page.summary }}</p>{% endif %}
+  {% if page.framework %}
+  <p class="grounded"><span class="eyebrow">Grounded in</span>{% if page.framework_url %}<a href="{{ page.framework_url }}">{{ page.framework }}</a>{% else %}{{ page.framework }}{% endif %}</p>
+  {% endif %}
+</header>

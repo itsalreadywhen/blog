@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0e0f11" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="icon" href="{{ '/favicon-32.png' | relative_url }}" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
   {% feed_meta %}
   <link type="application/atom+xml" rel="alternate" href="{{ '/field-notes-feed.xml' | absolute_url }}" title="{{ site.title | smartify }} -- Field Notes" />
   <link type="application/atom+xml" rel="alternate" href="{{ '/rtfm-feed.xml' | absolute_url }}" title="{{ site.title | smartify }} -- RTFM" />
@@ -21,26 +26,60 @@
   </script>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <div class="site-title"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></div>
-      <div class="site-tagline">{{ site.tagline }}</div>
-      <nav>
-        <a href="{{ '/' | relative_url }}">Issues</a>
-        <a href="{{ '/field-notes/' | relative_url }}">Field Notes</a>
-        <a href="{{ '/rtfm/' | relative_url }}">RTFM</a>
-        <a href="{{ '/about' | relative_url }}">About</a>
-        <a href="{{ '/subscribe/' | relative_url }}">Subscribe</a>
-        <a href="https://x.com/itsalreadywhen" rel="me">X</a>
+  <a class="skip-link" href="#content">Skip to content</a>
+  {%- assign section = page.collection | default: page.layout -%}
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="It's Already When. home">
+        {% include logo.html %}
+        <span class="brand-name">It's Already When<span class="dot">.</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="{{ '/issues/' | relative_url }}"{% if section == "posts" or section == "post" or page.url == "/issues/" %} aria-current="page"{% endif %}>Issues</a>
+        <a href="{{ '/field-notes/' | relative_url }}"{% if section == "field_notes" or page.url == "/field-notes/" %} aria-current="page"{% endif %}>Field Notes</a>
+        <a href="{{ '/rtfm/' | relative_url }}"{% if section == "rtfm" or page.url == "/rtfm/" %} aria-current="page"{% endif %}>RTFM</a>
+        <a href="{{ '/start/' | relative_url }}"{% if page.url == "/start/" %} aria-current="page"{% endif %}>Start here</a>
+        <a href="{{ '/about/' | relative_url }}"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a>
+        <a class="nav-cta" href="{{ '/subscribe/' | relative_url }}">Subscribe</a>
       </nav>
     </div>
   </header>
-  <main>
+
+  <main id="content">
     {{ content }}
   </main>
-  <footer>
-    <p>{{ site.title }} &mdash; {{ site.tagline }}</p>
-    <p><a href="https://x.com/itsalreadywhen" rel="me">@itsalreadywhen on X</a> &middot; <a href="{{ '/subscribe/' | relative_url }}">Subscribe</a> &middot; Views are my own.</p>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="{{ '/' | relative_url }}">{% include logo.html %}<span class="brand-name">It's Already When<span class="dot">.</span></span></a>
+          <p style="margin-top:0.8rem">{{ site.tagline }}</p>
+          <p>A new Issue every Sunday, Field Notes most weekdays, RTFM on Wednesdays.</p>
+        </div>
+        <div>
+          <h3>Read</h3>
+          <ul>
+            <li><a href="{{ '/issues/' | relative_url }}">Issues</a></li>
+            <li><a href="{{ '/field-notes/' | relative_url }}">Field Notes</a></li>
+            <li><a href="{{ '/rtfm/' | relative_url }}">RTFM</a></li>
+            <li><a href="{{ '/start/' | relative_url }}">Start here</a></li>
+            <li><a href="{{ '/about/' | relative_url }}">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Follow</h3>
+          <ul>
+            <li><a href="{{ '/subscribe/' | relative_url }}">Email</a></li>
+            <li><a href="https://x.com/itsalreadywhen" rel="me">X</a></li>
+            <li><a href="https://bsky.app/profile/itsalreadywhen.bsky.social">Bluesky</a></li>
+            <li><a href="https://mastodon.social/@itsalreadywhen" rel="me">Mastodon</a></li>
+            <li><a href="{{ '/subscribe/' | relative_url }}#rss">RSS</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-fine">Views are my own and do not represent any employer, client or vendor. Commentary on public reporting, not professional advice.</p>
+    </div>
   </footer>
 </body>
 </html>

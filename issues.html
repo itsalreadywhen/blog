@@ -1,0 +1,28 @@
+---
+layout: default
+title: "All Issues"
+permalink: /issues/
+description: "Every weekly Issue of It's Already When.: the week's verdict, the breaches, and a Patch. Now. list."
+---
+{%- assign issues = site.posts | where_exp: "p", "p.slug != 'issue-000'" -%}
+<div class="reading">
+  <div class="page-head">
+    <span class="eyebrow">Every Sunday</span>
+    <h1>Issues</h1>
+    <p>The weekly verdict: what happened, why it matters, and what to patch first. {{ issues.size }} so far.</p>
+    <p><a class="feed-link" href="{{ '/feed.xml' | relative_url }}">RSS feed &rarr;</a></p>
+  </div>
+  {% include newsletter-signup.html id="issues" %}
+  <ul class="post-list">
+    {% for post in issues %}
+    <li>
+      <div class="post-meta">
+        {% if post.issue %}<span class="badge badge-issue">#{{ post.issue | prepend: "00" | slice: -3, 3 }}</span>{% endif %}
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+      </div>
+      <div class="post-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></div>
+      {% if post.summary %}<div class="post-excerpt">{{ post.summary }}</div>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</div>
