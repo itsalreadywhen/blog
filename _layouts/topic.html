@@ -1,0 +1,37 @@
+---
+layout: default
+---
+{%- assign tp = site.data.topics | where: "slug", page.topic | first -%}
+{%- assign issues = site.posts | where_exp: "p", "p.slug != 'issue-000'" -%}
+{%- assign all = issues | concat: site.field_notes | concat: site.rtfm | sort: 'date' | reverse -%}
+{%- assign n = 0 -%}
+{%- capture items -%}
+  {%- for d in all -%}
+    {%- include topic-text.html doc=d -%}
+    {%- assign hit = false -%}
+    {%- for k in tp.keywords -%}{%- if tt contains k -%}{%- assign hit = true -%}{%- break -%}{%- endif -%}{%- endfor -%}
+    {%- if hit -%}
+      {%- assign n = n | plus: 1 -%}
+      {%- if d.collection == "field_notes" -%}{%- assign kind = "note" -%}{%- assign label = "Field Note" -%}
+      {%- elsif d.collection == "rtfm" -%}{%- assign kind = "rtfm" -%}{%- assign label = "RTFM" -%}
+      {%- else -%}{%- assign kind = "issue" -%}{%- capture label %}Issue{% if d.issue %} #{{ d.issue | prepend: "00" | slice: -3, 3 }}{% endif %}{% endcapture -%}{%- endif %}
+    <li>
+      <div class="post-meta"><span class="badge badge-{{ kind }}">{{ label }}</span><time datetime="{{ d.date | date_to_xmlschema }}">{{ d.date | date: "%B %-d, %Y" }}</time></div>
+      <div class="post-title"><a href="{{ d.url | relative_url }}">{{ d.title }}</a></div>
+      {% if d.summary %}<div class="post-excerpt">{{ d.summary }}</div>{% endif %}
+    </li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+<div class="reading">
+  <div class="page-head">
+    <span class="eyebrow"><a href="{{ '/topics/' | relative_url }}">Topics</a></span>
+    <h1>{{ tp.name }}</h1>
+    <p>{{ tp.blurb }} {{ n }} posts so far, newest first.</p>
+  </div>
+  {% include newsletter-signup.html id="topic" heading="Follow this with the Sunday Issue" pitch="Every week's verdict and patch list, by email. Free." %}
+  <ul class="post-list">
+    {{ items }}
+  </ul>
+  <p style="margin-top:2rem"><a href="{{ '/topics/' | relative_url }}">&larr; All topics</a> &middot; <a href="{{ '/search/' | relative_url }}">Search</a></p>
+</div>

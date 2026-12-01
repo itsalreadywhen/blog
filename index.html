@@ -71,6 +71,16 @@ layout: default
     </section>
   </div>
 
+  <section class="topic-strip" aria-labelledby="h-topics">
+    <div class="section-head">
+      <h2 id="h-topics">Browse by topic</h2>
+      <a class="more" href="{{ '/topics/' | relative_url }}">All topics &rarr;</a>
+    </div>
+    <div class="topic-chips">
+      {%- for tp in site.data.topics %}<a class="topic-chip" href="{{ '/topics/' | append: tp.slug | append: '/' | relative_url }}">{{ tp.name }}</a>{% endfor -%}
+    </div>
+  </section>
+
   <section class="signup-band" aria-label="Subscribe">
     <div>
       <h2>Monday morning, already briefed.</h2>

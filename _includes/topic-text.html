@@ -1,0 +1,7 @@
+{%- comment -%}
+  Sets `tt`: the doc's title + summary, lowercased, punctuation turned into
+  spaces and padded with spaces, ready for keyword checks against
+  _data/topics.yml (PLAN.md G8 U7). Usage: {% include topic-text.html doc=post %}
+{%- endcomment -%}
+{%- capture tt %} {{ include.doc.title }} {{ include.doc.summary }} {% endcapture -%}
+{%- assign tt = tt | downcase | replace: "’", "'" | replace: "‘", "'" | replace: "“", " " | replace: "”", " " | replace: ".", " " | replace: ",", " " | replace: ":", " " | replace: ";", " " | replace: "!", " " | replace: "?", " " | replace: '"', " " | replace: "(", " " | replace: ")", " " | replace: "[", " " | replace: "]", " " | replace: "/", " " | replace: "|", " " -%}

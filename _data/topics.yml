@@ -1,0 +1,62 @@
+# Topics (PLAN.md G8 U7). A post belongs to a topic when its title or summary
+# contains one of the keywords. Matching is done by Liquid at build time on the
+# lowercased title + summary, with punctuation turned into spaces and the whole
+# string padded with spaces, so " ai " matches the word AI and not "said".
+# Keep keywords lowercase. To add a topic: add an entry here and a page in
+# topics/ (copy any existing one and change `topic:`).
+- slug: ransomware
+  name: "Ransomware"
+  blurb: "Extortion crews, encryption attacks and the incidents behind them."
+  keywords: ["ransomware", "extortion", "lockbit", "akira", "qilin", "black basta", "blackcat", "alphv", "scattered spider", "clop", "cl0p", "play ransomware", "rhysida", "medusa", "gunra", "inc ransom", "ransom "]
+- slug: zero-days
+  name: "Zero-days and exploited bugs"
+  blurb: "Vulnerabilities under active attack, often before a patch exists."
+  keywords: ["zero-day", "zero day", "0-day", "actively exploited", "exploited in the wild", "under active exploitation", "kev", "exploited days", "exploited and added", "being exploited", "under attack", "public exploit", "proof-of-concept", " poc ", "active scanning", "active exploitation"]
+- slug: edge-devices
+  name: "VPNs, firewalls and edge devices"
+  blurb: "The internet-facing gear attackers love most."
+  keywords: ["vpn", "firewall", "fortinet", "fortigate", "fortimail", "fortiweb", "ivanti", "citrix", "netscaler", "palo alto", "pan-os", "sonicwall", "cisco asa", "f5 ", "big-ip", "juniper", "router", "edge device", "edge gear", "gateway", "velocloud", "sophos firewall", "watchguard"]
+- slug: identity
+  name: "Identity, MFA and passwords"
+  blurb: "Credentials, MFA, SSO and the accounts attackers log in with."
+  keywords: ["mfa", "password", "credential", "identity", " sso ", "okta", "entra", "active directory", "oauth", "session token", "session hijack", "account takeover", "phishing-resistant", "privileged access", "least privilege", "push-bombing", "push bombing", "service account", "api key", "secrets"]
+- slug: supply-chain
+  name: "Supply chain"
+  blurb: "Poisoned packages, compromised vendors and trojanized updates."
+  keywords: ["supply chain", "supply-chain", "npm", "pypi", "rubygems", "packagist", "crates", "malicious package", "dependency", "trojanized", "extension", "github action", "open source", "third-party", "vendor risk", "service provider", "compromised update"]
+- slug: ai-security
+  name: "AI and security"
+  blurb: "AI used by attackers, defenders, and as a new attack surface."
+  keywords: [" ai ", "ai-", "ai agent", "agentic", "llm", "claude", "chatgpt", "openai", "gemini", "copilot", "prompt injection", "machine learning", "deepfake", "litellm", "anthropic"]
+- slug: nation-state
+  name: "Nation-state activity"
+  blurb: "State-backed espionage, sabotage and theft."
+  keywords: ["nation-state", "nation state", "china", "chinese", "north korea", "north korean", "russia", "russian", "iran", "iranian", " apt ", "lazarus", "tradertraitor", "volt typhoon", "salt typhoon", "typhoon", "state-backed", "state-sponsored", "espionage", "kimsuky", "sandworm"]
+- slug: data-breaches
+  name: "Data breaches"
+  blurb: "Who lost what, how it happened, and what it means for you."
+  keywords: ["breach", "breached", "leaked", "leak ", "exposed", "stolen data", "records", "data theft", "customer data", "hacked"]
+- slug: malware
+  name: "Malware and infostealers"
+  blurb: "Stealers, RATs, botnets and loaders, and how they spread."
+  keywords: ["malware", "infostealer", "stealer", " rat ", "remote access trojan", "botnet", "trojan", "loader", "backdoor", "wiper", "rootkit", "spyware", "webshell", "web shell"]
+- slug: crypto
+  name: "Crypto and DeFi"
+  blurb: "Exchange hacks, wallet drains and on-chain theft."
+  keywords: ["crypto", "bitcoin", "ethereum", "wallet", "defi", "binance", "coinbase", "exchange hack", "heist", "blockchain", "stablecoin", "coldcard"]
+- slug: cloud
+  name: "Cloud and SaaS"
+  blurb: "AWS, Azure, Google Cloud and the SaaS apps everything runs on."
+  keywords: [" aws ", "azure", " gcp ", "google cloud", "saas", " s3 ", "kubernetes", "salesforce", "snowflake", "microsoft 365", " m365 ", "sharepoint", "exchange online", "api management", " cloud ", "cloud-", "cloud's"]
+- slug: phishing
+  name: "Phishing and social engineering"
+  blurb: "Lures, impersonation and the people-shaped attack surface."
+  keywords: ["phishing", "social engineering", "vishing", "smishing", "impersonat", "scam", " lure", "help desk", "helpdesk", "business email compromise", "bec ", "dmarc", "spoof"]
+- slug: critical-infrastructure
+  name: "Critical infrastructure and OT"
+  blurb: "Utilities, hospitals, factories and the systems that keep them running."
+  keywords: ["critical infrastructure", " ics ", "scada", " ot ", "operational technology", "utility", "utilities", "water", "energy", "power grid", "pipeline", "hospital", "healthcare", "manufacturing", "schneider", "siemens", "rockwell"]
+- slug: security-programs
+  name: "Running a security program"
+  blurb: "Patching, logging, response and backups, the fundamentals that decide outcomes."
+  keywords: ["incident response", "tabletop", "patch cadence", "patching", "logging", "detection", "backup", "segmentation", "asset inventory", "change management", "data classification", "secure by design", "secure-by-design", "security awareness", "threat model", "configuration drift", "default credentials", "input validation", "zero trust", "encryption in transit", "encryption at rest"]

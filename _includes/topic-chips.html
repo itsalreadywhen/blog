@@ -1,0 +1,11 @@
+{%- comment -%} Topic links for one doc. Usage: {% include topic-chips.html doc=page %} {%- endcomment -%}
+{%- include topic-text.html doc=include.doc -%}
+{%- capture chips -%}
+  {%- for tp in site.data.topics -%}
+    {%- assign hit = false -%}
+    {%- for k in tp.keywords -%}{%- if tt contains k -%}{%- assign hit = true -%}{%- break -%}{%- endif -%}{%- endfor -%}
+    {%- if hit %}<a class="topic-chip" href="{{ '/topics/' | append: tp.slug | append: '/' | relative_url }}">{{ tp.name }}</a>{% endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign chips = chips | strip -%}
+{%- if chips != "" -%}<div class="topic-chips" aria-label="Topics">{{ chips }}</div>{%- endif -%}

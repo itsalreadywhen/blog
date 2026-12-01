@@ -1,0 +1,31 @@
+---
+layout: default
+title: "Topics"
+permalink: /topics/
+description: "Browse It's Already When. by topic: ransomware, zero-days, identity, supply chain, AI, nation-state activity and more."
+---
+{%- assign issues = site.posts | where_exp: "p", "p.slug != 'issue-000'" -%}
+{%- assign all = issues | concat: site.field_notes | concat: site.rtfm -%}
+<div class="wrap">
+  <div class="page-head" style="max-width: var(--read)">
+    <span class="eyebrow">Browse</span>
+    <h1>Topics</h1>
+    <p>Every post, grouped by what it's about. A post can sit in more than one topic.</p>
+  </div>
+  <ul class="topic-grid">
+    {%- for tp in site.data.topics -%}
+      {%- assign n = 0 -%}
+      {%- for d in all -%}
+        {%- include topic-text.html doc=d -%}
+        {%- for k in tp.keywords -%}{%- if tt contains k -%}{%- assign n = n | plus: 1 -%}{%- break -%}{%- endif -%}{%- endfor -%}
+      {%- endfor %}
+    <li>
+      <a href="{{ '/topics/' | append: tp.slug | append: '/' | relative_url }}">
+        <span class="topic-name">{{ tp.name }}</span>
+        <span class="topic-blurb">{{ tp.blurb }}</span>
+        <span class="topic-count">{{ n }} posts &rarr;</span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+</div>

@@ -15,6 +15,7 @@
   </div>
   <h1>{{ page.title }}</h1>
   {% if page.summary %}<p class="lede">{{ page.summary }}</p>{% endif %}
+  {% include topic-chips.html doc=page %}
   {% if page.framework %}
   <p class="grounded"><span class="eyebrow">Grounded in</span>{% if page.framework_url %}<a href="{{ page.framework_url }}">{{ page.framework }}</a>{% else %}{{ page.framework }}{% endif %}</p>
   {% endif %}

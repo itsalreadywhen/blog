@@ -353,3 +353,22 @@ mark { background: color-mix(in srgb, var(--accent2) 35%, transparent); color: i
   .archive-list a { grid-column: 1 / -1; }
 }
 .nav-search svg { width: 17px; height: 17px; vertical-align: -3px; }
+
+/* ---------- Topics (G8 U7) ---------- */
+.topic-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.9rem; }
+.topic-chip {
+  font-size: 0.82rem; padding: 0.28rem 0.7rem; border-radius: 999px; color: var(--text2);
+  border: 1px solid var(--border); background: var(--bg2); white-space: nowrap;
+}
+.topic-chip:hover { color: var(--text); border-color: var(--accent); text-decoration: none; }
+.topic-strip { margin-bottom: 3rem; }
+.topic-strip .topic-chips { margin-top: 1rem; }
+.topic-grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.topic-grid a {
+  display: flex; flex-direction: column; gap: 0.35rem; height: 100%; padding: 1.1rem 1.2rem;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg2); color: var(--text);
+}
+.topic-grid a:hover { border-color: var(--accent); text-decoration: none; }
+.topic-name { font-weight: 700; font-size: 1.05rem; }
+.topic-blurb { color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+.topic-count { margin-top: auto; padding-top: 0.4rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
