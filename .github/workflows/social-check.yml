@@ -1,7 +1,12 @@
-name: Social account check
+name: Account and key check
 
-# Manual: signs in to Bluesky and Mastodon with the repo secrets and posts
-# nothing. Run after adding or rotating BLUESKY_* / MASTODON_* secrets.
+# Manual: tests every publishing secret and posts / sends nothing.
+#   GH_PAT        - can push to this repo (git push --dry-run)
+#   Bluesky       - signs in
+#   Mastodon      - reads its own account
+#   X             - signs in and reads its own profile
+#   Gmail         - logs in to SMTP and logs out
+# Run after adding or rotating any secret.
 on:
   workflow_dispatch:
 
@@ -10,14 +15,32 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          token: ${{ secrets.GH_PAT }}
+      - name: GH_PAT can push (dry run)
+        run: |
+          git config user.name "itsalreadywhen-bot"
+          git config user.email "actions@github.com"
+          git commit --allow-empty -q -m "key check (never pushed)"
+          git push --dry-run origin HEAD:refs/heads/key-check-dry-run && echo "[gh_pat] push access OK (dry run, nothing pushed)"
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install requests==2.32.3
-      - name: Sign in without posting
+      - run: pip install requests==2.32.3 tweepy==4.14.0
+      - name: Bluesky and Mastodon sign-in
         env:
           BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
           BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
           MASTODON_INSTANCE: ${{ secrets.MASTODON_INSTANCE }}
           MASTODON_ACCESS_TOKEN: ${{ secrets.MASTODON_ACCESS_TOKEN }}
         run: python scraper/post_social.py check
+      - name: X and Gmail sign-in
+        if: ${{ !cancelled() }}
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: python scraper/check_keys.py
