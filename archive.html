@@ -1,0 +1,66 @@
+---
+layout: default
+title: "Archive"
+permalink: /archive/
+description: "Every Issue, Field Note and RTFM piece on It's Already When., month by month."
+---
+{%- assign issues = site.posts | where_exp: "p", "p.slug != 'issue-000'" -%}
+{%- assign all = issues | concat: site.field_notes | concat: site.rtfm | sort: 'date' | reverse -%}
+{%- assign months = all | group_by_exp: "d", "d.date | date: '%Y-%m'" -%}
+<div class="reading">
+  <div class="page-head">
+    <span class="eyebrow">Archive</span>
+    <h1>Everything, month by month</h1>
+    <p>{{ issues.size }} Issues, {{ site.field_notes.size }} Field Notes and {{ site.rtfm.size }} RTFM pieces since {{ all.last.date | date: "%B %Y" }}. Looking for something specific? <a href="{{ '/search/' | relative_url }}">Search</a>.</p>
+  </div>
+
+  <div class="search-filters" role="group" aria-label="Show">
+    <button type="button" class="chip is-on" data-k="all">All</button>
+    <button type="button" class="chip" data-k="issue">Issues</button>
+    <button type="button" class="chip" data-k="note">Field Notes</button>
+    <button type="button" class="chip" data-k="rtfm">RTFM</button>
+  </div>
+
+  <nav class="month-jump" aria-label="Jump to month">
+    {%- for m in months -%}
+      {%- assign first = m.items | first -%}
+      <a href="#m-{{ m.name }}">{{ first.date | date: "%b %Y" }}</a>
+    {%- endfor -%}
+  </nav>
+
+  {%- for m in months -%}
+    {%- assign first = m.items | first -%}
+  <section class="archive-month" id="m-{{ m.name }}">
+    <h2>{{ first.date | date: "%B %Y" }} <span class="count">{{ m.items.size }}</span></h2>
+    <ul class="archive-list">
+      {%- for d in m.items -%}
+        {%- if d.collection == "field_notes" -%}{%- assign kind = "note" -%}{%- assign label = "Field Note" -%}
+        {%- elsif d.collection == "rtfm" -%}{%- assign kind = "rtfm" -%}{%- assign label = "RTFM" -%}
+        {%- else -%}{%- assign kind = "issue" -%}{%- capture label %}Issue{% if d.issue %} #{{ d.issue | prepend: "00" | slice: -3, 3 }}{% endif %}{% endcapture -%}{%- endif %}
+      <li data-k="{{ kind }}">
+        <time datetime="{{ d.date | date_to_xmlschema }}">{{ d.date | date: "%b %-d" }}</time>
+        <span class="badge badge-{{ kind }}">{{ label }}</span>
+        <a href="{{ d.url | relative_url }}">{{ d.title }}</a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endfor %}
+</div>
+<script>
+(function () {
+  var chips = document.querySelectorAll(".chip");
+  chips.forEach(function (c) {
+    c.addEventListener("click", function () {
+      var k = c.getAttribute("data-k");
+      chips.forEach(function (x) { x.classList.toggle("is-on", x === c); });
+      document.querySelectorAll(".archive-list li").forEach(function (li) {
+        li.hidden = k !== "all" && li.getAttribute("data-k") !== k;
+      });
+      document.querySelectorAll(".archive-month").forEach(function (s) {
+        s.hidden = !s.querySelector("li:not([hidden])");
+      });
+    });
+  });
+})();
+</script>

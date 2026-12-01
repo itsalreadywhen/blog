@@ -1,0 +1,14 @@
+---
+layout: null
+permalink: /search.json
+sitemap: false
+---
+{%- assign issues = site.posts | where_exp: "p", "p.slug != 'issue-000'" -%}
+{%- assign all = issues | concat: site.field_notes | concat: site.rtfm | sort: 'date' | reverse -%}
+[
+{%- for d in all -%}
+  {%- if d.collection == "field_notes" -%}{%- assign kind = "note" -%}{%- elsif d.collection == "rtfm" -%}{%- assign kind = "rtfm" -%}{%- else -%}{%- assign kind = "issue" -%}{%- endif -%}
+  {%- assign body = d.content | split: '<h2 id="resources">' | first | split: '<h2 id="sources">' | first | split: '<h2 id="related">' | first | strip_html | normalize_whitespace | truncatewords: 400, "" -%}
+  {"t":{{ d.title | jsonify }},"u":{{ d.url | relative_url | jsonify }},"d":{{ d.date | date: "%Y-%m-%d" | jsonify }},"k":"{{ kind }}"{% if d.issue %},"n":{{ d.issue | jsonify }}{% endif %},"s":{{ d.summary | default: "" | jsonify }},"b":{{ body | jsonify }}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+]

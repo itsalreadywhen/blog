@@ -1,0 +1,114 @@
+---
+layout: default
+title: "Search"
+permalink: /search/
+description: "Search every Issue, Field Note and RTFM piece on It's Already When."
+---
+<div class="reading">
+  <div class="page-head">
+    <span class="eyebrow">Search</span>
+    <h1>Find anything we've covered</h1>
+    <p>Every Issue, Field Note and RTFM piece. Try a vendor, a CVE number, a threat actor or a topic.</p>
+  </div>
+
+  <form class="search-box" role="search" action="{{ '/search/' | relative_url }}" method="get" onsubmit="return false;">
+    <label for="q" class="visually-hidden">Search</label>
+    <input id="q" name="q" type="search" autocomplete="off" spellcheck="false"
+           placeholder="e.g. Fortinet, CVE-2026-125812, ransomware, MFA" autofocus>
+  </form>
+  <div class="search-filters" role="group" aria-label="Filter by series">
+    <button type="button" class="chip is-on" data-k="all">All</button>
+    <button type="button" class="chip" data-k="issue">Issues</button>
+    <button type="button" class="chip" data-k="note">Field Notes</button>
+    <button type="button" class="chip" data-k="rtfm">RTFM</button>
+  </div>
+  <p class="search-status" id="status" aria-live="polite"></p>
+  <ul class="post-list" id="results"></ul>
+  <noscript><p>Search needs JavaScript. You can still browse the <a href="{{ '/archive/' | relative_url }}">archive</a>.</p></noscript>
+
+  <div id="search-empty-cta" hidden>
+    {% include newsletter-signup.html id="search" heading="Didn't find it? It may be in next Sunday's Issue." pitch="Get the weekly verdict by email. Free." %}
+  </div>
+</div>
+
+<script>
+(function () {
+  var INDEX_URL = "{{ '/search.json' | relative_url }}";
+  var LABEL = { issue: "Issue", note: "Field Note", rtfm: "RTFM" };
+  var q = document.getElementById("q"), list = document.getElementById("results"),
+      status = document.getElementById("status"), cta = document.getElementById("search-empty-cta");
+  var docs = null, kind = "all", timer = null;
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function norm(s) { return (s || "").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, ""); }
+  function terms(s) { return norm(s).match(/cve-\d{4}-\d+|[a-z0-9][a-z0-9.+#-]*/g) || []; }
+  function fmtDate(d) { var p = d.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }); }
+
+  function snippet(doc, ts) {
+    var b = doc.b || "", lb = norm(b), at = -1;
+    for (var i = 0; i < ts.length && at < 0; i++) at = lb.indexOf(ts[i]);
+    if (at < 0) return esc(doc.s || b.slice(0, 180));
+    var start = Math.max(0, at - 70), text = (start ? "…" : "") + b.slice(start, at + 150) + "…";
+    var out = esc(text);
+    ts.forEach(function (t) {
+      if (t.length < 3) return;
+      out = out.replace(new RegExp("(" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig"), "<mark>$1</mark>");
+    });
+    return out;
+  }
+
+  function score(doc, ts, phrase) {
+    var t = norm(doc.t), s = norm(doc.s), b = norm(doc.b), total = 0;
+    for (var i = 0; i < ts.length; i++) {
+      var w = ts[i], hit = 0;
+      if (t.indexOf(w) >= 0) hit += 10;
+      if (s.indexOf(w) >= 0) hit += 5;
+      if (b.indexOf(w) >= 0) hit += 2 + Math.min(4, b.split(w).length - 2);
+      if (!hit) return 0;                     // every word must appear somewhere
+      total += hit;
+    }
+    if (phrase && (t + " " + s + " " + b).indexOf(phrase) >= 0) total += 8;
+    return total;
+  }
+
+  function run() {
+    var raw = q.value.trim(), ts = terms(raw);
+    var url = new URL(location.href);
+    if (raw) url.searchParams.set("q", raw); else url.searchParams.delete("q");
+    history.replaceState(null, "", url);
+    list.innerHTML = ""; cta.hidden = true;
+    if (!docs) { status.textContent = "Loading…"; return; }
+    if (!ts.length) { status.textContent = docs.length + " posts searchable."; return; }
+    var phrase = ts.length > 1 ? norm(raw) : "";
+    var hits = [];
+    docs.forEach(function (d) {
+      if (kind !== "all" && d.k !== kind) return;
+      var sc = score(d, ts, phrase);
+      if (sc) hits.push([sc, d]);
+    });
+    hits.sort(function (a, b) { return b[0] - a[0] || (a[1].d < b[1].d ? 1 : -1); });
+    status.textContent = hits.length ? hits.length + (hits.length === 1 ? " result" : " results") + " for “" + raw + "”" : "No results for “" + raw + "”.";
+    cta.hidden = hits.length > 0;
+    list.innerHTML = hits.slice(0, 50).map(function (h) {
+      var d = h[1], badge = d.k === "issue" && d.n ? "Issue #" + ("00" + d.n).slice(-3) : LABEL[d.k];
+      return '<li><div class="post-meta"><span class="badge badge-' + d.k + '">' + esc(badge) + '</span><time>' + fmtDate(d.d) + '</time></div>' +
+             '<div class="post-title"><a href="' + esc(d.u) + '">' + esc(d.t) + '</a></div>' +
+             '<div class="post-excerpt">' + snippet(d, ts) + '</div></li>';
+    }).join("");
+    if (window.gtag && raw.length > 2) { clearTimeout(run.ga); run.ga = setTimeout(function () { gtag("event", "search", { search_term: raw }); }, 1200); }
+  }
+
+  document.querySelectorAll(".chip").forEach(function (c) {
+    c.addEventListener("click", function () {
+      document.querySelectorAll(".chip").forEach(function (x) { x.classList.toggle("is-on", x === c); });
+      kind = c.getAttribute("data-k"); run();
+    });
+  });
+  q.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(run, 120); });
+
+  var start = new URLSearchParams(location.search).get("q");
+  if (start) q.value = start;
+  fetch(INDEX_URL).then(function (r) { return r.json(); }).then(function (j) { docs = j; run(); })
+    .catch(function () { status.textContent = "Search is unavailable right now. Try the archive instead."; });
+})();
+</script>
