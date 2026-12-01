@@ -1,0 +1,33 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <generator uri="https://jekyllrb.com/" version="{{ jekyll.version }}">Jekyll</generator>
+  <link href="{{ "/all-feed.xml" | absolute_url }}" rel="self" type="application/atom+xml" />
+  <link href="{{ "/" | absolute_url }}" rel="alternate" type="text/html" />
+  <updated>{{ site.time | date_to_xmlschema }}</updated>
+  <id>{{ "/all-feed.xml" | absolute_url }}</id>
+  <title type="html">{{ site.title | smartify }} (everything)</title>
+  <subtitle>Weekly Issues, daily Field Notes and weekly RTFM in one feed.</subtitle>
+  <author>
+    <name>{{ site.author.name }}</name>
+  </author>
+  {% assign everything = site.posts | concat: site.field_notes | concat: site.rtfm | sort: 'date' | reverse %}
+  {% for item in everything limit: 30 %}
+  {% if item.collection == "field_notes" %}{% assign kind = "Field Note" %}{% elsif item.collection == "rtfm" %}{% assign kind = "RTFM" %}{% else %}{% assign kind = "Issue" %}{% endif %}
+  <entry>
+    <title type="html">{{ item.title | smartify | xml_escape }}</title>
+    <link href="{{ item.url | absolute_url }}" rel="alternate" type="text/html" title="{{ item.title | smartify | xml_escape }}" />
+    <published>{{ item.date | date_to_xmlschema }}</published>
+    <updated>{{ item.date | date_to_xmlschema }}</updated>
+    <id>{{ item.url | absolute_url }}</id>
+    <category term="{{ kind }}" />
+    <content type="html" xml:base="{{ item.url | absolute_url }}">{{ item.content | xml_escape }}</content>
+    {% if item.summary %}<summary type="html">{{ item.summary | xml_escape }}</summary>{% endif %}
+    <author>
+      <name>{{ site.author.name }}</name>
+    </author>
+  </entry>
+  {% endfor %}
+</feed>

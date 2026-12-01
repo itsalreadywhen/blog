@@ -1,0 +1,51 @@
+name: Back up articles DB
+
+# PLAN.md H6. The live articles.db (the record of every article each post was
+# written from) exists only in the Actions cache, which GitHub evicts after 7
+# days without use. Weekly, after the Sunday digest, copy it to the db-backup
+# release: articles.db (always the latest) plus dated, gzipped snapshots, the
+# newest 8 kept. Workflows fall back to this release if the cache is lost.
+on:
+  schedule:
+    - cron: '0 18 * * 0'   # Sundays 18:00 UTC, after the 14:00 digest
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Restore database
+        id: restore
+        uses: actions/cache/restore@v5
+        with:
+          path: scraper/articles.db
+          key: articles-db-${{ github.run_id }}
+          restore-keys: articles-db-
+
+      - name: Refuse to back up a missing or stale database
+        run: |
+          echo "cache key: ${{ steps.restore.outputs.cache-matched-key }}"
+          test -n "${{ steps.restore.outputs.cache-matched-key }}" || { echo "::error::no articles-db cache to back up"; exit 1; }
+          python3 scraper/ensure_db.py --max-age-days 3
+
+      - name: Upload to the db-backup release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view db-backup >/dev/null 2>&1; then
+            gh release create db-backup --title "articles.db backup" --latest=false \
+              --notes "Automated weekly backup of scraper/articles.db (PLAN.md H6). Not a site release. articles.db is always the newest copy; dated .db.gz files are weekly snapshots (newest 8 kept)."
+          fi
+          SNAP="articles-$(date -u +%Y-%m-%d).db.gz"
+          gzip -9 -c scraper/articles.db > "$SNAP"
+          gh release upload db-backup scraper/articles.db "$SNAP" --clobber
+          gh release view db-backup --json assets --jq '.assets[].name' \
+            | grep -E '^articles-[0-9]{4}-[0-9]{2}-[0-9]{2}\.db\.gz$' | sort -r | tail -n +9 \
+            | while read -r old; do gh release delete-asset db-backup "$old" --yes; done
+          gh release view db-backup --json assets --jq '.assets[] | "\(.name)  \(.size) bytes"'

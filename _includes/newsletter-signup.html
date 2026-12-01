@@ -1,0 +1,18 @@
+{%- comment -%}
+  Email signup (PLAN.md G1). Renders nothing until site.newsletter.form_action
+  is set in _config.yml to the form "action" URL shown on
+  buttondown.com/settings/embedding. Buttondown requires a plain HTML form
+  post to that endpoint (not fetch), so this is a normal form that opens
+  Buttondown's confirmation page in a new tab.
+  Usage: {% include newsletter-signup.html id="footer" %}
+{%- endcomment -%}
+{%- if site.newsletter.form_action and site.newsletter.form_action != "" -%}
+<form class="newsletter-form" action="{{ site.newsletter.form_action }}" method="post" target="_blank" rel="noopener">
+  <label for="newsletter-email-{{ include.id | default: 'main' }}">Get each weekly Issue by email</label>
+  <div class="newsletter-row">
+    <input type="email" name="email" id="newsletter-email-{{ include.id | default: 'main' }}" required placeholder="you@example.com" autocomplete="email">
+    <button type="submit">Subscribe</button>
+  </div>
+  <p class="newsletter-note">Free. Unsubscribe from any email.{% if site.newsletter.archive_url and site.newsletter.archive_url != "" %} <a href="{{ site.newsletter.archive_url }}">Past emails</a>.{% endif %}</p>
+</form>
+{%- endif -%}

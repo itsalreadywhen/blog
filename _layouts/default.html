@@ -1,0 +1,46 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  {% feed_meta %}
+  <link type="application/atom+xml" rel="alternate" href="{{ '/field-notes-feed.xml' | absolute_url }}" title="{{ site.title | smartify }} -- Field Notes" />
+  <link type="application/atom+xml" rel="alternate" href="{{ '/rtfm-feed.xml' | absolute_url }}" title="{{ site.title | smartify }} -- RTFM" />
+  <link type="application/atom+xml" rel="alternate" href="{{ '/all-feed.xml' | absolute_url }}" title="{{ site.title | smartify }} -- Everything" />
+  {% seo %}
+  <link rel="me" href="https://x.com/itsalreadywhen">
+  <link rel="me" href="https://mastodon.social/@itsalreadywhen">
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZPQ1LL77RF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZPQ1LL77RF');
+  </script>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="site-title"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></div>
+      <div class="site-tagline">{{ site.tagline }}</div>
+      <nav>
+        <a href="{{ '/' | relative_url }}">Issues</a>
+        <a href="{{ '/field-notes/' | relative_url }}">Field Notes</a>
+        <a href="{{ '/rtfm/' | relative_url }}">RTFM</a>
+        <a href="{{ '/about' | relative_url }}">About</a>
+        <a href="{{ '/subscribe/' | relative_url }}">Subscribe</a>
+        <a href="https://x.com/itsalreadywhen" rel="me">X</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    {{ content }}
+  </main>
+  <footer>
+    <p>{{ site.title }} &mdash; {{ site.tagline }}</p>
+    <p><a href="https://x.com/itsalreadywhen" rel="me">@itsalreadywhen on X</a> &middot; <a href="{{ '/subscribe/' | relative_url }}">Subscribe</a> &middot; Views are my own.</p>
+  </footer>
+</body>
+</html>

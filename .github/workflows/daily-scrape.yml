@@ -1,0 +1,49 @@
+name: Daily Scrape
+
+on:
+  schedule:
+    - cron: '0 11 * * *'  # 6 AM MDT (UTC-5) daily
+  workflow_dispatch:
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: scraper/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r scraper/requirements.txt
+
+      - name: Restore database
+        uses: actions/cache@v5
+        with:
+          path: scraper/articles.db
+          key: articles-db-${{ github.run_id }}
+          restore-keys: articles-db-
+
+      - name: Use the DB backup if the cache was lost
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! python scraper/ensure_db.py --max-age-days 7; then
+            echo "::warning::articles.db cache is missing or stale; restoring from the db-backup release (PLAN.md H6)"
+            gh release download db-backup -p articles.db -D scraper --clobber
+            python scraper/ensure_db.py --max-age-days 14 || echo "::warning::the db-backup copy is stale too"
+          fi
+
+      - name: Run scraper
+        run: python scraper/scraper.py
+
+      - name: Save database
+        uses: actions/cache/save@v5
+        with:
+          path: scraper/articles.db
+          key: articles-db-${{ github.run_id }}

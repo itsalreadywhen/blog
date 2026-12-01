@@ -1,0 +1,62 @@
+name: Check RTFM framework links
+
+# PLAN.md H8. Monthly: fetch every RTFM framework_url and open (or update) an
+# issue if a NIST publication has been withdrawn or a link is broken. Two of
+# the first 20 RTFM pieces had gone stale this way without anyone noticing.
+on:
+  schedule:
+    - cron: '0 15 1 * *'   # 15:00 UTC on the 1st of each month
+  workflow_dispatch:
+    inputs:
+      self_test:
+        description: 'Add a known-withdrawn URL, open a [self-test] issue, then close it'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Check links
+        id: check
+        run: |
+          pip install --quiet requests pyyaml
+          EXTRA=""
+          if [ "${{ inputs.self_test }}" = "true" ]; then
+            EXTRA="--extra https://csrc.nist.gov/pubs/sp/800/61/r2/final"
+          fi
+          set +e
+          python scraper/check_framework_links.py --report framework_report.md $EXTRA
+          echo "rc=$?" >> "$GITHUB_OUTPUT"
+          cat framework_report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open or update issue
+        if: steps.check.outputs.rc != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="RTFM framework links need attention"
+          if [ "${{ inputs.self_test }}" = "true" ]; then TITLE="[self-test] $TITLE"; fi
+          NUM=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number,title \
+                --jq ".[] | select(.title == \"$TITLE\") | .number" | head -1)
+          if [ -n "$NUM" ]; then
+            gh issue comment "$NUM" --body-file framework_report.md
+          else
+            NUM=$(gh issue create --title "$TITLE" --body-file framework_report.md | grep -o '[0-9]*$')
+          fi
+          echo "Issue #$NUM"
+          if [ "${{ inputs.self_test }}" = "true" ]; then
+            gh issue close "$NUM" --comment "Self-test of the H8 workflow: issue path works. Closing."
+          fi

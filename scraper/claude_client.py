@@ -1,0 +1,65 @@
+"""
+claude_client.py -- the one place the generators call Claude (PLAN.md H4).
+
+Model: Claude Opus 5.5. Things that differ from the claude-opus-4-8 calls this
+replaced, and why this wrapper exists:
+
+- Thinking is always on and counts toward max_tokens, so callers pass a
+  max_tokens sized for thinking plus the reply, never the reply alone.
+- Effort is set explicitly (the model's default is "medium").
+- The reply is read from the text blocks; the response can start with
+  thinking blocks, so content[0] is not safe.
+- Opus 5.5 runs safety classifiers (cyber among them) that can decline a
+  benign request. On a security blog that is a real risk, so every call opts
+  into server-side fallback: on a decline the API re-runs the request on the
+  model Anthropic recommends for that category, inside the same call. If the
+  whole chain still refuses, RefusedError is raised so the workflow fails
+  loudly instead of publishing an empty post.
+"""
+import anthropic
+
+MODEL = "claude-opus-5-5"
+FALLBACK_BETA = "server-side-fallback-2026-07-01"
+
+
+class RefusedError(RuntimeError):
+    """The model (and its fallback) declined the request."""
+
+
+def generate(client, prompt, *, max_tokens, effort="medium", label="claude"):
+    """Send one user prompt; return (text, response).
+
+    text is every text block joined together. The response is returned so a
+    caller can inspect stop_reason (e.g. the digest's max_tokens guard).
+    """
+    response = client.beta.messages.create(
+        model=MODEL,
+        max_tokens=max_tokens,
+        betas=[FALLBACK_BETA],
+        fallbacks="default",
+        output_config={"effort": effort},
+        messages=[{"role": "user", "content": prompt}],
+    )
+
+    fallback_ran = any(
+        getattr(entry, "type", "") == "fallback_message"
+        for entry in (getattr(response.usage, "iterations", None) or [])
+    )
+    usage = response.usage
+    print(f"[{label}] model={response.model} stop={response.stop_reason} "
+          f"effort={effort} in={usage.input_tokens} out={usage.output_tokens}"
+          + (" (served by fallback)" if fallback_ran else ""))
+
+    if response.stop_reason == "refusal":
+        details = getattr(response, "stop_details", None)
+        category = getattr(details, "category", None) if details else None
+        raise RefusedError(
+            f"[{label}] declined by {response.model} and its fallback "
+            f"(category: {category}). Nothing was published.")
+
+    text = "".join(block.text for block in response.content if block.type == "text").strip()
+    return text, response
+
+
+def make_client(api_key=None):
+    return anthropic.Anthropic(api_key=api_key) if api_key else anthropic.Anthropic()

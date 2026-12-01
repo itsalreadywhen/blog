@@ -1,0 +1,35 @@
+name: Export articles DB
+
+# Manual only. The live articles.db exists only in the Actions cache (the
+# committed copy stops at 2026-06-29). This restores the newest cached copy
+# and uploads it as a short-lived artifact for one-off maintenance work such
+# as back-filling Sources on old posts. It never writes to the repo.
+on:
+  workflow_dispatch:
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Restore database
+        id: restore
+        uses: actions/cache/restore@v5
+        with:
+          path: scraper/articles.db
+          key: articles-db-${{ github.run_id }}
+          restore-keys: articles-db-
+
+      - name: Fail if nothing was restored
+        if: steps.restore.outputs.cache-matched-key == ''
+        run: |
+          echo "::error::No articles-db cache found"
+          exit 1
+
+      - name: Upload
+        uses: actions/upload-artifact@v6
+        with:
+          name: articles-db
+          path: scraper/articles.db
+          retention-days: 1

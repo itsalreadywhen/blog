@@ -1,0 +1,33 @@
+name: Model smoke test
+
+# Manual only. Calls Claude the same way the generators do (see
+# scraper/claude_client.py) with a tiny prompt and publishes nothing. Run it
+# after changing the model, SDK version or request settings (PLAN.md H4).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: scraper/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r scraper/requirements.txt
+
+      - name: Call Claude
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        working-directory: scraper
+        run: python model_smoke_test.py

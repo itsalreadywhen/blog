@@ -1,0 +1,76 @@
+﻿title: "It's Already When."
+tagline: "Cybersecurity news for people who know how this ends."
+description: "Weekly cybersecurity intelligence, plainly explained."
+url: "https://itsalreadywhen.com"
+baseurl: ""
+
+image: /assets/og-card.png
+
+author:
+  name: "The Analyst"
+
+permalink: /:year/:month/:day/:title/
+
+markdown: kramdown
+highlighter: rouge
+
+twitter:
+  username: itsalreadywhen
+  card: summary_large_image
+
+# Email signup (PLAN.md G1). Off while form_action is empty. To switch it on,
+# paste the form "action" URL from buttondown.com/settings/embedding.
+# Google Search Console ownership (PLAN.md G5); jekyll-seo-tag prints the meta tag
+webmaster_verifications:
+  google: "7ShMaDnbGRLeibTkWFmvbw3ehRCmgqKx0bbMRcJcNKs"
+
+newsletter:
+  form_action: "https://buttondown.com/api/emails/embed-subscribe/itsalreadywhen"
+  archive_url: "https://buttondown.com/itsalreadywhen/archive/"
+
+social:
+  name: "It's Already When."
+  links:
+    - https://x.com/itsalreadywhen
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+collections:
+  field_notes:
+    output: true
+    permalink: /field-notes/:year/:month/:day/:title/
+  rtfm:
+    output: true
+    permalink: /rtfm/:year/:month/:day/:title/
+
+exclude:
+  - scraper/
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - CLAUDE.md
+  - PLAN.md
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/og-card.png
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+  - scope:
+      path: ""
+      type: "field_notes"
+    values:
+      layout: "field_note"
+  - scope:
+      path: ""
+      type: "rtfm"
+    values:
+      layout: "rtfm"
