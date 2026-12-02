@@ -1,6 +1,6 @@
 - topic: MFA Fatigue and Push-Bombing
-  framework: 'NIST SP 800-63B-4 — Digital Identity Guidelines: Authentication and Authenticator
-    Management'
+  framework: 'NIST SP 800-63B-4 — Digital Identity Guidelines: Authentication and
+    Authenticator Management'
   framework_url: https://csrc.nist.gov/pubs/sp/800/63/b/4/final
   angle: Why push-based MFA became the thing it was supposed to stop
   used: true
@@ -109,80 +109,96 @@
 - topic: Edge Devices Are the New Front Door
   framework: CIS Critical Security Control 12 — Network Infrastructure Management
   framework_url: https://www.cisecurity.org/controls/cis-controls-list
-  angle: VPNs, firewalls and gateways get exploited first because nobody treats them as servers that need patching, logging and an owner
-  used: false
+  angle: VPNs, firewalls and gateways get exploited first because nobody treats them
+    as servers that need patching, logging and an owner
+  used: true
 - topic: Vulnerability Prioritization Beyond CVSS
   framework: CISA Known Exploited Vulnerabilities Catalog
   framework_url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
-  angle: A 9.8 nobody exploits matters less than a 7.5 in the KEV catalog; sort the backlog by what attackers are actually using
+  angle: A 9.8 nobody exploits matters less than a 7.5 in the KEV catalog; sort the
+    backlog by what attackers are actually using
   used: false
 - topic: Secrets in Source Code and CI Pipelines
   framework: OWASP Secrets Management Cheat Sheet
   framework_url: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
-  angle: Stolen developer tokens keep doing more damage than zero-days; rotation, scoping and scanning beat hoping nobody looks
+  angle: Stolen developer tokens keep doing more damage than zero-days; rotation,
+    scoping and scanning beat hoping nobody looks
   used: false
 - topic: Non-Human Identities Nobody Owns
   framework: OWASP Non-Human Identities Top 10
   framework_url: https://owasp.org/www-project-non-human-identities-top-10/
-  angle: Service accounts, API keys and bot tokens outnumber your people and nobody runs an access review on them
+  angle: Service accounts, API keys and bot tokens outnumber your people and nobody
+    runs an access review on them
   used: false
 - topic: Securing AI Agents and LLM Integrations
   framework: OWASP Top 10 for LLM Applications
   framework_url: https://genai.owasp.org/llm-top-10/
-  angle: An agent with tool access is a privileged identity that takes instructions from whatever text it reads
+  angle: An agent with tool access is a privileged identity that takes instructions
+    from whatever text it reads
   used: false
 - topic: MFA That Survives a Phone Call
   framework: OWASP Multifactor Authentication Cheat Sheet
   framework_url: https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html
-  angle: SMS codes and push approvals stop bots, not humans running a vishing script; where FIDO2 and passkeys actually change the outcome
+  angle: SMS codes and push approvals stop bots, not humans running a vishing script;
+    where FIDO2 and passkeys actually change the outcome
   used: false
-- topic: "Software Supply Chain: Knowing What You Ship"
+- topic: 'Software Supply Chain: Knowing What You Ship'
   framework: NIST SP 800-218 — Secure Software Development Framework (SSDF)
   framework_url: https://csrc.nist.gov/pubs/sp/800/218/final
-  angle: An SBOM you generate and never read is paperwork; provenance, pinning and build integrity are the controls
+  angle: An SBOM you generate and never read is paperwork; provenance, pinning and
+    build integrity are the controls
   used: false
 - topic: Email Authentication That Actually Rejects Spoofing
   framework: NIST SP 800-177 Rev. 1 — Trustworthy Email
   framework_url: https://csrc.nist.gov/pubs/sp/800/177/r1/final
-  angle: Most domains publish DMARC at p=none forever; getting to reject without breaking the newsletter vendor
+  angle: Most domains publish DMARC at p=none forever; getting to reject without breaking
+    the newsletter vendor
   used: false
 - topic: Threat Modeling Before the First Line of Code
   framework: OWASP Threat Modeling Cheat Sheet
   framework_url: https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html
-  angle: Four questions and a whiteboard catch the design flaws no scanner will ever find
+  angle: Four questions and a whiteboard catch the design flaws no scanner will ever
+    find
   used: false
 - topic: API Authorization Is Where the Data Walks Out
   framework: OWASP API Security Top 10
   framework_url: https://owasp.org/API-Security/
-  angle: Broken object-level authorization keeps topping the list because authentication passed and nobody checked whose record it was
+  angle: Broken object-level authorization keeps topping the list because authentication
+    passed and nobody checked whose record it was
   used: false
 - topic: Ransomware Readiness Beyond Backups
-  framework: CISA #StopRansomware Guide
+  framework: CISA
   framework_url: https://www.cisa.gov/stopransomware/ransomware-guide
-  angle: Backups get you your files back; they do not stop the extortion, the leak site or the regulator
+  angle: Backups get you your files back; they do not stop the extortion, the leak
+    site or the regulator
   used: false
 - topic: Hardening Baselines and the Drift Nobody Measures
   framework: CIS Benchmarks
   framework_url: https://www.cisecurity.org/cis-benchmarks
-  angle: A golden image is secure the day it ships; measuring drift is the control, not the benchmark PDF
+  angle: A golden image is secure the day it ships; measuring drift is the control,
+    not the benchmark PDF
   used: false
 - topic: Offboarding People and Systems
   framework: NIST SP 800-53 Rev. 5 — PS Family (Personnel Security)
   framework_url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
-  angle: The ex-employee's token and the decommissioned server that still answers on 443 are the same failure
+  angle: The ex-employee's token and the decommissioned server that still answers
+    on 443 are the same failure
   used: false
 - topic: Insider Risk Without the Paranoia
   framework: CISA Insider Threat Mitigation Guide
   framework_url: https://www.cisa.gov/topics/physical-security/insider-threat-mitigation
-  angle: Most insider incidents are careless or disgruntled, not spies; programs that treat everyone as a suspect catch no one
+  angle: Most insider incidents are careless or disgruntled, not spies; programs that
+    treat everyone as a suspect catch no one
   used: false
 - topic: Vulnerability Disclosure Programs That Don't Ignore the Reporter
   framework: ISO/IEC 29147 — Vulnerability Disclosure
   framework_url: https://www.iso.org/standard/72311.html
-  angle: A security.txt with nobody reading the inbox is worse than none; triage, timelines and saying thank you
+  angle: A security.txt with nobody reading the inbox is worse than none; triage,
+    timelines and saying thank you
   used: false
 - topic: Security Metrics Leadership Can Act On
   framework: NIST Cybersecurity Framework 2.0 — Govern (GV.OV)
   framework_url: https://www.nist.gov/cyberframework
-  angle: Counting blocked attacks says nothing; time-to-patch the KEV list and time-to-revoke access say everything
+  angle: Counting blocked attacks says nothing; time-to-patch the KEV list and time-to-revoke
+    access say everything
   used: false
