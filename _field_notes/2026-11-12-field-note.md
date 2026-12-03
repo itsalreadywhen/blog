@@ -34,9 +34,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [N-central and F5 BIG-IP APM Exploited as Chrome Patches a Zero-Day](/field-notes/2026/09/09/field-note/)
-- [Crédit Mutuel Arkéa Lost $133M Through a Compromised Service Provider](/2026/11/08/issue-020/)
-- [Tabletop Exercises That Aren't Checkbox Drills](/rtfm/2026/11/04/tabletop-exercises-that-aren-t-checkbox-drills/)
+- [Stolen Fireworks AI Key Trojanized Anthropic's Official Claude Code Extension](/2026/11/15/issue-021/)
+- [nginx2root and Apache Roller Open Unauthenticated RCE Paths](/field-notes/2026/11/19/field-note/)
+- [Privileged Access Management Beyond the Vault](/rtfm/2026/10/28/privileged-access-management-beyond-the-vault/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

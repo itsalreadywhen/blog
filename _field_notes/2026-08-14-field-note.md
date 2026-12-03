@@ -36,7 +36,7 @@ The reporting this post draws on:
 ## Related
 
 - [SIM Cards, Gym Bots, and a Polish Turbine That Stopped Turning](/2026/08/16/issue-009/)
-- [Two Password Managers Got Breached in the Same Week](/2026/11/29/issue-023/)
+- [vCenter and Cisco ASA Exploited as Patch Tuesday Fixes a Windows Zero-Day](/field-notes/2026/08/12/field-note/)
 - [China-Nexus APT Drops Babuk-Derived Ransomware via vCenter](/field-notes/2026/08/17/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

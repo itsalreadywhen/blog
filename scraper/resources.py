@@ -4,6 +4,7 @@ found in generated text. Links are constructed programmatically from the CVE ID
 itself, never LLM-generated, to avoid hallucinated URLs.
 """
 
+import datetime
 import math
 import re
 from pathlib import Path
@@ -29,11 +30,19 @@ _COLLECTIONS = [("_posts", ""), ("_field_notes", "/field-notes"), ("_rtfm", "/rt
 #   shared CVE ID            x5
 #   shared distinctive name  x1.5 x rarity (log inverse frequency across posts)
 #   shared title term        x1
-# The total is damped for very long candidates. A candidate must reach _MIN_SCORE to count as related; at most _PER_COLL picks
-# come from one collection so readers see Issues, Field Notes and RTFM. Recency
-# breaks ties, and back-fills only if too few posts clear the bar.
-# Deterministic: reads real files, so no URL is ever invented.
-_MIN_SCORE = 12
+# The total is damped for very long candidates. A capitalised word that the
+# archive also writes in lowercase ("Central", "There") is not a name.
+#
+# Topics (_data/topics.yml, matched the way the site matches them) keep the pick
+# on subject: shared topics add to the score, and a post
+# qualifies only on a shared CVE, or on a shared topic plus a shared name from
+# its own title or summary (a passing mention is not enough). If too few posts qualify, back-fill prefers
+# posts on the same topics (rarer topics count more) that are close in date.
+# At most _PER_COLL picks come from one collection, so readers see Issues, Field
+# Notes and RTFM. Deterministic: reads real files, so no URL is ever invented.
+_MIN_SCORE = 9
+_TOPIC_WEIGHT = 6
+_FILL_DAYS = 400  # in back-fill, this many days apart cancels a perfect topic match
 _PER_COLL = 2
 _STOP = set(
     "the a an and or of to in on at for is are was were be been by from as with "
@@ -96,6 +105,25 @@ def _signals(title: str, body: str) -> dict:
     }
 
 
+def _topic_rules(root) -> dict:
+    """slug -> keywords from _data/topics.yml; {} if unreadable, in which case
+    Related falls back to names and dates rather than stopping a publish."""
+    try:
+        import yaml
+        data = yaml.safe_load((Path(root) / "_data" / "topics.yml").read_text(encoding="utf-8"))
+        return {t["slug"]: t["keywords"] for t in data}
+    except Exception as e:
+        print(f"[related] topics unavailable: {e}")
+        return {}
+
+
+def _topics_of(text: str, rules: dict) -> set:
+    """Same matching as _includes/topic-text.html."""
+    t = f" {text} ".lower().replace("\u2019", "'").replace("\u2018", "'")
+    t = re.sub(r'[\u201c\u201d.,:;!?"()\[\]/|]', " ", t)
+    return {slug for slug, kws in rules.items() if any(k in t for k in kws)}
+
+
 def _relevance(cur: dict, cand: dict, df: dict, total: int) -> float:
     """Shared CVEs, plus shared names weighted by rarity (log inverse document
     frequency), plus shared title terms; damped for very long candidates so a
@@ -119,10 +147,14 @@ def _post_text(path: Path):
     return title, body
 
 
-def _related_links(root, current_filename: str, limit: int, current_text: str):
+def _related_links(root, current_filename: str, limit: int, current_text: str,
+                   topic_text: str = ""):
     root = Path(root)
+    rules = _topic_rules(root)
+    cur_topics = _topics_of(topic_text, rules)
+    lower = {}  # word -> number of posts that write it in lowercase
     cur = _signals("", current_text) if current_text else None
-    cands = []  # (filename, coll, url, title, signals)
+    cands = []  # (filename, coll, url, title, signals, topics)
     for coll, prefix in _COLLECTIONS:
         try:
             files = list((root / coll).glob("*.md"))
@@ -140,45 +172,68 @@ def _related_links(root, current_filename: str, limit: int, current_text: str):
             url = f"{_BASEURL}{prefix}/{y}/{mo}/{d}/{slug}/"
             title, body = _post_text(p)
             title = title or slug.replace("-", " ").strip().capitalize()
-            cands.append((p.name, coll, url, title, _signals(title, body)))
+            m = re.search(r'^summary:\s*"(.+?)"\s*$', p.read_text(encoding="utf-8"), re.M)
+            headline = f"{title} {m.group(1) if m else ''}"
+            topics = _topics_of(headline, rules)
+            for w in set(re.findall(r"\b[a-z][a-z0-9.-]+\b", _core(body))):
+                w = w.rstrip(".-")
+                lower[w] = lower.get(w, 0) + 1
+            sig = _signals(title, body)
+            # names the post is about, not just ones it mentions in passing
+            sig["main"] = {n.lower() for n in _NAME_RE.findall(headline)} & sig["names"]
+            cands.append((p.name, coll, url, title, sig, topics))
+    if cur:
+        cur["names"] = {n for n in cur["names"] if lower.get(n, 0) < 2}
 
     # Rarity weight per name: a vendor named in two posts is a far stronger
     # link than one named in forty.
     df = {}
-    for *_, sig in cands:
+    tdf = {}
+    for *_, sig, topics in cands:
+        for t in topics:
+            tdf[t] = tdf.get(t, 0) + 1
         for n in sig["names"]:
             df[n] = df.get(n, 0) + 1
     total = max(len(cands), 1)
-    entries = []  # (score, filename, coll, url, title)
-    for name, coll, url, title, sig in cands:
-        score = _relevance(cur, sig, df, total) if cur else 0
-        entries.append((score, name, coll, url, title))
+    day = datetime.date.fromisoformat(current_filename[:10])
+    entries = []  # (score, filename, coll, url, title, qualifies, fill rank)
+    for name, coll, url, title, sig, topics in cands:
+        shared = cur_topics & topics
+        # rarity-weighted overlap, 0 to 1, so a post tagged with everything
+        # does not match everything
+        def weight(ts):
+            return sum(math.log(total / tdf[t]) for t in ts if t in tdf)
+        overlap = weight(shared) / (weight(cur_topics | topics) or 1)
+        same_topic = _TOPIC_WEIGHT * overlap
+        score = (_relevance(cur, sig, df, total) if cur else 0) + same_topic
+        cves = bool(cur and cur["cves"] & sig["cves"])
+        names = len(cur["names"] & sig["main"]) if cur else 0
+        ok = score >= _MIN_SCORE and (cves or (names and (shared or not cur_topics)))
+        gap = abs((datetime.date.fromisoformat(name[:10]) - day).days)
+        entries.append((score, name, coll, url, title, ok, (not shared, gap / _FILL_DAYS - overlap, name)))
     entries.sort(key=lambda e: (e[0], e[1]), reverse=True)
 
     picked, per_coll = [], {}
     for e in entries:  # topical picks first, capped per collection
-        if e[0] < _MIN_SCORE or len(picked) >= limit:
+        if len(picked) >= limit:
             break
-        if per_coll.get(e[2], 0) >= _PER_COLL:
+        if not e[5] or per_coll.get(e[2], 0) >= _PER_COLL:
             continue
         picked.append(e)
         per_coll[e[2]] = per_coll.get(e[2], 0) + 1
     if len(picked) < limit:
-        # Nothing else is genuinely related: offer the newest post from each
-        # collection not yet represented (a "what's new" path), then the newest
-        # overall, rather than dressing up a weak match as related. "Newest" is
-        # as of this post's own date, so back-filled old posts point at their
-        # contemporaries instead of all pointing at whatever is newest today.
-        cutoff = current_filename[:10]
-        by_recency = sorted(entries, key=lambda e: (e[1][:10] <= cutoff, e[1]), reverse=True)
+        # No more shared stories: offer posts on the same topics, one from each
+        # collection not yet represented first, closest in date as tie-break.
+        # With no shared topic this is simply the contemporaries of the post.
+        fill = sorted(entries, key=lambda e: e[6])
         for coll, _ in _COLLECTIONS:
             if len(picked) >= limit or per_coll.get(coll):
                 continue
-            newest = next((e for e in by_recency if e[2] == coll), None)
-            if newest:
-                picked.append(newest)
+            best = next((e for e in fill if e[2] == coll and not e[6][0]), None)
+            if best:
+                picked.append(best)
                 per_coll[coll] = 1
-        for e in by_recency:
+        for e in fill:
             if len(picked) >= limit:
                 break
             if e not in picked and per_coll.get(e[2], 0) < _PER_COLL:
@@ -188,14 +243,14 @@ def _related_links(root, current_filename: str, limit: int, current_text: str):
 
 
 def build_related_section(root, current_filename: str, limit: int = 3,
-                          current_text: str = "") -> str:
+                          current_text: str = "", topic_text: str = "") -> str:
     """Link the `limit` most RELEVANT other posts across every collection, plus
     the section indexes, so a reader has a path deeper into the site."""
-    picked = _related_links(root, current_filename, limit, current_text)
+    picked = _related_links(root, current_filename, limit, current_text, topic_text)
     if not picked:
         return ""
     out = ["## Related", ""]
-    out += [f"- [{t}]({u})" for _, _, _, u, t in picked]
+    out += [f"- [{t}]({u})" for _, _, _, u, t, *_ in picked]
     out += [
         "",
         f"More: [Issues]({_BASEURL}/) · [Field Notes]({_BASEURL}/field-notes/) · [RTFM]({_BASEURL}/rtfm/)",

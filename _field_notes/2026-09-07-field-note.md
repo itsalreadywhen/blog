@@ -29,8 +29,8 @@ The reporting this post draws on:
 ## Related
 
 - [Dutch NCSC Warns of Imminent Attacks on Check Point VPN Bugs](/field-notes/2026/09/13/field-note/)
-- [ScreenConnect Flaw Spreads Worm-Like Under Active Exploitation](/field-notes/2026/09/14/field-note/)
-- [Alleged IDScan Leak Dumps 153 Million Driver's License Scans](/2026/09/06/issue-012/)
+- [Adobe's StyleSmuggler Magento Zero-Day Is Under Active Exploitation](/field-notes/2026/09/08/field-note/)
+- [France's Tax Office Missed Attackers Using Stolen Staff Passwords](/2026/10/04/issue-016/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

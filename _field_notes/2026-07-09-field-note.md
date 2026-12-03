@@ -36,7 +36,7 @@ The reporting this post draws on:
 ## Related
 
 - [Progress Tells ShareFile Customers to Power Off Their Servers](/2026/07/12/issue-004/)
-- [Cisco Patches an Exploited Max-Severity ISE Auth-Bypass Zero-Day](/field-notes/2026/09/17/field-note/)
 - [North Korea Drained $351.6M From Bitget](/field-notes/2026/09/25/field-note/)
+- [Iran-Linked Actors Took a UK Power Plant Offline for Four Days](/field-notes/2026/08/24/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

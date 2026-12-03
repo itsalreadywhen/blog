@@ -38,7 +38,7 @@ The reporting this post draws on:
 
 - [CareCloud Exposes 3.75 Million Patients' Medical and Bank Data](/2026/08/23/issue-010/)
 - [Critical Windows IKE RCE Under Active Exploitation](/field-notes/2026/08/19/field-note/)
-- [Default Credentials and Configuration Drift](/rtfm/2026/08/19/default-credentials-and-configuration-drift/)
+- [Linux Kernel Root Flaw Gets a Fix as North Korean npm Typosquats Spread](/field-notes/2026/07/04/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

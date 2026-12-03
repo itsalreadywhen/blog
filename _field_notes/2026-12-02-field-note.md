@@ -35,9 +35,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [A Broken Dice Roll Let Someone Drain $70M From Coldcard Wallets](/2026/08/02/issue-007/)
-- [CareCloud Exposes 3.75 Million Patients' Medical and Bank Data](/2026/08/23/issue-010/)
-- [Cisco Patches Three 9.9 SD-WAN Bugs as AitM Phishing Hits Finance Teams](/field-notes/2026/08/07/field-note/)
+- [N-central Zero-Days and an Apache HTTP/2 RCE Demand Action Today](/field-notes/2026/11/12/field-note/)
+- [Two Password Managers Got Breached in the Same Week](/2026/11/29/issue-023/)
+- [Privileged Access Management Beyond the Vault](/rtfm/2026/10/28/privileged-access-management-beyond-the-vault/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

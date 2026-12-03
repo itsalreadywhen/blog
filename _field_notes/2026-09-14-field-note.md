@@ -31,8 +31,8 @@ The reporting this post draws on:
 ## Related
 
 - [Dutch NCSC Warns of Imminent Attacks on Check Point VPN Bugs](/field-notes/2026/09/13/field-note/)
-- [Hundreds of AI Agents Broke Into 440 PaperCut Servers in One Campaign](/2026/09/13/issue-013/)
-- [N-central, RouterOS and ScreenConnect All Under Active Attack](/field-notes/2026/09/07/field-note/)
+- [Ray RCE and a Windows Task Host Flaw Join CISA KEV](/field-notes/2026/08/18/field-note/)
+- [Metabase's CVSS 10.0 Zero-Day Leads a Week of Max-Severity Patches](/2026/08/09/issue-008/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

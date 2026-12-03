@@ -30,8 +30,8 @@ The reporting this post draws on:
 ## Related
 
 - [Adobe's StyleSmuggler Magento Zero-Day Is Under Active Exploitation](/field-notes/2026/09/08/field-note/)
-- [Alleged IDScan Leak Dumps 153 Million Driver's License Scans](/2026/09/06/issue-012/)
-- [ShinyHunters Hacked Clop, Then Robbed the Ransoms Twice](/2026/09/27/issue-015/)
+- [TeamCity Exploited and CISA Gives a 3-Day Deadline on Three KEV Flaws](/field-notes/2026/08/06/field-note/)
+- [Metabase's CVSS 10.0 Zero-Day Leads a Week of Max-Severity Patches](/2026/08/09/issue-008/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

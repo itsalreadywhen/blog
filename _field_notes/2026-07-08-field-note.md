@@ -38,7 +38,7 @@ The reporting this post draws on:
 ## Related
 
 - [Progress Tells ShareFile Customers to Power Off Their Servers](/2026/07/12/issue-004/)
-- [NetScaler Exploited Again, and a 16-Year-Old KVM Escape Gets a PoC](/field-notes/2026/07/07/field-note/)
 - [Langflow RCE Exploited While an Azure CLI Password Spray Runs](/field-notes/2026/07/01/field-note/)
+- [Tailscale Patches Wormable Root-Access SSH Flaws](/field-notes/2026/10/28/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

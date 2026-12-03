@@ -35,7 +35,7 @@ The reporting this post draws on:
 
 ## Related
 
-- [North Korea's TraderTraitor Pulls Off a $6.43 Billion Binance Heist](/2026/11/01/issue-019/)
+- [PHP2Shell, LiteLLM and a Third VeloCloud Zero-Day: The Week in Field Notes](/2026/10/25/issue-018/)
 - [Palo Alto GlobalProtect Bypass Is Now Driving Qilin Ransomware](/field-notes/2026/07/21/field-note/)
 - [Qilin and INC Exploit a Palo Alto Flaw to Bypass MFA](/field-notes/2026/10/21/field-note/)
 

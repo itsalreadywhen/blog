@@ -37,7 +37,7 @@ The reporting this post draws on:
 
 - [Hundreds of AI Agents Broke Into 440 PaperCut Servers in One Campaign](/2026/09/13/issue-013/)
 - [PaperCut Zero-Days Hit KEV as Artifactory Bypass Is Exploited](/field-notes/2026/09/01/field-note/)
-- [A Broken Dice Roll Let Someone Drain $70M From Coldcard Wallets](/2026/08/02/issue-007/)
+- [ScreenConnect Flaw Spreads Worm-Like Under Active Exploitation](/field-notes/2026/09/14/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

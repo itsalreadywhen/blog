@@ -28,8 +28,8 @@ The reporting this post draws on:
 
 ## Related
 
-- [Progress Tells ShareFile Customers to Power Off Their Servers](/2026/07/12/issue-004/)
-- [ShinyHunters Suspect 'Rey' Detained in Jordan, Cooperating With FBI](/field-notes/2026/10/04/field-note/)
-- [Hijacked Captive Portals Phish Traveling Staff for M365 Logins](/field-notes/2026/07/27/field-note/)
+- [Progress Tells ShareFile Admins to Power Off Storage Zone Controllers](/field-notes/2026/07/11/field-note/)
+- [Cisco Patches Three 9.9 SD-WAN Bugs as AitM Phishing Hits Finance Teams](/field-notes/2026/08/07/field-note/)
+- [A Broken Dice Roll Let Someone Drain $70M From Coldcard Wallets](/2026/08/02/issue-007/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

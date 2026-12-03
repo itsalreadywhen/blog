@@ -40,7 +40,7 @@ The reporting this post draws on:
 
 - [Palo Alto GlobalProtect Bypass Is Now Driving Qilin Ransomware](/field-notes/2026/07/21/field-note/)
 - [Chick-fil-A Accounts Drained as WordPress and SharePoint Stay Unpatched](/2026/07/26/issue-006/)
-- [Logging Without Anyone Reading the Logs](/rtfm/2026/07/15/logging-without-anyone-reading-the-logs/)
+- [Chrome V8 Zero-Day Exploited as WordPress RCEs Draw 440,000 Attempts](/field-notes/2026/09/04/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

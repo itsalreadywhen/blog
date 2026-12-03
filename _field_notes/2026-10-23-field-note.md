@@ -31,7 +31,7 @@ The reporting this post draws on:
 
 - [PHP2Shell, LiteLLM and a Third VeloCloud Zero-Day: The Week in Field Notes](/2026/10/25/issue-018/)
 - [PHP Ships Only Mitigations for an Unpatched RCE](/field-notes/2026/10/24/field-note/)
-- [ShinyHunters Hacked Clop, Then Robbed the Ransoms Twice](/2026/09/27/issue-015/)
+- [PHP2Shell Under Active Exploitation as LiteLLM's Pipeline Is Hijacked](/field-notes/2026/10/22/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

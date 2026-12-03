@@ -26,9 +26,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [Backup Integrity vs. Backup Existence](/rtfm/2026/08/12/backup-integrity-vs-backup-existence/)
-- [CareCloud Exposes 3.75 Million Patients' Medical and Bank Data](/2026/08/23/issue-010/)
-- [Max-Severity Entra ID RCE Is Under Active Exploitation](/field-notes/2026/08/21/field-note/)
+- [WP Rocket CVE-2026-125812 Exploited Days After Patch](/field-notes/2026/12/01/field-note/)
+- [ShinyHunters Claims 284 Million McKesson Patient Records](/2026/08/30/issue-011/)
+- [The Human Factor: Security Awareness That Isn't Theater](/rtfm/2026/08/26/the-human-factor-security-awareness-that-isn-t-theater/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

@@ -36,8 +36,8 @@ The reporting this post draws on:
 
 ## Related
 
-- [A Broken Dice Roll Let Someone Drain $70M From Coldcard Wallets](/2026/08/02/issue-007/)
 - [Russia's Laundry Bear Used a Zimbra Zero-Click to Loot Mailboxes](/field-notes/2026/07/24/field-note/)
+- [A Broken Dice Roll Let Someone Drain $70M From Coldcard Wallets](/2026/08/02/issue-007/)
 - [Iran-Linked Actors Hit 30-Plus Minnesota Water Systems](/field-notes/2026/07/31/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

@@ -50,8 +50,8 @@ The vault was never the hard part. The hard part is admitting how many things in
 
 ## Related
 
+- [France's Tax Office Missed Attackers Using Stolen Staff Passwords](/2026/10/04/issue-016/)
+- [N-able Pulls N-central Offline After 33 PoC-Backed Bugs Drop](/field-notes/2026/11/10/field-note/)
 - [Least Privilege, Actually Enforced](/rtfm/2026/07/01/least-privilege-actually-enforced/)
-- [Segmentation as an Assumption, Not a Diagram](/rtfm/2026/07/29/segmentation-as-an-assumption-not-a-diagram/)
-- [ShinyHunters Suspect 'Rey' Detained in Jordan, Cooperating With FBI](/field-notes/2026/10/04/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

@@ -26,9 +26,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [PHP2Shell, LiteLLM and a Third VeloCloud Zero-Day: The Week in Field Notes](/2026/10/25/issue-018/)
 - [ConnectWise Cloud Backup Credential Abuse Hits 173 M365 Tenants](/field-notes/2026/10/17/field-note/)
-- [Data Classification Before Data Protection](/rtfm/2026/10/14/data-classification-before-data-protection/)
+- [Hijacked Captive Portals Phish Traveling Staff for M365 Logins](/field-notes/2026/07/27/field-note/)
+- [Chick-fil-A Accounts Drained as WordPress and SharePoint Stay Unpatched](/2026/07/26/issue-006/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

@@ -37,7 +37,7 @@ The reporting this post draws on:
 
 - [Atlassian Ships a 9.3 Pre-Auth File Read Bug Across 8 Products](/field-notes/2026/10/06/field-note/)
 - [Anthropic Killed Claude's Internet After It Attacked Real Websites](/2026/10/11/issue-017/)
-- [Metabase's CVSS 10.0 Zero-Day Leads a Week of Max-Severity Patches](/2026/08/09/issue-008/)
+- [Chrome V8 Zero-Day Exploited as WordPress RCEs Draw 440,000 Attempts](/field-notes/2026/09/04/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

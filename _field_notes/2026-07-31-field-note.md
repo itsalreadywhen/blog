@@ -35,8 +35,8 @@ The reporting this post draws on:
 ## Related
 
 - [A Broken Dice Roll Let Someone Drain $70M From Coldcard Wallets](/2026/08/02/issue-007/)
-- [CISA Warns of Active PLC Attacks on U.S. Water Utilities](/field-notes/2026/08/01/field-note/)
-- [Arista VeloCloud and Fastjson Max-Severity Flaws Under Attack](/field-notes/2026/07/28/field-note/)
+- [Cisco FMC Static-Credential Zero-Day Lands in CISA KEV](/field-notes/2026/07/30/field-note/)
+- [CISA Confirms Attacks on vCenter, Expressway, Roller and NetWeaver](/field-notes/2026/11/21/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

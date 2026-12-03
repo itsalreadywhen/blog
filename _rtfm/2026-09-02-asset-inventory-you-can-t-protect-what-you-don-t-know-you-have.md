@@ -60,8 +60,8 @@ Nobody gets promoted for finding the forgotten server, and nobody gets a budget 
 
 ## Related
 
-- [Patch Cadence vs. Patch Theater](/rtfm/2026/07/08/patch-cadence-vs-patch-theater/)
-- [Secure by Design vs. Secure by Bolt-On](/rtfm/2026/09/30/secure-by-design-vs-secure-by-bolt-on/)
-- [Anthropic Killed Claude's Internet After It Attacked Real Websites](/2026/10/11/issue-017/)
+- [Detection Engineering Over Alert Fatigue](/rtfm/2026/09/16/detection-engineering-over-alert-fatigue/)
+- [Default Credentials and Configuration Drift](/rtfm/2026/08/19/default-credentials-and-configuration-drift/)
+- [Russia Targets Signal Backups While AI Runs the Malware](/2026/06/29/issue-001/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

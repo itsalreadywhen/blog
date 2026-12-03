@@ -35,8 +35,8 @@ The reporting this post draws on:
 ## Related
 
 - [PHP2Shell, LiteLLM and a Third VeloCloud Zero-Day: The Week in Field Notes](/2026/10/25/issue-018/)
-- [Armory Castle Exploited a BeyondTrust Zero-Day Since August](/field-notes/2026/10/16/field-note/)
 - [Arista VeloCloud Hit by Its Third SQLi Zero-Day in Four Months](/field-notes/2026/10/23/field-note/)
+- [Arista VeloCloud and Fastjson Max-Severity Flaws Under Attack](/field-notes/2026/07/28/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

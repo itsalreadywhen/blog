@@ -198,7 +198,8 @@ description: "{safe_summary}"
 
 """
     content = add_concept_links(content, POSTS_DIR.parent)
-    related = build_related_section(POSTS_DIR.parent, filename.name, current_text=f"{headline} {content}")
+    related = build_related_section(POSTS_DIR.parent, filename.name, current_text=f"{headline} {content}",
+                                    topic_text=f"{title} {safe_summary}")
     filename.write_text(
         frontmatter + kicker + "\n\n" + content
         + ("\n\n" + related if related else "") + cta,

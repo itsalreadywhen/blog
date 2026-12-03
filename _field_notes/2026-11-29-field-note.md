@@ -27,9 +27,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [Two Password Managers Got Breached in the Same Week](/2026/11/29/issue-023/)
-- [NFS2ROOT Gives Remote Root on Linux as Drupal and Cacti Burn](/field-notes/2026/11/27/field-note/)
-- [Tabletop Exercises That Aren't Checkbox Drills](/rtfm/2026/11/04/tabletop-exercises-that-aren-t-checkbox-drills/)
+- [Stolen Fireworks AI Key Trojanized Anthropic's Official Claude Code Extension](/2026/11/15/issue-021/)
+- [nginx2root and Apache Roller Open Unauthenticated RCE Paths](/field-notes/2026/11/19/field-note/)
+- [Change Management as a Security Control](/rtfm/2026/10/07/change-management-as-a-security-control/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

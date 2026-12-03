@@ -27,8 +27,8 @@ The reporting this post draws on:
 ## Related
 
 - [Zimbra and GitLab Exploited While NetScaler's Bypass Waits Its Turn](/field-notes/2026/08/20/field-note/)
-- [Progress Tells ShareFile Customers to Power Off Their Servers](/2026/07/12/issue-004/)
 - [Russia's Laundry Bear Used a Zimbra Zero-Click to Loot Mailboxes](/field-notes/2026/07/24/field-note/)
+- [ShinyHunters Turn an Oracle PeopleSoft Zero-Day Into a Payday](/2026/06/29/issue-002/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

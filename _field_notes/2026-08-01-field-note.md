@@ -35,7 +35,7 @@ The reporting this post draws on:
 
 - [A Broken Dice Roll Let Someone Drain $70M From Coldcard Wallets](/2026/08/02/issue-007/)
 - [Iran-Linked Actors Hit 30-Plus Minnesota Water Systems](/field-notes/2026/07/31/field-note/)
-- [Attackers Tampered With OT Settings at Colorado Water Utilities](/field-notes/2026/09/21/field-note/)
+- [Coldcard PRNG Flaw Enabled a $70M Bitcoin Sweep in 41 Minutes](/field-notes/2026/08/02/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

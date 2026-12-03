@@ -39,7 +39,7 @@ The reporting this post draws on:
 
 - [Alleged IDScan Leak Dumps 153 Million Driver's License Scans](/2026/09/06/issue-012/)
 - [SonicWall SMA1000 Zero-Days Chained for Unauthenticated RCE](/field-notes/2026/09/02/field-note/)
-- [PaperCut Zero-Days Hit KEV as Artifactory Bypass Is Exploited](/field-notes/2026/09/01/field-note/)
+- [Real-World Attack Hits Danfoss Refrigeration Controllers](/field-notes/2026/10/13/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

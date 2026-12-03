@@ -144,7 +144,8 @@ description: "{safe_summary}"
     )
     NOTES_DIR.mkdir(exist_ok=True)
     content = add_concept_links(content, NOTES_DIR.parent)
-    related = build_related_section(NOTES_DIR.parent, filename.name, current_text=f"{title} {content}")
+    related = build_related_section(NOTES_DIR.parent, filename.name, current_text=f"{title} {content}",
+                                    topic_text=f"{title} {summary}")
     filename.write_text(
         frontmatter + content + ("\n\n" + related if related else "") + cta,
         encoding="utf-8",

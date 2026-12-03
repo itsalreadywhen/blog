@@ -36,8 +36,8 @@ The reporting this post draws on:
 
 ## Related
 
-- [Progress Tells ShareFile Customers to Power Off Their Servers](/2026/07/12/issue-004/)
 - [Anubis Affiliates Ride Citrix Bleed 2 Into Ransomware Access](/field-notes/2026/07/03/field-note/)
-- [Armory Castle Exploited a BeyondTrust Zero-Day Since August](/field-notes/2026/10/16/field-note/)
+- [NetScaler Zero-Day and Rejetto HFS Session Forgery Both Exploited](/field-notes/2026/10/05/field-note/)
+- [Progress Tells ShareFile Customers to Power Off Their Servers](/2026/07/12/issue-004/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

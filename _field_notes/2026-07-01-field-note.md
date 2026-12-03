@@ -37,8 +37,8 @@ The reporting this post draws on:
 
 ## Related
 
-- [Medtronic Notifies 3.8 Million as Citrix Bleed 2 Feeds Ransomware](/2026/07/05/issue-003/)
-- [Progress Tells ShareFile Customers to Power Off Their Servers](/2026/07/12/issue-004/)
 - [GhostLock: A 15-Year-Old Linux Root Escape Hits Every Major Distro](/field-notes/2026/07/08/field-note/)
+- [Chick-fil-A Accounts Drained as WordPress and SharePoint Stay Unpatched](/2026/07/26/issue-006/)
+- [Least Privilege, Actually Enforced](/rtfm/2026/07/01/least-privilege-actually-enforced/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

@@ -20,8 +20,8 @@ Opera GX shipped a fix for a flaw that let any malicious website silently instal
 
 ## Related
 
-- [Medtronic Notifies 3.8 Million as Citrix Bleed 2 Feeds Ransomware](/2026/07/05/issue-003/)
-- [Linux Kernel Root Flaw Gets a Fix as North Korean npm Typosquats Spread](/field-notes/2026/07/04/field-note/)
-- [Least Privilege, Actually Enforced](/rtfm/2026/07/01/least-privilege-actually-enforced/)
+- [CareCloud Exposes 3.75 Million Patients' Medical and Bank Data](/2026/08/23/issue-010/)
+- [Barracuda ESG Root-Access Chain Goes Public](/field-notes/2026/11/06/field-note/)
+- [SLEEPWALKER Backdoor Waits Silently for a Single Crafted Packet](/field-notes/2026/08/26/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

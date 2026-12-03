@@ -37,9 +37,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [Hundreds of AI Agents Broke Into 440 PaperCut Servers in One Campaign](/2026/09/13/issue-013/)
 - [N-central Zero-Days and an Apache HTTP/2 RCE Demand Action Today](/field-notes/2026/11/12/field-note/)
-- [ConnectWise Cloud Backup Credential Abuse Hits 173 M365 Tenants](/field-notes/2026/10/17/field-note/)
+- [Hundreds of AI Agents Broke Into 440 PaperCut Servers in One Campaign](/2026/09/13/issue-013/)
+- [N-able Pulls N-central Offline After 33 PoC-Backed Bugs Drop](/field-notes/2026/11/10/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

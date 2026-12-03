@@ -60,8 +60,8 @@ You will not close the gap entirely. You will only ever make it smaller, and kno
 
 ## Related
 
+- [Default Credentials and Configuration Drift](/rtfm/2026/08/19/default-credentials-and-configuration-drift/)
 - [The Human Factor: Security Awareness That Isn't Theater](/rtfm/2026/08/26/the-human-factor-security-awareness-that-isn-t-theater/)
-- [Asset Inventory: You Can't Protect What You Don't Know You Have](/rtfm/2026/09/02/asset-inventory-you-can-t-protect-what-you-don-t-know-you-have/)
-- [ShinyHunters Hacked Clop, Then Robbed the Ransoms Twice](/2026/09/27/issue-015/)
+- [Russia Targets Signal Backups While AI Runs the Malware](/2026/06/29/issue-001/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

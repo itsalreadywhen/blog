@@ -26,9 +26,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [TerminalFix Turns Windows Terminal Into a ClickFix Lure](/field-notes/2026/08/30/field-note/)
-- [Chick-fil-A Accounts Drained as WordPress and SharePoint Stay Unpatched](/2026/07/26/issue-006/)
-- [Third-Party and Vendor Risk Management](/rtfm/2026/07/22/third-party-and-vendor-risk-management/)
+- [A Broken Dice Roll Let Someone Drain $70M From Coldcard Wallets](/2026/08/02/issue-007/)
+- [SharePoint Machine-Key Theft Means Patching Alone Won't Evict Attackers](/field-notes/2026/07/22/field-note/)
+- [The Human Factor: Security Awareness That Isn't Theater](/rtfm/2026/08/26/the-human-factor-security-awareness-that-isn-t-theater/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

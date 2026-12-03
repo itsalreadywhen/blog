@@ -54,8 +54,8 @@ An untested plan is a comforting fiction, and comforting fictions are exactly th
 
 ## Related
 
-- [Tabletop Exercises That Aren't Checkbox Drills](/rtfm/2026/11/04/tabletop-exercises-that-aren-t-checkbox-drills/)
-- [Logging Without Anyone Reading the Logs](/rtfm/2026/07/15/logging-without-anyone-reading-the-logs/)
-- [A Broken Dice Roll Let Someone Drain $70M From Coldcard Wallets](/2026/08/02/issue-007/)
+- [Detection Engineering Over Alert Fatigue](/rtfm/2026/09/16/detection-engineering-over-alert-fatigue/)
+- [Russia Targets Signal Backups While AI Runs the Malware](/2026/06/29/issue-001/)
+- [F5, Check Point and Arista All Patch Exploited Zero-Days](/field-notes/2026/09/23/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

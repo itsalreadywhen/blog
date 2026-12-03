@@ -37,7 +37,7 @@ The reporting this post draws on:
 
 - [Stolen Fireworks AI Key Trojanized Anthropic's Official Claude Code Extension](/2026/11/15/issue-021/)
 - [Check Point Gateways Exploited to Wipe ESXi Hosts](/field-notes/2026/11/14/field-note/)
-- [CVSS 10 GitLab File-Read Bug Probed Within Hours of Disclosure](/field-notes/2026/09/12/field-note/)
+- [N-central, RouterOS and ScreenConnect All Under Active Attack](/field-notes/2026/09/07/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

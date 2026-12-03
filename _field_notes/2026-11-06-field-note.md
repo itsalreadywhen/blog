@@ -34,9 +34,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [Crédit Mutuel Arkéa Lost $133M Through a Compromised Service Provider](/2026/11/08/issue-020/)
-- [N-able Pulls N-central Offline After 33 PoC-Backed Bugs Drop](/field-notes/2026/11/10/field-note/)
-- [SSHole and a SonicWall MFA Bypass Are Both Under Active Attack](/field-notes/2026/11/07/field-note/)
+- [cPGuard Update Channel Hijacked to Backdoor Linux Servers](/field-notes/2026/11/04/field-note/)
+- [Stolen Fireworks AI Key Trojanized Anthropic's Official Claude Code Extension](/2026/11/15/issue-021/)
+- [Armory Castle Exploited a BeyondTrust Zero-Day Since August](/field-notes/2026/10/16/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

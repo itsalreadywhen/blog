@@ -38,8 +38,8 @@ The reporting this post draws on:
 ## Related
 
 - [Chick-fil-A Accounts Drained as WordPress and SharePoint Stay Unpatched](/2026/07/26/issue-006/)
-- [A Broken Dice Roll Let Someone Drain $70M From Coldcard Wallets](/2026/08/02/issue-007/)
 - [Coordinated OT Intrusions Hit Minnesota Water Utilities](/field-notes/2026/07/29/field-note/)
+- [A Broken Dice Roll Let Someone Drain $70M From Coldcard Wallets](/2026/08/02/issue-007/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

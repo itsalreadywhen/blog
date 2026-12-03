@@ -50,8 +50,8 @@ None of this is secret. It is written down in more places than anyone reads. The
 
 ## Related
 
-- [Logging Without Anyone Reading the Logs](/rtfm/2026/07/15/logging-without-anyone-reading-the-logs/)
-- [Segmentation as an Assumption, Not a Diagram](/rtfm/2026/07/29/segmentation-as-an-assumption-not-a-diagram/)
-- [Iran-Linked Actors Hit 30-Plus Minnesota Water Systems](/field-notes/2026/07/31/field-note/)
+- [Russia Targets Signal Backups While AI Runs the Malware](/2026/06/29/issue-001/)
+- [F5, Check Point and Arista All Patch Exploited Zero-Days](/field-notes/2026/09/23/field-note/)
+- [Application Security Basics: Input Validation Still Matters](/rtfm/2026/09/09/application-security-basics-input-validation-still-matters/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

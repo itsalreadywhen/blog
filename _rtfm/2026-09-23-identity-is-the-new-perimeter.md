@@ -50,8 +50,8 @@ None of this is secret. The standard has been sitting there for years, and every
 
 ## Related
 
-- [Segmentation as an Assumption, Not a Diagram](/rtfm/2026/07/29/segmentation-as-an-assumption-not-a-diagram/)
-- [Least Privilege, Actually Enforced](/rtfm/2026/07/01/least-privilege-actually-enforced/)
-- [ShinyHunters Suspect 'Rey' Detained in Jordan, Cooperating With FBI](/field-notes/2026/10/04/field-note/)
+- [Thousands of Supabase Databases Sit Wide Open](/field-notes/2026/09/29/field-note/)
+- [France's Tax Office Missed Attackers Using Stolen Staff Passwords](/2026/10/04/issue-016/)
+- [Edge Devices Are the New Front Door](/rtfm/2026/12/02/edge-devices-are-the-new-front-door/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

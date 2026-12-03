@@ -34,7 +34,7 @@ The reporting this post draws on:
 ## Related
 
 - [SSHole and a SonicWall MFA Bypass Are Both Under Active Attack](/field-notes/2026/11/07/field-note/)
-- [PaperCut Zero-Days Hit KEV as Artifactory Bypass Is Exploited](/field-notes/2026/09/01/field-note/)
+- [Bricksforge and SonicWall Max-Severity Flaws Exploited Within Days](/field-notes/2026/10/12/field-note/)
 - [Crédit Mutuel Arkéa Lost $133M Through a Compromised Service Provider](/2026/11/08/issue-020/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

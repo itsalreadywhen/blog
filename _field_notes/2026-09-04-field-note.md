@@ -39,7 +39,7 @@ The reporting this post draws on:
 
 - [Alleged IDScan Leak Dumps 153 Million Driver's License Scans](/2026/09/06/issue-012/)
 - [CareCloud Exposes 3.75 Million Patients' Medical and Bank Data](/2026/08/23/issue-010/)
-- [WSO2 JWT Bypass Lets Attackers Forge Admin Tokens](/field-notes/2026/09/16/field-note/)
+- [Atlassian's CVE-2026-21589 Hits Jira, Confluence and Bitbucket](/field-notes/2026/10/07/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

@@ -36,9 +36,9 @@ The reporting this post draws on:
 
 ## Related
 
+- [Barracuda ESG Root-Access Chain Goes Public](/field-notes/2026/11/06/field-note/)
 - [Crédit Mutuel Arkéa Lost $133M Through a Compromised Service Provider](/2026/11/08/issue-020/)
-- [Ransomware Hits Unpatched Synology NAS as Siemens IoT2050 Is Exploited](/field-notes/2026/11/03/field-note/)
-- [Tabletop Exercises That Aren't Checkbox Drills](/rtfm/2026/11/04/tabletop-exercises-that-aren-t-checkbox-drills/)
+- [Armory Castle Exploited a BeyondTrust Zero-Day Since August](/field-notes/2026/10/16/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

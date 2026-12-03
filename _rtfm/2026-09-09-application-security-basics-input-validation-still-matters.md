@@ -61,8 +61,8 @@ It usually is fine. Right up until it isn't.
 
 ## Related
 
-- [Secure by Design vs. Secure by Bolt-On](/rtfm/2026/09/30/secure-by-design-vs-secure-by-bolt-on/)
-- [N-able Pulls N-central Offline After 33 PoC-Backed Bugs Drop](/field-notes/2026/11/10/field-note/)
-- [Hijacked Captive Portals Phish Traveling Staff for M365 Logins](/field-notes/2026/07/27/field-note/)
+- [Russia Targets Signal Backups While AI Runs the Malware](/2026/06/29/issue-001/)
+- [F5, Check Point and Arista All Patch Exploited Zero-Days](/field-notes/2026/09/23/field-note/)
+- [Asset Inventory: You Can't Protect What You Don't Know You Have](/rtfm/2026/09/02/asset-inventory-you-can-t-protect-what-you-don-t-know-you-have/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

@@ -36,9 +36,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [The 11-byte packet that freezes an OpenSSL server for good](/2026/07/19/issue-005/)
 - [Zyxel's GS1900 Patch Didn't Close the Exploited Zero-Day](/field-notes/2026/11/05/field-note/)
-- [Gyazo Leak Exposes 23.6 Million Users and 490 Million Image Records](/2026/09/20/issue-014/)
+- [CareCloud Exposes 3.75 Million Patients' Medical and Bank Data](/2026/08/23/issue-010/)
+- [WSO2 JWT Bypass Lets Attackers Forge Admin Tokens](/field-notes/2026/09/16/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

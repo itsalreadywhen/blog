@@ -31,9 +31,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [Two SonicWall SMA1000 Zero-Days Hit as Microsoft Ships 570+ Patches](/field-notes/2026/07/15/field-note/)
 - [CISA Flags Seven Exploited Flaws, Led by a 10.0 SonicWall Zero-Day](/field-notes/2026/09/03/field-note/)
-- [Alleged IDScan Leak Dumps 153 Million Driver's License Scans](/2026/09/06/issue-012/)
+- [Bricksforge and SonicWall Max-Severity Flaws Exploited Within Days](/field-notes/2026/10/12/field-note/)
+- [The 11-byte packet that freezes an OpenSSL server for good](/2026/07/19/issue-005/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

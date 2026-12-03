@@ -31,8 +31,8 @@ The reporting this post draws on:
 
 ## Related
 
-- [Progress Tells ShareFile Customers to Power Off Their Servers](/2026/07/12/issue-004/)
-- [Two Max-Severity Joomla Extension Zero-Days Land in CISA KEV](/field-notes/2026/07/13/field-note/)
-- [PHP2Shell Under Active Exploitation as LiteLLM's Pipeline Is Hijacked](/field-notes/2026/10/22/field-note/)
+- [Vishing Crews Are Enrolling Their Own Passkeys in Entra ID](/field-notes/2026/07/10/field-note/)
+- [ChainDrop Worm Rips Through npm as CISA Flags Three Exploited Flaws](/field-notes/2026/08/05/field-note/)
+- [A Broken Dice Roll Let Someone Drain $70M From Coldcard Wallets](/2026/08/02/issue-007/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

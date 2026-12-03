@@ -33,9 +33,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [Four Live Supply-Chain Compromises Turn Updaters Into Attack Surface](/field-notes/2026/10/20/field-note/)
-- [Coordinated OT Intrusions Hit Minnesota Water Utilities](/field-notes/2026/07/29/field-note/)
 - [CareCloud Exposes 3.75 Million Patients' Medical and Bank Data](/2026/08/23/issue-010/)
+- [WSO2 JWT Bypass Lets Attackers Forge Admin Tokens](/field-notes/2026/09/16/field-note/)
+- [Microsoft-Signed Driver Weaponized to Kill EDR Before Rapuncel Stealer](/field-notes/2026/09/22/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

@@ -33,8 +33,8 @@ The reporting this post draws on:
 
 ## Related
 
-- [Progress Tells ShareFile Admins to Power Off Storage Zone Controllers](/field-notes/2026/07/11/field-note/)
 - [Joomla Plugins Exploited as ShinyHunters Abuses Salesforce OAuth](/field-notes/2026/07/14/field-note/)
-- [Progress Tells ShareFile Customers to Power Off Their Servers](/2026/07/12/issue-004/)
+- [Progress Tells ShareFile Admins to Power Off Storage Zone Controllers](/field-notes/2026/07/11/field-note/)
+- [PHP2Shell, LiteLLM and a Third VeloCloud Zero-Day: The Week in Field Notes](/2026/10/25/issue-018/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

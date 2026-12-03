@@ -54,8 +54,8 @@ None of this is secret. The economics have been understood for decades, the fram
 
 ## Related
 
-- [Asset Inventory: You Can't Protect What You Don't Know You Have](/rtfm/2026/09/02/asset-inventory-you-can-t-protect-what-you-don-t-know-you-have/)
-- [Logging Without Anyone Reading the Logs](/rtfm/2026/07/15/logging-without-anyone-reading-the-logs/)
-- [Cisco Patches Three 9.9 SD-WAN Bugs as AitM Phishing Hits Finance Teams](/field-notes/2026/08/07/field-note/)
+- [Detection Engineering Over Alert Fatigue](/rtfm/2026/09/16/detection-engineering-over-alert-fatigue/)
+- [The Human Factor: Security Awareness That Isn't Theater](/rtfm/2026/08/26/the-human-factor-security-awareness-that-isn-t-theater/)
+- [Russia Targets Signal Backups While AI Runs the Malware](/2026/06/29/issue-001/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

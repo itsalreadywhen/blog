@@ -34,8 +34,8 @@ The reporting this post draws on:
 ## Related
 
 - [ShinyHunters Claims 284 Million McKesson Patient Records](/2026/08/30/issue-011/)
-- [PaperCut Zero-Day Exploited as 8,300+ Gitea Servers Get Hit](/field-notes/2026/08/28/field-note/)
-- [The Human Factor: Security Awareness That Isn't Theater](/rtfm/2026/08/26/the-human-factor-security-awareness-that-isn-t-theater/)
+- [Public Exploits Go Live for WordPress Core wp2shell RCE](/field-notes/2026/07/19/field-note/)
+- [ServiceNow and WordPress Exploited as an NGINX RCE Lands](/field-notes/2026/07/20/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

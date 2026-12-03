@@ -36,8 +36,8 @@ The reporting this post draws on:
 ## Related
 
 - [Hundreds of AI Agents Broke Into 440 PaperCut Servers in One Campaign](/2026/09/13/issue-013/)
-- [A Broken Dice Roll Let Someone Drain $70M From Coldcard Wallets](/2026/08/02/issue-007/)
-- [PAN-OS and Cisco Email Gateway Zero-Days Exploited the Same Day](/field-notes/2026/10/15/field-note/)
+- [Russian Actor Used AI Agents to Compromise 395 Organizations](/field-notes/2026/09/11/field-note/)
+- [Cisco FMC Static-Credential Zero-Day Lands in CISA KEV](/field-notes/2026/07/30/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

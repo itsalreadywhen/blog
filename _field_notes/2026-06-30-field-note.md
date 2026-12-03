@@ -38,6 +38,6 @@ The reporting this post draws on:
 
 - [SimpleHelp and Oracle EBS Under Attack as libssh2 PoC Drops](/field-notes/2026/06/29/field-note/)
 - [Medtronic Notifies 3.8 Million as Citrix Bleed 2 Feeds Ransomware](/2026/07/05/issue-003/)
-- [Russia Targets Signal Backups While AI Runs the Malware](/2026/06/29/issue-001/)
+- [CISA Sets a Saturday Deadline for the Exploited Oracle EBS Flaw](/field-notes/2026/07/16/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

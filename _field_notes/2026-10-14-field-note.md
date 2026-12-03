@@ -38,8 +38,8 @@ The reporting this post draws on:
 ## Related
 
 - [Ivanti Patches Two More Exploited Connect Secure Zero-Days](/field-notes/2026/11/02/field-note/)
-- [PHP2Shell Attacks Are Rooting Palo Alto Firewalls](/field-notes/2026/10/31/field-note/)
-- [Anthropic Killed Claude's Internet After It Attacked Real Websites](/2026/10/11/issue-017/)
+- [Thousands of Supabase Databases Sit Wide Open](/field-notes/2026/09/29/field-note/)
+- [The 11-byte packet that freezes an OpenSSL server for good](/2026/07/19/issue-005/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

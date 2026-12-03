@@ -35,9 +35,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [Thousands of Supabase Databases Sit Wide Open](/field-notes/2026/09/29/field-note/)
 - [CareCloud Exposes 3.75 Million Patients' Medical and Bank Data](/2026/08/23/issue-010/)
-- [Chick-fil-A Accounts Drained as WordPress and SharePoint Stay Unpatched](/2026/07/26/issue-006/)
+- [Max-Severity Entra ID RCE Is Under Active Exploitation](/field-notes/2026/08/21/field-note/)
+- [Zimbra and GitLab Exploited While NetScaler's Bypass Waits Its Turn](/field-notes/2026/08/20/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

@@ -21,8 +21,8 @@ Crédit Mutuel Arkéa, a French cooperative bank, got hit for up to $133 million
 ## Related
 
 - [Crédit Mutuel Arkéa Lost $133M Through a Compromised Service Provider](/2026/11/08/issue-020/)
-- [SSHole and a SonicWall MFA Bypass Are Both Under Active Attack](/field-notes/2026/11/07/field-note/)
-- [Tabletop Exercises That Aren't Checkbox Drills](/rtfm/2026/11/04/tabletop-exercises-that-aren-t-checkbox-drills/)
+- [NoisyTCP: An 11-Year-Old Linux Flaw Remote-Crashes Default Servers](/field-notes/2026/11/16/field-note/)
+- [Third-Party and Vendor Risk Management](/rtfm/2026/07/22/third-party-and-vendor-risk-management/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

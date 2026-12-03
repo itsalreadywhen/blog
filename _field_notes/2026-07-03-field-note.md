@@ -35,6 +35,6 @@ The reporting this post draws on:
 
 - [Medtronic Notifies 3.8 Million as Citrix Bleed 2 Feeds Ransomware](/2026/07/05/issue-003/)
 - [NetScaler Exploited Again, and a 16-Year-Old KVM Escape Gets a PoC](/field-notes/2026/07/07/field-note/)
-- [Anthropic Killed Claude's Internet After It Attacked Real Websites](/2026/10/11/issue-017/)
+- [WordPress wp2shell Gets a PoC as Inc Ransomware Chains SonicWall Bugs](/field-notes/2026/07/18/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

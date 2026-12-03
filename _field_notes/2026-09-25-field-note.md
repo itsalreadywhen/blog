@@ -40,7 +40,7 @@ The reporting this post draws on:
 
 - [ShinyHunters Hacked Clop, Then Robbed the Ransoms Twice](/2026/09/27/issue-015/)
 - [Kiteworks Tells Customers to Physically Shut Down Servers](/field-notes/2026/09/26/field-note/)
-- [Gyazo Leak Exposes 23.6 Million Users and 490 Million Image Records](/2026/09/20/issue-014/)
+- [China-Linked Crew Hijacks University Mail Through Roundcube](/field-notes/2026/07/09/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

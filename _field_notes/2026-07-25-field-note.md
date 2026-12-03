@@ -28,8 +28,8 @@ The reporting this post draws on:
 ## Related
 
 - [Hijacked Captive Portals Phish Traveling Staff for M365 Logins](/field-notes/2026/07/27/field-note/)
-- [The 11-byte packet that freezes an OpenSSL server for good](/2026/07/19/issue-005/)
-- [Third-Party and Vendor Risk Management](/rtfm/2026/07/22/third-party-and-vendor-risk-management/)
+- [CVSS 10 GitLab File-Read Bug Probed Within Hours of Disclosure](/field-notes/2026/09/12/field-note/)
+- [Chick-fil-A Accounts Drained as WordPress and SharePoint Stay Unpatched](/2026/07/26/issue-006/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

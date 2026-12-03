@@ -29,9 +29,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [North Korea's TraderTraitor Pulls Off a $6.43 Billion Binance Heist](/2026/11/01/issue-019/)
-- [Cisco SD-WAN Manager Zero-Day Lands in KEV in a Rough Day for Edge Gear](/field-notes/2026/10/01/field-note/)
 - [PAN-OS and Cisco Email Gateway Zero-Days Exploited the Same Day](/field-notes/2026/10/15/field-note/)
+- [vCenter and Cisco ASA Exploited as Patch Tuesday Fixes a Windows Zero-Day](/field-notes/2026/08/12/field-note/)
+- [PHP2Shell, LiteLLM and a Third VeloCloud Zero-Day: The Week in Field Notes](/2026/10/25/issue-018/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

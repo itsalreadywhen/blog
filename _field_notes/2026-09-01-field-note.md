@@ -40,8 +40,8 @@ The reporting this post draws on:
 ## Related
 
 - [NetScaler Bypass and a PaperCut RCE Chain Are Hitting Schools](/field-notes/2026/09/05/field-note/)
-- [SonicWall SMA1000 Zero-Days Chained for Unauthenticated RCE](/field-notes/2026/09/02/field-note/)
-- [ShinyHunters Claims 284 Million McKesson Patient Records](/2026/08/30/issue-011/)
+- [Alleged IDScan Leak Dumps 153 Million Driver's License Scans](/2026/09/06/issue-012/)
+- [Fire Ant Is Inside Cisco IOS XR Routers and TACACS Servers](/field-notes/2026/08/31/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

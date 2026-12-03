@@ -54,8 +54,8 @@ You already know you should do this. It has been in every framework for two deca
 
 ## Related
 
-- [The Human Factor: Security Awareness That Isn't Theater](/rtfm/2026/08/26/the-human-factor-security-awareness-that-isn-t-theater/)
+- [Russia Targets Signal Backups While AI Runs the Malware](/2026/06/29/issue-001/)
+- [AhsayCBS Backup Servers Exploited as NetScaler Patches Another Flaw](/field-notes/2026/10/09/field-note/)
 - [Encryption in Transit and at Rest — Where Programs Still Skip It](/rtfm/2026/10/21/encryption-in-transit-and-at-rest-where-programs-still-skip-it/)
-- [ShinyHunters Hacked Clop, Then Robbed the Ransoms Twice](/2026/09/27/issue-015/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

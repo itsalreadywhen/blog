@@ -29,9 +29,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [Anthropic Killed Claude's Internet After It Attacked Real Websites](/2026/10/11/issue-017/)
-- [Gunra Ransomware Chains Fortinet and Schneider Bugs Against Infrastructure](/field-notes/2026/08/11/field-note/)
 - [SonicWall SMA1000 Zero-Days Chained for Unauthenticated RCE](/field-notes/2026/09/02/field-note/)
+- [Bricksforge and SonicWall Max-Severity Flaws Exploited Within Days](/field-notes/2026/10/12/field-note/)
+- [Medtronic Notifies 3.8 Million as Citrix Bleed 2 Feeds Ransomware](/2026/07/05/issue-003/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

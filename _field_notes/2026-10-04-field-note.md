@@ -29,9 +29,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [France's Tax Office Missed Attackers Using Stolen Staff Passwords](/2026/10/04/issue-016/)
 - [Anthropic Killed Claude's Internet After It Attacked Real Websites](/2026/10/11/issue-017/)
-- [Vishing Crews Are Enrolling Their Own Passkeys in Entra ID](/field-notes/2026/07/10/field-note/)
+- [Cisco Patches Three 9.9 SD-WAN Bugs as AitM Phishing Hits Finance Teams](/field-notes/2026/08/07/field-note/)
+- [ShinyHunters Hacked Clop, Then Robbed the Ransoms Twice](/2026/09/27/issue-015/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

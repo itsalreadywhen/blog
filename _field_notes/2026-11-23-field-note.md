@@ -36,8 +36,8 @@ The reporting this post draws on:
 ## Related
 
 - [CISA Confirms Attacks on vCenter, Expressway, Roller and NetWeaver](/field-notes/2026/11/21/field-note/)
-- [The FBI's National Crime Database Was Reportedly Hacked](/2026/11/22/issue-022/)
-- [Tabletop Exercises That Aren't Checkbox Drills](/rtfm/2026/11/04/tabletop-exercises-that-aren-t-checkbox-drills/)
+- [SharePoint RCE Joins KEV as Cisco Confirms Unified CM Exploitation](/field-notes/2026/07/02/field-note/)
+- [Chick-fil-A Accounts Drained as WordPress and SharePoint Stay Unpatched](/2026/07/26/issue-006/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

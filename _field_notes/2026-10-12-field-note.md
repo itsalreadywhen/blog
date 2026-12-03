@@ -36,9 +36,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [CISA Flags Seven Exploited Flaws, Led by a 10.0 SonicWall Zero-Day](/field-notes/2026/09/03/field-note/)
 - [FortiBleed Attackers Lock Admins Out of FortiGate VPNs](/field-notes/2026/10/08/field-note/)
-- [Anthropic Killed Claude's Internet After It Attacked Real Websites](/2026/10/11/issue-017/)
+- [Real-World Attack Hits Danfoss Refrigeration Controllers](/field-notes/2026/10/13/field-note/)
+- [The 11-byte packet that freezes an OpenSSL server for good](/2026/07/19/issue-005/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

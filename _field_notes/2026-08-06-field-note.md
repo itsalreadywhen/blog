@@ -35,9 +35,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [Arista VeloCloud and Fastjson Max-Severity Flaws Under Attack](/field-notes/2026/07/28/field-note/)
-- [ChainDrop Worm Rips Through npm as CISA Flags Three Exploited Flaws](/field-notes/2026/08/05/field-note/)
 - [Metabase's CVSS 10.0 Zero-Day Leads a Week of Max-Severity Patches](/2026/08/09/issue-008/)
+- [ChainDrop Worm Rips Through npm as CISA Flags Three Exploited Flaws](/field-notes/2026/08/05/field-note/)
+- [Arista VeloCloud and Fastjson Max-Severity Flaws Under Attack](/field-notes/2026/07/28/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

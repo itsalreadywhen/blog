@@ -39,7 +39,7 @@ The reporting this post draws on:
 
 - [Anthropic Killed Claude's Internet After It Attacked Real Websites](/2026/10/11/issue-017/)
 - [NetScaler Zero-Day and Rejetto HFS Session Forgery Both Exploited](/field-notes/2026/10/05/field-note/)
-- [Cisco SD-WAN Manager Zero-Day Lands in KEV in a Rough Day for Edge Gear](/field-notes/2026/10/01/field-note/)
+- [NetScaler Exploited Again, and a 16-Year-Old KVM Escape Gets a PoC](/field-notes/2026/07/07/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

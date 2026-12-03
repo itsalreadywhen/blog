@@ -58,8 +58,8 @@ You will not review every vendor. You will not read every SOC 2. Somewhere in yo
 
 ## Related
 
-- [Change Management as a Security Control](/rtfm/2026/10/07/change-management-as-a-security-control/)
-- [Incident Response Plans Nobody Has Run](/rtfm/2026/08/05/incident-response-plans-nobody-has-run/)
-- [Anthropic Killed Claude's Internet After It Attacked Real Websites](/2026/10/11/issue-017/)
+- [PHP2Shell, LiteLLM and a Third VeloCloud Zero-Day: The Week in Field Notes](/2026/10/25/issue-018/)
+- [Brevo Supply-Chain Compromise Pushes ClickFix to 100,000 Sites](/field-notes/2026/09/18/field-note/)
+- [Two Max-Severity Joomla Extension Zero-Days Land in CISA KEV](/field-notes/2026/07/13/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

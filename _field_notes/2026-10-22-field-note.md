@@ -37,7 +37,7 @@ The reporting this post draws on:
 ## Related
 
 - [PHP2Shell, LiteLLM and a Third VeloCloud Zero-Day: The Week in Field Notes](/2026/10/25/issue-018/)
-- [Four Live Supply-Chain Compromises Turn Updaters Into Attack Surface](/field-notes/2026/10/20/field-note/)
+- [Arista VeloCloud Hit by Its Third SQLi Zero-Day in Four Months](/field-notes/2026/10/23/field-note/)
 - [Gheist Campaign Strip-Mines GitHub Secrets From Actions Logs](/field-notes/2026/10/26/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

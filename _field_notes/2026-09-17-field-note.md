@@ -36,9 +36,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [Hundreds of AI Agents Broke Into 440 PaperCut Servers in One Campaign](/2026/09/13/issue-013/)
 - [Gyazo Leak Exposes 23.6 Million Users and 490 Million Image Records](/2026/09/20/issue-014/)
-- [China-Linked Crew Hijacks University Mail Through Roundcube](/field-notes/2026/07/09/field-note/)
+- [Cisco ISE Zero-Day Scores a Perfect 10 as Orkes Conductor Is Exploited](/field-notes/2026/09/19/field-note/)
+- [Privileged Access Management Beyond the Vault](/rtfm/2026/10/28/privileged-access-management-beyond-the-vault/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

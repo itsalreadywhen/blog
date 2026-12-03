@@ -21,8 +21,8 @@ Three items worth your attention, all with real teeth. Laundry Bear (aka Void Bl
 ## Related
 
 - [Cisco FMC Static-Credential Zero-Day Lands in CISA KEV](/field-notes/2026/07/30/field-note/)
-- [Zimbra and GitLab Exploited While NetScaler's Bypass Waits Its Turn](/field-notes/2026/08/20/field-note/)
-- [Chick-fil-A Accounts Drained as WordPress and SharePoint Stay Unpatched](/2026/07/26/issue-006/)
+- [Iran-Linked Actors Took a UK Power Plant Offline for Four Days](/field-notes/2026/08/24/field-note/)
+- [ShinyHunters Turn an Oracle PeopleSoft Zero-Day Into a Payday](/2026/06/29/issue-002/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

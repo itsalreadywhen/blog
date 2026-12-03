@@ -35,8 +35,8 @@ The reporting this post draws on:
 
 ## Related
 
-- [PaperCut Zero-Days Hit KEV as Artifactory Bypass Is Exploited](/field-notes/2026/09/01/field-note/)
-- [Palo Alto GlobalProtect Bypass Is Now Driving Qilin Ransomware](/field-notes/2026/07/21/field-note/)
+- [Fire Ant Is Inside Cisco IOS XR Routers and TACACS Servers](/field-notes/2026/08/31/field-note/)
+- [NetScaler CVE-2026-88772 Exploited With Public Exploit Details](/field-notes/2026/09/30/field-note/)
 - [Alleged IDScan Leak Dumps 153 Million Driver's License Scans](/2026/09/06/issue-012/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

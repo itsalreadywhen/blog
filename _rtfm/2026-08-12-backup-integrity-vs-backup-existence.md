@@ -62,8 +62,8 @@ You do not have backups. You have a hypothesis. Go test it before someone else d
 
 ## Related
 
-- [Segmentation as an Assumption, Not a Diagram](/rtfm/2026/07/29/segmentation-as-an-assumption-not-a-diagram/)
-- [Encryption in Transit and at Rest — Where Programs Still Skip It](/rtfm/2026/10/21/encryption-in-transit-and-at-rest-where-programs-still-skip-it/)
-- [BTR.sys Turns Defender's Own Signed Driver Against Security Tools](/field-notes/2026/08/22/field-note/)
+- [SIM Cards, Gym Bots, and a Polish Turbine That Stopped Turning](/2026/08/16/issue-009/)
+- [Critical Windows IKE RCE Under Active Exploitation](/field-notes/2026/08/19/field-note/)
+- [Incident Response Plans Nobody Has Run](/rtfm/2026/08/05/incident-response-plans-nobody-has-run/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

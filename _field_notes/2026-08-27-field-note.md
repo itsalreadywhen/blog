@@ -36,8 +36,8 @@ The reporting this post draws on:
 ## Related
 
 - [Two Unpatched NetScaler RCE Zero-Days Under Active Exploitation](/field-notes/2026/09/27/field-note/)
-- [CISA Sets a Saturday Deadline for the Exploited Oracle EBS Flaw](/field-notes/2026/07/16/field-note/)
-- [CareCloud Exposes 3.75 Million Patients' Medical and Bank Data](/2026/08/23/issue-010/)
+- [NetScaler Zero-Day and Rejetto HFS Session Forgery Both Exploited](/field-notes/2026/10/05/field-note/)
+- [The 11-byte packet that freezes an OpenSSL server for good](/2026/07/19/issue-005/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

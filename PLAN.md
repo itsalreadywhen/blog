@@ -70,6 +70,11 @@ Tick items off here as they ship. One item at a time: this pipeline auto-commits
 - **Retrofit:** regenerate the Related block on every post in all three collections with the new ranker.
 - **Shipped:** root cause was that candidates were scored on their whole file (including their own Related/Sources lists, so popular posts kept winning) by raw word counts (so long Issues won). Now: each post's own prose only; shared CVE IDs x5, shared names weighted by rarity across the archive, shared title terms; damped for long candidates; must score 12+; max 2 links per section. Result across the archive: 138 posts get 3 genuinely related links, 31 get 2, 18 get 1, 3 get none. Shortfalls fall back to the newest post per section *as of that post's date*, so old posts point at their contemporaries. Only Related blocks changed.
 
+### F13. Related links follow topics ★ · S
+- [x] Ranker and generators (2026-12-03) · [x] Retrofit: Related rebuilt on all posts that changed (179 of 194) · [ ] First live Field Note checked (2026-12-04)
+- **Problem:** the 2026-12-02 WhatsApp note linked to a crypto wallet Issue and a healthcare breach. Ordinary capitalised words ("Central", "Secure", "On-Premises") counted as shared names.
+- **Shipped:** words the archive also writes in lowercase are no longer names; a match needs a shared CVE, or a shared topic plus a shared name from the candidate's own title or summary; back-fill uses shared topics (rarity-weighted) that are close in date, not simply the newest. Topics come from `_data/topics.yml`; if it can't be read, Related falls back to names and dates. Links sharing a topic with their post: 378 -> 514 of 582.
+
 ### F8. Real meta descriptions for Field Notes and RTFM ★★ · S
 - [x] Done (2026-11-30): generators + layout (commit below) and retrofit on 167 posts
 - **Problem:** Field Notes and RTFM have `summary:` but no `description:`, so search and link previews fall back to the first paragraph ("Today's Field Note Three things are on fire..."). Eight July notes use CRLF line endings, so Jekyll's excerpt is the **entire post** and their meta description is the whole note.

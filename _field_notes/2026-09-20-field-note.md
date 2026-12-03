@@ -27,9 +27,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [Gyazo Leak Exposes 23.6 Million Users and 490 Million Image Records](/2026/09/20/issue-014/)
-- [Alleged IDScan Leak Dumps 153 Million Driver's License Scans](/2026/09/06/issue-012/)
-- [SourTrade Malvertising Assembles Malware Inside the Browser](/field-notes/2026/07/26/field-note/)
+- [Anthropic Killed Claude's Internet After It Attacked Real Websites](/2026/10/11/issue-017/)
+- [Compromised Claude Code Extension Planted SSH Backdoors](/field-notes/2026/10/30/field-note/)
+- [Third-Party and Vendor Risk Management](/rtfm/2026/07/22/third-party-and-vendor-risk-management/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

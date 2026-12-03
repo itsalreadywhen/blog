@@ -52,8 +52,8 @@ The uncomfortable exercise is the cheap one. You get to discover that your log r
 
 ## Related
 
-- [Incident Response Plans Nobody Has Run](/rtfm/2026/08/05/incident-response-plans-nobody-has-run/)
-- [Asset Inventory: You Can't Protect What You Don't Know You Have](/rtfm/2026/09/02/asset-inventory-you-can-t-protect-what-you-don-t-know-you-have/)
-- [Iran-Linked Actors Hit 30-Plus Minnesota Water Systems](/field-notes/2026/07/31/field-note/)
+- [Detection Engineering Over Alert Fatigue](/rtfm/2026/09/16/detection-engineering-over-alert-fatigue/)
+- [Russia Targets Signal Backups While AI Runs the Malware](/2026/06/29/issue-001/)
+- [AhsayCBS Backup Servers Exploited as NetScaler Patches Another Flaw](/field-notes/2026/10/09/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

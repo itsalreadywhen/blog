@@ -35,9 +35,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [Two Password Managers Got Breached in the Same Week](/2026/11/29/issue-023/)
-- [WhatsApp Forces iPhone Updates as Web-Based iOS Malware Spreads](/field-notes/2026/12/02/field-note/)
-- [Edge Devices Are the New Front Door](/rtfm/2026/12/02/edge-devices-are-the-new-front-door/)
+- [Metabase's CVSS 10.0 Zero-Day Leads a Week of Max-Severity Patches](/2026/08/09/issue-008/)
+- [Arista VeloCloud and Fastjson Max-Severity Flaws Under Attack](/field-notes/2026/07/28/field-note/)
+- [JetBrains Got Breached Through Its Own Unpatched TeamCity](/field-notes/2026/09/06/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

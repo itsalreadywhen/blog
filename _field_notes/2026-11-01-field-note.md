@@ -34,9 +34,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [Atlassian Ships a 9.3 Pre-Auth File Read Bug Across 8 Products](/field-notes/2026/10/06/field-note/)
-- [North Korea's TraderTraitor Pulls Off a $6.43 Billion Binance Heist](/2026/11/01/issue-019/)
-- [Privileged Access Management Beyond the Vault](/rtfm/2026/10/28/privileged-access-management-beyond-the-vault/)
+- [Two Password Managers Got Breached in the Same Week](/2026/11/29/issue-023/)
+- [Erlang/OTP TLS Flaw Lets Attackers Impersonate Servers](/field-notes/2026/11/30/field-note/)
+- [MFA Fatigue and Push-Bombing](/rtfm/2026/06/30/mfa-fatigue-and-push-bombing/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

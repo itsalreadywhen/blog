@@ -35,9 +35,9 @@ The reporting this post draws on:
 
 ## Related
 
+- [ConnectWise Cloud Backup Credential Abuse Hits 173 M365 Tenants](/field-notes/2026/10/17/field-note/)
+- [Ransomware Hits Unpatched Synology NAS as Siemens IoT2050 Is Exploited](/field-notes/2026/11/03/field-note/)
 - [PHP2Shell, LiteLLM and a Third VeloCloud Zero-Day: The Week in Field Notes](/2026/10/25/issue-018/)
-- [PHP2Shell Under Active Exploitation as LiteLLM's Pipeline Is Hijacked](/field-notes/2026/10/22/field-note/)
-- [SLEEPWALKER Backdoor Waits Silently for a Single Crafted Packet](/field-notes/2026/08/26/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

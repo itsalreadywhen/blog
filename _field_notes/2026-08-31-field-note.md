@@ -35,9 +35,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [PaperCut Zero-Days Hit KEV as Artifactory Bypass Is Exploited](/field-notes/2026/09/01/field-note/)
 - [NetScaler Bypass and a PaperCut RCE Chain Are Hitting Schools](/field-notes/2026/09/05/field-note/)
-- [ShinyHunters Claims 284 Million McKesson Patient Records](/2026/08/30/issue-011/)
+- [PaperCut Zero-Days Hit KEV as Artifactory Bypass Is Exploited](/field-notes/2026/09/01/field-note/)
+- [The 11-byte packet that freezes an OpenSSL server for good](/2026/07/19/issue-005/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

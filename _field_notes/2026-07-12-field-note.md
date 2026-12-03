@@ -20,8 +20,8 @@ The jscrambler npm package shipped a poisoned 8.14.0 release on July 11 with a `
 
 ## Related
 
-- [Progress Tells ShareFile Customers to Power Off Their Servers](/2026/07/12/issue-004/)
-- [Progress Tells ShareFile Admins to Power Off Storage Zone Controllers](/field-notes/2026/07/11/field-note/)
-- [Patch Cadence vs. Patch Theater](/rtfm/2026/07/08/patch-cadence-vs-patch-theater/)
+- [Stolen Fireworks AI Key Trojanized Anthropic's Official Claude Code Extension](/2026/11/15/issue-021/)
+- [Max-Severity Entra ID RCE Is Under Active Exploitation](/field-notes/2026/08/21/field-note/)
+- [Third-Party and Vendor Risk Management](/rtfm/2026/07/22/third-party-and-vendor-risk-management/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

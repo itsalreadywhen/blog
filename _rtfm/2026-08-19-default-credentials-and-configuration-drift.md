@@ -58,8 +58,8 @@ CIS Control 4 is not hard. It is just relentless, and relentless is the one thin
 
 ## Related
 
-- [Change Management as a Security Control](/rtfm/2026/10/07/change-management-as-a-security-control/)
-- [Segmentation as an Assumption, Not a Diagram](/rtfm/2026/07/29/segmentation-as-an-assumption-not-a-diagram/)
-- [A Broken Dice Roll Let Someone Drain $70M From Coldcard Wallets](/2026/08/02/issue-007/)
+- [Edge Devices Are the New Front Door](/rtfm/2026/12/02/edge-devices-are-the-new-front-door/)
+- [The Human Factor: Security Awareness That Isn't Theater](/rtfm/2026/08/26/the-human-factor-security-awareness-that-isn-t-theater/)
+- [Russia Targets Signal Backups While AI Runs the Malware](/2026/06/29/issue-001/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

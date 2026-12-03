@@ -78,7 +78,7 @@ Every edge device is a server, a Linux host with a web stack, an authentication 
 ## Related
 
 - [Default Credentials and Configuration Drift](/rtfm/2026/08/19/default-credentials-and-configuration-drift/)
-- [Logging Without Anyone Reading the Logs](/rtfm/2026/07/15/logging-without-anyone-reading-the-logs/)
-- [vCenter CVE-2026-59310 Used for Reverse SSH Persistence](/field-notes/2026/08/14/field-note/)
+- [Fire Ant Is Inside Cisco IOS XR Routers and TACACS Servers](/field-notes/2026/08/31/field-note/)
+- [France's Tax Office Missed Attackers Using Stolen Staff Passwords](/2026/10/04/issue-016/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

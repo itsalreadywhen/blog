@@ -35,9 +35,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [Two Password Managers Got Breached in the Same Week](/2026/11/29/issue-023/)
 - [CISA Flags Seven Exploited Flaws, Led by a 10.0 SonicWall Zero-Day](/field-notes/2026/09/03/field-note/)
-- [The FBI's National Crime Database Was Reportedly Hacked](/2026/11/22/issue-022/)
+- [Two Password Managers Got Breached in the Same Week](/2026/11/29/issue-023/)
+- [Edge Devices Are the New Front Door](/rtfm/2026/12/02/edge-devices-are-the-new-front-door/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

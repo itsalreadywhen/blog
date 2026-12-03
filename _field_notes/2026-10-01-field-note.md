@@ -36,8 +36,8 @@ The reporting this post draws on:
 ## Related
 
 - [France's Tax Office Missed Attackers Using Stolen Staff Passwords](/2026/10/04/issue-016/)
+- [MikroTrick Chain and Check Point VPN Flaw Under Active Exploitation](/field-notes/2026/09/24/field-note/)
 - [Second Cisco ASA/FTD VPN Zero-Day Under Active Exploitation](/field-notes/2026/10/29/field-note/)
-- [AhsayCBS Backup Servers Exploited as NetScaler Patches Another Flaw](/field-notes/2026/10/09/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

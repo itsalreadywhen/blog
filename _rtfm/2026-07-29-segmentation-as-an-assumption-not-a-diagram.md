@@ -58,8 +58,8 @@ Segmentation is not a thing you have. It is a thing you keep proving, over and o
 
 ## Related
 
-- [Identity Is the New Perimeter](/rtfm/2026/09/23/identity-is-the-new-perimeter/)
-- [Default Credentials and Configuration Drift](/rtfm/2026/08/19/default-credentials-and-configuration-drift/)
-- [Armory Castle Exploited a vCenter Zero-Day Since September](/field-notes/2026/11/20/field-note/)
+- [Russia Targets Signal Backups While AI Runs the Malware](/2026/06/29/issue-001/)
+- [F5, Check Point and Arista All Patch Exploited Zero-Days](/field-notes/2026/09/23/field-note/)
+- [Incident Response Plans Nobody Has Run](/rtfm/2026/08/05/incident-response-plans-nobody-has-run/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

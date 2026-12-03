@@ -37,6 +37,6 @@ The reporting this post draws on:
 
 - [Medtronic Notifies 3.8 Million as Citrix Bleed 2 Feeds Ransomware](/2026/07/05/issue-003/)
 - [Anubis Affiliates Ride Citrix Bleed 2 Into Ransomware Access](/field-notes/2026/07/03/field-note/)
-- [Russia Targets Signal Backups While AI Runs the Malware](/2026/06/29/issue-001/)
+- [Warlock Ransomware Hits Critical Infrastructure via SharePoint](/field-notes/2026/10/03/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

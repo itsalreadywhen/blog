@@ -60,8 +60,8 @@ The encryption gap on internal traffic survives not because it is hard but becau
 
 ## Related
 
+- [Russia Targets Signal Backups While AI Runs the Malware](/2026/06/29/issue-001/)
+- [AhsayCBS Backup Servers Exploited as NetScaler Patches Another Flaw](/field-notes/2026/10/09/field-note/)
 - [Data Classification Before Data Protection](/rtfm/2026/10/14/data-classification-before-data-protection/)
-- [Change Management as a Security Control](/rtfm/2026/10/07/change-management-as-a-security-control/)
-- [Chrome V8 Zero-Day Exploited as WordPress RCEs Draw 440,000 Attempts](/field-notes/2026/09/04/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

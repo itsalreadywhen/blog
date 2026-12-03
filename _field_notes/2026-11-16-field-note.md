@@ -33,9 +33,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [Armory Castle Exploited a vCenter Zero-Day Since September](/field-notes/2026/11/20/field-note/)
 - [The FBI's National Crime Database Was Reportedly Hacked](/2026/11/22/issue-022/)
-- [AhsayCBS Backup Servers Exploited as NetScaler Patches Another Flaw](/field-notes/2026/10/09/field-note/)
+- [Arista VeloCloud Hit by Its Third SQLi Zero-Day in Four Months](/field-notes/2026/10/23/field-note/)
+- [ConnectWise Cloud Backup Credential Abuse Hits 173 M365 Tenants](/field-notes/2026/10/17/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

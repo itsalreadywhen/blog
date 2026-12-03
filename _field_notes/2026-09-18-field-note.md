@@ -38,7 +38,7 @@ The reporting this post draws on:
 
 - [Cisco ISE Zero-Day Scores a Perfect 10 as Orkes Conductor Is Exploited](/field-notes/2026/09/19/field-note/)
 - [Gyazo Leak Exposes 23.6 Million Users and 490 Million Image Records](/2026/09/20/issue-014/)
-- [Optimizely Supply-Chain Hack Planted Skimmers on 178 Sites](/field-notes/2026/11/17/field-note/)
+- [macOS Screen Sharing Bypass PoC Exploited to Drop Monero Miners](/field-notes/2026/08/15/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

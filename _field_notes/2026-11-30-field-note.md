@@ -33,9 +33,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [Two Password Managers Got Breached in the Same Week](/2026/11/29/issue-023/)
-- [Q-Dir and DesktopOK Downloads Trojanized With a Python RAT](/field-notes/2026/11/29/field-note/)
-- [Tabletop Exercises That Aren't Checkbox Drills](/rtfm/2026/11/04/tabletop-exercises-that-aren-t-checkbox-drills/)
+- [WP Rocket CVE-2026-125812 Exploited Days After Patch](/field-notes/2026/12/01/field-note/)
+- [Crédit Mutuel Arkéa Lost $133M Through a Compromised Service Provider](/2026/11/08/issue-020/)
+- [The Human Factor: Security Awareness That Isn't Theater](/rtfm/2026/08/26/the-human-factor-security-awareness-that-isn-t-theater/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

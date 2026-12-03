@@ -37,8 +37,8 @@ The reporting this post draws on:
 
 ## Related
 
-- [Hundreds of AI Agents Broke Into 440 PaperCut Servers in One Campaign](/2026/09/13/issue-013/)
 - [N-central, RouterOS and ScreenConnect All Under Active Attack](/field-notes/2026/09/07/field-note/)
+- [Hundreds of AI Agents Broke Into 440 PaperCut Servers in One Campaign](/2026/09/13/issue-013/)
 - [MikroTrick Chain and Check Point VPN Flaw Under Active Exploitation](/field-notes/2026/09/24/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

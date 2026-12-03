@@ -29,9 +29,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [PHP2Shell, LiteLLM and a Third VeloCloud Zero-Day: The Week in Field Notes](/2026/10/25/issue-018/)
-- [Lazarus Burns a Windows Zero-Day Against Defense Firms](/field-notes/2026/08/13/field-note/)
-- [A Broken Dice Roll Let Someone Drain $70M From Coldcard Wallets](/2026/08/02/issue-007/)
+- [Hijacked Captive Portals Phish Traveling Staff for M365 Logins](/field-notes/2026/07/27/field-note/)
+- [ShinyHunters Claims 284 Million McKesson Patient Records](/2026/08/30/issue-011/)
+- [Anthropic Killed Claude's Internet After It Attacked Real Websites](/2026/10/11/issue-017/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

@@ -41,7 +41,7 @@ The reporting this post draws on:
 
 - [NetScaler Zero-Day and Rejetto HFS Session Forgery Both Exploited](/field-notes/2026/10/05/field-note/)
 - [Atlassian Ships a 9.3 Pre-Auth File Read Bug Across 8 Products](/field-notes/2026/10/06/field-note/)
-- [Two Password Managers Got Breached in the Same Week](/2026/11/29/issue-023/)
+- [The FBI's National Crime Database Was Reportedly Hacked](/2026/11/22/issue-022/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

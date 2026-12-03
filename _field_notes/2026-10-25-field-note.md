@@ -32,9 +32,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [PHP2Shell, LiteLLM and a Third VeloCloud Zero-Day: The Week in Field Notes](/2026/10/25/issue-018/)
-- [PHP Ships Only Mitigations for an Unpatched RCE](/field-notes/2026/10/24/field-note/)
-- [Encryption in Transit and at Rest — Where Programs Still Skip It](/rtfm/2026/10/21/encryption-in-transit-and-at-rest-where-programs-still-skip-it/)
+- [North Korea's TraderTraitor Pulls Off a $6.43 Billion Binance Heist](/2026/11/01/issue-019/)
+- [Russia's Laundry Bear Used a Zimbra Zero-Click to Loot Mailboxes](/field-notes/2026/07/24/field-note/)
+- [CISA Confirms Attacks on vCenter, Expressway, Roller and NetWeaver](/field-notes/2026/11/21/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

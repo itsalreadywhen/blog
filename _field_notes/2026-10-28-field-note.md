@@ -39,7 +39,7 @@ The reporting this post draws on:
 
 - [Brotli Bug Forces Emergency Patches Across PHP, Node.js and .NET](/field-notes/2026/10/27/field-note/)
 - [North Korea's TraderTraitor Pulls Off a $6.43 Billion Binance Heist](/2026/11/01/issue-019/)
-- [CISA Sets a Saturday Deadline for the Exploited Oracle EBS Flaw](/field-notes/2026/07/16/field-note/)
+- [ShinyHunters Hacked Clop, Then Robbed the Ransoms Twice](/2026/09/27/issue-015/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

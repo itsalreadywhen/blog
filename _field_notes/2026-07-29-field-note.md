@@ -35,8 +35,8 @@ The reporting this post draws on:
 ## Related
 
 - [A Broken Dice Roll Let Someone Drain $70M From Coldcard Wallets](/2026/08/02/issue-007/)
-- [Iran-Linked Actors Hit 30-Plus Minnesota Water Systems](/field-notes/2026/07/31/field-note/)
-- [CISA Warns of Active PLC Attacks on U.S. Water Utilities](/field-notes/2026/08/01/field-note/)
+- [Check Point SmartConsole Auth Bypass Exploited in the Wild](/field-notes/2026/07/23/field-note/)
+- [SLEEPWALKER Backdoor Waits Silently for a Single Crafted Packet](/field-notes/2026/08/26/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

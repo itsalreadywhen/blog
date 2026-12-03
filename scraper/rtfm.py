@@ -89,7 +89,8 @@ framework_url: "{topic['framework_url']}"
 
 """
     RTFM_DIR.mkdir(exist_ok=True)
-    related = build_related_section(RTFM_DIR.parent, filename.name, current_text=f"{topic} {content}")
+    related = build_related_section(RTFM_DIR.parent, filename.name, current_text=f"{topic['topic']} {content}",
+                                    topic_text=f"{topic['topic']} {summary}")
     filename.write_text(
         frontmatter + content + ("\n\n" + related if related else ""),
         encoding="utf-8",

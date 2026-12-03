@@ -38,7 +38,7 @@ The reporting this post draws on:
 
 - [France's Tax Office Missed Attackers Using Stolen Staff Passwords](/2026/10/04/issue-016/)
 - [ShinyHunters Retools Its Oracle PeopleSoft Exploit](/field-notes/2026/09/28/field-note/)
-- [NetScaler Zero-Day and Rejetto HFS Session Forgery Both Exploited](/field-notes/2026/10/05/field-note/)
+- [NetScaler Bypass and a PaperCut RCE Chain Are Hitting Schools](/field-notes/2026/09/05/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

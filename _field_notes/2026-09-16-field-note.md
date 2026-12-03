@@ -35,8 +35,8 @@ The reporting this post draws on:
 ## Related
 
 - [Gyazo Leak Exposes 23.6 Million Users and 490 Million Image Records](/2026/09/20/issue-014/)
-- [Chrome V8 Zero-Day Exploited as WordPress RCEs Draw 440,000 Attempts](/field-notes/2026/09/04/field-note/)
-- [Detection Engineering Over Alert Fatigue](/rtfm/2026/09/16/detection-engineering-over-alert-fatigue/)
+- [Kiteworks Tells Customers to Physically Shut Down Servers](/field-notes/2026/09/26/field-note/)
+- [North Korea Drained $351.6M From Bitget](/field-notes/2026/09/25/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

@@ -32,9 +32,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [The 11-byte packet that freezes an OpenSSL server for good](/2026/07/19/issue-005/)
 - [FortiMail Zero-Day CVE-2026-104286 Exploited and Added to KEV](/field-notes/2026/10/02/field-note/)
-- [Logging Without Anyone Reading the Logs](/rtfm/2026/07/15/logging-without-anyone-reading-the-logs/)
+- [The 11-byte packet that freezes an OpenSSL server for good](/2026/07/19/issue-005/)
+- [Warlock Ransomware Hits Critical Infrastructure via SharePoint](/field-notes/2026/10/03/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

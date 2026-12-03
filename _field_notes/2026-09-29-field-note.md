@@ -35,9 +35,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [Critical Windows IKE RCE Under Active Exploitation](/field-notes/2026/08/19/field-note/)
 - [NetScaler CVE-2026-88772 Exploited With Public Exploit Details](/field-notes/2026/09/30/field-note/)
-- [Metabase's CVSS 10.0 Zero-Day Leads a Week of Max-Severity Patches](/2026/08/09/issue-008/)
+- [WhatsApp Forces iPhone Updates as Web-Based iOS Malware Spreads](/field-notes/2026/12/02/field-note/)
+- [France's Tax Office Missed Attackers Using Stolen Staff Passwords](/2026/10/04/issue-016/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

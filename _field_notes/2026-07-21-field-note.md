@@ -37,8 +37,8 @@ The reporting this post draws on:
 
 ## Related
 
-- [ServiceNow and WordPress Exploited as an NGINX RCE Lands](/field-notes/2026/07/20/field-note/)
 - [Qilin and INC Exploit a Palo Alto Flaw to Bypass MFA](/field-notes/2026/10/21/field-note/)
+- [ServiceNow and WordPress Exploited as an NGINX RCE Lands](/field-notes/2026/07/20/field-note/)
 - [Chick-fil-A Accounts Drained as WordPress and SharePoint Stay Unpatched](/2026/07/26/issue-006/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

@@ -34,9 +34,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [Crédit Mutuel Arkéa Lost $133M Through a Compromised Service Provider](/2026/11/08/issue-020/)
 - [Microsoft-Signed Driver Weaponized to Kill EDR Before Rapuncel Stealer](/field-notes/2026/09/22/field-note/)
-- [Tabletop Exercises That Aren't Checkbox Drills](/rtfm/2026/11/04/tabletop-exercises-that-aren-t-checkbox-drills/)
+- [ShinyHunters Turn an Oracle PeopleSoft Zero-Day Into a Payday](/2026/06/29/issue-002/)
+- [Iran-Linked Actors Hit 30-Plus Minnesota Water Systems](/field-notes/2026/07/31/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

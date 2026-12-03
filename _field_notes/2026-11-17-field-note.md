@@ -31,9 +31,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [The FBI's National Crime Database Was Reportedly Hacked](/2026/11/22/issue-022/)
-- [Compromised Claude Code Extension Planted SSH Backdoors](/field-notes/2026/10/30/field-note/)
 - [Stolen Fireworks AI Key Trojanized Anthropic's Official Claude Code Extension](/2026/11/15/issue-021/)
+- [Stolen Fireworks AI Key Let Attackers Trojanize a Claude Code Extension](/field-notes/2026/11/15/field-note/)
+- [Compromised Claude Code Extension Planted SSH Backdoors](/field-notes/2026/10/30/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

@@ -39,7 +39,7 @@ The reporting this post draws on:
 
 - [Gyazo Leak Exposes 23.6 Million Users and 490 Million Image Records](/2026/09/20/issue-014/)
 - [Brevo Supply-Chain Compromise Pushes ClickFix to 100,000 Sites](/field-notes/2026/09/18/field-note/)
-- [Detection Engineering Over Alert Fatigue](/rtfm/2026/09/16/detection-engineering-over-alert-fatigue/)
+- [Cisco Patches an Exploited Max-Severity ISE Auth-Bypass Zero-Day](/field-notes/2026/09/17/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

@@ -28,8 +28,8 @@ The reporting this post draws on:
 ## Related
 
 - [Two Max-Severity Joomla Extension Zero-Days Land in CISA KEV](/field-notes/2026/07/13/field-note/)
-- [Progress Tells ShareFile Customers to Power Off Their Servers](/2026/07/12/issue-004/)
-- [Patch Cadence vs. Patch Theater](/rtfm/2026/07/08/patch-cadence-vs-patch-theater/)
+- [ShinyHunters Hacked Clop, Then Robbed the Ransoms Twice](/2026/09/27/issue-015/)
+- [Third-Party and Vendor Risk Management](/rtfm/2026/07/22/third-party-and-vendor-risk-management/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

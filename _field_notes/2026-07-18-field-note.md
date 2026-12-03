@@ -27,9 +27,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [Gunra Ransomware Chains Fortinet and Schneider Bugs Against Infrastructure](/field-notes/2026/08/11/field-note/)
 - [Unit 42 Shows Malware Can Lift Google-Synced Passkeys](/field-notes/2026/08/04/field-note/)
-- [Progress Tells ShareFile Customers to Power Off Their Servers](/2026/07/12/issue-004/)
+- [Qilin and INC Exploit a Palo Alto Flaw to Bypass MFA](/field-notes/2026/10/21/field-note/)
+- [The 11-byte packet that freezes an OpenSSL server for good](/2026/07/19/issue-005/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

@@ -67,7 +67,7 @@ The uncomfortable truth is that you do not need an adversary to suffer a securit
 ## Related
 
 - [Default Credentials and Configuration Drift](/rtfm/2026/08/19/default-credentials-and-configuration-drift/)
-- [Third-Party and Vendor Risk Management](/rtfm/2026/07/22/third-party-and-vendor-risk-management/)
 - [Erlang/OTP TLS Flaw Lets Attackers Impersonate Servers](/field-notes/2026/11/30/field-note/)
+- [WP Rocket CVE-2026-125812 Exploited Days After Patch](/field-notes/2026/12/01/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

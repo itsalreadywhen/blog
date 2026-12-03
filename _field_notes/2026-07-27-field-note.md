@@ -20,9 +20,9 @@ The interesting one today is quiet: a threat actor has compromised public Wi-Fi 
 
 ## Related
 
-- [Vishing Crews Are Enrolling Their Own Passkeys in Entra ID](/field-notes/2026/07/10/field-note/)
 - [Hotel Wi-Fi DNS Campaign Harvests Microsoft 365 Credentials](/field-notes/2026/07/25/field-note/)
-- [PHP2Shell, LiteLLM and a Third VeloCloud Zero-Day: The Week in Field Notes](/2026/10/25/issue-018/)
+- [Broadcom Wi-Fi Root RCE Gets a Public PoC](/field-notes/2026/10/19/field-note/)
+- [Progress Tells ShareFile Customers to Power Off Their Servers](/2026/07/12/issue-004/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

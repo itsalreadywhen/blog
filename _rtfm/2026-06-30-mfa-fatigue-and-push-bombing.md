@@ -64,8 +64,8 @@ You will read this, agree with all of it, and the bare approve/deny prompt will 
 
 ## Related
 
-- [Identity Is the New Perimeter](/rtfm/2026/09/23/identity-is-the-new-perimeter/)
-- [The Human Factor: Security Awareness That Isn't Theater](/rtfm/2026/08/26/the-human-factor-security-awareness-that-isn-t-theater/)
-- [SIM Cards, Gym Bots, and a Polish Turbine That Stopped Turning](/2026/08/16/issue-009/)
+- [Canonical LXD Ships a CVSS 10.0 Certificate-Impersonation Bug](/field-notes/2026/11/01/field-note/)
+- [Erlang/OTP TLS Flaw Lets Attackers Impersonate Servers](/field-notes/2026/11/30/field-note/)
+- [Progress Tells ShareFile Customers to Power Off Their Servers](/2026/07/12/issue-004/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

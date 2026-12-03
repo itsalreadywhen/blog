@@ -38,9 +38,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [Microsoft's Agent Framework PyPI Package Poisoned to Steal Cloud Creds](/field-notes/2026/11/18/field-note/)
 - [The FBI's National Crime Database Was Reportedly Hacked](/2026/11/22/issue-022/)
 - [Ransomware Hits Unpatched Synology NAS as Siemens IoT2050 Is Exploited](/field-notes/2026/11/03/field-note/)
+- [Microsoft's Agent Framework PyPI Package Poisoned to Steal Cloud Creds](/field-notes/2026/11/18/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

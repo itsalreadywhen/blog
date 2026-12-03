@@ -35,9 +35,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [WordPress wp2shell Gets a PoC as Inc Ransomware Chains SonicWall Bugs](/field-notes/2026/07/18/field-note/)
-- [Anthropic Killed Claude's Internet After It Attacked Real Websites](/2026/10/11/issue-017/)
-- [Two SonicWall SMA1000 Zero-Days Hit as Microsoft Ships 570+ Patches](/field-notes/2026/07/15/field-note/)
+- [FortiBleed Attackers Lock Admins Out of FortiGate VPNs](/field-notes/2026/10/08/field-note/)
+- [SonicWall SMA1000 Zero-Days Chained for Unauthenticated RCE](/field-notes/2026/09/02/field-note/)
+- [Medtronic Notifies 3.8 Million as Citrix Bleed 2 Feeds Ransomware](/2026/07/05/issue-003/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

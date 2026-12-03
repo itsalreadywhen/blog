@@ -33,9 +33,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [SourTrade Malvertising Assembles Malware Inside the Browser](/field-notes/2026/07/26/field-note/)
-- [Alleged IDScan Leak Dumps 153 Million Driver's License Scans](/2026/09/06/issue-012/)
+- [BTR.sys Turns Defender's Own Signed Driver Against Security Tools](/field-notes/2026/08/22/field-note/)
 - [The Human Factor: Security Awareness That Isn't Theater](/rtfm/2026/08/26/the-human-factor-security-awareness-that-isn-t-theater/)
+- [MFA Fatigue and Push-Bombing](/rtfm/2026/06/30/mfa-fatigue-and-push-bombing/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

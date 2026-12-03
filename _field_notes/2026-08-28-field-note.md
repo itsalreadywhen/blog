@@ -27,8 +27,8 @@ The reporting this post draws on:
 ## Related
 
 - [ShinyHunters Claims 284 Million McKesson Patient Records](/2026/08/30/issue-011/)
-- [CISA Sets a Saturday Deadline for Exploited NetScaler CVE-2026-8452](/field-notes/2026/08/27/field-note/)
-- [The Human Factor: Security Awareness That Isn't Theater](/rtfm/2026/08/26/the-human-factor-security-awareness-that-isn-t-theater/)
+- [PaperCut Zero-Days Hit KEV as Artifactory Bypass Is Exploited](/field-notes/2026/09/01/field-note/)
+- [Russian Actor Used AI Agents to Compromise 395 Organizations](/field-notes/2026/09/11/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

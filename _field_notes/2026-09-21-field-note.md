@@ -20,9 +20,9 @@ Two things move today. First, attackers reached into Colorado water utilities an
 
 ## Related
 
-- [CISA Warns of Active PLC Attacks on U.S. Water Utilities](/field-notes/2026/08/01/field-note/)
+- [ShinyHunters Turn an Oracle PeopleSoft Zero-Day Into a Payday](/2026/06/29/issue-002/)
 - [Coordinated OT Intrusions Hit Minnesota Water Utilities](/field-notes/2026/07/29/field-note/)
-- [Gyazo Leak Exposes 23.6 Million Users and 490 Million Image Records](/2026/09/20/issue-014/)
+- [Zyxel's GS1900 Patch Didn't Close the Exploited Zero-Day](/field-notes/2026/11/05/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

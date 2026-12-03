@@ -34,7 +34,7 @@ The reporting this post draws on:
 
 - [SimpleHelp and Oracle EBS Under Attack as libssh2 PoC Drops](/field-notes/2026/06/29/field-note/)
 - [Three Critical Flaws Exploited at Once, Including Defender's BlueHammer](/field-notes/2026/06/30/field-note/)
-- [Medtronic Notifies 3.8 Million as Citrix Bleed 2 Feeds Ransomware](/2026/07/05/issue-003/)
+- [Metabase's CVSS 10.0 Zero-Day Leads a Week of Max-Severity Patches](/2026/08/09/issue-008/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

@@ -38,7 +38,7 @@ The reporting this post draws on:
 
 - [CareCloud Exposes 3.75 Million Patients' Medical and Bank Data](/2026/08/23/issue-010/)
 - [ScreenConnect Flaw Spreads Worm-Like Under Active Exploitation](/field-notes/2026/09/14/field-note/)
-- [Qilin and INC Exploit a Palo Alto Flaw to Bypass MFA](/field-notes/2026/10/21/field-note/)
+- [Public Exploits Go Live for WordPress Core wp2shell RCE](/field-notes/2026/07/19/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

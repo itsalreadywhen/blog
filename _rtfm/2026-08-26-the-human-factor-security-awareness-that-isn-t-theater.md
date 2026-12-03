@@ -50,8 +50,8 @@ None of this is secret. CIS Control 14 has said it plainly for years, and the pr
 
 ## Related
 
-- [Patch Cadence vs. Patch Theater](/rtfm/2026/07/08/patch-cadence-vs-patch-theater/)
-- [Data Classification Before Data Protection](/rtfm/2026/10/14/data-classification-before-data-protection/)
-- [CareCloud Exposes 3.75 Million Patients' Medical and Bank Data](/2026/08/23/issue-010/)
+- [Russia Targets Signal Backups While AI Runs the Malware](/2026/06/29/issue-001/)
+- [TerminalFix Turns Windows Terminal Into a ClickFix Lure](/field-notes/2026/08/30/field-note/)
+- [Asset Inventory: You Can't Protect What You Don't Know You Have](/rtfm/2026/09/02/asset-inventory-you-can-t-protect-what-you-don-t-know-you-have/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

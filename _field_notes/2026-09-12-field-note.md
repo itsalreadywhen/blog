@@ -35,8 +35,8 @@ The reporting this post draws on:
 ## Related
 
 - [Hundreds of AI Agents Broke Into 440 PaperCut Servers in One Campaign](/2026/09/13/issue-013/)
-- [4EverAble2Shell Exploited Within Hours of Its PoC Release](/field-notes/2026/11/13/field-note/)
-- [Application Security Basics: Input Validation Still Matters](/rtfm/2026/09/09/application-security-basics-input-validation-still-matters/)
+- [ConnectWise Disables Seven App Identities After M365 Compromises](/field-notes/2026/10/18/field-note/)
+- [Gyazo Leak Exposes 23.6 Million Users and 490 Million Image Records](/2026/09/20/issue-014/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

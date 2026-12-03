@@ -38,8 +38,8 @@ The reporting this post draws on:
 ## Related
 
 - [ShinyHunters Claims 284 Million McKesson Patient Records](/2026/08/30/issue-011/)
-- [Iran-Linked Actors Took a UK Power Plant Offline for Four Days](/field-notes/2026/08/24/field-note/)
-- [Default Credentials and Configuration Drift](/rtfm/2026/08/19/default-credentials-and-configuration-drift/)
+- [ServiceNow and WordPress Exploited as an NGINX RCE Lands](/field-notes/2026/07/20/field-note/)
+- [SimpleHelp and Oracle EBS Under Attack as libssh2 PoC Drops](/field-notes/2026/06/29/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

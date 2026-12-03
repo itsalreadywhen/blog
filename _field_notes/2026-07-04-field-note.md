@@ -33,8 +33,8 @@ The reporting this post draws on:
 
 ## Related
 
-- [Broadcom Wi-Fi Root RCE Gets a Public PoC](/field-notes/2026/10/19/field-note/)
-- [ShinyHunters Turn an Oracle PeopleSoft Zero-Day Into a Payday](/2026/06/29/issue-002/)
-- [Least Privilege, Actually Enforced](/rtfm/2026/07/01/least-privilege-actually-enforced/)
+- [North Korea Drained $351.6M From Bitget](/field-notes/2026/09/25/field-note/)
+- [Stolen Fireworks AI Key Let Attackers Trojanize a Claude Code Extension](/field-notes/2026/11/15/field-note/)
+- [Russia Targets Signal Backups While AI Runs the Malware](/2026/06/29/issue-001/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

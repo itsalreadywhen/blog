@@ -37,7 +37,7 @@ The reporting this post draws on:
 
 - [Warlock Ransomware Hits Critical Infrastructure via SharePoint](/field-notes/2026/10/03/field-note/)
 - [France's Tax Office Missed Attackers Using Stolen Staff Passwords](/2026/10/04/issue-016/)
-- [SharePoint Machine-Key Theft Means Patching Alone Won't Evict Attackers](/field-notes/2026/07/22/field-note/)
+- [SharePoint RCE CVE-2026-58644 Under Attack With a July 19 Deadline](/field-notes/2026/07/17/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

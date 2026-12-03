@@ -27,8 +27,8 @@ The reporting this post draws on:
 ## Related
 
 - [Gheist Campaign Strip-Mines GitHub Secrets From Actions Logs](/field-notes/2026/10/26/field-note/)
-- [Anthropic Killed Claude's Internet After It Attacked Real Websites](/2026/10/11/issue-017/)
-- [Change Management as a Security Control](/rtfm/2026/10/07/change-management-as-a-security-control/)
+- [North Korea's TraderTraitor Pulls Off a $6.43 Billion Binance Heist](/2026/11/01/issue-019/)
+- [Default Credentials and Configuration Drift](/rtfm/2026/08/19/default-credentials-and-configuration-drift/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

@@ -39,7 +39,7 @@ The reporting this post draws on:
 ## Related
 
 - [PHP2Shell Under Active Exploitation as LiteLLM's Pipeline Is Hijacked](/field-notes/2026/10/22/field-note/)
-- [Hijacked Maintainer Accounts Run a GitHub Actions Credential Heist](/field-notes/2026/10/10/field-note/)
+- [North Korea's TraderTraitor Pulls Off a $6.43 Billion Binance Heist](/2026/11/01/issue-019/)
 - [PHP2Shell, LiteLLM and a Third VeloCloud Zero-Day: The Week in Field Notes](/2026/10/25/issue-018/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

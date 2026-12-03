@@ -41,7 +41,7 @@ The reporting this post draws on:
 
 - [SIM Cards, Gym Bots, and a Polish Turbine That Stopped Turning](/2026/08/16/issue-009/)
 - [Lazarus Burns a Windows Zero-Day Against Defense Firms](/field-notes/2026/08/13/field-note/)
-- [China-Nexus APT Drops Babuk-Derived Ransomware via vCenter](/field-notes/2026/08/17/field-note/)
+- [Second Cisco ASA/FTD VPN Zero-Day Under Active Exploitation](/field-notes/2026/10/29/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

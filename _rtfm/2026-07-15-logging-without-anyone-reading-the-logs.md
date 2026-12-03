@@ -57,7 +57,7 @@ Nobody gets fired for buying a SIEM. Plenty of people get breached behind one. T
 ## Related
 
 - [Detection Engineering Over Alert Fatigue](/rtfm/2026/09/16/detection-engineering-over-alert-fatigue/)
-- [Incident Response Plans Nobody Has Run](/rtfm/2026/08/05/incident-response-plans-nobody-has-run/)
-- [ShinyHunters Turn an Oracle PeopleSoft Zero-Day Into a Payday](/2026/06/29/issue-002/)
+- [Default Credentials and Configuration Drift](/rtfm/2026/08/19/default-credentials-and-configuration-drift/)
+- [Progress Tells ShareFile Customers to Power Off Their Servers](/2026/07/12/issue-004/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
