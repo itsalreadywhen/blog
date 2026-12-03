@@ -37,7 +37,7 @@ The reporting this post draws on:
 
 - [Drupal RCE Lands in KEV With a Three-Day Patch Deadline](/field-notes/2026/11/25/field-note/)
 - [Second Cisco ASA/FTD VPN Zero-Day Under Active Exploitation](/field-notes/2026/10/29/field-note/)
-- [The 11-byte packet that freezes an OpenSSL server for good](/2026/07/19/issue-005/)
+- [The 11-byte Packet That Freezes an OpenSSL Server for Good](/2026/07/19/issue-005/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

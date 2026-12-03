@@ -29,7 +29,7 @@ The reporting this post draws on:
 
 - [Unit 42 Shows Malware Can Lift Google-Synced Passkeys](/field-notes/2026/08/04/field-note/)
 - [Qilin and INC Exploit a Palo Alto Flaw to Bypass MFA](/field-notes/2026/10/21/field-note/)
-- [The 11-byte packet that freezes an OpenSSL server for good](/2026/07/19/issue-005/)
+- [The 11-byte Packet That Freezes an OpenSSL Server for Good](/2026/07/19/issue-005/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

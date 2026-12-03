@@ -37,7 +37,7 @@ The reporting this post draws on:
 
 - [4EverAble2Shell Exploited Within Hours of Its PoC Release](/field-notes/2026/11/13/field-note/)
 - [Armory Castle Exploited a vCenter Zero-Day Since September](/field-notes/2026/11/20/field-note/)
-- [The 11-byte packet that freezes an OpenSSL server for good](/2026/07/19/issue-005/)
+- [The 11-byte Packet That Freezes an OpenSSL Server for Good](/2026/07/19/issue-005/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

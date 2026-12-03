@@ -38,7 +38,7 @@ The reporting this post draws on:
 
 - [Incomplete Fix Leaves N-able N-central Auth Bypass Exploited](/field-notes/2026/08/03/field-note/)
 - [WordPress wp2shell Gets a PoC as Inc Ransomware Chains SonicWall Bugs](/field-notes/2026/07/18/field-note/)
-- [The 11-byte packet that freezes an OpenSSL server for good](/2026/07/19/issue-005/)
+- [The 11-byte Packet That Freezes an OpenSSL Server for Good](/2026/07/19/issue-005/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

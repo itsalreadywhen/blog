@@ -15,6 +15,7 @@ from pathlib import Path
 import re
 import anthropic
 from claude_client import generate
+from note_quality import headline_case
 from resources import (build_resources_section, insert_before_signoff, build_related_section,
                        extract_sources, build_sources_section, add_concept_links)
 from scraper import init_db
@@ -228,7 +229,7 @@ def main():
     content = insert_before_signoff(content, sources)
 
     today_fmt = datetime.now(MT).strftime("%B %d, %Y")
-    title = make_title(headline, today_fmt)
+    title = make_title(headline_case(headline), today_fmt)
     print(f"Title: {title}")
 
     filepath = write_note(title, summary, content)

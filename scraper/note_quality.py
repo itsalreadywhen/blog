@@ -62,3 +62,25 @@ def assess(text, *, min_words=90, require=(), concrete_re=None, need_specifics=2
         problems.append("hedge/filler phrasing")
 
     return problems
+
+
+# --- headline case (F14) ---------------------------------------------------
+# Headlines are title case. The model occasionally writes one in sentence case;
+# only those (3+ ordinary lowercase words) are touched, so product spellings
+# such as vCenter, npm or wp2shell are never altered.
+_SMALL_WORDS = set("a an and as at but by for from in into nor of off on onto or over "
+                   "per so than the to up via vs with after before".split())
+_KEEP_LOWER = set("npm nginx curl sudo jscrambler systemd glibc polkit git pip".split())
+
+
+def headline_case(headline):
+    words = (headline or "").split(" ")
+    todo = [i for i, w in enumerate(words)
+            if re.fullmatch(r"[a-z]+(?:['’][a-z]+)?[:,;?!]?", w)
+            and w.strip(":,;?!") not in _KEEP_LOWER
+            and (w.strip(":,;?!") not in _SMALL_WORDS or i in (0, len(words) - 1))]
+    if len(todo) < 3:
+        return headline
+    for i in todo:
+        words[i] = words[i][0].upper() + words[i][1:]
+    return " ".join(words)

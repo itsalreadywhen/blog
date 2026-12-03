@@ -15,6 +15,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 import anthropic
 from claude_client import generate
+from note_quality import headline_case
 from resources import (build_resources_section, insert_before_signoff, build_related_section,
                        extract_sources, build_sources_section, add_concept_links)
 
@@ -275,6 +276,7 @@ def main():
         better = regenerate_headline(client, content, recent, headline)
         if better:
             headline = better
+    headline = headline_case(headline)
     print(f"Headline: {headline}")
 
     content = insert_before_signoff(content, build_resources_section(content))

@@ -38,7 +38,7 @@ The reporting this post draws on:
 
 - [FortiBleed Attackers Lock Admins Out of FortiGate VPNs](/field-notes/2026/10/08/field-note/)
 - [Real-World Attack Hits Danfoss Refrigeration Controllers](/field-notes/2026/10/13/field-note/)
-- [The 11-byte packet that freezes an OpenSSL server for good](/2026/07/19/issue-005/)
+- [The 11-byte Packet That Freezes an OpenSSL Server for Good](/2026/07/19/issue-005/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

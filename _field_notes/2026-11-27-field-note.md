@@ -37,7 +37,7 @@ The reporting this post draws on:
 
 - [Two Password Managers Got Breached in the Same Week](/2026/11/29/issue-023/)
 - [Drupal RCE Lands in KEV With a Three-Day Patch Deadline](/field-notes/2026/11/25/field-note/)
-- [vBulletin and Django RCE flaws now have public exploit code](/field-notes/2026/12/03/field-note/)
+- [vBulletin and Django RCE Flaws Now Have Public Exploit Code](/field-notes/2026/12/03/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

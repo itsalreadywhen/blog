@@ -1,6 +1,6 @@
 ---
 layout: field_note
-title: "vBulletin and Django RCE flaws now have public exploit code"
+title: "vBulletin and Django RCE Flaws Now Have Public Exploit Code"
 date: 2026-12-03
 summary: "Public exploits now exist for a vBulletin RCE (CVE-2026-137330) and Django's 'Django4Shell,' and JetBrains disclosed a critical TeamCity auth bypass (CVE-2026-136858)."
 description: "Public exploits now exist for a vBulletin RCE (CVE-2026-137330) and Django's 'Django4Shell,' and JetBrains disclosed a critical TeamCity auth bypass (CVE-2026-136858)."
