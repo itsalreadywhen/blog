@@ -1,0 +1,38 @@
+name: Fixed-version dry run
+
+# Manual only. Runs the F15 fixed-version revision (scraper/fix_facts.py) on
+# an already published Field Note and prints the before and after. Publishes
+# and commits nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      note:
+        description: "Field Note file, e.g. _field_notes/2026-12-04-field-note.md"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: scraper/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r scraper/requirements.txt
+
+      - name: Revise
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          NOTE: ${{ inputs.note }}
+        working-directory: scraper
+        run: python fix_facts.py "$NOTE"
