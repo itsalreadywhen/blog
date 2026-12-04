@@ -79,7 +79,9 @@ Tick items off here as they ship. One item at a time: this pipeline auto-commits
 - [x] Guard in `note_quality.headline_case`, used by the Field Note and Issue generators (2026-12-03) · [x] Retrofit: the only two sentence-case headlines (Issue #005, Field Note 2026-12-03)
 
 ### F15. Name the fixed version ★★ · S
-- [ ] Done
+- [x] Generator (2026-12-04) · [x] Dry run on the 2026-12-04 note accepted, applied to that note · [ ] First live Field Note checked (2026-12-05)
+- **Built:** feed summaries almost never carry versions (1 of 191 SecurityWeek, 2 of 240 BleepingComputer), so a prompt rule alone can't fix this. After the draft, `scraper/fix_facts.py` fetches the NVD record for each CVE in it and the full text of the cited articles, and one revision pass names the fixed versions and vendor mitigations those facts state. Any version not found in the facts, a new CVE ID, a URL, an em dash or a lost section rejects the revision and keeps the draft; fetch or API failures also keep the draft. Manual workflow `Fixed-version dry run` tries it on any published note without publishing.
+- **Retrofit:** only today's note. Older notes stay as written: their fixed versions may since have been superseded, and an old post naming a now-outdated build would mislead more than a vague one.
 - **Problem:** the 2026-12-03 note says to upgrade Django to "the patched release named in the project's advisory": no version, no CVE.
 - **Design:** Field Note prompt: give the fixed version whenever the source text has it; if it doesn't, say so plainly. Never guess a version. After F13's first live run is checked (one change at a time).
 - **Evidence (2026-12-04):** the TeamCity note said "Upgrade to the fixed release" while its SecurityWeek source named 2026.1.7, 2026.2.3 and 2026.3, a no-restart patch plugin for 2021.2 and later, and a mitigation (limit /app/agents to trusted IPs). Also pass along vendor mitigations when the source gives them.

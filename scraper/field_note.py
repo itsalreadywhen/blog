@@ -20,6 +20,7 @@ from resources import (build_resources_section, insert_before_signoff, build_rel
                        extract_sources, build_sources_section, add_concept_links)
 from scraper import init_db
 from note_quality import assess
+from fix_facts import name_fixed_versions
 
 # Concrete-specificity signals for a cyber Field Note: a CVE id or any number.
 _CONCRETE = re.compile(r"CVE-\d{4}-\d{4,7}|\b\d[\d.,]*\b")
@@ -71,7 +72,7 @@ Below are today's cybersecurity articles. Pick the 1-3 highest-signal items (act
 One tight paragraph (3-5 sentences) in voice covering what happened and why it matters right now.
 
 ## Today's Action
-A short list (3-5 items) of concrete, specific things a defender should do today in response.
+A short list (3-5 items) of concrete, specific things a defender should do today in response. When an item is to patch or upgrade, name the fixed version or build if the article gives it; if it doesn't, say plainly that the fixed version wasn't given. Never guess a version.
 
 Rules:
 - Name vendors, threat actors, and CVE IDs specifically
@@ -221,6 +222,10 @@ def main():
         else:
             print("  retry still below the floor; skipping today's Field Note.")
             return
+
+    # F15: name the fixed versions the official records and cited articles give.
+    cited = [articles[i - 1][:3] for i in dict.fromkeys(src_idx) if 1 <= i <= len(articles)][:5]
+    content = name_fixed_versions(client, generate, content, cited, _quality_problems)
 
     content = insert_before_signoff(content, build_resources_section(content, heading="## Resources"))
     sources = build_sources_section(articles, src_idx)

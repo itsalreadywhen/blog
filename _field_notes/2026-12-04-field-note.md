@@ -7,14 +7,14 @@ description: "Attackers exploited JetBrains TeamCity CVE-2026-136858 a day after
 ---
 
 ## Today's Field Note
-Attackers spent the day on the plumbing. JetBrains TeamCity CVE-2026-136858 lets an attacker impersonate a build agent and intercept the builds assigned to it, and it was exploited one day after disclosure. CISA added CVE-2026-87887 (CVSS 7.5) to KEV. That is an improper authorization flaw in the Acronis Backup plugin for cPanel/WHM and the Acronis Backup extension for Plesk, and it can expose sensitive information. Acronis has shipped hotfixes. The Canadian Centre for Cyber Security also reports that two critical Veeam vulnerabilities patched in August are now being actively exploited, so anyone who deferred that update has been running on borrowed time for four months. Build servers hold your secrets and backup systems hold your recovery, which makes a compromise in either place much harder to walk back.
+Attackers spent the day on the plumbing. JetBrains TeamCity CVE-2026-136858 lets an attacker impersonate a build agent and intercept its builds, and it was exploited one day after disclosure. CISA added CVE-2026-87887 (CVSS 7.5) to KEV. That is an improper authorization flaw in the Acronis Backup plugin for cPanel/WHM and the Acronis Backup extension for Plesk, exposing sensitive information. The Canadian Centre for Cyber Security reports that two critical Veeam Service Provider Console flaws patched in August are now actively exploited, so deferral has meant four months of borrowed time. Build servers hold your secrets and backup systems hold your recovery, which makes a compromise in either place much harder to walk back.
 
 ## Today's Action
-- **TeamCity:** Upgrade to the fixed release. Audit registered build agents and remove any you can't account for. Rotate any secrets exposed to builds since disclosure.
-- **Acronis:** Apply the Acronis hotfixes on every cPanel/WHM and Plesk host running the backup plugin or extension. Federal agencies should note the KEV remediation deadline.
-- **Veeam:** Confirm every Veeam deployment carries the August patches. If one doesn't, patch it and review that server for signs of access before trusting its backups.
-- **Exposure:** Take CI and backup management interfaces off the public internet and restrict them to an admin network or VPN.
-- **Recovery:** Verify you have an immutable or offline backup copy, and run a test restore this week.
+- **TeamCity:** Upgrade On-Premises servers to 2026.1.7, 2026.2.3 or 2026.3. If you can't, install the JetBrains security patch plugin (2021.2 and later, no restart) and restrict /app/agents and its subpaths to trusted IPs. Remove any build agents you can't account for and rotate secrets exposed to builds since disclosure.
+- **Acronis:** Update the cPanel/WHM plugin to build 1.9.3.1031 and the Plesk extension to build 1.8.12.659, installing manually if the Plesk Extension Catalog lacks it. Version 1.9.4 has no fix yet, so downgrade to 1.9.3 and apply 1.9.3.1031. Check for unexpected protection plan changes and unknown pre/post commands in Backup Options. Federal agencies must remediate by December 17, 2026.
+- **Veeam:** Confirm every Service Provider Console runs 9.3.0.35057. Upgrade any on 9.2.1.33875 or earlier version 9 builds, then review that server for signs of access before trusting its backups.
+- **Exposure:** Restrict CI and backup management interfaces to an admin network or VPN, off the public internet.
+- **Recovery:** Verify an immutable or offline backup copy exists and run a test restore this week.
 
 ## Resources
 
