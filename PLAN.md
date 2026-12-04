@@ -55,7 +55,7 @@ Tick items off here as they ship. One item at a time: this pipeline auto-commits
 - **Retrofit result:** done. Matched against the live DB (exported via the new manual `export-articles-db.yml` workflow): a CVE ID shared with the post, or 2+ distinctive names shared with the article title, within 1 day (Field Notes) or 8 days (Issues) before the post. One article per story cluster, max 4 per note / 8 per Issue. 6 notes had no confident match and got none (Jul 6, 12, 24, 27, Sep 21, Nov 8). #000 and the rebuilt #018 skipped. Only lines were added. **Incident:** the first back-fill put the Sources block inside the front matter of 19 Issues (the Issue kicker line right after `---` looked like the footer), which broke their YAML and moved every Issue URL for ~15 min (19:27 to ~19:42 UTC, 2026-11-30). Fixed in 290bafe; all 24 Issue URLs verified 200. H7 below stops this class of mistake shipping silently. Spotted on review: the Aug 2 note says Coldcard lost $70M while a source says ~$88M. Checked 2026-11-30: not an error. $70.2M was the single 41-minute sweep (reported Aug 1); $88.6M was a later estimate of total losses (published after the note). Added a dated update line to the note and Issue #007 instead of changing the figure.
 
 ### F5. Kill the repeated AI-sounding phrasing ★★ · S
-- [x] Generators · [x] Retrofit (61 posts) · [ ] Next 4 Field Notes and 2 RTFM checked for zero hits (3 of 4 Field Notes clean: 2026-12-01 to 03; 1 of 2 RTFM: 2026-12-02)
+- [x] Generators · [x] Retrofit (61 posts) · [x] Next 4 Field Notes clean (2026-12-01 to 04) · [ ] 2 RTFM checked for zero hits (1 of 2: 2026-12-02; next 2026-12-09)
 - **Problem:** "not just" appears in 39 Field Notes and 12 RTFM pieces; all 20 RTFM pieces have a "The Bottom Line" heading; one RTFM quotes a NIST "Section 3.1" that may be invented.
 - **Design:** add "not just / isn't just" to the hedge/filler check in `note_quality.py` and the equivalent RTFM check; in `rtfm.py`, vary the closing heading (or drop it), and instruct: "never cite section or page numbers of a standard."
 - **Acceptance:** next 4 Field Notes and 2 RTFM pieces have zero hits.
@@ -71,7 +71,7 @@ Tick items off here as they ship. One item at a time: this pipeline auto-commits
 - **Shipped:** root cause was that candidates were scored on their whole file (including their own Related/Sources lists, so popular posts kept winning) by raw word counts (so long Issues won). Now: each post's own prose only; shared CVE IDs x5, shared names weighted by rarity across the archive, shared title terms; damped for long candidates; must score 12+; max 2 links per section. Result across the archive: 138 posts get 3 genuinely related links, 31 get 2, 18 get 1, 3 get none. Shortfalls fall back to the newest post per section *as of that post's date*, so old posts point at their contemporaries. Only Related blocks changed.
 
 ### F13. Related links follow topics ★ · S
-- [x] Ranker and generators (2026-12-03) · [x] Retrofit: Related rebuilt on all posts that changed (179 of 194) · [ ] First live Field Note checked (2026-12-04)
+- [x] Ranker and generators (2026-12-03) · [x] Retrofit: Related rebuilt on all posts that changed (179 of 194) · [x] First live Field Note checked (2026-12-04: links to the earlier TeamCity breach note and the Dec 3 exploit note; headline in title case)
 - **Problem:** the 2026-12-02 WhatsApp note linked to a crypto wallet Issue and a healthcare breach. Ordinary capitalised words ("Central", "Secure", "On-Premises") counted as shared names.
 - **Shipped:** words the archive also writes in lowercase are no longer names; a match needs a shared CVE, or a shared topic plus a shared name from the candidate's own title or summary; back-fill uses shared topics (rarity-weighted) that are close in date, not simply the newest. Topics come from `_data/topics.yml`; if it can't be read, Related falls back to names and dates. Links sharing a topic with their post: 378 -> 514 of 582.
 
@@ -82,6 +82,7 @@ Tick items off here as they ship. One item at a time: this pipeline auto-commits
 - [ ] Done
 - **Problem:** the 2026-12-03 note says to upgrade Django to "the patched release named in the project's advisory": no version, no CVE.
 - **Design:** Field Note prompt: give the fixed version whenever the source text has it; if it doesn't, say so plainly. Never guess a version. After F13's first live run is checked (one change at a time).
+- **Evidence (2026-12-04):** the TeamCity note said "Upgrade to the fixed release" while its SecurityWeek source named 2026.1.7, 2026.2.3 and 2026.3, a no-restart patch plugin for 2021.2 and later, and a mitigation (limit /app/agents to trusted IPs). Also pass along vendor mitigations when the source gives them.
 
 ### F8. Real meta descriptions for Field Notes and RTFM ★★ · S
 - [x] Done (2026-11-30): generators + layout (commit below) and retrofit on 167 posts
