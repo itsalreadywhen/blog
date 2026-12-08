@@ -108,7 +108,7 @@ jobs:
           print(f'https://itsalreadywhen.com/field-notes/{date.replace(\"-\", \"/\")}/{slug}/')
           ")
           echo "Waiting for $URL"
-          for i in $(seq 1 30); do
+          for i in $(seq 1 120); do
             status=$(curl -s -o /dev/null -w "%{http_code}" "$URL")
             if [ "$status" = "200" ]; then
               echo "Page is live (attempt $i)"
@@ -117,7 +117,7 @@ jobs:
             echo "Attempt $i: got $status, waiting 10s..."
             sleep 10
           done
-          echo "Page did not go live after 5 minutes — aborting tweet"
+          echo "Page did not go live after 20 minutes — aborting tweet"
           exit 1
 
       - name: Post to Bluesky and Mastodon
