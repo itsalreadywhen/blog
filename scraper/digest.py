@@ -105,6 +105,25 @@ def parse_response(raw):
     return headline, summary, "\n".join(body).strip()
 
 
+def regenerate_sources(client, content, articles):
+    """Cheap fallback when the model left out SOURCES: ask which numbered
+    articles the finished post relies on. Returns [] if it still can't say."""
+    listing = "\n".join(f"[{n}] {a[2]}: {a[0]}" for n, a in enumerate(articles, 1))
+    prompt = (
+        "Below is a finished weekly cybersecurity digest and the numbered list of "
+        "articles it was written from. Reply with only the numbers of the 4 to 8 "
+        "articles the post relies on most, comma-separated (for example: 3, 7, 12). "
+        "Pick one article per major story, the main story first. No other text."
+        "\n\nPOST:\n" + content[:9000] + "\n\nARTICLES:\n" + listing
+    )
+    try:
+        text, _ = generate(client, prompt, max_tokens=4000, effort="low", label="sources")
+    except Exception as e:
+        print(f"Sources fallback failed: {e}")
+        return []
+    return [int(n) for n in re.findall(r"\d+", text) if 1 <= int(n) <= len(articles)][:8]
+
+
 def regenerate_headline(client, content, recent, rejected):
     """Cheap headline-only call, used when the model omitted HEADLINE: or wrote
     one that repeats recent Issues. Returns "" if it still cannot comply."""
@@ -155,7 +174,7 @@ Rules:
 - Avoid the stock constructions "not just X", "isn't just", "more than just" and "it's not X, it's Y"; say the thing directly
 - End with a single italicized sign-off line that fits the brand voice
 
-Also provide, before the post content, these two lines (both will be stripped from the post):
+Also provide, before the post content, these three lines (all three will be stripped from the post):
 - "HEADLINE: <a specific, curiosity-driving headline for this week's issue, 40 to 70 characters, no issue number, no date, no clickbait lies; lead with the week's single most interesting concrete thing>"
 - "SUMMARY: <one dry sentence for the blog index>"
 - "SOURCES: <comma-separated bracketed numbers of the 4 to 8 articles the post relies on most, e.g. 3, 7, 12; never write URLs yourself>"
@@ -278,6 +297,10 @@ def main():
             headline = better
     headline = headline_case(headline)
     print(f"Headline: {headline}")
+
+    if not src_idx:
+        print("No SOURCES line in the digest; asking for the article numbers.")
+        src_idx = regenerate_sources(client, content, articles)
 
     content = insert_before_signoff(content, build_resources_section(content))
     sources = build_sources_section(articles, src_idx)
