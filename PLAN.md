@@ -33,7 +33,7 @@ Tick items off here as they ship. One item at a time: this pipeline auto-commits
 - **Retrofit:** done. All 147 old titles rewritten from each note's own summary (no new claims). Also fixed a "SimpleHexlp" typo in the Jun 30 note.
 
 ### F2. Break the "AI agents did X" headline rut ★★★ · S
-- [x] Generator (commit e6ff8ea + guard) · [x] Retrofit: 14 Issue headlines/summaries rewritten · [ ] First live run checked (Sunday 2026-12-06)
+- [x] Generator (commit e6ff8ea + guard) · [x] Retrofit: 14 Issue headlines/summaries rewritten · [x] First live run checked (2026-12-06: "Chrome Gives P-256 Certificate Authorities Until March 2027", no AI-agents lead)
 - **Problem:** ~15 consecutive Issue headlines lead with "AI agents…". The audit agent flags it daily. In the archive the series reads as one headline with nouns swapped.
 - **Design:** in `digest.py`, read the last 4 Issue titles from `_posts/` and pass them into the prompt: "Do not open with the same subject or sentence shape as these." Add a rotation hint for the lead angle (supply chain / nation-state / the dumbest breach / a defender win / AI), and only lead with AI when it is the biggest story by impact.
 - **Acceptance:** next 3 Issues use 3 different lead subjects; audit agent stops flagging repetition.
@@ -47,7 +47,7 @@ Tick items off here as they ship. One item at a time: this pipeline auto-commits
 - **Retrofit:** done. #003 and #004 retitled. **#018 was not just mistitled: its whole body was an echoed instruction line** ("HEADLINE and SUMMARY first, then the digest."). Rebuilt it as the week in Field Notes (Oct 18 to 24) with a verdict and Patch Now list drawn only from those notes. `digest.py` now refuses to publish a digest missing its Verdict / Patch Now sections or under 400 words, and retries once for a missing headline.
 
 ### F4. Cite sources in Issues and Field Notes ★★★ · M
-- [x] Generator (commit d8d411d) · [x] Retrofit: 163 of 169 posts, 641 links · [x] First live Field Note checked (2026-12-01: five cited sources) · [ ] First live Issue checked (Sunday 2026-12-06)
+- [x] Generator (commit d8d411d) · [x] Retrofit: 163 of 169 posts, 641 links · [x] First live Field Note checked (2026-12-01: five cited sources) · [x] First live Issue checked (2026-12-06: FAILED, Issue #024 had no Sources; the prompt said "these two lines" but listed three and the model dropped SOURCES. Fixed 2026-12-08, commit 6b59e64: says three, plus a cheap follow-up call for the numbers when SOURCES is missing. Retrofit: eight sources added to #024, one per story) · [ ] Next Issue has Sources (2026-12-13)
 - **Problem:** claims like the FBI's crime database being "reportedly hacked" or "CrowdStrike buying Zscaler for $44B" have no link. Hurts trust, and is a legal exposure for an anonymous publisher.
 - **Design:** keep the "never let the LLM emit a URL" rule. The prompt already numbers the source articles; ask the model to end with `SOURCES: 3, 7, 12` (indices only). Code maps indices to the DB `url`/`source`/`title` and appends a `## Sources` list via `resources.insert_before_signoff`. Drop any index out of range.
 - **Acceptance:** every new Issue and Field Note ends with 3+ real source links; none appear in the model output itself.
@@ -79,7 +79,7 @@ Tick items off here as they ship. One item at a time: this pipeline auto-commits
 - [x] Guard in `note_quality.headline_case`, used by the Field Note and Issue generators (2026-12-03) · [x] Retrofit: the only two sentence-case headlines (Issue #005, Field Note 2026-12-03)
 
 ### F15. Name the fixed version ★★ · S
-- [x] Generator (2026-12-04) · [x] Dry run on the 2026-12-04 note accepted, applied to that note · [ ] First live Field Note checked (2026-12-05)
+- [x] Generator (2026-12-04) · [x] Dry run on the 2026-12-04 note accepted, applied to that note · [x] First live Field Notes checked (2026-12-05, 07, 08: revision accepted each time; exact builds for Veeam and PingIDM, and plain "no fixed build exists yet" for the Exchange zero-day and HashiCorp)
 - **Built:** feed summaries almost never carry versions (1 of 191 SecurityWeek, 2 of 240 BleepingComputer), so a prompt rule alone can't fix this. After the draft, `scraper/fix_facts.py` fetches the NVD record for each CVE in it and the full text of the cited articles, and one revision pass names the fixed versions and vendor mitigations those facts state. Any version not found in the facts, a new CVE ID, a URL, an em dash or a lost section rejects the revision and keeps the draft; fetch or API failures also keep the draft. Manual workflow `Fixed-version dry run` tries it on any published note without publishing.
 - **Retrofit:** only today's note. Older notes stay as written: their fixed versions may since have been superseded, and an old post naming a now-outdated build would mislead more than a vague one.
 - **Problem:** the 2026-12-03 note says to upgrade Django to "the patched release named in the project's advisory": no version, no CVE.
@@ -122,7 +122,7 @@ Tick items off here as they ship. One item at a time: this pipeline auto-commits
 - **Timing:** shipped before Sunday after all: it is deterministic and touches no prompt, so it does not muddy the read of Sunday's prompt changes.
 
 ### F7. Make Issues easier to skim ★★ · S
-- [x] Generator (commit 9011a8d) · [x] Retrofit: TL;DR on 22 Issues, Resources added to #001 and #018 · [ ] First live Issue checked (Sunday 2026-12-06)
+- [x] Generator (commit 9011a8d) · [x] Retrofit: TL;DR on 22 Issues, Resources added to #001 and #018 · [x] First live Issue checked (2026-12-06: TL;DR with five labelled lines)
 - **Design:** prompt adds a 5-bullet **TL;DR** under the verdict paragraph. Resources should cover every CVE in "Patch. Now." (audit agent noted mismatches).
 - **Acceptance:** TL;DR present; every CVE in Patch Now has an NVD link.
 - **Retrofit:** add a TL;DR to all 24 past Issues (written from each issue's own content) and complete their Resources lists.
@@ -148,7 +148,7 @@ Tick items off here as they ship. One item at a time: this pipeline auto-commits
 - **Acceptance:** one Issue, one Field Note and one RTFM land on all three networks.
 
 ### G3. Patch Now as a native X thread ★★ · S
-- [x] Code (2026-11-30) · [ ] First live thread checked (Sunday 2026-12-06)
+- [x] Code (2026-11-30) · [x] First live thread checked (2026-12-06: tweet plus four thread parts posted)
 - **Shipped:** `scraper/x_thread.py` turns the Issue's Patch. Now. list into 1-4 plain-text tweets ("Patch. Now. (i/n)"), posted as replies under the hook, with the link reply last. A failed part stops the thread but never blocks the link. Checked against all 23 past Issues (longest tweet 269 of 280; #001/#003 have no list and fall back to hook + link) and with a fake X client (order, reply chain, failure path).
 - **Design:** for Issues, post the "Patch. Now." bullets as a 3–5 tweet thread (no links), link in the final reply. X boosts native threads over link posts.
 - **Acceptance:** Sunday thread posts cleanly; compare impressions against the previous 4 weeks.
@@ -240,6 +240,10 @@ Decided 2026-12-01 (G7): keep Jekyll + GitHub Pages and the automation; upgrade 
 - [x] **H6** (shipped 2026-11-30, commit dcd896d) The live `articles.db` (4,800+ articles, the only record of what each post was based on) exists only in the Actions cache; the committed copy stops at 2026-06-29. Caches are evicted after 7 days unused, so a week of failed scrapes would lose it. Add a weekly job that uploads it as a release asset or commits it. S
   - **Shipped:** `backup-articles-db.yml` (Sundays 18:00 UTC) copies the cached DB to the `db-backup` release (`articles.db` + dated `.db.gz`, newest 8 kept) only after `scraper/ensure_db.py` confirms integrity, 1,000+ rows and a fetch within 3 days. Scrape, Field Note and digest workflows now fall back to that release, with a warning, if the cache is missing or stale. First backup: 4,822 articles; restore from the release tested.
   - **Found on the way:** `weekly-digest.yml` never restored the DB. It scraped onto the stale copy committed in June, so each Issue only saw what the feeds still listed on Sunday (last week: 113 of the week's 173 articles). It now restores the cached DB and saves it back. Next Sunday's Issue is the first built from the full week.
+
+- [x] **H9** Deploy speed and the page-live wait (shipped 2026-12-08, commit d7f2d9a). Every deploy apt-installed ImageMagick to draw `og-image.png`, which no page uses (all point at `og-card.png`). On 2026-12-08 that took 17 minutes, the Field Note's 5-minute page-live wait gave up, and the note was never posted to Bluesky, Mastodon or X (the 15:00 backup run skipped because the note existed). Step removed (deploys now under 75 s), last image kept as a static file, page-live wait raised to 20 minutes in the Field Note, Issue and RTFM workflows.
+  - **Open:** a run that publishes but fails to post is still never retried. Make the backup run post when today's note exists but was not posted.
+- [ ] **H10** Headline case misses hyphenated words: 2026-12-07 and 08 titles kept "zero-day" lowercase ("Exchange OWA zero-day CVE-2026-145693 ..."). `headline_case` only acts on 3+ ordinary lowercase words; capitalise lowercase hyphenated compounds too, and retrofit both titles.
 
 ---
 
