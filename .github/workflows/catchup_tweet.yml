@@ -1,13 +1,25 @@
-name: Tweet latest Field Note (manual)
+name: Post latest Field Note (manual)
+
+# Recovery for a Field Note that published but never reached social.
+# Posts the newest note in _field_notes, so run it the same day.
 
 on:
   workflow_dispatch:
+    inputs:
+      where:
+        description: "Where to post"
+        type: choice
+        options:
+          - all
+          - x
+          - bluesky_mastodon
+        default: all
 
 permissions:
   contents: read
 
 jobs:
-  tweet:
+  post:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -16,7 +28,17 @@ jobs:
           python-version: "3.12"
       - name: Install deps
         run: pip install -r scraper/requirements.txt
-      - name: Post today's field note tweet
+      - name: Post to Bluesky and Mastodon
+        if: inputs.where == 'all' || inputs.where == 'bluesky_mastodon'
+        continue-on-error: true
+        env:
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          MASTODON_INSTANCE: ${{ secrets.MASTODON_INSTANCE }}
+          MASTODON_ACCESS_TOKEN: ${{ secrets.MASTODON_ACCESS_TOKEN }}
+        run: python scraper/post_social.py field_note
+      - name: Post to X
+        if: inputs.where == 'all' || inputs.where == 'x'
         working-directory: scraper
         env:
           X_API_KEY: ${{ secrets.X_API_KEY }}
