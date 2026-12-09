@@ -2,7 +2,7 @@ FEEDS = [
     # Threat intel & advisories
     {"name": "CISA Advisories", "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml", "category": "advisory"},
     {"name": "US-CERT", "url": "https://www.cisa.gov/uscert/ncas/alerts.xml", "category": "advisory"},
-    {"name": "NVD CVEs", "url": "https://nvd.nist.gov/feeds/xml/cve/misc/nvd-rss.xml", "category": "cve"},
+    # NVD CVEs removed 2026-12-09: NVD retired its RSS feed (404); it never delivered an article.
 
     # News
     {"name": "Krebs on Security", "url": "https://krebsonsecurity.com/feed/", "category": "news"},

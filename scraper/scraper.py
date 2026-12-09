@@ -56,6 +56,10 @@ def fetch_feed(feed_meta):
     print(f"  Fetching {feed_meta['name']}...")
     try:
         parsed = feedparser.parse(feed_meta["url"])
+        status = parsed.get("status")
+        if (status and status >= 400) or (not parsed.entries and parsed.get("bozo")):
+            why = f"HTTP {status}" if status and status >= 400 else str(parsed.get("bozo_exception", "unreadable feed"))[:120]
+            print(f"::warning::Feed {feed_meta['name']} returned nothing ({why}); check its URL in feeds.py")
         articles = []
         for entry in parsed.entries:
             url = entry.get("link", "")
@@ -77,7 +81,7 @@ def fetch_feed(feed_meta):
             })
         return articles
     except Exception as e:
-        print(f"    ERROR: {e}")
+        print(f"::warning::Feed {feed_meta['name']} failed: {e}")
         return []
 
 
