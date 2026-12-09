@@ -2,7 +2,12 @@ name: Weekly RTFM
 
 on:
   schedule:
+    # Wednesday plus two catch-ups (GitHub dropped the 2026-12-09 run). The
+    # first run of the week publishes; later ones see this week's piece and
+    # no-op (see the gate in "Generate RTFM article").
     - cron: '0 14 * * 3'  # 8 AM MDT (UTC-6) every Wednesday
+    - cron: '0 16 * * 3'
+    - cron: '0 14 * * 4'
   workflow_dispatch:
 
 jobs:
@@ -30,7 +35,16 @@ jobs:
       - name: Generate RTFM article
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python scraper/rtfm.py
+        run: |
+          # One piece per week: skip if one is dated within the last 6 days.
+          for d in 0 1 2 3 4 5 6; do
+            day=$(date -u -d "-$d day" +%Y-%m-%d)
+            if ls _rtfm/${day}-*.md >/dev/null 2>&1; then
+              echo "An RTFM piece dated $day already exists; skipping to avoid a duplicate."
+              exit 0
+            fi
+          done
+          python scraper/rtfm.py
 
       - name: Push new RTFM article
         id: push
