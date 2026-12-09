@@ -117,7 +117,7 @@
   framework_url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
   angle: A 9.8 nobody exploits matters less than a 7.5 in the KEV catalog; sort the
     backlog by what attackers are actually using
-  used: false
+  used: true
 - topic: Secrets in Source Code and CI Pipelines
   framework: OWASP Secrets Management Cheat Sheet
   framework_url: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
