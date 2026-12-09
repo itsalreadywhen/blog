@@ -39,15 +39,27 @@ NOTES_DIR = Path(__file__).parent.parent / "_field_notes"
 MT = ZoneInfo("America/Denver")
 
 
-def get_todays_articles(conn):
-    since = (datetime.now(timezone.utc) - timedelta(hours=24)).isoformat()
+def get_todays_articles(conn, now=None):
+    """Stories the scraper collected in the last 24 hours.
+
+    Windowing on published_at missed every story published between the daily
+    scrape (~12:00 UTC) and the note (~14:40 UTC), about a quarter of all
+    stories: the next day's 24-hour window had already moved past them.
+    Windowing on fetched_at gives each scraped story exactly one Field Note,
+    since no scrape runs near note time. Items published over 72 hours ago
+    (feeds re-surfacing old posts) are left out.
+    """
+    now = now or datetime.now(timezone.utc)
+    since = (now - timedelta(hours=24)).isoformat()
+    oldest_story = (now - timedelta(hours=72)).isoformat()
     rows = conn.execute("""
         SELECT title, url, source, category, summary, published_at
         FROM articles
-        WHERE published_at >= ? AND used_in_fieldnote = 0
+        WHERE fetched_at >= ? AND fetched_at <= ? AND published_at >= ?
+          AND used_in_fieldnote = 0
         ORDER BY published_at DESC
         LIMIT 60
-    """, (since,)).fetchall()
+    """, (since, now.isoformat(), oldest_story)).fetchall()
     return rows
 
 
