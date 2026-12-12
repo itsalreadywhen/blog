@@ -64,6 +64,41 @@ def assess(text, *, min_words=90, require=(), concrete_re=None, need_specifics=2
     return problems
 
 
+# --- habits (F16) -----------------------------------------------------------
+# Phrases the 76-day review (2026-12-12) found in far too many posts. Goes into
+# every writing prompt; habits() spots the ones code can spot.
+HOUSE_STYLE = """- Never mention your source material: no "the articles don't say", "the coverage doesn't name", "reports give no version". If a detail is missing, leave it out or tell the reader where to get it ("check the vendor's advisory for the fixed build")
+- Do not open by counting things ("Two things today", "Three live fires"), and do not use "Separately," or "two threads" to join stories. Start with the story itself
+- Every joke and the sign-off must still be true when read literally. Do not round a claim up for the sake of a line"""
+
+_SOURCE_TALK = re.compile(
+    r"\b(articles?|coverage|reporting|summar(?:y|ies)|write-?ups?|source facts?|sources?)\s+"
+    r"(?:(?:I|we)\s+(?:have|saw)\s+)?(?:do(?:es)?n['’]t|did(?:n['’]t| not)|do(?:es)? not|gives? no|names? no|lists? no)\b"
+    r"|\b(?:wasn['’]t|isn['’]t|not) (?:given|named|stated) in (?:the|today['’]s) "
+    r"(?:articles?|coverage|reporting|sources?)\b", re.I)
+_COUNT_OPENER = re.compile(
+    r"^(?:today['’]s |this week['’]s )?(?:two|three|four|five|six)\b(?! (?:years?|months?|weeks?|days?|hours?)\b)", re.I)
+_THREADS = re.compile(r"\b(?:two|three|four) threads\b", re.I)
+
+
+def habits(text, max_separately=0):
+    """Overused phrasings in a draft (empty list = none). Worth one rewrite,
+    never worth losing a post over."""
+    out = []
+    m = _SOURCE_TALK.search(text or "")
+    if m:
+        out.append(f"talks about its sources ({m.group(0)!r})")
+    first = next((l.strip() for l in (text or "").splitlines()
+                  if l.strip() and not l.startswith(("#", "*Issue"))), "")
+    if _COUNT_OPENER.match(first):
+        out.append(f"opens by counting ({first[:40]!r})")
+    if len(re.findall(r"\bSeparately,", text or "")) > max_separately:
+        out.append("uses 'Separately,'")
+    if _THREADS.search(text or ""):
+        out.append("uses 'threads' to join stories")
+    return out
+
+
 # --- headline case (F14) ---------------------------------------------------
 # Headlines are title case. The model occasionally writes one in sentence case;
 # only those (3+ ordinary lowercase words) are touched, so product spellings

@@ -15,7 +15,8 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 import anthropic
 from claude_client import generate
-from note_quality import headline_case
+from note_quality import HOUSE_STYLE, headline_case
+from fix_facts import fact_check, stories_used
 from resources import (build_resources_section, insert_before_signoff, build_related_section,
                        extract_sources, build_sources_section, add_concept_links)
 
@@ -172,6 +173,7 @@ Rules:
 - Do not mention that you used AI to write this
 - Do not use em dashes (—) anywhere in the text. Use periods, commas, or parentheses instead
 - Avoid the stock constructions "not just X", "isn't just", "more than just" and "it's not X, it's Y"; say the thing directly
+{HOUSE_STYLE}
 - End with a single italicized sign-off line that fits the brand voice
 
 Also provide, before the post content, these three lines (all three will be stripped from the post):
@@ -295,12 +297,18 @@ def main():
         better = regenerate_headline(client, content, recent, headline)
         if better:
             headline = better
-    headline = headline_case(headline)
-    print(f"Headline: {headline}")
-
     if not src_idx:
         print("No SOURCES line in the digest; asking for the article numbers.")
         src_idx = regenerate_sources(client, content, articles)
+
+    # F16: check every claim against the full articles. An Issue draws on far
+    # more stories than the 4 to 8 it lists as sources, so ask which ones.
+    used = stories_used(client, generate, content, articles)
+    cited = [articles[i - 1] for i in dict.fromkeys(list(src_idx) + used) if 1 <= i <= len(articles)]
+    headline, summary, content = fact_check(client, generate, "issue", headline, summary,
+                                            content, cited)
+    headline = headline_case(headline)
+    print(f"Headline: {headline}")
 
     content = insert_before_signoff(content, build_resources_section(content))
     sources = build_sources_section(articles, src_idx)

@@ -18,6 +18,8 @@ from datetime import datetime
 from pathlib import Path
 import anthropic
 from claude_client import generate
+from note_quality import HOUSE_STYLE
+from fix_facts import check_standards
 from resources import build_related_section
 
 TOPICS_PATH = Path(__file__).parent / "rtfm_topics.yml"
@@ -64,6 +66,7 @@ Rules:
 - Do not mention that you used AI to write this
 - Do not use em dashes (—) anywhere in the text. Use periods, commas, or parentheses instead
 - Avoid the stock constructions "not just X", "isn't just", "more than just" and "it's not X, it's Y"; say the thing directly
+{HOUSE_STYLE}
 - Cite standards by name and describe what they say; never cite section, page or paragraph numbers, and never quote wording you are not certain appears in the document
 - End with a single italicized sign-off line that fits the brand voice
 
@@ -145,6 +148,9 @@ def main():
     # since the page template already renders the title.
     if content.startswith("# "):
         content = content.split("\n", 1)[1].lstrip() if "\n" in content else ""
+
+    # F16: the December 9 piece called a revoked CISA directive current.
+    summary, content = check_standards(client, generate, topic, summary, content)
 
     filepath = write_post(topic, summary, content)
 

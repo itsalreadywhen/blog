@@ -1,14 +1,18 @@
-name: Fixed-version dry run
+name: Fact check dry run
 
-# Manual only. Runs the F15 fixed-version revision (scraper/fix_facts.py) on
-# an already published Field Note and prints the before and after. Publishes
-# and commits nothing.
+# Manual only. Runs the pre-publish check (scraper/fix_facts.py: F15, F16) on
+# already published posts and prints what it would change. Publishes and
+# commits nothing.
 on:
   workflow_dispatch:
     inputs:
-      note:
-        description: "Field Note file, e.g. _field_notes/2026-12-04-field-note.md"
+      posts:
+        description: "Post files, space-separated, e.g. _field_notes/2026-12-04-field-note.md"
         required: true
+      at:
+        description: "Commit to read the posts from (e.g. one before a correction)"
+        required: true
+        default: "main"
 
 permissions:
   contents: read
@@ -30,9 +34,17 @@ jobs:
       - name: Install dependencies
         run: pip install -r scraper/requirements.txt
 
-      - name: Revise
+      - name: Check
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          NOTE: ${{ inputs.note }}
-        working-directory: scraper
-        run: python fix_facts.py "$NOTE"
+          GH_TOKEN: ${{ github.token }}
+          POSTS: ${{ inputs.posts }}
+          AT: ${{ inputs.at }}
+        run: |
+          gh release download db-backup -p articles.db -D /tmp
+          git fetch --quiet --depth 1 origin "$AT"
+          for post in $POSTS; do
+            git show "FETCH_HEAD:$post" > "/tmp/$(basename "$post")"
+            python scraper/fix_facts.py "/tmp/$(basename "$post")" /tmp/articles.db || echo "::warning::$post failed"
+            echo
+          done

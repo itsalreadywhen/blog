@@ -26,20 +26,32 @@ class RefusedError(RuntimeError):
     """The model (and its fallback) declined the request."""
 
 
-def generate(client, prompt, *, max_tokens, effort="medium", label="claude"):
+def generate(client, prompt, *, max_tokens, effort="medium", label="claude", tools=None):
     """Send one user prompt; return (text, response).
 
     text is every text block joined together. The response is returned so a
     caller can inspect stop_reason (e.g. the digest's max_tokens guard).
     """
-    response = client.beta.messages.create(
-        model=MODEL,
-        max_tokens=max_tokens,
-        betas=[FALLBACK_BETA],
-        fallbacks="default",
-        output_config={"effort": effort},
-        messages=[{"role": "user", "content": prompt}],
-    )
+    messages = [{"role": "user", "content": prompt}]
+    extra = {"tools": tools} if tools else {}
+    text = ""
+    for _ in range(6):
+        # Streamed because long requests (the fact check) outlast a plain HTTP call.
+        with client.beta.messages.stream(
+            model=MODEL,
+            max_tokens=max_tokens,
+            betas=[FALLBACK_BETA],
+            fallbacks="default",
+            output_config={"effort": effort},
+            messages=messages,
+            **extra,
+        ) as stream:
+            response = stream.get_final_message()
+        text += "".join(b.text for b in response.content if b.type == "text")
+        # A long server-side tool turn (web search) can pause; resend to go on.
+        if response.stop_reason != "pause_turn":
+            break
+        messages = messages + [{"role": "assistant", "content": response.content}]
 
     fallback_ran = any(
         getattr(entry, "type", "") == "fallback_message"
@@ -57,8 +69,7 @@ def generate(client, prompt, *, max_tokens, effort="medium", label="claude"):
             f"[{label}] declined by {response.model} and its fallback "
             f"(category: {category}). Nothing was published.")
 
-    text = "".join(block.text for block in response.content if block.type == "text").strip()
-    return text, response
+    return text.strip(), response
 
 
 def make_client(api_key=None):
