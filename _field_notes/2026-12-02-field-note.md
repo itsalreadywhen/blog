@@ -1,13 +1,13 @@
 ---
 layout: field_note
-title: "WhatsApp Forces iPhone Updates as Web-Based iOS Malware Spreads"
+title: "WhatsApp to Force iPhone Updates as Web-Based iOS Malware Spreads"
 date: 2026-12-02
-summary: "WhatsApp forces iPhone updates over active web-based iOS malware, HPE patches maximum-severity hardcoded credentials in Networking Central On-Premises, and an 18-year-old EDK II flaw (CVE-2026-97631) threatens Secure Boot."
-description: "WhatsApp forces iPhone updates over active web-based iOS malware, HPE patches maximum-severity hardcoded credentials in Networking Central On-Premises, and an 18-year-old EDK II flaw (CVE-2026-97631) threatens Secure Boot."
+summary: "WhatsApp will force iPhone updates over active web-based iOS malware, HPE patches maximum-severity hardcoded credentials in Networking Central On-Premises, and an 18-year-old EDK II flaw (CVE-2026-97631) threatens Secure Boot."
+description: "WhatsApp will force iPhone updates over active web-based iOS malware, HPE patches maximum-severity hardcoded credentials in Networking Central On-Premises, and an 18-year-old EDK II flaw (CVE-2026-97631) threatens Secure Boot."
 ---
 
 ## Today's Field Note
-WhatsApp is now forcing iPhone users on vulnerable iOS versions to update, and Telegram is echoing the warning, after malware began compromising older iPhones through nothing more than a visit to a malicious website. When a messaging app has to do Apple's patch enforcement for it, the exposed population is large and the exploitation is real. Separately, HPE patched 21 flaws in Networking Central On-Premises (COP), two of them maximum-severity hardcoded credentials. Bugs like that rarely stay quiet for long once the diff is public. And CVE-2026-97631, an 18-year-old bug in EDK II's network-boot code found independently by Google and Anthropic models, lets anyone who can reach a machine while it boots run code before the OS loads, Secure Boot bypass included.
+WhatsApp will force iPhone users on vulnerable iOS versions to update over the coming weeks, and Telegram is echoing the warning, after malware began compromising older iPhones through nothing more than a visit to a malicious website. When a messaging app has to do Apple's patch enforcement for it, the exposed population is large and the exploitation is real. Separately, HPE patched 21 flaws in Networking Central On-Premises (COP), two of them maximum-severity hardcoded credentials. Bugs like that rarely stay quiet for long once the diff is public. And CVE-2026-97631, an 18-year-old bug in EDK II's network-boot code found independently by Google and Anthropic models, lets an attacker on the network crash a machine while it network-boots or, if they know its firmware build, run code before the OS loads. It was used to get past Secure Boot in the lab.
 
 ## Today's Action
 - Pull iOS version inventory from your MDM today. Enforce a minimum OS version and block noncompliant devices from email, SSO and VPN until they update.

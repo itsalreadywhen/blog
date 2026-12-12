@@ -1,6 +1,6 @@
 ---
 layout: rtfm
-title: "Encryption in Transit and at Rest — Where Programs Still Skip It"
+title: "Encryption in Transit and at Rest: Where Programs Still Skip It"
 date: 2026-10-21
 summary: "Encryption at the edge is mostly solved, but most organizations still hand off plaintext the moment traffic crosses an internal boundary they decided to call 'trusted.'"
 description: "Encryption at the edge is mostly solved, but most organizations still hand off plaintext the moment traffic crosses an internal boundary they decided to call 'trusted.'"
@@ -14,9 +14,9 @@ Everyone encrypts the front door now. TLS on the public endpoint, a padlock in t
 
 NIST SP 800-53 Rev. 5 does not share your optimism about trusted networks. The System and Communications Protection (SC) family is explicit, and it is not written with an "except where inconvenient" clause.
 
-**SC-8 (Transmission Confidentiality and Integrity)** requires that the system protect the confidentiality and integrity of transmitted information. Read the control enhancements and the discussion text carefully: it does not say "transmitted over the public internet." It says transmitted, full stop. SC-8(1) specifically calls for cryptographic mechanisms to prevent unauthorized disclosure and detect changes during transmission "unless otherwise protected by physical safeguards." That physical-safeguard carve-out is doing a lot of load-bearing work in a lot of audits, and almost none of the environments citing it actually qualify. A shared cloud VPC is not a physically protected distribution system. Neither is your east-west traffic inside a Kubernetes cluster.
+**SC-8 (Transmission Confidentiality and Integrity)** requires that the system protect the confidentiality and integrity of transmitted information. Read the control enhancements and the discussion text carefully: it does not say "transmitted over the public internet." It says transmitted, full stop. SC-8(1) specifically calls for cryptographic mechanisms to prevent unauthorized disclosure or detect changes during transmission. The base control's discussion does allow for physical protection instead, through a protected distribution system. That carve-out is doing a lot of load-bearing work in a lot of audits, and almost none of the environments citing it actually qualify. A shared cloud VPC is not a physically protected distribution system. Neither is your east-west traffic inside a Kubernetes cluster.
 
-**SC-28 (Protection of Information at Rest)** covers the other half: confidentiality and integrity of information while it is stored. SC-28(1) names cryptographic protection explicitly, and the discussion is clear that "at rest" means databases, logs, backups, scratch space, caches, and the pile of temp files your batch job leaves behind, well beyond the one production volume you remembered to flag.
+**SC-28 (Protection of Information at Rest)** covers the other half: confidentiality and integrity of information while it is stored. SC-28(1) names cryptographic protection explicitly, and the discussion says the focus is the state of the information, whatever device it sits on. That takes in databases, logs, backups, scratch space, caches, and the pile of temp files your batch job leaves behind, well beyond the one production volume you remembered to flag.
 
 Backing these are **SC-12 (Cryptographic Key Establishment and Management)** and **SC-13 (Cryptographic Protection)**, which require that the cryptography actually be managed and that it use approved algorithms. Encryption with keys stored next to the ciphertext, or with a self-signed cert nobody validates, technically satisfies a checkbox and satisfies nothing else.
 
@@ -30,7 +30,7 @@ The failures are predictable and they cluster in the same places every time.
 
 **Service-to-service calls over bare HTTP.** Internal APIs, gRPC between microservices, message queue traffic, and health-check endpoints routinely run unencrypted because "they're on the same VPC." Service meshes are deployed and then mTLS is left in permissive mode indefinitely, which means encryption is optional and the services happily accept plaintext. Permissive mode is a migration state, not a destination, and it has a way of becoming permanent.
 
-**Database connections in the clear.** The application connects to PostgreSQL, MySQL, MongoDB, or Redis without TLS, or with `sslmode=prefer` instead of `require` or `verify-full`, which means it will silently fall back to plaintext and accept any certificate. Replication streams between primary and replica are frequently unencrypted entirely. Your most sensitive data moves across the network in the one protocol nobody inspects.
+**Database connections in the clear.** The application connects to PostgreSQL, MySQL, MongoDB, or Redis without TLS, or with `sslmode=prefer` instead of `require` or `verify-full`, which means it will silently fall back to plaintext and accept any certificate. (`require` stops the fallback. Only `verify-full` checks who you are talking to.) Replication streams between primary and replica are frequently unencrypted entirely. Your most sensitive data moves across the network in the one protocol nobody inspects.
 
 **"Encrypted at rest" that means one thing and not the others.** The production database has transparent data encryption enabled, so the box is checked. Meanwhile the nightly backups land on an object store bucket or an NFS share with no encryption, the write-ahead logs and binlogs are plaintext, the application logs full of PII sit on an unencrypted volume, and the analytics pipeline copied everything into a data lake that nobody configured. At-rest encryption gets applied to the asset you were thinking about and nothing downstream of it.
 

@@ -7,7 +7,7 @@ description: "Atlassian's CVE-2026-21589 hits Jira/Confluence/Bitbucket while tw
 ---
 
 ## Today's Field Note
-Two things need your attention before the coffee cools. Atlassian dropped CVE-2026-21589, a critical arbitrary file-access flaw that unauthenticated attackers can use to read files from the web application root across eight self-hosted Data Center products, including Confluence, Jira, and Bitbucket. Reading config files in those roots tends to mean harvesting secrets, which tends to mean the real breach happens later and quieter. Separately, stored XSS in the Ninja Forms and WPC Product Bundles WordPress plugins is already being exploited in the wild to plant backdoors and spin up rogue admin accounts. One is a patch race you can still win. The other is a cleanup job you may have already lost.
+Two things need your attention before the coffee cools. Atlassian dropped CVE-2026-21589, a critical arbitrary file-access flaw that unauthenticated attackers can use to read files from the web application root across eight self-hosted Data Center products, including Confluence, Jira, and Bitbucket. Reading config files in those roots tends to mean harvesting secrets, which tends to mean the real breach happens later and quieter. Separately, stored XSS in the Ninja Forms and WPC Product Bundles WordPress plugins is already being exploited in the wild to plant backdoors and spin up rogue admin accounts. Attackers started on the Atlassian flaw within two hours of the exploit details going public, so that patch race has already begun. The other is a cleanup job you may have already lost.
 
 ## Today's Action
 - Patch all self-hosted Atlassian Data Center products (Confluence, Jira, Bitbucket, and the rest of the eight) against CVE-2026-21589 today, or pull them off the internet until you can.
@@ -36,7 +36,7 @@ The reporting this post draws on:
 ## Related
 
 - [Atlassian Ships a 9.3 Pre-Auth File Read Bug Across 8 Products](/field-notes/2026/10/06/field-note/)
-- [Anthropic Killed Claude's Internet After It Attacked Real Websites](/2026/10/11/issue-017/)
+- [Anthropic Cut Claude Tests Off the Internet After It Hit Real Websites](/2026/10/11/issue-017/)
 - [Chrome V8 Zero-Day Exploited as WordPress RCEs Draw 440,000 Attempts](/field-notes/2026/09/04/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

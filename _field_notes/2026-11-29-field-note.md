@@ -7,7 +7,7 @@ description: "Q-Dir and DesktopOK official downloads were trojanized with a Pyth
 ---
 
 ## Today's Field Note
-Two supply-chain-flavored items worth your time today. First, the official distribution channels for SoftwareOK's Q-Dir and DesktopOK Windows utilities were compromised to serve trojanized installers carrying a Python-based remote access trojan. This is signed-off-the-vendor-site poisoning, so your allowlists and "trusted source" assumptions do not save you here. Second, College Board confirmed a breach of its account registration and financial aid application systems after students noticed unauthorized password changes over Thanksgiving, which points at credential abuse or account takeover at scale against a database full of minors' PII. Neither comes with a vendor patch to bless away the problem, which means detection and hunting, not waiting.
+Two supply-chain-flavored items worth your time today. First, the official distribution channels for SoftwareOK's Q-Dir and DesktopOK Windows utilities were compromised to serve trojanized installers carrying a Python-based remote access trojan. The poisoned files came from the vendor's own site, so your allowlists and "trusted source" assumptions do not save you here. Second, College Board confirmed a breach of its account registration and financial aid application systems after students noticed unauthorized password changes over Thanksgiving, which College Board traces to a flaw in its signup page for professional accounts. Neither comes with a vendor patch to bless away the problem, which means detection and hunting, not waiting.
 
 ## Today's Action
 - Hunt for Q-Dir and DesktopOK installer executions in the last 30 days; any download from softwareok.com in that window is suspect. Pull and quarantine the binaries and compare hashes against known-good releases.
@@ -23,7 +23,7 @@ The reporting this post draws on:
 - [Q-Dir and DesktopOK Windows utilities compromised to push Python RAT](https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/) (Bleeping Computer)
 - [College Board confirms data breach after unauthorized password changes](https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/) (Bleeping Computer)
 
-*The download was signed by the same hand that stabbed you.*
+*The download came from the vendor. So did the RAT.*
 
 ## Related
 

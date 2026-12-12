@@ -14,9 +14,9 @@ There is a particular kind of tabletop exercise that exists only to be survived.
 
 NIST SP 800-84, the *Guide to Test, Training, and Exercise Programs for IT Plans and Capabilities*, is remarkably clear about what a tabletop exercise is supposed to do, and most people who cite it have not read past the title. The document distinguishes carefully between **tests** (pass/fail evaluations of a specific component against expected results), **training** (building individual skills), and **exercises** (evaluating the interaction of people and plans under simulated conditions). Tabletop exercises fall into that third category, and 800-84 is explicit that their purpose is discussion-based validation of plans, roles, and decision-making, not confirmation that everyone already knows what to do.
 
-The standard lays out a real program structure around this. You define a **scope** and measurable **objectives** before you write anything. You build a **scenario** with a documented timeline of injects, the pieces of new information introduced over the course of the exercise to drive discussion and force decisions. You assign a **facilitator** who is not a participant and whose job is to keep pressure on. You designate **evaluators** against predefined success criteria. And critically, 800-84 treats the **after-action report** and the resulting **improvement plan** as the actual deliverable. The exercise is not the product. The list of things you found broken is the product.
+The standard lays out a real program structure around this. You define a **scope** and measurable **objectives** before you write anything. You build a **scenario** with a documented timeline of injects, the pieces of new information introduced over the course of the exercise to drive discussion and force decisions. You assign a **facilitator** who is not a participant and whose job is to keep pressure on. You designate **evaluators** against predefined success criteria. And critically, 800-84 ends the process with an **after-action report**, then action items and an updated plan. The exercise is not the product. The list of things you found broken is the product.
 
-The guide is blunt about the point of the whole enterprise: exercises exist to identify gaps in plans and capabilities. If your exercise is not designed to surface gaps, it is not conforming to the standard regardless of how many boxes you ticked. The discomfort is not a side effect. It is the deliverable.
+The guide is blunt about the point of the whole enterprise: exercises exist to identify gaps in plans and capabilities. If your exercise is not designed to surface gaps, it has missed the point regardless of how many boxes you ticked. The discomfort is not a side effect. It is the deliverable.
 
 ## Where It Breaks Down
 
@@ -42,7 +42,7 @@ Assign a facilitator whose explicit job is to **refuse aspirational answers**. E
 
 Put **Legal, Comms, and an actual decision-maker** in the room and give them injects of their own: a regulator inquiry, a press query, a ransom deadline with a countdown. Run a real clock. Incident response is a time-pressure discipline and a tabletop with no clock is missing the only variable that matters.
 
-Write the after-action report in **specifics with owners and dates**. Not "improve coordination," but "DB failover is a single point of knowledge (owner: X); document and cross-train by Q3." Then do the thing 800-84 actually requires and feed those findings into a tracked **improvement plan**. An exercise whose findings never change a runbook was an expensive way to feel prepared.
+Write the after-action report in **specifics with owners and dates**. Not "improve coordination," but "DB failover is a single point of knowledge (owner: X); document and cross-train by Q3." Then do what 800-84 suggests and turn those findings into assigned action items and an updated plan. An exercise whose findings never change a runbook was an expensive way to feel prepared.
 
 ## Make It Hurt in the Room
 

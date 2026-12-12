@@ -1,6 +1,6 @@
 ---
 layout: field_note
-title: "Exchange OWA zero-day CVE-2026-145693 Exploited with No Patch Yet"
+title: "Exchange OWA Zero-Day CVE-2026-145693 Exploited With No Patch Yet"
 date: 2026-12-07
 summary: "Microsoft confirms an unpatched, actively exploited Exchange OWA zero-day, CISA adds an exploited Azure API Management flaw to KEV, and PingIDM flaws are under attack."
 description: "Microsoft confirms an unpatched, actively exploited Exchange OWA zero-day, CISA adds an exploited Azure API Management flaw to KEV, and PingIDM flaws are under attack."
@@ -8,7 +8,7 @@ description: "Microsoft confirms an unpatched, actively exploited Exchange OWA z
 
 ## Today's Field Note
 
-On Sunday, Microsoft confirmed that attackers are exploiting CVE-2026-145693 (CVSS 9.3). The flaw is a cross-site scripting bug in Outlook Web Access on on-premises Exchange Server, and no patch exists yet. A crafted email runs JavaScript in the reader's webmail session once it is opened and certain interaction conditions are met. That lets an unauthenticated attacker read the victim's mail or send mail as them. Separately, CISA added Azure API Management flaw CVE-2026-139934 to KEV after attackers used it to steal API credentials, and Ping Identity's PingIDM has critical flaws under active exploitation that allow privilege escalation and arbitrary script execution on the IDM server. Mail, API gateway and identity platform were all hit in the same weekend, which counts as busy even now.
+On Sunday, Microsoft confirmed that attackers are exploiting CVE-2026-145693 (CVSS 9.3). The flaw is a cross-site scripting bug in Outlook Web Access on on-premises Exchange Server, and no patch exists yet. A crafted email runs JavaScript in the reader's webmail session once it is opened and certain interaction conditions are met. That lets an unauthenticated attacker read the victim's mail or send mail as them. Separately, CISA added Azure API Management flaw CVE-2026-139934 to KEV after attackers used it to steal API credentials, and Ping Identity's PingIDM has critical flaws under active exploitation that allow privilege escalation and arbitrary script execution on the IDM server. Mail, API gateway and identity platform all made the exploited list within days of each other, which counts as busy even now.
 
 ## Today's Action
 
@@ -41,7 +41,7 @@ The reporting this post draws on:
 
 - [Veeam Service Provider Console Flaws Exploited in the Wild](/field-notes/2026/12/05/field-note/)
 - [Chrome Gives P-256 Certificate Authorities Until March 2027](/2026/12/06/issue-024/)
-- [Azure API Management Classic Exploited at Norwegian Energy Firms](/field-notes/2026/11/24/field-note/)
+- [Azure API Management Flaw Exposed Secrets, Norwegian Energy Firms Hit](/field-notes/2026/11/24/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

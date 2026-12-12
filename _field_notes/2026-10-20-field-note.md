@@ -1,13 +1,13 @@
 ---
 layout: field_note
-title: "Four Live Supply-Chain Compromises Turn Updaters Into Attack Surface"
+title: "Three Supply-Chain Compromises Turn Updaters Into Attack Surface"
 date: 2026-10-20
-summary: "Four live supply-chain compromises (OVHcloud CLI, Rank Math PRO, AOMEI, Plex2Shell) plus active ClickFix exploitation of a Siemens DLL flaw mean trusted updaters are the attack surface today."
-description: "Four live supply-chain compromises (OVHcloud CLI, Rank Math PRO, AOMEI, Plex2Shell) plus active ClickFix exploitation of a Siemens DLL flaw mean trusted updaters are the attack surface today."
+summary: "Three supply-chain compromises (OVHcloud CLI, Rank Math PRO, AOMEI) make trusted updaters the attack surface today, with Plex2Shell and a Siemens DLL flaw also under active exploitation."
+description: "Three supply-chain compromises (OVHcloud CLI, Rank Math PRO, AOMEI) make trusted updaters the attack surface today, with Plex2Shell and a Siemens DLL flaw also under active exploitation."
 ---
 
 ## Today's Field Note
-The theme today is the update channel turning hostile. Attackers hijacked a contributor's GitHub account to poison five OVHcloud CLI releases (live 94 minutes, long enough), backdoored the Rank Math PRO WordPress plugin with a self-restoring implant between Oct 15-16, and tampered with AOMEI Backupper's update servers to push a RAT. Separately, CVE-2026-110936 (CVSS 8.4) in Siemens Software Center is under active exploitation via ClickFix lures pairing a signed binary with a malicious DLL, and Plex2Shell exploitation began one day after the PoC dropped. The common thread: the signed, trusted thing you auto-update is the delivery vehicle. Assume anything pulled through these channels in the affected windows is tainted until proven otherwise.
+The theme today is the update channel turning hostile. Attackers hijacked a contributor's GitHub account to poison five OVHcloud CLI releases (live 94 minutes, long enough), backdoored the Rank Math PRO WordPress plugin with a self-restoring implant between Oct 15-16, and tampered with AOMEI Backupper's update servers to push a RAT. Separately, CVE-2026-110936 (CVSS 8.4) in Siemens Software Center is under active exploitation via ClickFix lures pairing a signed binary with a malicious DLL, and Plex2Shell exploitation began one day after the PoC dropped. The common thread in the first three: the trusted thing you auto-update is the delivery vehicle. Assume anything pulled through these channels in the affected windows is tainted until proven otherwise.
 
 ## Today's Action
 - Audit any machine that ran the OVHcloud CLI pulled Oct 19 (12:47-14:21 UTC); rotate every secret on that disk, those downloads were secret-stealers.

@@ -2,8 +2,8 @@
 layout: field_note
 title: "SSHole and a SonicWall MFA Bypass Are Both Under Active Attack"
 date: 2026-11-07
-summary: "SonicWall's CVE-2026-19868 SAML/MFA bypass and OpenSSH's SSHole (CVE-2026-123158) are both under active exploitation, with firewalls and exposed Linux boxes taking fire within hours."
-description: "SonicWall's CVE-2026-19868 SAML/MFA bypass and OpenSSH's SSHole (CVE-2026-123158) are both under active exploitation, with firewalls and exposed Linux boxes taking fire within hours."
+summary: "SonicWall's CVE-2026-19868 SAML/MFA bypass and OpenSSH's SSHole (CVE-2026-123158) are both under active exploitation, the OpenSSH flaw within hours of disclosure."
+description: "SonicWall's CVE-2026-19868 SAML/MFA bypass and OpenSSH's SSHole (CVE-2026-123158) are both under active exploitation, the OpenSSH flaw within hours of disclosure."
 ---
 
 ## Today's Field Note
@@ -36,7 +36,7 @@ The reporting this post draws on:
 
 ## Related
 
-- [Crédit Mutuel Arkéa Lost $133M Through a Compromised Service Provider](/2026/11/08/issue-020/)
+- [Crédit Mutuel Arkéa Lost Up to $133M Through a Compromised Provider](/2026/11/08/issue-020/)
 - [N-able Pulls N-central Offline After 33 PoC-Backed Bugs Drop](/field-notes/2026/11/10/field-note/)
 - [LNbits Tells Operators to Pull Lightning Wallet Servers Offline](/field-notes/2026/11/09/field-note/)
 

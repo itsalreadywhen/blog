@@ -13,7 +13,7 @@ Three stack-level problems landed at once. Drupal's security team confirms a sec
 - Patch Drupal core to the latest release now across every site, and audit for new admin accounts, unexpected files, and modified nodes as compromise indicators.
 - For Cacti, disable guest/anonymous access immediately (set the Guest user to disabled), block external access to the Cacti web UI, and watch for unexpected child processes from the web server pending a vendor fix.
 - Inventory Linux hosts running kernel NFS (nfsd) and apply the CVE-2026-99362 (NFS2ROOT) kernel patch from your distro; if no patch yet, restrict NFS exports to trusted hosts and firewall ports 111/2049 from untrusted networks.
-- Check SAP exposure: rotate any SAP-related GitHub tokens and review repo access given the confirmed token-theft and source-code tampering incident.
+- Check SAP exposure: rotate any SAP-related GitHub tokens and review repo access given SAP's confirmed security incident and reports of stolen tokens and modified source code.
 - Hunt for the GoodGuys phishing kit (fake paid-interview lures spoofing Google, Nvidia, Okta) by alerting on new OAuth grants and credential-harvest domains impersonating those brands.
 
 ## Resources
@@ -31,13 +31,13 @@ The reporting this post draws on:
 - [SAP confirms security incident after suspicious GitHub activity](https://www.bleepingcomputer.com/news/security/sap-confirms-security-incident-after-suspicious-github-activity/) (Bleeping Computer)
 - [Unpatched Cacti zero-day with public PoC gives remote code execution](https://www.bleepingcomputer.com/news/security/unpatched-cacti-zero-day-with-public-poc-gives-remote-code-execution/) (Bleeping Computer)
 
-*Three unauthenticated paths to root before lunch. Patch like you mean it.*
+*Three ways in, no credentials required. Patch like you mean it.*
 
 ## Related
 
 - [Two Password Managers Got Breached in the Same Week](/2026/11/29/issue-023/)
 - [Drupal RCE Lands in KEV With a Three-Day Patch Deadline](/field-notes/2026/11/25/field-note/)
-- [vBulletin and Django RCE Flaws Now Have Public Exploit Code](/field-notes/2026/12/03/field-note/)
+- [vBulletin and Django RCE Flaws Now Have Public Exploit Details](/field-notes/2026/12/03/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

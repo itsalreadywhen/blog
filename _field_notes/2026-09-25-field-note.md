@@ -15,7 +15,7 @@ Three separate confirmed-exploitation events landed at once, so triage according
 - Patch Roundcube to 1.6.16 or 1.7.1 immediately; if you cannot, disable the virtuser_query plugin and check webmail logs for anomalous SQL error patterns and auth bypass attempts.
 - Apply the WSO2 API Control Plane fix for CVE-2026-5430 and audit for path-traversal file reads; treat any internet-exposed WSO2 instance as a priority.
 - Patch Adobe Commerce/Magento per the KEV entry and hunt for webshells and unexpected admin accounts on storefronts.
-- Confirm both KEV items are logged against your BOD 22-01 remediation clock and report status.
+- Confirm both KEV items are logged against your BOD 26-04 remediation clock and report status.
 - If you touch exchange or custody infrastructure, review backend service accounts and hot-wallet signing paths for the Bitget compromise pattern.
 
 ## Resources
@@ -38,7 +38,7 @@ The reporting this post draws on:
 
 ## Related
 
-- [ShinyHunters Hacked Clop, Then Robbed the Ransoms Twice](/2026/09/27/issue-015/)
+- [ShinyHunters Hacked Clop's Leak Site and Demanded a Ransom](/2026/09/27/issue-015/)
 - [Kiteworks Tells Customers to Physically Shut Down Servers](/field-notes/2026/09/26/field-note/)
 - [China-Linked Crew Hijacks University Mail Through Roundcube](/field-notes/2026/07/09/field-note/)
 

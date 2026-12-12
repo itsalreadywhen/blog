@@ -7,11 +7,11 @@ description: "Apple patched an actively exploited CoreGraphics zero-day (CVE-202
 ---
 
 ## Today's Field Note
-Apple shipped emergency fixes for CVE-2026-86950, an out-of-bounds write in CoreGraphics reported by Meta and used in what Apple politely calls "extremely sophisticated" targeted attacks. That is the usual language for commercial spyware hitting a short list of high-value phones, so it matters most if you carry journalists, execs, or dissidents on your roster. Meanwhile the boring stuff keeps bleeding: researchers found over 16,000 misconfigured Supabase databases exposing PII, passwords, and auth tokens to anyone who asks. And the MCP Python SDK (fixed in 1.30.0) was shipping client secrets and PKCE keys to attacker-controlled token endpoints, which is the kind of supply-chain footgun that scales as fast as everyone's rush to bolt agents onto everything.
+Apple shipped emergency fixes for CVE-2026-86950, an out-of-bounds write in CoreGraphics reported by Meta and used in what Apple politely calls "extremely sophisticated" targeted attacks. That is the usual language for commercial spyware hitting a short list of high-value phones, so it matters most if you carry journalists, execs, or dissidents on your roster. Meanwhile the boring stuff keeps bleeding: researchers found over 16,000 misconfigured Supabase databases exposing PII, passwords, and auth tokens to anyone who asks. And the MCP Python SDK (fixed in 1.30.0 and 2.2.0) was shipping client secrets and PKCE keys to attacker-controlled token endpoints, which is the kind of supply-chain footgun that scales as fast as everyone's rush to bolt agents onto everything.
 
 ## Today's Action
 - Push the Apple updates (iOS, iPadOS, macOS) to all managed devices now, and prioritize high-risk users first.
-- Inventory any apps built on the MCP Python SDK and bump to 1.30.0 or later; rotate any OAuth client secrets that may have leaked.
+- Inventory any apps built on the MCP Python SDK and bump to 1.30.0 on the 1.x line or 2.2.0 on 2.x. If you use the client-credentials or private-key JWT providers, also set `issuer=`, because the upgrade does nothing for them without it. Rotate any OAuth client secrets that may have leaked.
 - Audit your Supabase deployments: enforce Row Level Security, check for publicly readable tables, and rotate exposed service keys.
 - Confirm your MDM can verify the CoreGraphics patch landed rather than just marking it "assigned."
 - If you have targeted-attack risk (execs, journalists, activists), enable Lockdown Mode on their Apple devices.
@@ -36,7 +36,7 @@ The reporting this post draws on:
 ## Related
 
 - [NetScaler CVE-2026-88772 Exploited With Public Exploit Details](/field-notes/2026/09/30/field-note/)
-- [WhatsApp Forces iPhone Updates as Web-Based iOS Malware Spreads](/field-notes/2026/12/02/field-note/)
+- [WhatsApp to Force iPhone Updates as Web-Based iOS Malware Spreads](/field-notes/2026/12/02/field-note/)
 - [France's Tax Office Missed Attackers Using Stolen Staff Passwords](/2026/10/04/issue-016/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

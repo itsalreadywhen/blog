@@ -2,12 +2,12 @@
 layout: field_note
 title: "Brotli Bug Forces Emergency Patches Across PHP, Node.js and .NET"
 date: 2026-10-27
-summary: "CISA confirms active exploitation of two critical PHP2Shell RCE flaws while a related Brotli bug (HTTP2Shell/Broccoli2Shell) forces emergency patches across PHP, Node.js, and .NET."
-description: "CISA confirms active exploitation of two critical PHP2Shell RCE flaws while a related Brotli bug (HTTP2Shell/Broccoli2Shell) forces emergency patches across PHP, Node.js, and .NET."
+summary: "CISA confirms active exploitation of two critical PHP2Shell RCE flaws while a separate Brotli bug (HTTP2Shell/Broccoli2Shell) forces emergency patches across PHP, Node.js, and .NET."
+description: "CISA confirms active exploitation of two critical PHP2Shell RCE flaws while a separate Brotli bug (HTTP2Shell/Broccoli2Shell) forces emergency patches across PHP, Node.js, and .NET."
 ---
 
 ## Today's Field Note
-CISA put both PHP2Shell flaws (CVE-2026-109618 and its sibling, each CVSS 9.2) on the KEV list, which means unauthenticated RCE is no longer theoretical, it is happening. Siemens, Schneider Electric, and ABB have already confirmed affected products, so this bleeds straight into OT where patching is slow and attackers know it. Running parallel to this is a Brotli decoder bug (CVE-2026-111497, variously branded HTTP2Shell, Broccoli2Shell, and Node2Shell) that has triggered emergency fixes across PHP for Windows, Node.js, and .NET. The same compression library landing in three ecosystems at once means your exposure is wider than your inventory probably shows. Federal agencies have a Thursday deadline on PHP2Shell; treat that as your own.
+CISA put both PHP2Shell flaws (CVE-2026-109618 and its sibling, each CVSS 9.2) on the KEV list, which means someone is already using them. Siemens, Schneider Electric, and ABB have already confirmed affected products, so this bleeds straight into OT where patching is slow and attackers know it. Running parallel to this is a Brotli decoder bug (CVE-2026-111497, variously branded HTTP2Shell, Broccoli2Shell, and Node2Shell) that has triggered emergency fixes across PHP for Windows, Node.js, and .NET. The same compression library landing in three ecosystems at once means your exposure is wider than your inventory probably shows. Federal agencies have a Thursday deadline on PHP2Shell; treat that as your own.
 
 ## Today's Action
 - Patch PHP2Shell (CVE-2026-109618 and sibling) on all internet-facing PHP deployments now, ahead of CISA's Thursday deadline, and check vendor advisories from Siemens, Schneider, and ABB for embedded instances.

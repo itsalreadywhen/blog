@@ -13,7 +13,7 @@ The pattern this week is trust turned into a delivery mechanism. Attackers used 
 - Audit all M365 sign-ins tied to ConnectWise Cloud Backup / SkyKick service principals and delegated admin; revoke and rotate any credentials, then review consent grants and recent OAuth app activity.
 - Hunt for anomalous logins across tenants from MSP-linked accounts; alert on new inbox rules, mailbox exports, and admin role changes in the last 30 days.
 - Patch Magento and Adobe Commerce for CVE-2026-103849 now; if you cannot, WAF-block the vulnerable path and review PHP execution and file writes in web directories.
-- Inventory AOMEI Backupper deployments; validate installed binaries against known-good hashes for anything updated May through July 2026 and isolate suspect hosts.
+- Inventory AOMEI Backupper deployments and hunt every host that updated in that period for a scheduled task that runs every three hours and a Radmin folder nobody installed. The malware put the genuine update files back, so a clean hash proves nothing.
 - Treat backup and RMM agents as privileged supply-chain software: restrict their outbound update paths and monitor their process trees.
 
 ## Resources

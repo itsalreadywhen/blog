@@ -6,14 +6,16 @@ summary: "Microsoft's NemesIIS ASP.NET flaw (CVE-2026-142748) drew exploitation 
 description: "Microsoft's NemesIIS ASP.NET flaw (CVE-2026-142748) drew exploitation attempts within hours of disclosure, and an Exchange OWA zero-day remains unpatched after December's Patch Tuesday."
 ---
 
+*Correction, December 12: This note first named the wrong Exchange mitigation. The one to confirm is from May.*
+
 ## Today's Field Note
 Microsoft fixed CVE-2026-142748 ("NemesIIS," CVSS 9.8) in December's Patch Tuesday. It is an unauthenticated remote code execution bug in classic ASP.NET on IIS servers with ASP.NET enabled, triggered by a single HTTP request. Full technical details followed, and exploitation attempts appeared in the wild within hours. The blast radius covers whatever runs on that stack, including Exchange, RD Web Access and Citrix remote access portals, which tend to sit on the internet by design. Microsoft also warned that attackers are exploiting a critical Outlook Web Access bug to read or send mail from vulnerable Exchange Server mailboxes. December's patches do not fix it.
 
 ## Today's Action
-- Install the December 8 .NET Framework updates (3.5 and 4.6.2 to 4.8.1 on Windows 10, 11 and Server 2016 to 2025) on every IIS host with ASP.NET enabled, then restart. Start with internet-facing Exchange, RD Web Access and Citrix. The articles name no fixed build or KB, so confirm against Microsoft's advisory and check that the framework component packages installed, not only the offering KB. Update third-party ASP.NET apps too. No Server 2012 update has been found.
+- Install the December 8 .NET Framework updates (3.5 and 4.6.2 to 4.8.1 on Windows 10, 11 and Server 2016 to 2025) on every IIS host with ASP.NET enabled, then restart. Start with internet-facing Exchange, RD Web Access and Citrix. Confirm the build against Microsoft's advisory and check that the framework component packages installed, not only the offering KB. Update third-party ASP.NET apps too. No Server 2012 update has been found.
 - Inventory classic ASP.NET servers. Can't patch one today? Set Switch.System.IO.UseLegacyPathHandling to false, add Microsoft's Azure WAF rules or Akamai Rapid Rule 3000993 as stopgaps, or take it off the internet.
 - Hunt IIS logs since disclosure for odd unauthenticated requests to ASP.NET endpoints, new w3wp.exe child processes and new web shells.
-- For the Exchange OWA zero-day, no patch or fixed version exists, and Exchange 2016 and 2019 will never get one. Confirm each server has Microsoft's re-enabled July mitigation, since one removed after July won't return on its own. Restrict OWA (VPN or allowlist) where the business can tolerate it.
+- For the Exchange OWA zero-day, no patch or fixed version exists, and Exchange 2016 and 2019 will never get one. Confirm each server has Microsoft's re-enabled May mitigation. Admins were told to remove it after the July update, and if it was also blocked, it won't come back on its own. Restrict OWA (VPN or allowlist) where the business can tolerate it.
 - Audit mailboxes for unexpected sent items, new inbox rules and unusual OWA sessions.
 
 ## Resources
@@ -37,7 +39,7 @@ The reporting this post draws on:
 
 ## Related
 
-- [Exchange Server SE zero-day CVE-2026-145693 Under Active Attack](/field-notes/2026/12/08/field-note/)
+- [Exchange Server SE Zero-Day CVE-2026-145693 Under Active Attack](/field-notes/2026/12/08/field-note/)
 - [Brotli Bug Forces Emergency Patches Across PHP, Node.js and .NET](/field-notes/2026/10/27/field-note/)
 - [PHP2Shell, LiteLLM and a Third VeloCloud Zero-Day: The Week in Field Notes](/2026/10/25/issue-018/)
 

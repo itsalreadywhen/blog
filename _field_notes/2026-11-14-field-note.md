@@ -2,8 +2,8 @@
 layout: field_note
 title: "Check Point Gateways Exploited to Wipe ESXi Hosts"
 date: 2026-11-14
-summary: "Check Point gateways are being exploited via PHP2Shell to wipe ESXi hosts, and PostgreSQL patched a 22-year-old RCE bug with a public CVE."
-description: "Check Point gateways are being exploited via PHP2Shell to wipe ESXi hosts, and PostgreSQL patched a 22-year-old RCE bug with a public CVE."
+summary: "Check Point gateways are being exploited via PHP2Shell to wipe ESXi hosts, and PostgreSQL patched a 22-year-old RCE bug (CVE-2026-6460)."
+description: "Check Point gateways are being exploited via PHP2Shell to wipe ESXi hosts, and PostgreSQL patched a 22-year-old RCE bug (CVE-2026-6460)."
 ---
 
 ## Today's Field Note

@@ -2,12 +2,12 @@
 layout: field_note
 title: "NoisyTCP: An 11-Year-Old Linux Flaw Remote-Crashes Default Servers"
 date: 2026-11-16
-summary: "NoisyTCP (11-year-old Linux kernel flaw) lets attackers remote-crash default Nginx/Apache/SSH servers, BO Team is still exploiting Log4Shell in the wild against vCenter, and the FBI flags the ARTEX AI framework tied to a ConnectWise supply-chain breach."
-description: "NoisyTCP (11-year-old Linux kernel flaw) lets attackers remote-crash default Nginx/Apache/SSH servers, BO Team is still exploiting Log4Shell in the wild against vCenter, and the FBI flags the ARTEX AI framework tied to a ConnectWise supply-chain breach."
+summary: "NoisyTCP (11-year-old Linux kernel flaw) lets attackers remote-crash default Nginx/Apache/SSH servers, Kaspersky details a BO Team intrusion that used Log4Shell against vCenter, and the FBI flags the ARTEX AI framework tied to a ConnectWise supply-chain breach."
+description: "NoisyTCP (11-year-old Linux kernel flaw) lets attackers remote-crash default Nginx/Apache/SSH servers, Kaspersky details a BO Team intrusion that used Log4Shell against vCenter, and the FBI flags the ARTEX AI framework tied to a ConnectWise supply-chain breach."
 ---
 
 ## Today's Field Note
-Three things worth your attention. NoisyTCP is an 11-year-old Linux kernel bug that reaches almost every distro and lets a remote attacker crash servers running Nginx, Apache, and SSH in default configs. No RCE, but a reliable DoS against your front door is still a bad day. Meanwhile BO Team (aka Black Owl) is still landing Log4Shell in VMware vCenter and walking it all the way to a code-signing server, proving that 2021's headline CVE never actually left. And the FBI is warning that the ARTEX AI pentest framework is automating real intrusions, including a ConnectWise supply-chain breach that reached Microsoft 365 tenants. The tooling is getting faster; your [patch cadence](/rtfm/2026/07/08/patch-cadence-vs-patch-theater/) is not.
+Three things worth your attention. NoisyTCP is an 11-year-old Linux kernel bug that reaches almost every distro and lets a remote attacker crash servers running Nginx, Apache, and SSH in default configs. No RCE, but a reliable DoS against your front door is still a bad day. Meanwhile Kaspersky detailed how BO Team (aka Black Owl) used Log4Shell on a Russian developer's vCenter in 2025 and walked it all the way to a code-signing server, proving that 2021's headline CVE never actually left. And the FBI is warning that the ARTEX AI pentest framework is automating real intrusions, including a ConnectWise supply-chain breach that reached Microsoft 365 tenants. The tooling is getting faster; your [patch cadence](/rtfm/2026/07/08/patch-cadence-vs-patch-theater/) is not.
 
 ## Today's Action
 - Apply the NoisyTCP kernel patches as your distros ship them, and prioritize internet-facing Nginx, Apache, and SSH hosts.
@@ -34,7 +34,7 @@ The reporting this post draws on:
 ## Related
 
 - [The FBI's National Crime Database Was Reportedly Hacked](/2026/11/22/issue-022/)
-- [Arista VeloCloud Hit by Its Third SQLi Zero-Day in Four Months](/field-notes/2026/10/23/field-note/)
+- [Arista VeloCloud Hit by Its Third Zero-Day in Four Months](/field-notes/2026/10/23/field-note/)
 - [ConnectWise Cloud Backup Credential Abuse Hits 173 M365 Tenants](/field-notes/2026/10/17/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

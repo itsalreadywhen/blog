@@ -37,7 +37,7 @@ The reporting this post draws on:
 ## Related
 
 - [SSHole and a SonicWall MFA Bypass Are Both Under Active Attack](/field-notes/2026/11/07/field-note/)
-- [Crédit Mutuel Arkéa Lost $133M Through a Compromised Service Provider](/2026/11/08/issue-020/)
+- [Crédit Mutuel Arkéa Lost Up to $133M Through a Compromised Provider](/2026/11/08/issue-020/)
 - [Chrome V8 Zero-Day Exploited as WordPress RCEs Draw 440,000 Attempts](/field-notes/2026/09/04/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

@@ -35,7 +35,7 @@ The reporting this post draws on:
 
 - [SSHole and a SonicWall MFA Bypass Are Both Under Active Attack](/field-notes/2026/11/07/field-note/)
 - [Bricksforge and SonicWall Max-Severity Flaws Exploited Within Days](/field-notes/2026/10/12/field-note/)
-- [Crédit Mutuel Arkéa Lost $133M Through a Compromised Service Provider](/2026/11/08/issue-020/)
+- [Crédit Mutuel Arkéa Lost Up to $133M Through a Compromised Provider](/2026/11/08/issue-020/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

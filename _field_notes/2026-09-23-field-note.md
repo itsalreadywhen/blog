@@ -36,9 +36,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [ShinyHunters Hacked Clop, Then Robbed the Ransoms Twice](/2026/09/27/issue-015/)
+- [ShinyHunters Hacked Clop's Leak Site and Demanded a Ransom](/2026/09/27/issue-015/)
 - [N-central and F5 BIG-IP APM Exploited as Chrome Patches a Zero-Day](/field-notes/2026/09/09/field-note/)
-- [Arista VeloCloud Hit by Its Third SQLi Zero-Day in Four Months](/field-notes/2026/10/23/field-note/)
+- [Arista VeloCloud Hit by Its Third Zero-Day in Four Months](/field-notes/2026/10/23/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

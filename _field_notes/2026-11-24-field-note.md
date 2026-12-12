@@ -1,18 +1,18 @@
 ---
 layout: field_note
-title: "Azure API Management Classic Exploited at Norwegian Energy Firms"
+title: "Azure API Management Flaw Exposed Secrets, Norwegian Energy Firms Hit"
 date: 2026-11-24
-summary: "Azure API Management Classic was exploited to steal customer secrets at Norwegian energy firms, while CISA flagged actively exploited N-able MailAssure and MONAI Label flaws."
-description: "Azure API Management Classic was exploited to steal customer secrets at Norwegian energy firms, while CISA flagged actively exploited N-able MailAssure and MONAI Label flaws."
+summary: "An Azure API Management Classic flaw exposed customer secrets, with Norwegian energy firms among the targets, while CISA flagged actively exploited N-able MailAssure and MONAI Label flaws."
+description: "An Azure API Management Classic flaw exposed customer secrets, with Norwegian energy firms among the targets, while CISA flagged actively exploited N-able MailAssure and MONAI Label flaws."
 ---
 
 ## Today's Field Note
-Two credential-harvesting stories converged today, and both are already in the wild. Microsoft patched an Azure API Management Classic flaw after an unknown actor was observed hunting access tokens, secrets, and named values inside customer APIM instances. Norway's NSM tied the activity to attacks on Equinor and Skagerak Energi, so if you run APIM Classic, assume your stored secrets were readable. Separately, CISA added two actively exploited bugs to KEV: CVE-2026-134624, a 9.3 SSRF in N-able MailAssure, and the MONAI Label zero-day a China-nexus actor chained via the Cairn tool to hit root in roughly eleven minutes. None of these are theoretical, and the clock on rotation started before you read this.
+Two stories today, both already in the wild. Microsoft patched an Azure API Management Classic flaw after an unknown actor was observed hunting access tokens, secrets, and named values inside customer APIM instances. Norway's NSM tied the activity to attacks on Equinor and Skagerak Energi, so if you run APIM Classic, assume your stored secrets were readable. Separately, CISA added two actively exploited bugs to KEV: CVE-2026-134624, a 9.3 SSRF in N-able MailAssure, and the MONAI Label zero-day a China-nexus actor exploited with the Cairn AI tool in about eleven minutes. None of these are theoretical, and the clock on rotation started before you read this.
 
 ## Today's Action
 - Rotate every secret, access token, and named value stored in Azure APIM Classic tiers, and audit APIM access logs for anomalous reads going back several weeks.
 - Migrate off APIM Classic where possible, or restrict the management plane to known IPs.
-- Patch N-able MailAssure immediately for CVE-2026-134624 and review outbound requests for SSRF-driven LDAP or internal callbacks.
+- N-able has already patched hosted Mail Assure for CVE-2026-134624. If you run it yourself on Local Cloud, get to build 20261121.1943 and review outbound requests for SSRF-driven LDAP or internal callbacks.
 - Patch or isolate any MONAI Label deployments; treat medical imaging hosts as exposed and hunt for Cairn-related activity.
 - Cross-check KEV additions against your [asset inventory](/rtfm/2026/09/02/asset-inventory-you-can-t-protect-what-you-don-t-know-you-have/) and flag both CVEs for emergency remediation windows.
 

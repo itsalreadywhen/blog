@@ -2,8 +2,8 @@
 layout: field_note
 title: "PHP2Shell Under Active Exploitation as LiteLLM's Pipeline Is Hijacked"
 date: 2026-10-22
-summary: "PHP2Shell (CVE-2026-109618/109619) is under active exploitation across ~70% of websites, GitLab ships a CVSS 10.0 unauthenticated RCE fix, and LiteLLM's pipeline was compromised to push a credential-stealing package."
-description: "PHP2Shell (CVE-2026-109618/109619) is under active exploitation across ~70% of websites, GitLab ships a CVSS 10.0 unauthenticated RCE fix, and LiteLLM's pipeline was compromised to push a credential-stealing package."
+summary: "PHP2Shell (CVE-2026-109618/109619), in the PHP core that runs ~70% of websites, is drawing exploitation attempts at scale, GitLab ships a CVSS 10.0 unauthenticated RCE fix, and LiteLLM's pipeline was compromised to push a credential-stealing package."
+description: "PHP2Shell (CVE-2026-109618/109619), in the PHP core that runs ~70% of websites, is drawing exploitation attempts at scale, GitLab ships a CVSS 10.0 unauthenticated RCE fix, and LiteLLM's pipeline was compromised to push a credential-stealing package."
 ---
 
 ## Today's Field Note
@@ -32,12 +32,12 @@ The reporting this post draws on:
 - [PHP2Shell Patches Land as First Exploitation Attempts Hit Sensors](https://www.securityweek.com/php2shell-patches-land-as-first-exploitation-attempts-hit-sensors/) (SecurityWeek)
 - [PHP2Shell Exploit Attempts Hit Millions as Attackers Try to Deploy Mirai Malware](https://thehackernews.com/2026/10/php2shell-exploit-attempts-hit-millions.html) (The Hacker News)
 
-*Patch the thing everyone runs first. The exotic bugs can wait.*
+*Patch the thing everyone runs first. Then do the other two before lunch.*
 
 ## Related
 
 - [PHP2Shell, LiteLLM and a Third VeloCloud Zero-Day: The Week in Field Notes](/2026/10/25/issue-018/)
-- [Arista VeloCloud Hit by Its Third SQLi Zero-Day in Four Months](/field-notes/2026/10/23/field-note/)
+- [Arista VeloCloud Hit by Its Third Zero-Day in Four Months](/field-notes/2026/10/23/field-note/)
 - [Gheist Campaign Strip-Mines GitHub Secrets From Actions Logs](/field-notes/2026/10/26/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

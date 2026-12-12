@@ -2,12 +2,12 @@
 layout: field_note
 title: "N-central Zero-Days and an Apache HTTP/2 RCE Demand Action Today"
 date: 2026-11-12
-summary: "N-able N-central zero-days, Apache HTTP/2 RCE, and a GitHub CI secret-stealer are all live threats demanding action today."
-description: "N-able N-central zero-days, Apache HTTP/2 RCE, and a GitHub CI secret-stealer are all live threats demanding action today."
+summary: "N-able N-central zero-days and a GitHub CI secret-stealer are live, and a critical Apache HTTP/2 RCE needs patching before it joins them."
+description: "N-able N-central zero-days and a GitHub CI secret-stealer are live, and a critical Apache HTTP/2 RCE needs patching before it joins them."
 ---
 
 ## Today's Field Note
-Three things are already in motion. N-able pulled N-central offline after a researcher dropped 30-plus zero-days, and attackers started swinging at the unauthenticated ones before the hotfix landed, so RMM is once again the soft underbelly of every MSP downstream. Apache patched CVE-2026-119618, a critical mod_http2 RCE reachable by any unauthenticated attacker on versions 2.4.55 through 2.4.70 (fixed in 2.4.71), which ships inside RHEL whether you remember installing it or not. And an attacker burned 4,837 hijacked GitHub accounts to plant a CI secret-stealer across at least 1,806 repositories, meaning your cloud credentials may have walked out through a workflow you trust by default. None of this waits for your change window.
+Two things are already in motion, and a third is close. N-able pulled N-central offline after a researcher dropped 30-plus zero-days, and attackers started swinging at the unauthenticated ones before the hotfix landed, so RMM is once again the soft underbelly of every MSP downstream. Apache patched CVE-2026-119618, a critical mod_http2 RCE reachable by an unauthenticated attacker on versions 2.4.55 through 2.4.70 wherever HTTP/2 is switched on (fixed in 2.4.71; it is off by default). And an attacker burned 4,837 hijacked GitHub accounts to plant a CI secret-stealer across at least 1,806 repositories, meaning your cloud credentials may have walked out through a workflow you trust by default. None of this waits for your change window.
 
 ## Today's Action
 - Patch Apache httpd to 2.4.71 now; if you cannot, disable mod_http2 or turn off HTTP/2 on internet-facing servers until you can.
@@ -30,7 +30,7 @@ The reporting this post draws on:
 - [Apache Patches Critical HTTP Server RCE Found by Anthropic, Google](https://www.securityweek.com/apache-patches-critical-http-server-rce-found-by-anthropic-google/) (SecurityWeek)
 - [Apache HTTP Server patches critical HTTP/2 remote code execution flaw](https://www.bleepingcomputer.com/news/security/apache-http-server-patches-critical-http-2-remote-code-execution-flaw/) (Bleeping Computer)
 
-*Patch the thing that ships by default; that's the one they're counting on.*
+*Patch the module you forgot you enabled.*
 
 ## Related
 

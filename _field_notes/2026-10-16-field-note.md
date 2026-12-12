@@ -12,7 +12,7 @@ Two items demand your attention before the end of the day. BeyondTrust confirmed
 ## Today's Action
 - Patch BeyondTrust Remote Support immediately per the vendor advisory for CVE-2026-102764. Prioritize internet-facing appliances.
 - Hunt for Armory Castle activity on RS hosts: look for deleted or gapped logs, unexpected outbound connections, and unknown binaries. Assume patching does not equal eviction.
-- Rotate credentials and secrets accessible to any BeyondTrust appliance you cannot prove was clean, including session recordings and vaulted creds.
+- Rotate credentials and secrets accessible to any BeyondTrust appliance you cannot prove was clean, vaulted ones included, and assume its session recordings were seen.
 - Update the Collabora Online (richdocumentscode) app on all Nextcloud instances to the fixed release for CVE-2026-110447, then check for web shells and unexpected cron entries.
 - Pull privileged remote-access and file-sync systems off direct internet exposure where possible, and tighten allowlists on the rest.
 

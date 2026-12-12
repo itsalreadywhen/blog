@@ -11,9 +11,9 @@ Three things worth your attention. Quentin Kaiser disclosed an unpatched flaw in
 
 ## Today's Action
 - If you run OpenCode Console, rotate every OpenAI, Anthropic, and Google API key stored there now, and review provider billing and usage logs for unfamiliar calls.
-- Inventory Broadcom-based routers and ISP gateways, disable WPS/Wi-Fi setup services where you can, and segment untrusted wireless from management networks until a patch ships.
+- Inventory Broadcom-based routers and ISP gateways, keep them off management networks, and budget to replace the older eCos models, which will never be patched. No setting is known to block it.
 - Patch SiteGuard Server Edition immediately; if you cannot, restrict management access and scan for signs of root/SYSTEM command execution.
-- Hold or stage this month's Windows Server security updates on Exchange hosts until you have verified OWA sign-in and mail flow, per Microsoft's confirmed regression.
+- Stage this month's Windows Server security updates on Exchange hosts. Microsoft confirmed a regression in OWA sign-in and mail flow, and published an Endpoint Mapper registry setting as the workaround.
 - Pull provider-side API key scoping and rate limits tighter across the board, breach or not.
 
 ## Sources
@@ -31,7 +31,7 @@ The reporting this post draws on:
 
 - [Hijacked Captive Portals Phish Traveling Staff for M365 Logins](/field-notes/2026/07/27/field-note/)
 - [ShinyHunters Claims 284 Million McKesson Patient Records](/2026/08/30/issue-011/)
-- [Anthropic Killed Claude's Internet After It Attacked Real Websites](/2026/10/11/issue-017/)
+- [Anthropic Cut Claude Tests Off the Internet After It Hit Real Websites](/2026/10/11/issue-017/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

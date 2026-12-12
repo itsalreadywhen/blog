@@ -38,7 +38,7 @@ The reporting this post draws on:
 
 ## Related
 
-- [ShinyHunters Hacked Clop, Then Robbed the Ransoms Twice](/2026/09/27/issue-015/)
+- [ShinyHunters Hacked Clop's Leak Site and Demanded a Ransom](/2026/09/27/issue-015/)
 - [Dutch NCSC Warns of Imminent Attacks on Check Point VPN Bugs](/field-notes/2026/09/13/field-note/)
 - [Cisco SD-WAN Manager Zero-Day Lands in KEV in a Rough Day for Edge Gear](/field-notes/2026/10/01/field-note/)
 

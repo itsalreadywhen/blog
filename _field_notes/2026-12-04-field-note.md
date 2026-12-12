@@ -37,7 +37,7 @@ The reporting this post draws on:
 
 ## Related
 
-- [vBulletin and Django RCE Flaws Now Have Public Exploit Code](/field-notes/2026/12/03/field-note/)
+- [vBulletin and Django RCE Flaws Now Have Public Exploit Details](/field-notes/2026/12/03/field-note/)
 - [JetBrains Got Breached Through Its Own Unpatched TeamCity](/field-notes/2026/09/06/field-note/)
 - [Metabase's CVSS 10.0 Zero-Day Leads a Week of Max-Severity Patches](/2026/08/09/issue-008/)
 

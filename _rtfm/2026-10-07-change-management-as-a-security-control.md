@@ -2,8 +2,8 @@
 layout: rtfm
 title: "Change Management as a Security Control"
 date: 2026-10-07
-summary: "Nearly every outage and most breaches trace back to a change nobody reviewed, yet change management remains the control everyone claims to have and almost nobody actually runs."
-description: "Nearly every outage and most breaches trace back to a change nobody reviewed, yet change management remains the control everyone claims to have and almost nobody actually runs."
+summary: "Plenty of outages and breaches trace back to a change nobody reviewed, yet change management remains the control everyone claims to have and almost nobody actually runs."
+description: "Plenty of outages and breaches trace back to a change nobody reviewed, yet change management remains the control everyone claims to have and almost nobody actually runs."
 framework: "NIST SP 800-53 Rev. 5 — CM Family (Configuration Management)"
 framework_url: "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
 ---
@@ -12,17 +12,17 @@ Ask any engineer to name the last time they caused an outage, and the honest one
 
 ## The Standard
 
-NIST SP 800-53 Rev. 5 does not treat configuration management as hygiene. It treats it as a security control family, CM, with seventeen base controls and a pile of enhancements. The thesis is simple: if you cannot describe the state your systems are supposed to be in, you cannot defend them, and you cannot detect when they drift away from it.
+NIST SP 800-53 Rev. 5 does not treat configuration management as hygiene. It treats it as a security control family, CM, with fourteen base controls and a pile of enhancements. The thesis is simple: if you cannot describe the state your systems are supposed to be in, you cannot defend them, and you cannot detect when they drift away from it.
 
 The load-bearing controls are worth knowing by their numbers because practitioners quote them to auditors and then quietly fail to implement them.
 
 **CM-2 (Baseline Configuration)** requires a documented, current baseline of your systems: the approved software, versions, network topology, and configuration settings. This is the "known good" that everything else references.
 
-**CM-3 (Configuration Change Control)** is the actual control under discussion. It requires that you define the types of changes that are configuration-controlled, review proposed changes, explicitly approve or deny them with consideration of security and privacy impact, document decisions, and retain records. The enhancement CM-3(2) wants you to test and validate changes before implementation. CM-3(4) wants a Configuration Control Board, a named group of humans accountable for the decision.
+**CM-3 (Configuration Change Control)** is the actual control under discussion. It requires that you define the types of changes that are configuration-controlled, review proposed changes, explicitly approve or deny them with consideration of security and privacy impact, document decisions, and retain records. The enhancement CM-3(2) wants you to test and validate changes before implementation. CM-3 also wants a named body, such as a Configuration Control Board, overseeing the process, and CM-3(4) wants security and privacy people sitting on it.
 
 **CM-4 (Impact Analysis)** requires analyzing the security and privacy impact of a change *before* it ships. Not after the postmortem.
 
-**CM-5 (Access Restrictions for Change)** requires that you limit who can make changes, and that you log and audit them. **CM-6 (Configuration Settings)** wants mandatory, documented settings using established benchmarks. **CM-7 (Least Functionality)** says turn off what you do not use. **CM-8 (System Component Inventory)** says you have to know what you own.
+**CM-5 (Access Restrictions for Change)** requires that you limit who can make changes, and CM-5(1) adds automatic audit records. **CM-6 (Configuration Settings)** wants mandatory, documented settings using established benchmarks. **CM-7 (Least Functionality)** says turn off what you do not use. **CM-8 (System Component Inventory)** says you have to know what you own.
 
 Read as a system, the CM family says one thing: changes to production are deliberate, reviewed, tested, authorized, and recorded, performed by a constrained set of people against a known baseline. That is the whole game.
 
@@ -30,7 +30,7 @@ Read as a system, the CM family says one thing: changes to production are delibe
 
 The failure is almost never the absence of a change process. Nearly every organization has a Jira project called "Change Management" and a wiki page describing an approval workflow. The failure is the gap between the documented process and what actually happens at the keyboard.
 
-**Emergency change as a permanent loophole.** CM-3 reasonably allows for emergency changes. In practice the emergency path becomes the default path. Someone discovers that selecting "Emergency" skips the review queue, and within a quarter sixty percent of changes are flagged emergency. The control is still "in place." It is simply routed around by everyone who touches production.
+**Emergency change as a permanent loophole.** Every change process reasonably allows for emergency changes. In practice the emergency path becomes the default path. Someone discovers that selecting "Emergency" skips the review queue, and within a quarter sixty percent of changes are flagged emergency. The control is still "in place." It is simply routed around by everyone who touches production.
 
 **The infrastructure that is not covered.** The change process governs application deployments and nothing else. Meanwhile the real blast radius lives in the layers nobody put under control: BGP route advertisements, DNS zone edits, TLS certificate rotation, IAM policy changes in your cloud account, security group and NACL modifications, Terraform state manipulated by hand, Kubernetes RBAC bindings, and the CI/CD pipeline configuration itself. A single overly permissive S3 bucket policy or an IAM role with a wildcard `Action` is a change. It is rarely treated as one.
 
@@ -38,7 +38,7 @@ The failure is almost never the absence of a change process. Nearly every organi
 
 **Reviews that review nothing.** CM-3 requires review by someone who can assess impact. What you get instead is a pull request approved in nine seconds by a teammate who did not read it, or a CAB meeting where forty changes are rubber-stamped in thirty minutes because saying "no" slows people down and nobody wants to be that person. A review that cannot result in a rejection is not a review. It is theater with a ticket number.
 
-**No link between change and detection.** CM-5 wants change logging. Organizations collect the logs and never correlate them. When a config suddenly shifts (a security group opening `0.0.0.0/0` on port 22, a new IAM user with console access, a GPO modified) there is no alert tying that observed change back to an approved change record. So the malicious change and the authorized change look identical in the audit trail, which means the audit trail tells you nothing.
+**No link between change and detection.** CM-5(1) wants change logging. Organizations collect the logs and never correlate them. When a config suddenly shifts (a security group opening `0.0.0.0/0` on port 22, a new IAM user with console access, a GPO modified) there is no alert tying that observed change back to an approved change record. So the malicious change and the authorized change look identical in the audit trail, which means the audit trail tells you nothing.
 
 **Least functionality as a fiction.** CM-7 is almost universally ignored. Default installs ship with services, ports, agents, and sample applications nobody uses. Every one is attack surface that was never a deliberate decision, because turning things off requires knowing what is on, and CM-8 inventory is a spreadsheet last updated two reorgs ago.
 

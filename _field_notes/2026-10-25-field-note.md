@@ -2,19 +2,21 @@
 layout: field_note
 title: "BlackX UEFI Bootkit Uses Baton Drop to Bypass Secure Boot"
 date: 2026-10-25
-summary: "A new UEFI bootkit called BlackX is exploiting the old Baton Drop (CVE-2022-21894) flaw to bypass Secure Boot in an active espionage campaign."
-description: "A new UEFI bootkit called BlackX is exploiting the old Baton Drop (CVE-2022-21894) flaw to bypass Secure Boot in an active espionage campaign."
+summary: "A new UEFI bootkit called BlackX exploited the old Baton Drop (CVE-2022-21894) flaw to bypass Secure Boot in an espionage campaign uncovered in early 2026."
+description: "A new UEFI bootkit called BlackX exploited the old Baton Drop (CVE-2022-21894) flaw to bypass Secure Boot in an espionage campaign uncovered in early 2026."
 ---
 
+*Correction, December 12: This note first implied that installing the Secure Boot updates was enough. The revocations have to be triggered by hand.*
+
 ## Today's Field Note
-BlackX is a fresh UEFI bootkit caught in an espionage campaign in early 2026, and it is not using anything new to get in. It rides Baton Drop (CVE-2022-21894), a Secure Boot bypass that Microsoft patched back in 2022, which means the vulnerable bootloaders are still trusted on machines that never applied the revocations. Once resident, BlackX loads a malicious driver built to interfere with Kaspersky and Avast protections, giving attackers persistence that survives reinstalls and sits below your EDR. The lesson is boring and familiar: a four-year-old bug is still good enough when nobody updated the DBX. Firmware-level persistence is expensive to detect after the fact, so the cheap win is denying the entry point now.
+BlackX is a fresh UEFI bootkit caught in an espionage campaign in early 2026, and it is not using anything new to get in. It rides Baton Drop (CVE-2022-21894), a Secure Boot bypass that Microsoft patched back in 2022, which means the vulnerable bootloaders are still trusted on machines that never applied the revocations. Once resident, BlackX loads a malicious driver built to interfere with Kaspersky and Avast protections, giving attackers persistence that loads before Windows and sits below your EDR. The lesson is boring and familiar: a four-year-old bug is still good enough when nobody updated the DBX. Firmware-level persistence is expensive to detect after the fact, so the cheap win is denying the entry point now.
 
 ## Today's Action
-- Apply the Secure Boot DBX revocation updates (KB5025885 and the subsequent rollups) to revoke the vulnerable bootloaders abused by Baton Drop (CVE-2022-21894).
+- Follow KB5025885 and trigger the Secure Boot revocations by hand for Baton Drop (CVE-2022-21894). Installing the updates does not do it; every BlackX victim was fully patched.
 - Confirm Secure Boot is actually enabled and enforcing across your fleet (present in firmware is not enough), and flag any machines where it is disabled.
 - Hunt for tampering with Kaspersky and Avast agents: unexpected service stops, driver load failures, or missing telemetry are your early signals.
 - Pull firmware and boot integrity measurements where you have TPM attestation, and compare against known-good baselines for high-value hosts.
-- Prioritize remediation on endpoints that have never received post-2022 DBX updates, since those are the ones still trusting the old shim.
+- Prioritize remediation on endpoints that have never received post-2022 DBX updates, since those are the ones still trusting the old boot managers.
 
 ## Resources
 
@@ -28,7 +30,7 @@ The reporting this post draws on:
 
 - [BlackX UEFI bootkit exploits Baton Drop flaw to bypass Secure Boot](https://www.bleepingcomputer.com/news/security/blackx-uefi-bootkit-exploits-baton-drop-flaw-to-bypass-secure-boot/) (Bleeping Computer)
 
-*The vulnerability was patched in 2022. The patch, apparently, was optional.*
+*The vulnerability was patched in 2022. The revocation, apparently, was optional.*
 
 ## Related
 

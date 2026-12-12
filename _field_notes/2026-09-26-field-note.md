@@ -36,7 +36,7 @@ The reporting this post draws on:
 
 ## Related
 
-- [ShinyHunters Hacked Clop, Then Robbed the Ransoms Twice](/2026/09/27/issue-015/)
+- [ShinyHunters Hacked Clop's Leak Site and Demanded a Ransom](/2026/09/27/issue-015/)
 - [Adobe's StyleSmuggler Magento Zero-Day Is Under Active Exploitation](/field-notes/2026/09/08/field-note/)
 - [North Korea Drained $351.6M From Bitget](/field-notes/2026/09/25/field-note/)
 

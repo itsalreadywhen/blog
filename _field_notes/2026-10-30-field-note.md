@@ -2,17 +2,19 @@
 layout: field_note
 title: "Compromised Claude Code Extension Planted SSH Backdoors"
 date: 2026-10-30
-summary: "CISA confirms active exploitation of a max-severity GitLab RCE (CVE-2026-97229) while a compromised Claude Code extension on Open VSX planted SSH backdoors on developer machines."
-description: "CISA confirms active exploitation of a max-severity GitLab RCE (CVE-2026-97229) while a compromised Claude Code extension on Open VSX planted SSH backdoors on developer machines."
+summary: "CISA confirms active exploitation of a max-severity GitLab RCE (CVE-2026-97229) while a compromised Claude Code extension on Cursor's marketplace planted SSH backdoors on developer machines."
+description: "CISA confirms active exploitation of a max-severity GitLab RCE (CVE-2026-97229) while a compromised Claude Code extension on Cursor's marketplace planted SSH backdoors on developer machines."
 ---
 
+*Correction, December 12: This note first said the trojanized Claude Code extension was on Open VSX. It was on Cursor's marketplace.*
+
 ## Today's Field Note
-Two items deserve your attention before coffee gets cold. CISA added CVE-2026-97229, a CVSS 10.0 integer overflow in GitLab CE/EE, to the KEV catalog with confirmed exploitation granting unauthenticated RCE (seen against Alpine Linux infrastructure), alongside an actively exploited Cisco firewall DoS flaw. Separately, the official Anthropic Claude Code extension was trojanized on the Open VSX registry via a Cursor Marketplace compromise, dropping a persistent SSH backdoor on developer hosts before being pulled. The pattern is the usual one: your CI/CD and your developers' laptops are the soft underbelly, and attackers know it. GitLab sits at the center of both your source and your pipeline, so an unauthenticated RCE there is a full-stack problem, not an app bug.
+Two items deserve your attention before coffee gets cold. CISA added CVE-2026-97229, a CVSS 10.0 integer overflow in GitLab CE/EE, to the KEV catalog. It allows unauthenticated RCE, and an attack on Alpine Linux came close enough that the project rebuilt its GitLab server. CISA listed it alongside an actively exploited Cisco firewall DoS flaw. Separately, the official Anthropic Claude Code extension was trojanized on Cursor's marketplace, dropping a persistent SSH backdoor on developer hosts before being pulled. The pattern is the usual one: your CI/CD and your developers' laptops are the soft underbelly, and attackers know it. GitLab sits at the center of both your source and your pipeline, so an unauthenticated RCE there is a full-stack problem, not an app bug.
 
 ## Today's Action
-- Patch GitLab CE/EE now for CVE-2026-97229; if you cannot, restrict network exposure of the instance and hunt for anomalous processes and new runner registrations.
+- Patch GitLab CE/EE now for CVE-2026-97229. If you run it on your own Ruby, upgrade Ruby to 3.3.13, 3.4.12 or 4.0.9 as well, because the GitLab update alone is not enough. If you cannot patch, restrict network exposure of the instance and hunt for anomalous processes and new runner registrations.
 - Apply the Cisco firewall update CISA flagged and confirm KEV compliance deadlines against your inventory.
-- Audit every developer host for the compromised Claude Code extension pulled from Open VSX; check for unauthorized SSH keys in authorized_keys and unexpected sshd config changes.
+- Audit every developer host running Cursor for Claude Code extension 2.1.312 or 2.1.313; check for unauthorized SSH keys in authorized_keys and unexpected sshd config changes.
 - Rotate SSH credentials and GitLab tokens for any host or account that touched the affected versions.
 - Pull and review GitLab access logs for unauthenticated requests hitting the vulnerable endpoint over the past two weeks.
 

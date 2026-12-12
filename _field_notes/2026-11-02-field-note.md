@@ -6,13 +6,15 @@ summary: "Ivanti patched two more actively exploited Connect Secure zero-days no
 description: "Ivanti patched two more actively exploited Connect Secure zero-days now in CISA's KEV catalog, while a new VOLTA infostealer uses LLMs to triage stolen data."
 ---
 
+*Correction, December 12: This note first told you to rely on Ivanti's Integrity Checker Tool. This attacker evaded it.*
+
 ## Today's Field Note
 Ivanti is back on the board, and not in a good way. Two more Connect Secure zero-days, CVE-2026-111357 and CVE-2026-118527, have been chained in attacks running since at least October 1, and CISA has already dropped both into the KEV catalog. If you run ICS gateways, assume the window of quiet exploitation predates the patch by a month, which means patching alone does not close the book. Separately, the VOLTA infostealer (aka VOLTA-AUTODOXER) is leaning on Claude, Gemini, and Kimi to rank victims by financial value, which is less a novelty and more a sign that commodity stealers now triage their own loot. The usual Chromium credentials, Outlook, and Slack data are all in scope.
 
 ## Today's Action
 - Patch Ivanti Connect Secure to the fixed builds now and treat CVE-2026-111357 and CVE-2026-118527 as KEV-mandated emergencies, not routine updates.
 - Hunt for compromise predating the patch: review ICS logs back to October 1 for anomalous sessions, new admin accounts, and config changes.
-- Run Ivanti's Integrity Checker Tool and rotate all secrets, certificates, and admin credentials tied to the gateway.
+- Do not trust a clean Integrity Checker result; this attacker evaded it and tampered with logs. Rotate all secrets, certificates, and admin credentials tied to the gateway.
 - For VOLTA: rotate browser-stored credentials and session cookies for high-value accounts, and alert on mass Chromium credential store and Slack/Outlook token access.
 - Enforce MFA and short session lifetimes on anything a stealer could harvest, so lifted cookies expire fast.
 

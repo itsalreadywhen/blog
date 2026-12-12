@@ -7,7 +7,7 @@ description: "Warlock ransomware is actively exploiting SharePoint flaws against
 ---
 
 ## Today's Field Note
-The China-linked Warlock crew is turning SharePoint into a doorway, hitting a water utility, a telecom, a regional government, and a university through on-prem SharePoint flaws (the ToolShell chain). If your SharePoint server is internet-facing and unpatched, you are already on the list, not waiting to be added. Meanwhile GitLab shipped fixes for a 9.9 AI Gateway RCE (patched in 19.2.4, 19.3.2, 19.4.1) affecting self-hosted gateways, and Dell dropped patches for Container Storage Modules including CVE-2026-63688, a CVSS 10.0 missing-authentication bug that hands attackers admin and root on Kubernetes nodes. Three different paths to the same outcome: someone else running code where you thought only you could.
+The China-linked Warlock crew is turning SharePoint into a doorway, hitting a water utility, a telecom, a regional government, and a university through on-prem SharePoint flaws (the ToolShell chain). If your SharePoint server is internet-facing and unpatched, you are already on the list, not waiting to be added. Meanwhile GitLab shipped fixes for a 9.9 AI Gateway RCE (patched in 19.2.4, 19.3.2, 19.4.1) affecting self-hosted gateways, and Dell dropped patches for Container Storage Modules including CVE-2026-63688, a CVSS 10.0 missing-authentication bug that hands attackers admin credentials for the storage arrays. A separate 9.9 flaw, CVE-2026-67269, compromises every node in the Kubernetes cluster. Three different paths to the same outcome: someone else running code where you thought only you could.
 
 ## Today's Action
 - Patch on-prem SharePoint against the ToolShell chain now, then hunt for webshells and rotate machine keys (an existing patch does not evict an attacker who already dropped a shell).
@@ -20,6 +20,7 @@ The China-linked Warlock crew is turning SharePoint into a doorway, hitting a wa
 
 Official NVD records for each CVE above, plus a search of the public SigmaHQ rule repository. A new CVE often has no detection rule yet, so an empty search is normal.
 
+- **CVE-2026-67269**: [NVD advisory](https://nvd.nist.gov/vuln/detail/CVE-2026-67269) · [Search SigmaHQ for detection rules](https://github.com/SigmaHQ/sigma/search?q=CVE-2026-67269)
 - **CVE-2026-63688**: [NVD advisory](https://nvd.nist.gov/vuln/detail/CVE-2026-63688) · [Search SigmaHQ for detection rules](https://github.com/SigmaHQ/sigma/search?q=CVE-2026-63688)
 
 ## Sources
@@ -31,7 +32,7 @@ The reporting this post draws on:
 - [GitLab Patches Critical 9.9 AI Gateway Flaw Allowing Command Execution on Self-Hosted Servers](https://thehackernews.com/2026/10/gitlab-patches-critical-self-hosted-ai.html) (The Hacker News)
 - [Dell asks admins to patch max severity CSM flaws as soon as possible](https://www.bleepingcomputer.com/news/security/new-max-severity-dell-csm-flaws-give-hackers-admin-privileges/) (Bleeping Computer)
 
-*Patch Tuesday is a date. Exploitation is a timezone.*
+*The patch is a year old. So is the excuse.*
 
 ## Related
 

@@ -1,6 +1,6 @@
 ---
 layout: field_note
-title: "NemesIIS ASP.NET Flaw Exploited on over 2,200 Hosts"
+title: "NemesIIS ASP.NET Flaw Exploited on Over 2,200 Hosts"
 date: 2026-12-11
 summary: "NemesIIS (CVE-2026-142748) is under mass exploitation across 2,200+ hosts, alongside a second exploited IIS flaw and an actively exploited FortiManager/FortiAnalyzer auth bypass."
 description: "NemesIIS (CVE-2026-142748) is under mass exploitation across 2,200+ hosts, alongside a second exploited IIS flaw and an actively exploited FortiManager/FortiAnalyzer auth bypass."
@@ -10,11 +10,11 @@ description: "NemesIIS (CVE-2026-142748) is under mass exploitation across 2,200
 Microsoft IIS is having a week. NemesIIS (CVE-2026-142748, CVSS 9.8) is an unauthenticated code-injection bug in ASP.NET on .NET Framework hosted on IIS, and it reaches default applications. It is now under mass exploitation, with more than 2,200 servers across over 2,000 organizations affected as attackers diversify payloads, and CISA added it to [KEV](/rtfm/2026/12/09/vulnerability-prioritization-beyond-cvss/) on Dec. 9. Microsoft also shipped an out-of-band fix for a second exploited IIS remote code execution flaw, CVE-2026-105519 (CVSS 8.1), whose exploitation depends on the target application's use of ASP.NET Forms. Separately, Fortinet confirms in-the-wild exploitation of CVE-2026-147577 (CVSS 9.6), an unauthenticated authentication bypass in the FortiManager and FortiAnalyzer admin interface, which means the boxes that manage your firewalls are the ones being opened.
 
 ## Today's Action
-- **Patch NemesIIS (CVE-2026-142748).** CISA lists affected .NET Framework versions 3.5, 4.6.2, 4.7, 4.7.1, 4.7.2, 4.8 and 4.8.1. The fixed builds weren't given in the articles, so pull them per Windows release from Microsoft's ".NET Framework Remote Code Execution Vulnerability" guidance.
-- **Apply Microsoft's out-of-band update for CVE-2026-105519.** The fixed build wasn't given. Prioritize internet-facing IIS applications using ASP.NET Forms.
+- **Patch NemesIIS (CVE-2026-142748).** CISA lists affected .NET Framework versions 3.5, 4.6.2, 4.7, 4.7.1, 4.7.2, 4.8 and 4.8.1. Pull the fixed build for each Windows release from Microsoft's ".NET Framework Remote Code Execution Vulnerability" guidance.
+- **Apply Microsoft's out-of-band update for CVE-2026-105519.** Prioritize internet-facing IIS applications using ASP.NET Forms.
 - **Hunt on internet-facing IIS servers.** Patching won't remove existing access, so look for new web shells, unexpected child processes of w3wp.exe and outbound connections you can't explain.
-- **Patch FortiManager and FortiAnalyzer for CVE-2026-147577.** The fixed version wasn't given. Pull the admin interface off the internet today regardless.
-- **Review FortiManager and FortiAnalyzer logs.** Check for unfamiliar admin sessions and for configuration pushes you didn't make.
+- **Patch FortiManager and FortiAnalyzer for CVE-2026-147577.** Upgrade to 7.6.9, 8.0.3 or later. Pull the admin interface off the internet today regardless.
+- **Review FortiManager and FortiAnalyzer logs.** Check for unfamiliar admin sessions, configuration pushes you didn't make, and the file /tmp/a_auth_keys.bak, which attackers left on compromised devices.
 
 ## Resources
 

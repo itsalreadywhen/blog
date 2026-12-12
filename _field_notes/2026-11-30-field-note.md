@@ -11,7 +11,7 @@ Two supply-chain-adjacent problems landed today, and both deserve your attention
 
 ## Today's Action
 - Inventory Erlang/OTP usage (RabbitMQ, MQTT brokers, CouchDB, Elixir apps) and patch TLS client components against CVE-2026-124286 now.
-- Treat any Erlang TLS client as potentially MITM'd until patched; do not assume "full authentication" saved you.
+- Treat any Erlang client that still negotiates TLS 1.2 as exposed until it is on OTP 29.0.3, 28.5.0.9 or 27.3.4.14. Can't patch? Restrict it to TLS 1.3, which is not affected.
 - Update your RubyGems toolchain and rotate push-capable RubyGems API keys, scoping them down where you can.
 - If you are an easyDNS customer, rotate any AWS keys stored or managed there immediately and audit CloudTrail for unexpected access.
 - Review your dependency pull sources for any gems published during the RubyGems exposure window.
@@ -34,7 +34,7 @@ The reporting this post draws on:
 ## Related
 
 - [WP Rocket CVE-2026-125812 Exploited Days After Patch](/field-notes/2026/12/01/field-note/)
-- [Crédit Mutuel Arkéa Lost $133M Through a Compromised Service Provider](/2026/11/08/issue-020/)
+- [Crédit Mutuel Arkéa Lost Up to $133M Through a Compromised Provider](/2026/11/08/issue-020/)
 - [The Human Factor: Security Awareness That Isn't Theater](/rtfm/2026/08/26/the-human-factor-security-awareness-that-isn-t-theater/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

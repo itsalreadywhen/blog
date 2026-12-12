@@ -6,11 +6,13 @@ summary: "Fortinet FortiMail zero-day CVE-2026-104286 is under active exploitati
 description: "Fortinet FortiMail zero-day CVE-2026-104286 is under active exploitation and in CISA KEV, while Warlock continues hitting critical infrastructure through SharePoint flaws."
 ---
 
+*Correction, December 12: This note first told you to install a FortiMail fix. None existed yet for 7.4, 7.6 or 8.0, so it now gives Fortinet's workaround.*
+
 ## Today's Field Note
 CVE-2026-104286, a CVSS 9.8 path traversal in Fortinet FortiMail, is being exploited in the wild to write arbitrary files as an unauthenticated attacker, which is a short hop to code execution. CISA added it to KEV on Thursday, so the federal deadline clock is already running and you should treat it the same way regardless of sector. FortiMail sits at the edge, handles mail, and tends to be internet-facing, which is exactly the profile attackers prefer. Meanwhile China-based Warlock keeps grinding away at SharePoint vulnerabilities (the ToolShell lineage) against critical infrastructure since July 2025, so if you run on-prem SharePoint you are still in scope. Separately, Sucuri documented a self-healing WordPress backdoor (SC) that rebuilds from files, database, and shared memory, meaning a partial cleanup just buys the attacker time.
 
 ## Today's Action
-- Patch FortiMail to the fixed build per Fortinet's advisory today; if you cannot, restrict management and admin interfaces and pull them off the public internet.
+- There is no fixed build yet for FortiMail 7.4, 7.6 or 8.0. Apply Fortinet's workaround today: disable IBE, or take the management interface off the internet and limit it to trusted sources. Install 7.4.9, 7.6.7 or 8.0.2 when they ship.
 - Hunt FortiMail for unexpected files, new admin accounts, and config changes, and assume compromise on any exposed instance that was unpatched this week.
 - Confirm your on-prem SharePoint carries the full ToolShell patch set and check IIS and web root for webshells tied to Warlock activity.
 - For WordPress, do not trust a single-pass cleanup of SC: rotate all secrets, inspect the database and shared memory, and rebuild from known-good where feasible.
@@ -31,7 +33,7 @@ The reporting this post draws on:
 - [Critical FortiMail Zero-Day Flaw Exploited in Attacks Allows Unauthenticated Arbitrary File Writes](https://thehackernews.com/2026/10/critical-fortimail-zero-day-flaw.html) (The Hacker News)
 - [Warlock Exploits SharePoint Flaws to Disable Security Tools and Deploy Ransomware](https://thehackernews.com/2026/10/warlock-exploits-sharepoint-flaws-to.html) (The Hacker News)
 
-*Edge appliances are not infrastructure. They are someone else's foothold with your logo on it.*
+*An edge appliance is a foothold with your logo on it.*
 
 ## Related
 

@@ -8,14 +8,14 @@ description: "GitLab's CVSS 10.0 unauth RCE, an actively exploited SonicWall SMA
 
 ## Today's Field Note
 
-Two patch-now items and one reminder that OT is not hypothetical. GitLab shipped fixes for a CVSS 10.0 flaw in CE and EE allowing an unauthenticated user to run arbitrary code via a crafted regex in CI/CD processing, which is as bad as it reads for anyone self-hosting. Meanwhile a maximum-severity SSRF in SonicWall SMA 1000 appliances is under active attack, putting internet-facing SonicWall edge gear back in the familiar crosshairs. And attackers reached into Danfoss refrigeration controllers at hundreds of French supermarkets (reportedly via remote maintenance access) and warmed the units until stores dumped the stock. The through-line: your attack surface includes the vendor's remote management path and your source-control server as much as the firewall.
+Two patch-now items and one reminder that OT is not hypothetical. GitLab shipped fixes for a CVSS 10.0 flaw in CE and EE allowing an unauthenticated user to run arbitrary code via a crafted regex in CI/CD processing, which is as bad as it reads for anyone self-hosting. Meanwhile a maximum-severity SSRF in SonicWall SMA 1000 appliances is under active attack, putting internet-facing SonicWall edge gear back in the familiar crosshairs. And attackers reached into Danfoss refrigeration controllers at hundreds of French supermarkets (nobody has said how they got in) and warmed the units, and some stores had to dump the stock. The through-line: your attack surface includes the vendor's remote management path and your source-control server as much as the firewall.
 
 ## Today's Action
 
 - Patch self-hosted GitLab immediately to the fixed CE/EE releases; if you cannot, restrict CI/CD exposure and audit pipeline logs for anomalous regex-triggered jobs.
 - Treat SonicWall SMA 1000 as compromised until proven otherwise: apply SonicWall's fix, review access logs for SSRF-style internal requests, and rotate credentials behind the appliance.
-- Inventory every device reachable through third-party remote maintenance (Danfoss controllers, BMS, HVAC) and confirm who holds that access, with MFA and IP allowlisting on those paths.
-- Verify Progress MarkLogic Server is on 11.3.7 or 12.1.0 and review delegated management role assignments for privilege-escalation paths (two critical flaws among 31).
+- Disconnect Danfoss AK-SM and AK-SC controllers or filter access to them, as CERT-FR advises. Then inventory every device reachable through third-party remote maintenance (BMS, HVAC) and confirm who holds that access, with MFA and IP allowlisting on those paths.
+- Verify Progress MarkLogic Server is on 11.3.7 or 12.1.0 and review delegated management role assignments for privilege-escalation paths (five of the 31 flaws are critical, and two let a delegated manager take admin control).
 - Pull edge-appliance and source-control systems into your "assume active exploitation" monitoring tier for the week, not the monthly review.
 
 ## Sources

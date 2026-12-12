@@ -1,9 +1,9 @@
 ---
 layout: field_note
-title: "Optimizely Supply-Chain Hack Planted Skimmers on 178 Sites"
+title: "Optimizely Supply-Chain Hack Hit Sites of 178 Organizations"
 date: 2026-11-17
-summary: "The Optimizely supply chain hack planted card skimmers and iOS exploit kits on 178 sites, while ScreenConnect and a Fireworks AI breach keep the attack surface hot."
-description: "The Optimizely supply chain hack planted card skimmers and iOS exploit kits on 178 sites, while ScreenConnect and a Fireworks AI breach keep the attack surface hot."
+summary: "The Optimizely supply chain hack planted card skimmers and iOS exploit kits on the sites of 178 organizations, while ScreenConnect and a Fireworks AI breach keep the attack surface hot."
+description: "The Optimizely supply chain hack planted card skimmers and iOS exploit kits on the sites of 178 organizations, while ScreenConnect and a Fireworks AI breach keep the attack surface hot."
 ---
 
 ## Today's Field Note
@@ -12,8 +12,8 @@ Someone turned Optimizely Web Experimentation into a delivery truck. By abusing 
 
 ## Today's Action
 
-- Audit every third-party script loaded from Optimizely/Optimizely Web Experimentation. Pull or pin it, and check Report URI or your own logs for the injected code served yesterday.
-- Deploy or tighten Content Security Policy and Subresource Integrity on checkout and login pages so unexpected external scripts cannot execute.
+- Audit every third-party script loaded from Optimizely/Optimizely Web Experimentation. Pull it from pages that handle cards or logins, and check Report URI or your own logs for the injected code served yesterday.
+- Take third-party tags off checkout and login pages, and set a strict Content Security Policy (script-src and connect-src). Allowing the Optimizely host would have allowed this too, so the policy alone is not enough.
 - Update ScreenConnect technician clients to 26.6.5 or later and disable unused third-party extensions on on-prem instances now.
 - Rotate any credentials, API keys, or OAuth tokens tied to Fireworks AI, Cursor, or Claude Code extensions, and review recent extension installs.
 - Hunt your card-entry pages for skimmer indicators and scan payment logs for anomalous outbound beacons over the last 48 hours.

@@ -2,8 +2,8 @@
 layout: rtfm
 title: "Edge Devices Are the New Front Door"
 date: 2026-12-02
-summary: "VPN concentrators, firewalls and gateways are servers with an internet-facing attack surface, and CIS Control 12 has always said so; this is how organizations fail to manage them, and how to manage them properly."
-description: "VPN concentrators, firewalls and gateways are servers with an internet-facing attack surface, and CIS Control 12 has always said so; this is how organizations fail to manage them, and how to manage them properly."
+summary: "VPN concentrators, firewalls and gateways are servers with an internet-facing attack surface, and CIS Control 12 says so; this is how organizations fail to manage them, and how to manage them properly."
+description: "VPN concentrators, firewalls and gateways are servers with an internet-facing attack surface, and CIS Control 12 says so; this is how organizations fail to manage them, and how to manage them properly."
 framework: "CIS Critical Security Control 12 — Network Infrastructure Management"
 framework_url: "https://www.cisecurity.org/controls/cis-controls-list"
 ---
@@ -12,20 +12,20 @@ Every organization has a box at the edge of its network that terminates untruste
 
 ## The Standard
 
-CIS Critical Security Controls v8 addresses this directly in Control 12, Network Infrastructure Management. Its stated purpose is to establish, implement and actively manage network devices so that attackers cannot exploit vulnerable network services and access points. The safeguards beneath it are unglamorous, which is why they get skipped.
+CIS Critical Security Controls v8.1 addresses this directly in Control 12, Network Infrastructure Management. Its stated purpose is to establish, implement and actively manage network devices so that attackers cannot exploit vulnerable network services and access points. The safeguards beneath it are unglamorous, which is why they get skipped.
 
 In plain language, Control 12 asks you to do the following:
 
-- **Keep network infrastructure up to date.** Run the latest stable release of the software, or at least a currently supported one, and review the software versions regularly. The safeguard explicitly covers firmware and OS versions on routers, switches, firewalls and similar devices.
+- **Keep network infrastructure up to date.** Run the latest stable release of the software, or use currently supported network services, and review software versions at least monthly to confirm they are still supported. That includes the firmware on the firewall.
 - **Maintain a secure network architecture.** Segment, use least privilege, and design for availability, and document all of it.
-- **Securely manage the infrastructure.** Use version-controlled configuration and secure administrative protocols, and keep the management plane away from the data plane.
+- **Securely manage the infrastructure.** Use version-controlled configuration and secure protocols such as SSH and HTTPS.
 - **Maintain architecture diagrams** and review them on a schedule, so someone knows what exists and how it connects.
 - **Centralize authentication, authorization and auditing (AAA)** for network devices, rather than scattering local accounts across every chassis.
-- **Use secure management and communication protocols,** meaning SSH over Telnet, SNMPv3 over v2c, and HTTPS over HTTP.
+- **Use secure management and communication protocols,** with 802.1X and WPA2 Enterprise or better as the CIS examples. The same logic retires Telnet and SNMP v2c.
 - **Require remote devices to connect through a VPN tied into enterprise AAA,** before they reach enterprise resources.
 - **Use dedicated computing resources for administrative work,** physically or logically separated from the workstation used for email and browsing.
 
-None of this is novel. The control tells you to treat network devices as managed assets with owners, versions, configs and logs. It pairs naturally with Control 1 (inventory), Control 7 (continuous vulnerability management) and Control 8 (audit log management). In practice, edge devices tend to fall through the gaps between all four.
+None of this is novel. The point is to treat network devices as managed assets with owners, versions, configs and logs. Control 12 pairs naturally with Control 1 (inventory), Control 7 (continuous vulnerability management) and Control 8 (audit log management). In practice, edge devices tend to fall through the gaps between all four.
 
 ## Where It Breaks Down
 
@@ -71,7 +71,7 @@ None of this is novel. The control tells you to treat network devices as managed
 
 ## The Box You Forgot Is the Box They Found
 
-Every edge device is a server, a Linux host with a web stack, an authentication service and your users' credentials, placed where the whole internet can reach it, and sold to you as an appliance so you would stop thinking about it. That framing has worked for everyone except the people paying for the incident response. Control 12 asks for nothing exotic: an owner, a version, a log stream and a locked management port. Organizations skip it because the device keeps passing traffic, and they take that as evidence it is healthy. It may also be passing traffic for someone else.
+Every edge device is a server, a Linux host with a web stack, an authentication service and your users' credentials, placed where the whole internet can reach it, and sold to you as an appliance so you would stop thinking about it. That framing has worked for everyone except the people paying for the incident response. The controls ask for nothing exotic: an owner, a version, a log stream and a locked management port. Organizations skip it because the device keeps passing traffic, and they take that as evidence it is healthy. It may also be passing traffic for someone else.
 
 *Patch the front door, or at least stop being surprised when someone walks in through it.*
 

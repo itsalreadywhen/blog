@@ -1,13 +1,13 @@
 ---
 layout: field_note
-title: "ShinyHunters Suspect 'Rey' Detained in Jordan, Cooperating With FBI"
+title: "ShinyHunters Suspect 'Rey' Reportedly Detained in Jordan, Helping FBI"
 date: 2026-10-04
-summary: "ShinyHunters suspect 'Rey' detained in Jordan and cooperating with the FBI, while China-aligned TA419 runs AitM phishing against U.S. AI policy experts."
-description: "ShinyHunters suspect 'Rey' detained in Jordan and cooperating with the FBI, while China-aligned TA419 runs AitM phishing against U.S. AI policy experts."
+summary: "ShinyHunters suspect 'Rey' is reportedly detained in Jordan and cooperating with the FBI, while China-aligned TA419 runs AitM phishing against U.S. AI policy experts."
+description: "ShinyHunters suspect 'Rey' is reportedly detained in Jordan and cooperating with the FBI, while China-aligned TA419 runs AitM phishing against U.S. AI policy experts."
 ---
 
 ## Today's Field Note
-Two things worth your attention, both human-shaped rather than CVE-shaped. A suspected ShinyHunters member known as "Rey" (Saif al-Din Khader) was reportedly detained in Jordan on September 29 and is now helping the FBI identify other members. Cooperating informants mean leaked chat logs, reused infrastructure, and operator aliases are suddenly in play, so expect attribution and possibly more arrests to follow. Separately, China-aligned TA419 is running Microsoft Adversary-in-the-Middle (AitM) phishing against AI policy experts at U.S. think tanks, universities, and legal orgs, impersonating named economists and even an Anthropic employee. AitM defeats basic MFA by relaying your session token in real time, so if your threat model includes AI governance or policy work, treat inbound "colleague" mail with suspicion.
+Two things worth your attention, both human-shaped rather than CVE-shaped. A suspected ShinyHunters member known as "Rey" (Saif al-Din Khader) was reportedly detained in Jordan on September 29 and is said to be helping the FBI identify other members. Cooperating informants mean leaked chat logs, reused infrastructure, and operator aliases are suddenly in play, so expect attribution and possibly more arrests to follow. Separately, China-aligned TA419 is running Microsoft Adversary-in-the-Middle (AitM) phishing against AI policy experts at U.S. think tanks, universities, and legal orgs, impersonating named economists and even an Anthropic employee. AitM defeats basic MFA by relaying your session token in real time, so if your threat model includes AI governance or policy work, treat inbound "colleague" mail with suspicion.
 
 ## Today's Action
 - Audit your org against ShinyHunters TTPs: review Salesforce/Snowflake-style SaaS access logs and rotate any credentials tied to prior exposure.
@@ -29,9 +29,9 @@ The reporting this post draws on:
 
 ## Related
 
-- [Anthropic Killed Claude's Internet After It Attacked Real Websites](/2026/10/11/issue-017/)
+- [Anthropic Cut Claude Tests Off the Internet After It Hit Real Websites](/2026/10/11/issue-017/)
 - [Cisco Patches Three 9.9 SD-WAN Bugs as AitM Phishing Hits Finance Teams](/field-notes/2026/08/07/field-note/)
-- [ShinyHunters Hacked Clop, Then Robbed the Ransoms Twice](/2026/09/27/issue-015/)
+- [ShinyHunters Hacked Clop's Leak Site and Demanded a Ransom](/2026/09/27/issue-015/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

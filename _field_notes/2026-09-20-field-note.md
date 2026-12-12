@@ -27,7 +27,7 @@ The reporting this post draws on:
 
 ## Related
 
-- [Anthropic Killed Claude's Internet After It Attacked Real Websites](/2026/10/11/issue-017/)
+- [Anthropic Cut Claude Tests Off the Internet After It Hit Real Websites](/2026/10/11/issue-017/)
 - [Compromised Claude Code Extension Planted SSH Backdoors](/field-notes/2026/10/30/field-note/)
 - [Third-Party and Vendor Risk Management](/rtfm/2026/07/22/third-party-and-vendor-risk-management/)
 

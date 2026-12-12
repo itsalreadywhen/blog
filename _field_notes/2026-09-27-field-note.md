@@ -32,12 +32,12 @@ The reporting this post draws on:
 - [Microsoft SharePoint Flaw CVE-2026-65660 Now Exploited in Attacks](https://www.securityweek.com/microsoft-sharepoint-flaw-cve-2026-65660-now-exploited-in-attacks/) (SecurityWeek)
 - [Attackers Bypass WAFs to Exploit Oracle PeopleSoft Flaw and Deploy Web Shells](https://thehackernews.com/2026/09/attackers-bypass-wafs-to-exploit-oracle.html) (The Hacker News)
 
-*Nobody ever got breached by the vulnerability they patched.*
+*A WAF rule is a delay. Ask anyone running PeopleSoft.*
 
 ## Related
 
 - [ShinyHunters Retools Its Oracle PeopleSoft Exploit](/field-notes/2026/09/28/field-note/)
-- [ShinyHunters Hacked Clop, Then Robbed the Ransoms Twice](/2026/09/27/issue-015/)
+- [ShinyHunters Hacked Clop's Leak Site and Demanded a Ransom](/2026/09/27/issue-015/)
 - [CISA Sets a Saturday Deadline for Exploited NetScaler CVE-2026-8452](/field-notes/2026/08/27/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

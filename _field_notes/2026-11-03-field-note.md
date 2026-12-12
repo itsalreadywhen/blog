@@ -7,13 +7,13 @@ description: "Active exploitation of a max-severity Siemens IoT2050 flaw (CVE-20
 ---
 
 ## Today's Field Note
-Three things are getting hit right now, and none of them are theoretical. VulnCheck confirmed active exploitation of CVE-2026-58115, a CVSS 10.0 missing-authentication flaw in Siemens SIMATIC IoT2050 Advanced devices that lets unauthenticated attackers run arbitrary code and plant command backdoors. Synology, meanwhile, is reporting ransomware crews encrypting NAS boxes through a DSM flaw it patched back in December 2024, which means the only victims are the ones who never updated. On the money side, attackers are draining hot wallets on BTCPay Server 2.4.1 and earlier, and probing CVE-2026-81648 (CVSS 10.0) in the CryptoPayment Gateway WordPress plugin, where there is still no patch. The pattern, as usual, is not clever zero-days. It is internet-exposed gear running code from last year.
+Three things are getting hit right now, and none of them are theoretical. VulnCheck confirmed active exploitation of CVE-2026-58115, a CVSS 10.0 missing-authentication flaw in Siemens SIMATIC IoT2050 Advanced devices that lets unauthenticated attackers run arbitrary code and plant command backdoors. Synology, meanwhile, is reporting ransomware crews encrypting NAS boxes through a DSM flaw it patched back in December 2024, which means the victims are the ones who never updated. On the money side, attackers are draining hot wallets on BTCPay Server 2.4.1 and earlier, and probing CVE-2026-81648 (CVSS 10.0) in the CryptoPayment Gateway WordPress plugin, where there is still no patch. Three of the four had a fix on the shelf for months. Nobody reached for it.
 
 ## Today's Action
-- Inventory and patch or isolate all Siemens SIMATIC IoT2050 Advanced devices for CVE-2026-58115; pull them off the public internet immediately if a fix is not yet available.
+- Inventory and patch or isolate all Siemens SIMATIC IoT2050 Advanced devices for CVE-2026-58115; update to 4.3.4.1 or later or uninstall Node-RED, and keep them off the public internet.
 - Update Synology DSM to current versions now, and confirm NAS devices are not reachable from the internet; review for signs of encryption or unauthorized access.
-- Upgrade BTCPay Server past 2.4.1 and move funds out of hot wallets on any instance that was exposed before patching.
-- For WordPress operators, disable the CryptoPayment Gateway plugin entirely until a fix for CVE-2026-81648 ships, since no patch exists.
+- If you ran BTCPay Server 2.4.1 or earlier, update to 2.4.7 or later before it goes back online, move the money to a new wallet with a new seed phrase, change admin passwords, and rotate API keys.
+- For WordPress operators, remove the CryptoPayment Gateway plugin and rotate the wallet keys, since no patch exists for CVE-2026-81648.
 - Scan your edge for any IoT or NAS management interfaces exposed to the internet and close them.
 
 ## Resources
@@ -36,7 +36,7 @@ The reporting this post draws on:
 
 ## Related
 
-- [Crédit Mutuel Arkéa Lost $133M Through a Compromised Service Provider](/2026/11/08/issue-020/)
+- [Crédit Mutuel Arkéa Lost Up to $133M Through a Compromised Provider](/2026/11/08/issue-020/)
 - [Warlock Ransomware Hits Critical Infrastructure via SharePoint](/field-notes/2026/10/03/field-note/)
 - [Backup Integrity vs. Backup Existence](/rtfm/2026/08/12/backup-integrity-vs-backup-existence/)
 

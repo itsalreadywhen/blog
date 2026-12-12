@@ -7,7 +7,7 @@ description: "WP Rocket's critical CVE-2026-125812 is under active exploitation,
 ---
 
 ## Today's Field Note
-Attackers are actively exploiting CVE-2026-125812 (CVSS 9.8) in the WP Rocket caching plugin, which was patched on November 19. Insufficient validation lets an unauthenticated attacker make a WordPress site download a malicious payload and execute arbitrary PHP. Every version before 3.24.2 is affected. Separately, easyDNS found an unauthorized login to its own AWS account on the same morning customers reported misuse of the AWS keys they had stored with the registrar. Customer contact data and easyMail password hashes were also exposed. CISA added Rejetto HFS CVE-2026-61500 to its KEV catalog on Monday, citing active exploitation.
+Attackers are actively exploiting CVE-2026-125812 (CVSS 9.8) in the WP Rocket caching plugin, which was patched on November 19. Insufficient validation lets an unauthenticated attacker make a WordPress site download a malicious payload and execute arbitrary PHP. Versions before 3.24.2 are exploitable if LazyLoad for CSS background images or locally hosted fonts is turned on. Both are off by default. Separately, easyDNS found an unauthorized login to its own AWS account on the same morning customers reported misuse of the AWS keys they had stored with the registrar. Customer contact data and easyMail password hashes were also exposed. CISA added Rejetto HFS CVE-2026-61500 to its KEV catalog on Monday, citing active exploitation.
 
 ## Today's Action
 - **WP Rocket.** Update to 3.24.2 or later on every WordPress site you own or manage. Then hunt for compromise:

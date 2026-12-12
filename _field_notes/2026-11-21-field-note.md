@@ -12,7 +12,7 @@ CISA added four bugs to KEV on evidence of active exploitation: CVE-2026-129448 
 ## Today's Action
 - Patch vCenter, Cisco Expressway, SAP NetWeaver, and Apache Roller now against the four KEV CVEs; prioritize vCenter and the 9.8 Roller deserialization bug.
 - Pull vCenter off any internet-facing path and restrict management access to a jump host or dedicated admin VLAN.
-- Hunt vCenter for unexpected SSO accounts, new SSH sessions, modified vpxd logs, and rogue scheduled tasks dating back weeks, not days.
+- Hunt vCenter for unexpected SSO accounts, new SSH sessions, modified vpxd logs, and rogue scheduled tasks dating back to early September.
 - Rotate vCenter and ESXi credentials and SSO service account secrets after confirming no active intrusion.
 - Treat Armory Castle as a persistence-focused actor: review backups and snapshots for integrity before relying on them for recovery.
 

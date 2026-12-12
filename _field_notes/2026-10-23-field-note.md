@@ -1,13 +1,13 @@
 ---
 layout: field_note
-title: "Arista VeloCloud Hit by Its Third SQLi Zero-Day in Four Months"
+title: "Arista VeloCloud Hit by Its Third Zero-Day in Four Months"
 date: 2026-10-23
-summary: "Arista's VeloCloud Orchestrator is under active exploitation via a critical SQL injection zero-day (the third in four months), China's Storm-0940 is using an AI pentest tool to hit ConnectWise tenants at scale, and the LiteLLM release pipeline was hijacked to push credential-stealing packages."
-description: "Arista's VeloCloud Orchestrator is under active exploitation via a critical SQL injection zero-day (the third in four months), China's Storm-0940 is using an AI pentest tool to hit ConnectWise tenants at scale, and the LiteLLM release pipeline was hijacked to push credential-stealing packages."
+summary: "Arista's VeloCloud Orchestrator is under active exploitation via a critical SQL injection bug (its third zero-day in four months), China's Storm-0940 is using an AI pentest tool to hit ConnectWise tenants at scale, and the LiteLLM release pipeline was hijacked to push credential-stealing packages."
+description: "Arista's VeloCloud Orchestrator is under active exploitation via a critical SQL injection bug (its third zero-day in four months), China's Storm-0940 is using an AI pentest tool to hit ConnectWise tenants at scale, and the LiteLLM release pipeline was hijacked to push credential-stealing packages."
 ---
 
 ## Today's Field Note
-Three live fires worth your attention. Arista disclosed a critical SQL injection zero-day in VeloCloud Orchestrator, exploited in the wild, that lets any authenticated user (down to a read-only customer account) escalate to operator, the top tier of control. This is the third VeloCloud Orchestrator zero-day in four months, which tells you something about where attention is going and where patch hygiene is lagging. Meanwhile Microsoft tied China's Storm-0940 to the ConnectWise supply chain compromise, where an AI-enabled pentest tool called Artex automated the attack across more than 2,200 tenants, and the LiteLLM release pipeline was hijacked via stolen GitHub CLI OAuth tokens to push credential-stealing packages to PyPI and Docker. The common thread: trusted management planes and build pipelines are doing the attacker's lateral movement for them.
+Three live fires worth your attention. Arista disclosed a critical SQL injection zero-day in VeloCloud Orchestrator, exploited in the wild, that lets any authenticated user (down to a read-only customer account) escalate to operator, the top tier of control. This is the third VeloCloud Orchestrator zero-day in four months, which tells you where attention is going. Being current on the September fix did not help. Meanwhile Microsoft tied China's Storm-0940 to the ConnectWise supply chain compromise, where an AI-enabled pentest tool called Artex automated the attack across more than 2,200 tenants, and the LiteLLM release pipeline was hijacked via stolen GitHub CLI OAuth tokens to push credential-stealing packages to PyPI and Docker. The common thread: trusted management planes and build pipelines are doing the attacker's lateral movement for them.
 
 ## Today's Action
 - Patch VeloCloud Orchestrator On-Prem now per Arista's October 22 advisory, then audit VCO accounts (including read-only customer logins) for unexpected operator escalation.

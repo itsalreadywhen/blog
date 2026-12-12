@@ -2,12 +2,12 @@
 layout: field_note
 title: "NetScaler Zero-Day and Rejetto HFS Session Forgery Both Exploited"
 date: 2026-10-05
-summary: "Two actively exploited bugs today: Citrix NetScaler zero-day CVE-2026-88779 and Rejetto HFS session-forgery flaw CVE-2026-61500, both with real-world attacks underway."
-description: "Two actively exploited bugs today: Citrix NetScaler zero-day CVE-2026-88779 and Rejetto HFS session-forgery flaw CVE-2026-61500, both with real-world attacks underway."
+summary: "Two internet-facing bugs today: Citrix NetScaler zero-day CVE-2026-88779 is being exploited, and Rejetto HFS session-forgery flaw CVE-2026-61500 is being probed."
+description: "Two internet-facing bugs today: Citrix NetScaler zero-day CVE-2026-88779 is being exploited, and Rejetto HFS session-forgery flaw CVE-2026-61500 is being probed."
 ---
 
 ## Today's Field Note
-Two internet-facing problems are live right now. Citrix is patching CVE-2026-88779, a memory overflow in NetScaler ADC and Gateway exploited as a zero-day, and SecurityWeek confirms attacks hitting appliances that were patched only days earlier for the previous round. That means NetScaler operators who thought they were current may not be. Separately, VulnCheck reports active exploitation of CVE-2026-61500 (CVSS 9.3) in Rejetto HFS, where a weak PRNG makes the session-cookie signing key predictable, handing attackers admin access and RCE. If you run HFS exposed to the internet, assume it is a target, not a maybe.
+Two internet-facing problems are live right now. Citrix is patching CVE-2026-88779, a memory overflow in NetScaler ADC and Gateway exploited as a zero-day. Citrix rates it denial of service, and it only applies where SAML is configured. SecurityWeek confirms attacks hitting appliances that were patched only days earlier for the previous round. That means NetScaler operators who thought they were current may not be. Separately, VulnCheck reports the first exploitation attempts, small-scale so far, against CVE-2026-61500 (CVSS 9.3) in Rejetto HFS, where a weak PRNG makes the session-cookie signing key predictable, handing attackers admin access and RCE. If you run HFS exposed to the internet, assume it is a target, not a maybe.
 
 ## Today's Action
 - Apply Citrix emergency updates for CVE-2026-88779 on all NetScaler ADC and Gateway instances, including boxes you patched last week.

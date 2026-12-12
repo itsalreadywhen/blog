@@ -7,7 +7,7 @@ description: "Citrix NetScaler CVE-2026-88772 is under active exploitation with 
 ---
 
 ## Today's Field Note
-Citrix NetScaler is on fire again. CVE-2026-88772 (CVSS 9.5), a DTLS memory overflow that hits default configs, is under active exploitation, and Mandiant and GTIG have watched attackers ride it to root, drop WHIPSHOT and SLAPSHOT plus custom web shells, harvest credentials, and pivot inland across government, finance, tech, education, and legal targets in North America and Europe. Technical exploit details are now public, which means the window between "sophisticated actor" and "everyone" is closing fast. Separately, Apple is patching CVE-2026-86950, an out-of-bounds write already weaponized in targeted attacks (read: mercenary spyware territory), so treat your executive and high-risk devices accordingly. These are not theoretical. They are being used against people who look like your users right now.
+Citrix NetScaler is on fire again. CVE-2026-88772 (CVSS 9.5), a DTLS memory overflow that hits default configs, is under active exploitation, and Mandiant and GTIG have watched attackers ride it to root, drop WHIPSHOT and SLAPSHOT plus custom web shells, harvest credentials, and pivot inland across government, finance, tech, education, and legal targets in North America and Europe. Technical exploit details are now public, which means the window between "sophisticated actor" and "everyone" is closing fast. Separately, Apple is patching CVE-2026-86950, an out-of-bounds write already weaponized in targeted attacks (read: mercenary spyware territory), so treat your executive and high-risk devices accordingly.
 
 ## Today's Action
 - Patch NetScaler ADC and Gateway to the fixed builds for CVE-2026-88772 immediately, then assume compromise on any appliance exposed before patching.
@@ -32,7 +32,7 @@ The reporting this post draws on:
 - [Attackers Exploit NetScaler Flaw for Root Access, Deploy WHIPSHOT and SLAPSHOT](https://thehackernews.com/2026/09/attackers-exploit-netscaler-flaw-for.html) (The Hacker News)
 - [Government, Finance Orgs Targeted in Weeks-Long NetScaler Zero-Day Attacks](https://www.securityweek.com/government-finance-orgs-targeted-in-weeks-long-netscaler-zero-day-attacks/) (SecurityWeek)
 
-*Patch the skeleton key before someone else finishes copying it.*
+*Change the lock. The key is already being copied.*
 
 ## Related
 

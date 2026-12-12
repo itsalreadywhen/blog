@@ -7,7 +7,7 @@ description: "Active exploitation of a second Cisco ASA/FTD VPN zero-day, Palo A
 ---
 
 ## Today's Field Note
-Edge devices are the front line again, and today it is a pile-up. Attackers are hitting a second Cisco ASA/FTD Remote Access SSL VPN zero-day since August, this one letting unauthenticated attackers force a reload (read: denial of service, and likely a precursor to worse). Palo Alto confirmed active exploitation of the PHP2Shell flaws against internet-exposed management interfaces, with one chain rooting 25 servers and breaching a US government-affiliated network. Underneath it all, Lumen and Cisco Talos tied Volt Typhoon's "Silent Train" network to four zero-day campaigns, including KeyDrift malware stealing SD-WAN encryption keys via the February Catalyst flaw. The through-line is simple: your perimeter management planes are being treated as the actual target, not the moat.
+Edge devices are the front line again, and today it is a pile-up. Attackers are hitting a second Cisco ASA/FTD Remote Access SSL VPN zero-day since August, this one letting unauthenticated attackers force a reload (read: denial of service). Palo Alto confirmed active exploitation of the PHP2Shell flaws against internet-exposed management interfaces, with one chain rooting 25 servers and breaching a US government-affiliated network. Underneath it all, Lumen tied Volt Typhoon's "Silent Train" network to four zero-day campaigns. Cisco Talos separately found KeyDrift, malware stealing SD-WAN encryption keys via the February Catalyst flaw, on overlapping infrastructure. The through-line is simple: your perimeter management planes are the target.
 
 ## Today's Action
 - Audit every Cisco ASA/FTD running Remote Access SSL VPN; apply Cisco's latest fixes immediately and disable the web VPN service where it is not required.
@@ -29,7 +29,7 @@ The reporting this post draws on:
 
 ## Related
 
-- [PAN-OS and Cisco Email Gateway Zero-Days Exploited the Same Day](/field-notes/2026/10/15/field-note/)
+- [PAN-OS and Cisco Email Gateway Flaws Both Confirmed Exploited](/field-notes/2026/10/15/field-note/)
 - [vCenter and Cisco ASA Exploited as Patch Tuesday Fixes a Windows Zero-Day](/field-notes/2026/08/12/field-note/)
 - [PHP2Shell, LiteLLM and a Third VeloCloud Zero-Day: The Week in Field Notes](/2026/10/25/issue-018/)
 

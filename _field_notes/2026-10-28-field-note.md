@@ -6,20 +6,23 @@ summary: "CISA confirms active exploitation of the Node2Shell Brotli flaw and Ad
 description: "CISA confirms active exploitation of the Node2Shell Brotli flaw and Adobe Commerce PolyShell bugs, while Tailscale patches wormable root-access SSH flaws disclosed before a fix existed."
 ---
 
+*Correction, December 12: This note first gave the wrong CVE for the Adobe Commerce flaw. It is CVE-2026-48356.*
+
 ## Today's Field Note
-Three things are live and worth your afternoon. CISA added the Brotli "Node2Shell" flaw (also tracked as Broccoli2Shell and HTTP2Shell) to KEV, and honeypots are already logging hits, including one actor fumbling a broken exploit. Alongside it, CVE-2026-111497 in Adobe Commerce/Magento is behind the "PolyShell" campaign that has already breached hundreds of stores, so this is confirmed impact, not probing. Separately, Tailscale shipped 1.104.4 after someone dropped the "Tailworm" SSH flaws over the weekend before any patch existed; a compromised node can abuse the root-privileged Tailscale daemon to reach files and services on other machines. The uncoordinated disclosure means attackers and defenders got the details at the same moment, which is never the fair fight you want.
+Three things are live and worth your afternoon. CISA added the Brotli "Node2Shell" flaw (CVE-2026-111497, also tracked as Broccoli2Shell and HTTP2Shell) to KEV, and honeypots are already logging hits, including one actor fumbling a broken exploit. Alongside it, CVE-2026-48356 in Adobe Commerce/Magento is behind the "PolyShell" campaign that has already breached hundreds of stores, so this is confirmed impact, not probing. Separately, Tailscale shipped 1.104.4 after someone dropped the "Tailworm" SSH flaws over the weekend before any patch existed; a compromised node can abuse the root-privileged Tailscale daemon to reach files and services on other machines. The uncoordinated disclosure means attackers and defenders got the details at the same moment, which is never the fair fight you want.
 
 ## Today's Action
 - Patch Tailscale to 1.104.4 now on every node running Tailscale SSH, and audit SSH ACLs for over-broad node access.
 - Inventory anything decoding Brotli (reverse proxies, Node services, HTTP/2 stacks) and apply vendor fixes for the Node2Shell flaw; treat KEV timelines as the deadline.
-- Patch Adobe Commerce/Magento for CVE-2026-111497 immediately, then hunt for PolyShell web shells and unexpected admin accounts given hundreds of confirmed breaches.
+- Patch Adobe Commerce/Magento for CVE-2026-48356 immediately, then hunt for PolyShell web shells and unexpected admin accounts given hundreds of confirmed breaches.
 - Pull honeypot and WAF logs for Brotli and Magento exploit patterns over the last week; assume probing predates the KEV listing.
-- Flag Oracle EBS (CVE-2026-101767) and PeopleSoft (CVE-2026-35273) for this week's patch cycle before they graduate from "probing" to "owned."
+- Patch Oracle EBS (CVE-2026-101767) this week, while it is still at the "probing" stage. PeopleSoft (CVE-2026-35273) is past that: ShinyHunters has exploited it since May, so if you missed the June fix, patch and assume compromise.
 
 ## Resources
 
 Official NVD records for each CVE above, plus a search of the public SigmaHQ rule repository. A new CVE often has no detection rule yet, so an empty search is normal.
 
+- **CVE-2026-48356**: [NVD advisory](https://nvd.nist.gov/vuln/detail/CVE-2026-48356) · [Search SigmaHQ for detection rules](https://github.com/SigmaHQ/sigma/search?q=CVE-2026-48356)
 - **CVE-2026-101767**: [NVD advisory](https://nvd.nist.gov/vuln/detail/CVE-2026-101767) · [Search SigmaHQ for detection rules](https://github.com/SigmaHQ/sigma/search?q=CVE-2026-101767)
 - **CVE-2026-111497**: [NVD advisory](https://nvd.nist.gov/vuln/detail/CVE-2026-111497) · [Search SigmaHQ for detection rules](https://github.com/SigmaHQ/sigma/search?q=CVE-2026-111497)
 - **CVE-2026-35273**: [NVD advisory](https://nvd.nist.gov/vuln/detail/CVE-2026-35273) · [Search SigmaHQ for detection rules](https://github.com/SigmaHQ/sigma/search?q=CVE-2026-35273)
@@ -39,7 +42,7 @@ The reporting this post draws on:
 
 - [Brotli Bug Forces Emergency Patches Across PHP, Node.js and .NET](/field-notes/2026/10/27/field-note/)
 - [North Korea's TraderTraitor Pulls Off a $6.43 Billion Binance Heist](/2026/11/01/issue-019/)
-- [ShinyHunters Hacked Clop, Then Robbed the Ransoms Twice](/2026/09/27/issue-015/)
+- [ShinyHunters Hacked Clop's Leak Site and Demanded a Ransom](/2026/09/27/issue-015/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)
 

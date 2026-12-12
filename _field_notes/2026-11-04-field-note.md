@@ -2,16 +2,18 @@
 layout: field_note
 title: "cPGuard Update Channel Hijacked to Backdoor Linux Servers"
 date: 2026-11-04
-summary: "Two actively exploited bugs land in the same day: CISA confirms exploitation of WordPress Core CVE-2026-119977, and the cPGuard update channel was hijacked to backdoor Linux servers."
-description: "Two actively exploited bugs land in the same day: CISA confirms exploitation of WordPress Core CVE-2026-119977, and the cPGuard update channel was hijacked to backdoor Linux servers."
+summary: "Two live attacks land on the same day: CISA confirms exploitation of WordPress Core CVE-2026-119977, and the cPGuard update channel was hijacked to backdoor Linux servers."
+description: "Two live attacks land on the same day: CISA confirms exploitation of WordPress Core CVE-2026-119977, and the cPGuard update channel was hijacked to backdoor Linux servers."
 ---
 
+*Correction, December 12: This note first had the cPGuard versions backwards. 5.88.12 through 5.88.19 carried the backdoor, and 5.88.25 and later are clean.*
+
 ## Today's Field Note
-Two items demand attention before the coffee cools. CISA added WordPress Core CVE-2026-119977 (CVSS 8.1) to the KEV catalog, a TOCTOU race condition exploited during software upgrades to reach arbitrary code execution. Separately, OPSSHIELD confirmed attackers used compromised credentials to poison the cPGuard autoupdate channel on November 2, pushing a backdoor and a script that harvested password hashes and other files from Linux servers running versions 5.88.25 and later. The cPGuard case is the uglier one: you trusted a security tool, and its update mechanism became the delivery vehicle. Attackers already exfiltrated collected data, so this is cleanup, not prevention. Also worth patching today: Barracuda CVE-2026-116606 (CVSS 9.3), a pre-auth authorization bypass chainable with command injection to root.
+Two items demand attention before the coffee cools. CISA added WordPress Core CVE-2026-119977 (CVSS 8.1) to the KEV catalog, a TOCTOU race condition exploited during software upgrades to reach arbitrary code execution. Separately, OPSSHIELD confirmed attackers used compromised credentials to poison the cPGuard autoupdate channel on November 2, pushing a backdoor and a script that harvested password hashes and other files from Linux servers that pulled versions 5.88.12 through 5.88.19. The cPGuard case is the uglier one: you trusted a security tool, and its update mechanism became the delivery vehicle. Attackers already exfiltrated collected data, so this is cleanup, not prevention. Also worth patching today: Barracuda Email Security Gateway CVE-2026-116606 (CVSS 9.3), an authorization bypass reachable through the admin interface and chainable with command injection to root.
 
 ## Today's Action
 - Patch WordPress Core to the fixed release immediately and audit upgrade logs for anomalous activity during update windows (CVE-2026-119977).
-- Isolate any server running cPGuard 5.88.25 or later, hunt for the backdoor, and rotate all local and service credentials given the harvested password hashes.
+- Isolate any server that pulled cPGuard 5.88.12 through 5.88.19, update it to 5.88.25 or later (the cleaned release), hunt for the backdoor, and rotate all local and service credentials given the harvested password hashes.
 - Treat any secrets stored on affected cPGuard hosts as compromised and rotate all of them, OS passwords included.
 - Apply Barracuda's fixes for CVE-2026-116606 and check for signs of root-level command execution on exposed appliances.
 - Review autoupdate trust for all security tooling in your environment and confirm update integrity checks are actually enforced.
@@ -37,7 +39,7 @@ The reporting this post draws on:
 ## Related
 
 - [Barracuda ESG Root-Access Chain Goes Public](/field-notes/2026/11/06/field-note/)
-- [Crédit Mutuel Arkéa Lost $133M Through a Compromised Service Provider](/2026/11/08/issue-020/)
+- [Crédit Mutuel Arkéa Lost Up to $133M Through a Compromised Provider](/2026/11/08/issue-020/)
 - [Armory Castle Exploited a BeyondTrust Zero-Day Since August](/field-notes/2026/10/16/field-note/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

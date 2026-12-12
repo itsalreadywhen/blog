@@ -12,7 +12,7 @@ Everyone agrees data classification matters. They agree the way people agree tha
 
 ## The Standard
 
-The NIST Cybersecurity Framework puts this in the Identify function, under the Asset Management category (ID.AM). The framework is blunt about sequencing: you identify before you protect. ID.AM-05, in the current framework language, requires that assets be prioritized based on classification, criticality, and business value. The older subcategory numbering phrased it as data and software being "classified based on sensitivity," but the intent has never changed. You are expected to know what data you hold, where it lives, who owns it, and how much it matters, and you are expected to encode that knowledge in a way machines and humans can both act on.
+The NIST Cybersecurity Framework puts this in the Identify function, under the Asset Management category (ID.AM). The framework is blunt about sequencing: you identify before you protect. ID.AM-05, in the current framework language, says assets are prioritized based on classification, criticality, resources, and impact on the mission. Version 1.1 said business value where 2.0 says mission, but the intent has never changed. You are expected to know what data you hold, where it lives, who owns it, and how much it matters, and you are expected to encode that knowledge in a way machines and humans can both act on.
 
 This is not a NIST invention. ISO/IEC 27001 Annex A has carried an information classification control for years. NIST SP 800-60 exists solely to map information types to impact levels. The entire apparatus of FIPS 199, with its low/moderate/high impact ratings across confidentiality, integrity, and availability, assumes you have already sorted your data into categories before you decide how hard to defend each one.
 
@@ -56,6 +56,6 @@ You already know you should do this. It has been in every framework for two deca
 
 - [Russia Targets Signal Backups While AI Runs the Malware](/2026/06/29/issue-001/)
 - [AhsayCBS Backup Servers Exploited as NetScaler Patches Another Flaw](/field-notes/2026/10/09/field-note/)
-- [Encryption in Transit and at Rest — Where Programs Still Skip It](/rtfm/2026/10/21/encryption-in-transit-and-at-rest-where-programs-still-skip-it/)
+- [Encryption in Transit and at Rest: Where Programs Still Skip It](/rtfm/2026/10/21/encryption-in-transit-and-at-rest-where-programs-still-skip-it/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

@@ -1,13 +1,13 @@
 ---
 layout: field_note
-title: "Service Provider Breach Enabled $133M in Fraud at Crédit Mutuel Arkéa"
+title: "Vendor Breach Enabled Up to $133M in Fraud at Crédit Mutuel Arkéa"
 date: 2026-11-08
-summary: "A supply chain compromise at a service provider enabled $133M in fraudulent transactions against French bank Crédit Mutuel Arkéa."
-description: "A supply chain compromise at a service provider enabled $133M in fraudulent transactions against French bank Crédit Mutuel Arkéa."
+summary: "A supply chain compromise at a service provider enabled up to $133M in fraudulent transactions against French bank Crédit Mutuel Arkéa."
+description: "A supply chain compromise at a service provider enabled up to $133M in fraudulent transactions against French bank Crédit Mutuel Arkéa."
 ---
 
 ## Today's Field Note
-Crédit Mutuel Arkéa, a French cooperative bank, got hit for up to $133 million in fraudulent transactions, and the way in was not the bank itself but one of its service providers. This is the familiar pattern: your perimeter holds, your vendor's does not, and the attacker rides a trusted connection straight into money movement. The bank's response was to suspend systems, which tells you the fraud was moving faster than their controls could reconcile. If a third party can initiate or approve transactions on your behalf, that third party is your attack surface, full stop. Expect fewer details than you want and more copycats than you expect.
+Crédit Mutuel Arkéa, a French cooperative bank, got hit for up to $133 million in fraudulent transactions, and the way in was not the bank itself but one of its service providers. This is the familiar pattern: your perimeter holds, your vendor's does not, and the attacker rides a trusted connection straight into money movement. The bank's response was to suspend certain systems. If a third party can initiate or approve transactions on your behalf, that third party is your attack surface, full stop. Expect fewer details than you want and more copycats than you expect.
 
 ## Today's Action
 - Inventory every third party with the ability to initiate, approve, or reconcile financial transactions, and confirm what authentication sits in front of that access.
@@ -20,7 +20,7 @@ Crédit Mutuel Arkéa, a French cooperative bank, got hit for up to $133 million
 
 ## Related
 
-- [Crédit Mutuel Arkéa Lost $133M Through a Compromised Service Provider](/2026/11/08/issue-020/)
+- [Crédit Mutuel Arkéa Lost Up to $133M Through a Compromised Provider](/2026/11/08/issue-020/)
 - [NoisyTCP: An 11-Year-Old Linux Flaw Remote-Crashes Default Servers](/field-notes/2026/11/16/field-note/)
 - [Third-Party and Vendor Risk Management](/rtfm/2026/07/22/third-party-and-vendor-risk-management/)
 

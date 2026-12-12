@@ -27,7 +27,7 @@ The reporting this post draws on:
 ## Related
 
 - [Warlock Ransomware Hits Critical Infrastructure via SharePoint](/field-notes/2026/10/03/field-note/)
-- [ShinyHunters Suspect 'Rey' Detained in Jordan, Cooperating With FBI](/field-notes/2026/10/04/field-note/)
+- [ShinyHunters Suspect 'Rey' Reportedly Detained in Jordan, Helping FBI](/field-notes/2026/10/04/field-note/)
 - [Chick-fil-A Accounts Drained as WordPress and SharePoint Stay Unpatched](/2026/07/26/issue-006/)
 
 More: [Issues](/) · [Field Notes](/field-notes/) · [RTFM](/rtfm/)

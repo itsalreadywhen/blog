@@ -11,7 +11,7 @@ Three things worth your morning. PHP shipped an out-of-cycle fix for two unauthe
 
 ## Today's Action
 - Patch PHP to the out-of-cycle release immediately on all internet-facing hosts; audit for unexpected processes spawned by php-fpm or webserver accounts.
-- Apply the FortiSIEM fix for CVE-2026-106173 now, and restrict management interface access to trusted networks until confirmed patched.
+- Apply the FortiSIEM fix for CVE-2026-106173 now, and block TCP 27918 from untrusted networks until confirmed patched.
 - Verify PAN-OS and Prisma Access are patched for CVE-2026-0257, then review GlobalProtect logs for unauthorized or newly created VPN sessions.
 - Check for forged certificates tied to the eight revoked eMudhra intermediate CA keys and push browser/OS updates that block them.
 - If you run UpdraftPlus/UpdraftCentral, rotate connection keys and scan connected WordPress sites for planted backdoors.
