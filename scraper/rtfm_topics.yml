@@ -123,7 +123,7 @@
   framework_url: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
   angle: Stolen developer tokens keep doing more damage than zero-days; rotation,
     scoping and scanning beat hoping nobody looks
-  used: false
+  used: true
 - topic: Non-Human Identities Nobody Owns
   framework: OWASP Non-Human Identities Top 10
   framework_url: https://owasp.org/www-project-non-human-identities-top-10/
