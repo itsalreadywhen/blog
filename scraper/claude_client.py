@@ -26,7 +26,7 @@ class RefusedError(RuntimeError):
     """The model (and its fallback) declined the request."""
 
 
-def generate(client, prompt, *, max_tokens, effort="medium", label="claude", tools=None):
+def generate(client, prompt, *, max_tokens, effort="medium", label="claude", tools=None, schema=None):
     """Send one user prompt; return (text, response).
 
     text is every text block joined together. The response is returned so a
@@ -34,6 +34,9 @@ def generate(client, prompt, *, max_tokens, effort="medium", label="claude", too
     """
     messages = [{"role": "user", "content": prompt}]
     extra = {"tools": tools} if tools else {}
+    config = {"effort": effort}
+    if schema:  # reply is JSON matching this schema
+        config["format"] = {"type": "json_schema", "schema": schema}
     text = ""
     for _ in range(6):
         # Streamed because long requests (the fact check) outlast a plain HTTP call.
@@ -42,7 +45,7 @@ def generate(client, prompt, *, max_tokens, effort="medium", label="claude", too
             max_tokens=max_tokens,
             betas=[FALLBACK_BETA],
             fallbacks="default",
-            output_config={"effort": effort},
+            output_config=config,
             messages=messages,
             **extra,
         ) as stream:

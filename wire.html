@@ -1,0 +1,25 @@
+---
+layout: default
+title: "The Wire"
+permalink: /wire/
+description: "Short cybersecurity briefs around the clock: what just happened, who it affects and what to do about it."
+---
+{%- assign briefs = site.wire | sort: 'date' | reverse -%}
+<div class="reading">
+  <div class="page-head">
+    <span class="eyebrow">Around the clock</span>
+    <h1>The Wire</h1>
+    <p>What just happened, who it affects and what to do about it. Most headlines don't make it here. The ones marked "Act today" are the ones to read first.</p>
+    <p><a class="feed-link" href="{{ '/wire-feed.xml' | relative_url }}">RSS feed &rarr;</a></p>
+  </div>
+  {%- assign day = "" -%}
+  {% for w in briefs limit:80 %}
+    {%- assign d = w.date | date: "%A, %B %-d" -%}
+    {% if d != day %}<h2 class="wire-day">{{ d }}</h2>{% assign day = d %}{% endif %}
+  <article class="wire-item{% if w.urgent %} is-urgent{% endif %}">
+    {% include wire-item.html item=w %}
+  </article>
+  {% else %}
+  <p>Nothing yet.</p>
+  {% endfor %}
+</div>

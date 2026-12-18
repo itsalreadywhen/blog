@@ -12,8 +12,10 @@
   {% feed_meta %}
   <link type="application/atom+xml" rel="alternate" href="{{ '/field-notes-feed.xml' | absolute_url }}" title="{{ site.title | smartify }} -- Field Notes" />
   <link type="application/atom+xml" rel="alternate" href="{{ '/rtfm-feed.xml' | absolute_url }}" title="{{ site.title | smartify }} -- RTFM" />
+  <link type="application/atom+xml" rel="alternate" href="{{ '/wire-feed.xml' | absolute_url }}" title="{{ site.title | smartify }} -- The Wire" />
   <link type="application/atom+xml" rel="alternate" href="{{ '/all-feed.xml' | absolute_url }}" title="{{ site.title | smartify }} -- Everything" />
   {% seo %}
+  {% if page.noindex %}<meta name="robots" content="noindex, follow">{% endif %}
   <link rel="me" href="https://x.com/itsalreadywhen">
   <link rel="me" href="https://mastodon.social/@itsalreadywhen">
   <!-- Google Analytics -->
@@ -35,6 +37,7 @@
         <span class="brand-name">It's Already When<span class="dot">.</span></span>
       </a>
       <nav class="site-nav" aria-label="Main">
+        <a href="{{ '/wire/' | relative_url }}"{% if section == "wire" or page.url == "/wire/" %} aria-current="page"{% endif %}>Wire</a>
         <a href="{{ '/issues/' | relative_url }}"{% if section == "posts" or section == "post" or page.url == "/issues/" %} aria-current="page"{% endif %}>Issues</a>
         <a href="{{ '/field-notes/' | relative_url }}"{% if section == "field_notes" or page.url == "/field-notes/" %} aria-current="page"{% endif %}>Field Notes</a>
         <a href="{{ '/rtfm/' | relative_url }}"{% if section == "rtfm" or page.url == "/rtfm/" %} aria-current="page"{% endif %}>RTFM</a>
@@ -61,6 +64,7 @@
         <div>
           <h3>Read</h3>
           <ul>
+            <li><a href="{{ '/wire/' | relative_url }}">The Wire</a></li>
             <li><a href="{{ '/issues/' | relative_url }}">Issues</a></li>
             <li><a href="{{ '/field-notes/' | relative_url }}">Field Notes</a></li>
             <li><a href="{{ '/rtfm/' | relative_url }}">RTFM</a></li>

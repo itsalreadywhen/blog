@@ -1,0 +1,14 @@
+{%- comment -%} One brief. include.item: a _wire document. include.full: on its own page {%- endcomment -%}
+{%- assign w = include.item -%}
+<div class="post-meta">
+  <time datetime="{{ w.date | date_to_xmlschema }}">{% if include.full %}{{ w.date | date: "%B %-d, %Y, %H:%M" }}{% else %}{{ w.date | date: "%H:%M" }}{% endif %} UTC</time>
+  {% if w.urgent %}<span class="badge badge-urgent">Act today</span>{% endif %}
+  {% if w.update_of %}<span class="badge badge-note">Update</span>{% endif %}
+</div>
+{% if include.full %}<h1>{{ w.title | escape }}</h1>{% else %}<h3 class="post-title"><a href="{{ w.url | relative_url }}">{{ w.title | escape }}</a></h3>{% endif %}
+<p class="wire-brief">{{ w.summary | escape }}</p>
+{% if w.action and w.action != "" %}<p class="wire-action"><span class="eyebrow">Do this</span> {{ w.action | escape }}</p>{% endif %}
+<p class="wire-src">
+  {%- for s in w.sources %}<a href="{{ s.url | escape }}" title="{{ s.title | escape }}">{{ s.source | escape }}</a>{% unless forloop.last %} &middot; {% endunless %}{% endfor -%}
+  {%- for c in w.cves %} &middot; <a href="https://nvd.nist.gov/vuln/detail/{{ c }}">{{ c }}</a>{% endfor -%}
+</p>

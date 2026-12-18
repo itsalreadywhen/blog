@@ -45,6 +45,9 @@ collections:
   rtfm:
     output: true
     permalink: /rtfm/:year/:month/:day/:title/
+  wire:
+    output: true
+    permalink: /wire/:year/:month/:day/:title/
 
 exclude:
   - scraper/
@@ -74,3 +77,11 @@ defaults:
       type: "rtfm"
     values:
       layout: "rtfm"
+  # Briefs are short, so they stay out of search indexes; /wire/ is indexed.
+  - scope:
+      path: ""
+      type: "wire"
+    values:
+      layout: "wire"
+      sitemap: false
+      noindex: true
