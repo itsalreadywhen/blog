@@ -31,8 +31,8 @@ NVD = "https://services.nvd.nist.gov/rest/json/cves/2.0"
 MAX_ARTICLE_CHARS = 10000
 # kind -> limits. An Issue is a week of stories in up to 1,200 words.
 KINDS = {
-    "note": dict(name='daily "Field Note"', words=300, hard_words=330, articles=8, cves=6, tokens=24000, separately=0),
-    "issue": dict(name="weekly Issue", words=1200, hard_words=1400, articles=22, cves=15, tokens=60000, separately=1),
+    "note": dict(name='daily "Field Note"', words=300, soft_words=330, hard_words=420, articles=8, cves=6, tokens=24000, separately=0),
+    "issue": dict(name="weekly Issue", words=1200, soft_words=1400, hard_words=1650, articles=22, cves=15, tokens=60000, separately=1),
 }
 
 
@@ -301,7 +301,7 @@ def _revise(client, generate, prompt, judge, *, label, **kwargs):
     """Ask, judge, and ask once more with the problems listed. judge(parsed)
     returns (blocking, minor) problem lists. Returns the parsed reply to
     publish, or None to keep the draft."""
-    best, ask = None, prompt
+    best, best_minor, ask = None, 0, prompt
     effort = "high"
     for attempt in (1, 2):
         try:
@@ -317,7 +317,8 @@ def _revise(client, generate, prompt, judge, *, label, **kwargs):
         print(f"[{label}] attempt {attempt}: {len(parsed[0])} change(s)"
               + (f", blocking {blocking}" if blocking else "") + (f", minor {minor}" if minor else ""))
         if not blocking:
-            best = parsed
+            if best is None or len(minor) <= best_minor:
+                best, best_minor = parsed, len(minor)
             if not minor:
                 break
         ask = (prompt + "\n\nYour previous reply had these problems: " + "; ".join(blocking + minor)
@@ -360,6 +361,11 @@ def fact_check(client, generate, kind, headline, summary, content, cited_article
         if summary and not s:
             blocking.append("summary missing")
         minor = habits(body, k["separately"])
+        # A little long is worth one more try but never worth publishing the
+        # unchecked draft (Dec 13, 17 and 18 went out that way, 1 to 15 over).
+        n = len(f"{h}\n{s}\n{body}".split())
+        if n > k["soft_words"]:
+            minor.append(f"too long, cut {n - k['soft_words'] + 10} words")
         if len(h) > 75:
             minor.append(f"headline is {len(h)} characters, keep it under 70")
         return blocking, minor
