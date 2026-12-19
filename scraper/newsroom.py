@@ -100,7 +100,7 @@ TEAM = {
         answers_for="Whether the audience grows, and knowing why when it doesn't."),
 }
 # the names the code calls people by
-ALSO = {"recheck": "standards", "standards editor": "standards", "review": "boss", "gaps": "boss", "editor in chief": "boss"}
+ALSO = {"recheck": "standards", "standards editor": "standards", "review": "boss", "editor in chief": "boss"}
 
 
 def who(role):

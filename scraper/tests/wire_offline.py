@@ -10,6 +10,7 @@ import types, time as _time; wire.time=types.SimpleNamespace(**{**vars(_time),'s
 def art(i,h=1,cat='news',at=None): return dict(id=f'a{i}',title=f'Story {i}',url=f'https://x.test/{i}',source='Src',category=cat,summary='s'*50,published_at=((at or now)-timedelta(hours=h)).isoformat())
 wire.article_text=lambda u:'Acme fixed CVE-2026-12345 in 4.5.6 after 1,200 hosts. '*20 if 'bad' not in u else ''
 REAL_LINKS=wire._cna_links; wire._cna_links=lambda c:[]; wire.nvd_facts=lambda c,**k:[f'{x} (NVD)' for x in c]; wire._nvd_last[0]=-99
+import standards_desk as _D; _D.LEDGER=T/'corrections.yml'  # never the real list, which readers see
 wire._kev={'CVE-2026-777':dict(cveID='CVE-2026-777',vendorProject='Cisco',product='ASA',shortDescription='Overflow.',dateAdded='2026-12-17',dueDate='2026-12-20',knownRansomwareCampaignUse='Unknown')}
 DISPUTE=''; rr=[]; script={}; calls=[]; prompts=[]
 class U: input_tokens=5000; output_tokens=1000

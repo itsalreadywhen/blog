@@ -4,6 +4,7 @@ title: "Ledger Signing Flaw Can Expose Private Keys in 8 Crypto Apps"
 date: 2026-12-13
 summary: "Ledger is urging users to update and move funds over a signing flaw that can expose private keys, while StormBamboo phishes Tibetan organizations with flood lures and a breach links EVE Online players' characters to their real identities."
 description: "Ledger is urging users to update and move funds over a signing flaw that can expose private keys, while StormBamboo phishes Tibetan organizations with flood lures and a breach links EVE Online players' characters to their real identities."
+last_modified_at: 2026-12-18 20:00:00 +00:00
 ---
 
 *Correction, December 18: This note first said updating and moving to new addresses was enough. Ledger recommends a new recovery phrase or a bc1q address, because the next address in the same Taproot account is not safe.*

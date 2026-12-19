@@ -4,6 +4,7 @@ title: "Microsoft's Agent Framework PyPI Package Poisoned to Steal Cloud Creds"
 date: 2026-11-18
 summary: "The Perforce Puppet RCE (CVE-2026-115731) is under active exploitation and Java4Shell (CVE-2026-114938) needs patching before it follows, while a supply-chain poisoning of Microsoft's agent-framework PyPI package steals cloud creds on every Python start."
 description: "The Perforce Puppet RCE (CVE-2026-115731) is under active exploitation and Java4Shell (CVE-2026-114938) needs patching before it follows, while a supply-chain poisoning of Microsoft's agent-framework PyPI package steals cloud creds on every Python start."
+last_modified_at: 2026-12-12 20:00:00 +00:00
 ---
 
 *Correction, December 12: This note first said Java4Shell was being exploited and listed in KEV. Neither was true when it ran.*

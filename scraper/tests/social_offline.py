@@ -1,11 +1,12 @@
+"""What goes out on X, Bluesky and Mastodon, offline. Nothing is posted."""
 import sys,os,shutil,json
 from pathlib import Path
 from datetime import datetime,timedelta,timezone
-sys.path.insert(0,'w/scraper'); sys.stdout.reconfigure(encoding='utf-8')
+sys.path.insert(0,str(Path(__file__).resolve().parent.parent)); FIX=Path(__file__).resolve().parent/'fixtures'; sys.stdout.reconfigure(encoding='utf-8')
 import wire,wire_social as S,post_social as P,standards_desk as D,platform_team as T
 from x_thread import x_len
 tmp=Path('tsoc'); shutil.rmtree(tmp,ignore_errors=True); (tmp/'_wire').mkdir(parents=True)
-for f in Path('wd/_wire').glob('*.md'): shutil.copy(f,tmp/'_wire')
+for f in (FIX/'_wire').glob('*.md'): shutil.copy(f,tmp/'_wire')
 wire.WIRE_DIR=tmp/'_wire'; wire.STATE=tmp/'s.json'; D.LEDGER=tmp/'c.yml'
 B=wire.published(); sent=[]; down=set()
 for b in B:

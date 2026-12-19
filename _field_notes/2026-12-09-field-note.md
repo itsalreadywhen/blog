@@ -4,6 +4,7 @@ title: "Microsoft NemesIIS Flaw Draws Exploitation Attempts Within Hours"
 date: 2026-12-09
 summary: "Microsoft's NemesIIS ASP.NET flaw (CVE-2026-142748) drew exploitation attempts within hours of disclosure, and an Exchange OWA zero-day remains unpatched after December's Patch Tuesday."
 description: "Microsoft's NemesIIS ASP.NET flaw (CVE-2026-142748) drew exploitation attempts within hours of disclosure, and an Exchange OWA zero-day remains unpatched after December's Patch Tuesday."
+last_modified_at: 2026-12-12 20:00:00 +00:00
 ---
 
 *Correction, December 12: This note first named the wrong Exchange mitigation. The one to confirm is from May.*

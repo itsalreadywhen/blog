@@ -128,7 +128,7 @@ def late_link(state, briefs, now, dry, save=lambda: None):
     try:
         if not dry:
             REPLY["X"](row["ids"]["X"], text)
-        row["x_link"] = name
+        row.update(x_link=name, late=True)
         print(f"[X] a link nobody used went under {b['id']}")
     except Exception as e:
         print(f"::warning::X did not take the late link: {type(e).__name__}")
@@ -317,7 +317,7 @@ def numbers(state, now):
             for t in c.get_tweets(list(ids)[-100:], tweet_fields=["public_metrics"], user_auth=True).data or []:
                 m = t.public_metrics
                 ids[str(t.id)]["X_numbers"] = {"views": m["impression_count"], "likes": m["like_count"],
-                                               "reposts": m["retweet_count"] + m["quote_count"], "replies": max(0, m["reply_count"] - 1)}
+                                               "reposts": m["retweet_count"] + m["quote_count"], "replies": max(0, m["reply_count"] - ("X" in ids[str(t.id)].get("corrected", {})) - bool(ids[str(t.id)].get("late")))}
     except Exception as e:
         print(f"::warning::X numbers could not be read: {type(e).__name__}")
     try:

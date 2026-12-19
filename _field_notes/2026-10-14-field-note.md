@@ -4,6 +4,7 @@ title: "Ivanti Zero-Days Chained for Root on Fully Patched Appliances"
 date: 2026-10-14
 summary: "Attackers are chaining Ivanti Connect Secure zero-days for unauthenticated root on fully patched appliances, with one bug still unpatched, while Microsoft ships a record 1,411-flaw Patch Tuesday including an exploited Windows bug."
 description: "Attackers are chaining Ivanti Connect Secure zero-days for unauthenticated root on fully patched appliances, with one bug still unpatched, while Microsoft ships a record 1,411-flaw Patch Tuesday including an exploited Windows bug."
+last_modified_at: 2026-12-12 20:00:00 +00:00
 ---
 
 *Correction, December 12: This note first told you to rely on Ivanti's Integrity Checker Tool. This attack evades it.*

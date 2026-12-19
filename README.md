@@ -59,6 +59,7 @@ Everything runs on GitHub Actions. No local machine, server, or cron required.
 | `weekly-digest.yml` | Sunday 14:00 | Restores the article DB, catches up the feeds, generates the Issue; pushes; tweets with card; emails a LinkedIn draft |
 | `weekly-rtfm.yml` | Wednesday 14:00 | Picks the next RTFM topic; generates the article; pushes; tweets with card. Fails loudly if the topic list is empty |
 | `deploy.yml` | Every push to `main` | Checks every post's front matter (fails on broken YAML), then builds and deploys the Jekyll site |
+| `tests.yml` | Every change to the code | Runs every offline test (`python scraper/tests/run_all.py`). Posts nothing |
 | `backup-articles-db.yml` | Sunday 18:00 | Copies the cached `articles.db` to the `db-backup` release (latest + 8 dated snapshots) after checking it is intact and current |
 | `check-framework-links.yml` | 1st of month, 15:00 | Checks every RTFM `framework_url`; opens an issue if a NIST page is withdrawn or a link is broken |
 | `export-articles-db.yml` | Manual | Hands you the live `articles.db` as a 1-day artifact for maintenance work |

@@ -17,7 +17,7 @@ import json
 import os
 import re
 import time
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
@@ -230,6 +230,10 @@ def new_page(page, case, day):
             if e["find"] in fm and ('"' in e["replace"] or "\n" in e["replace"]):
                 raise ValueError("an edit would break the headline or summary")
             fm, top = fm.replace(e["find"], e["replace"]), top.replace(e["find"], e["replace"])
+    # Feeds and search engines read this. Issues use a name of their own: the newsletter is made from their feed,
+    # and a correction must not look like a new Issue to it.
+    key = "corrected_on" if page["path"].parent.name == "_posts" else "last_modified_at"
+    fm = re.sub(rf"^{key}:.*\n", "", fm, flags=re.M) + f"{key}: {datetime.now(timezone.utc):%Y-%m-%d %H:%M:%S} +00:00\n"
     out = f"---\n{fm}---\n\n*{label}, {day}: {case['note'].strip()}*\n\n{top.strip()}\n{rest}"
     meta = yaml.safe_load(out.split("---\n", 2)[1])
     if not meta.get("title") or not meta.get("layout"):

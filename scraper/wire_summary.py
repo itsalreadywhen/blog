@@ -45,6 +45,8 @@ def trouble(state, of, since, now):
     out += [f"The daily review failed twice and stopped for the day ({e['detail']})." for e in of("review_stuck")]
     out += [f"Not settled when read again: {e['title']}. {e['detail']}" for e in of("recheck_stuck")]
     out += [f"The correction to \"{e['title']}\" could not be posted on {e['detail']} after three tries." for e in of("correction_unsent")]
+    quiet = [(n, now - datetime.fromisoformat(t)) for n, t in state.get("silent", {}).items()]
+    out += [f"Nothing from {n} for {d.days} day{'s' if d.days > 1 else ''}. The team reads its other sources meanwhile." for n, d in quiet if d >= timedelta(days=1)]
     unposted = {}
     for k, r in state.get("posted", {}).items():
         if since < datetime.fromisoformat(r["at"]) <= now:
@@ -76,7 +78,7 @@ def summary(state, briefs, now):
     reviewed = f" (review at {datetime.fromisoformat(review['at']).astimezone(HOME):%H:%M} Mountain)" if review else ""
     if not new:
         needs.insert(0, "No stories ran in this stretch. If that was not a quiet news day, something is stuck.")
-    social = "on" if os.environ.get("WIRE_SOCIAL") == "true" else "off, the site goes first"
+    social = "on" if os.environ.get("WIRE_SOCIAL") == "true" else "off"
     body = f"""NEEDS YOU
 {lines(needs, 'Nothing today.')}
 {chr(10) + "WHAT BROKE" + chr(10) + lines(broke, "") + chr(10) if broke else ""}

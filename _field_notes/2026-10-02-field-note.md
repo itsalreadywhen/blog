@@ -4,6 +4,7 @@ title: "FortiMail Zero-Day CVE-2026-104286 Exploited and Added to KEV"
 date: 2026-10-02
 summary: "Fortinet FortiMail zero-day CVE-2026-104286 is under active exploitation and in CISA KEV, while Warlock continues hitting critical infrastructure through SharePoint flaws."
 description: "Fortinet FortiMail zero-day CVE-2026-104286 is under active exploitation and in CISA KEV, while Warlock continues hitting critical infrastructure through SharePoint flaws."
+last_modified_at: 2026-12-12 20:00:00 +00:00
 ---
 
 *Correction, December 12: This note first told you to install a FortiMail fix. None existed yet for 7.4, 7.6 or 8.0, so it now gives Fortinet's workaround.*

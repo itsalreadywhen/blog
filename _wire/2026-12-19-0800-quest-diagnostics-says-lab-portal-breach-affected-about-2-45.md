@@ -13,4 +13,5 @@ beat: "attack"
 corrected: "December 19: This brief first left Social Security numbers out of the list of data that may have been exposed. Quest's filing names them."
 sources:
   - {"title": "Quest Diagnostics breach exposes health data of 2.45 million patients", "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/", "source": "Bleeping Computer"}
+last_modified_at: 2026-12-19 20:00:00 +00:00
 ---

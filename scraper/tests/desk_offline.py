@@ -1,9 +1,11 @@
-import sys,json,shutil,copy; sys.path.insert(0,'w/scraper')
+"""The standards desk: corrections, retractions and their replies, offline."""
+import sys,json,shutil,copy
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent.parent)); FIX=Path(__file__).resolve().parent/'fixtures'
 from datetime import datetime,timezone,date
 import yaml, standards_desk as D, platform_team as P
 T=Path('dtest'); shutil.rmtree(T,ignore_errors=True); T.mkdir(); D.LEDGER=T/'_data/corrections.yml'
-src=Path('mainsrc/_field_notes/2026-12-18-field-note.md'); raw=src.read_text(encoding='utf-8')
+src=FIX/'2026-12-18-field-note.md'; raw=src.read_text(encoding='utf-8')
 now=datetime(2026,12,19,17,30,tzinfo=timezone.utc)
 FACTS='The vendor says the flaw affects version 9.1.5 and earlier, and that version 9.1.6 fixes the problem for all customers. Attackers used it.'
 Q='version 9.1.6 fixes the problem for all customers'
@@ -58,4 +60,8 @@ def no(p,t): raise RuntimeError('500')
 D.REPLY['X']=no; c,_,data=go(base); assert c['unsent']['X']['tries']==1; json.dumps(data['cases'][-1]['unsent'])
 for want in ('tried again tomorrow','after three tries','after three tries',None): data['problems']=[]; D.retry_unsent(data); assert (want is None and not data['problems']) or want in data['problems'][0],(want,data['problems'])
 c,_,data=go(base); D.REPLY['X']=lambda p,t:(sent.append(('X',p['id'],t)),'id')[1]; data['problems']=[]; sent.clear(); D.retry_unsent(data); assert [s[0] for s in sent]==['X'] and not data['problems'] and not data['cases'][-1]['unsent'] and sent[0][2].startswith('Correction to our'); D.retry_unsent(data); assert len(sent)==1
+# the page says when it was corrected, once; an Issue says it in a way its feed, which makes the newsletter, doesn't repeat
+pg=page(); c=dict(base,verdict='correct'); one=D.new_page(pg,c,'December 19'); assert one.count('last_modified_at: ')==1
+pg['path'].write_text(one.replace('Vendor 9.1.6',w),encoding='utf-8'); assert D.new_page(pg,c,'December 20').count('last_modified_at: ')==1
+(T/'_posts').mkdir(); f=T/'_posts/2026-12-18-x.md'; f.write_text(raw,encoding='utf-8'); i=D.new_page(dict(pg,path=f),c,'December 19'); assert 'corrected_on: ' in i and 'last_modified_at' not in i
 print('DESK OK')

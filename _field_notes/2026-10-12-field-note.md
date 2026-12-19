@@ -4,6 +4,7 @@ title: "Bricksforge and SonicWall Max-Severity Flaws Exploited Within Days"
 date: 2026-10-12
 summary: "Two maximum-severity flaws (Bricksforge CVE-2026-85097 and SonicWall CVE-2026-102255) are under active exploitation, both days after disclosure."
 description: "Two maximum-severity flaws (Bricksforge CVE-2026-85097 and SonicWall CVE-2026-102255) are under active exploitation, both days after disclosure."
+last_modified_at: 2026-12-12 20:00:00 +00:00
 ---
 
 *Correction, December 12: This note first said restricting the management interface would help with the SonicWall flaw. It does not.*

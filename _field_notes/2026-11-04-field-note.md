@@ -4,6 +4,7 @@ title: "cPGuard Update Channel Hijacked to Backdoor Linux Servers"
 date: 2026-11-04
 summary: "Two live attacks land on the same day: CISA confirms exploitation of WordPress Core CVE-2026-119977, and the cPGuard update channel was hijacked to backdoor Linux servers."
 description: "Two live attacks land on the same day: CISA confirms exploitation of WordPress Core CVE-2026-119977, and the cPGuard update channel was hijacked to backdoor Linux servers."
+last_modified_at: 2026-12-12 20:00:00 +00:00
 ---
 
 *Correction, December 12: This note first had the cPGuard versions backwards. 5.88.12 through 5.88.19 carried the backdoor, and 5.88.25 and later are clean.*

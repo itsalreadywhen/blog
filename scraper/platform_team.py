@@ -95,13 +95,20 @@ def from_x(days):
                       access_token=os.environ["X_ACCESS_TOKEN"], access_token_secret=os.environ["X_ACCESS_TOKEN_SECRET"])
     me = c.get_me(user_auth=True, user_fields=["public_metrics"]).data
     busy = any((ROOT / "_wire").glob("*.md"))  # the Wire posts many times a day
-    r = c.get_users_tweets(me.id, max_results=100 if busy else min(100, max(10, days * 4)), user_auth=True, exclude=["retweets"],
-                           start_time=(datetime.now(timezone.utc) - timedelta(days=days)).replace(microsecond=0),
+    ask = dict(max_results=100 if busy else min(100, max(10, days * 4)), user_auth=True, exclude=["retweets"],
+               start_time=(datetime.now(timezone.utc) - timedelta(days=days)).replace(microsecond=0),
                            tweet_fields=["created_at", "public_metrics", "attachments", "entities", "referenced_tweets"],
                            expansions=["attachments.media_keys"], media_fields=["alt_text"])
-    alt = {m.media_key: m.alt_text or "" for m in (r.includes or {}).get("media", [])}
+    alt, found, page = {}, [], {}
+    for _ in range(4):  # two weeks of the Wire is more than one page
+        r = c.get_users_tweets(me.id, **ask, **page)
+        alt.update({m.media_key: m.alt_text or "" for m in (r.includes or {}).get("media", [])})
+        found += r.data or []
+        page = {"pagination_token": (r.meta or {}).get("next_token")}
+        if not page["pagination_token"]:
+            break
     posts = []
-    for t in r.data or []:
+    for t in found:
         keys = (t.attachments or {}).get("media_keys", [])
         if not keys:  # thread parts and link replies; corrections are kept
             if NOTICE.match(t.text):
@@ -323,7 +330,7 @@ Code records followers at every weekly review, so nobody needs to count or repor
 NOT SEEN BY THE TEAM: site visits and newsletter sign-ups (Google Analytics on the site counts both, and only the publisher can open it), total subscribers (the publisher sees them in the newsletter tool), where a follower came from
 
 TRUE ABOUT US: free, no sponsors, anonymous by choice. Newsletter: {SITE}/subscribe/ RSS: {SITE}/all-feed.xml
-WHAT RUNS: an Issue on Sundays, an RTFM explainer on Wednesdays, a Field Note most days
+WHAT RUNS: an Issue on Sundays, an RTFM explainer on Wednesdays, a Field Note every morning, and the Wire: short briefs around the clock, each posted to every channel
 
 ALREADY CORRECTED IN PUBLIC. These are finished; don't order them again:
 {corrected(site)}

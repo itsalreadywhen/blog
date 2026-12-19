@@ -1,0 +1,28 @@
+name: Tests
+
+# Every offline test on every change to the code. Daily content commits don't start it.
+on:
+  push:
+    paths: ['scraper/**.py', 'scraper/requirements.txt', 'scraper/tests/**', '.github/workflows/**']
+  pull_request:
+    paths: ['scraper/**.py', 'scraper/requirements.txt', 'scraper/tests/**', '.github/workflows/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: scraper/requirements.txt
+      - run: pip install --quiet -r scraper/requirements.txt && pip install --quiet pysigma==2.5.0
+      - name: Workflow files can be read
+        run: python -c "import glob, yaml; [yaml.safe_load(open(f, encoding='utf-8')) for f in glob.glob('.github/workflows/*.yml')]"
+      - run: python scraper/tests/run_all.py

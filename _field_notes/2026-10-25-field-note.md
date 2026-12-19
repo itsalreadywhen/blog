@@ -4,6 +4,7 @@ title: "BlackX UEFI Bootkit Uses Baton Drop to Bypass Secure Boot"
 date: 2026-10-25
 summary: "A new UEFI bootkit called BlackX exploited the old Baton Drop (CVE-2022-21894) flaw to bypass Secure Boot in an espionage campaign uncovered in early 2026."
 description: "A new UEFI bootkit called BlackX exploited the old Baton Drop (CVE-2022-21894) flaw to bypass Secure Boot in an espionage campaign uncovered in early 2026."
+last_modified_at: 2026-12-12 20:00:00 +00:00
 ---
 
 *Correction, December 12: This note first implied that installing the Secure Boot updates was enough. The revocations have to be triggered by hand.*

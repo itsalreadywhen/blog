@@ -4,6 +4,7 @@ title: "Cisco ASA and FTD Flaw CVE-2026-131524 Exploited in Attacks"
 date: 2026-12-17
 summary: "Attackers are exploiting a CVSS 10.0 Cisco ASA/FTD VPN flaw, a FortiWeb auth bypass that leaves admin backdoors behind after patching, and two Microsoft IIS flaws, one tied to breaches at the DOJ and Trend Micro."
 description: "Attackers are exploiting a CVSS 10.0 Cisco ASA/FTD VPN flaw, a FortiWeb auth bypass that leaves admin backdoors behind after patching, and two Microsoft IIS flaws, one tied to breaches at the DOJ and Trend Micro."
+last_modified_at: 2026-12-18 20:00:00 +00:00
 ---
 
 *Correction, December 18: This note first tied both Microsoft flaws to the Justice Department and Trend Micro breaches. Only NemesIIS is linked to them, and the Justice Department link is reported, not confirmed.*

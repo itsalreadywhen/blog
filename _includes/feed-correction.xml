@@ -1,0 +1,12 @@
+{% comment %}A correction or retraction is its own entry, so people who already read the story hear about it.{% endcomment %}
+{%- assign corrected = include.item.last_modified_at | default: include.item.corrected_on -%}{%- if corrected -%}{%- for c in site.data.corrections -%}{%- if c.url == include.item.url %}
+  <entry>
+    <title type="text">{% if c.kind == "retraction" %}Retraction{% else %}Correction{% endif %}: {{ c.title | xml_escape }}</title>
+    <link href="{{ c.url | absolute_url }}" rel="alternate" type="text/html" />
+    <published>{{ corrected | date_to_xmlschema }}</published>
+    <updated>{{ corrected | date_to_xmlschema }}</updated>
+    <id>{{ c.url | absolute_url }}#{{ c.kind }}-{{ c.date | slugify }}-{{ c.text | size }}</id>
+    <content type="text">{{ c.text | xml_escape }}</content>
+    <author><name>{{ site.author.name }}</name></author>
+  </entry>
+{%- break -%}{%- endif -%}{%- endfor -%}{%- endif -%}

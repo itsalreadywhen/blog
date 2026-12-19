@@ -4,6 +4,7 @@ title: "Drupal RCE Lands in KEV With a Three-Day Patch Deadline"
 date: 2026-11-25
 summary: "Drupal RCE is in active exploitation and on CISA KEV with a three-day patch deadline, while attackers chained PHP2Shell with the Fragnesia Linux kernel flaw to root Palo Alto firewalls."
 description: "Drupal RCE is in active exploitation and on CISA KEV with a three-day patch deadline, while attackers chained PHP2Shell with the Fragnesia Linux kernel flaw to root Palo Alto firewalls."
+last_modified_at: 2026-12-12 20:00:00 +00:00
 ---
 
 *Correction, December 12: This note first called Fragnesia a Palo Alto flaw. It is a Linux kernel flaw that attackers chained with PHP2Shell.*

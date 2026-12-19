@@ -116,4 +116,19 @@ st=new(); st['x_followers']={'d':6}; assert '6 followers, goal 15' in mail(st)
 # the post line is checked like the rest and reaches the page
 st=new(); P='Attackers have hit 1,200 hosts since Monday, and no logins were needed.'; script={**base(),'checker':{**ok,'post_line':P}}; w=wire.run(None,st,now,[art(1)]); assert len(w)==1 and wire.published()[0]['post_line']==P and st['ranks'][w[0].stem]; w[0].unlink()
 assert wire.problems({**ok,'post_line':'It hit 98,765 hosts.'},'x')[0]
+# CISA's busy day is one story however the count grows, and its recheck has facts to read
+_kev=wire.kev_catalog; many=lambda n:{f'CVE-2026-{9000+i}':dict(cveID=f'CVE-2026-{9000+i}',vendorProject=f'V{i}',product='P',shortDescription='Bad.',dateAdded='2026-12-18',dueDate='2026-12-21',knownRansomwareCampaignUse='Unknown') for i in range(n)}
+ids=[]
+for n in (5,7): wire.kev_catalog=lambda n=n:many(n); ids.append([a['id'] for a in wire.kev_articles(now)])
+assert ids==[['kev-batch-2026-12-18']]*2,ids; wire.kev_catalog=_kev
+# a date a few hours ahead waits its turn instead of being lost
+st=new(); a=dict(art(1),published_at=step(6).isoformat()); assert not wire.scout(st,[],now,[a]) and 'a1' not in st['seen'] and wire.scout(st,[],step(6),[a])
+# a source that stays silent is named in the email after a day
+wire.fetch_feed=lambda f:[] if f is wire.FEEDS[1] else [art(1)]; wire.kev_articles=lambda n:[]; st=new(); wire.fetch_all(now); wire.note_silence(st,now); q=wire.FEEDS[1]['name']; assert list(st['silent'])==[q] and 'Nothing from' not in mail(st)
+wire.note_silence(st,step(50)); assert st['silent'][q]==now.isoformat(); assert f'Nothing from {q} for 2 days' in ws.summary(st,[],now+timedelta(hours=49))[1]; wire._silent[:]=[]; wire.note_silence(st,now); assert not st['silent']; wire.fetch_feed,wire.kev_articles=_f,_k
+# a bare site name counts the way X counts it
+from x_thread import x_len
+assert x_len('Use x.ai now')==12-4+23 and x_len('Version 4.5.6 of e.g. this. Next')==32 and x_len('ASP.\u2060NET')<12 and x_len('Booking.com')==23
+# a page's correction time survives being written and read again
+p=wire.WIRE_DIR/'2026-12-18-0000-t.md'; wire.WIRE_DIR.mkdir(exist_ok=True); wire.write_brief(p,dict(title='T',date=now,summary='s',last_modified_at=now)); b=wire.published()[0]; assert b['last_modified_at'].replace(tzinfo=None)==now.replace(tzinfo=None); wire.write_brief(p,{k:v for k,v in b.items() if k!='id'}); assert p.read_text().count(f'last_modified_at: {now:%Y-%m-%d %H:%M:%S} +00:00')==1; p.unlink()
 print('BREAKAGE OK')

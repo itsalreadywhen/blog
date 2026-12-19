@@ -4,6 +4,7 @@ title: "Tailscale Patches Wormable Root-Access SSH Flaws"
 date: 2026-10-28
 summary: "CISA confirms active exploitation of the Node2Shell Brotli flaw and Adobe Commerce PolyShell bugs, while Tailscale patches wormable root-access SSH flaws disclosed before a fix existed."
 description: "CISA confirms active exploitation of the Node2Shell Brotli flaw and Adobe Commerce PolyShell bugs, while Tailscale patches wormable root-access SSH flaws disclosed before a fix existed."
+last_modified_at: 2026-12-12 20:00:00 +00:00
 ---
 
 *Correction, December 12: This note first gave the wrong CVE for the Adobe Commerce flaw. It is CVE-2026-48356.*

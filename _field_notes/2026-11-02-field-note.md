@@ -4,6 +4,7 @@ title: "Ivanti Patches Two More Exploited Connect Secure Zero-Days"
 date: 2026-11-02
 summary: "Ivanti patched two more actively exploited Connect Secure zero-days now in CISA's KEV catalog, while a new VOLTA infostealer uses LLMs to triage stolen data."
 description: "Ivanti patched two more actively exploited Connect Secure zero-days now in CISA's KEV catalog, while a new VOLTA infostealer uses LLMs to triage stolen data."
+last_modified_at: 2026-12-12 20:00:00 +00:00
 ---
 
 *Correction, December 12: This note first told you to rely on Ivanti's Integrity Checker Tool. This attacker evaded it.*

@@ -91,7 +91,7 @@ jobs:
 
       # Which stories go out is the boss's standing order "social_posts".
       - name: Post the new briefs on X, Bluesky and Mastodon
-        if: vars.WIRE_SOCIAL == 'true'  # the site goes first; posting is switched on later
+        if: vars.WIRE_SOCIAL == 'true'
         continue-on-error: true
         timeout-minutes: 20
         env:
@@ -108,6 +108,7 @@ jobs:
           python scraper/wire_social.py
 
       - name: Email the morning summary
+        if: ${{ !cancelled() }}  # a run that failed is when the email matters most
         continue-on-error: true
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}

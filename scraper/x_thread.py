@@ -22,7 +22,12 @@ def utm(url, campaign, source="x"):
 def x_len(text):
     """Approximate X's weighted length: most Latin text counts 1 per
     character, wide scripts and emoji count 2."""
-    return sum(2 if ord(ch) > 0x10FF else 1 for ch in text)
+    n = sum(2 if ord(ch) > 0x10FF else 1 for ch in text)
+    return n + sum(max(0, 23 - len(m.group(0))) for m in BARE_SITE.finditer(text))
+
+
+# X turns a bare site name such as x.ai into a link, and any link counts as 23 characters
+BARE_SITE = re.compile(r"(?<![\w@./:\u2060-])(?:[a-z0-9-]+\.)+(?:com|net|org|io|ai|dev|gov|edu|co|me|app|cloud|uk|de|eu|ca|us)\b(?!\.\w)", re.I)
 
 
 def _plain(line):

@@ -4,6 +4,7 @@ title: "Compromised Claude Code Extension Planted SSH Backdoors"
 date: 2026-10-30
 summary: "CISA confirms active exploitation of a max-severity GitLab RCE (CVE-2026-97229) while a compromised Claude Code extension on Cursor's marketplace planted SSH backdoors on developer machines."
 description: "CISA confirms active exploitation of a max-severity GitLab RCE (CVE-2026-97229) while a compromised Claude Code extension on Cursor's marketplace planted SSH backdoors on developer machines."
+last_modified_at: 2026-12-12 20:00:00 +00:00
 ---
 
 *Correction, December 12: This note first said the trojanized Claude Code extension was on Open VSX. It was on Cursor's marketplace.*

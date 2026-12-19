@@ -4,6 +4,7 @@ title: "Barracuda ESG Bug Exploited for Root Access, Third Since November"
 date: 2026-12-18
 summary: "Barracuda ESG's third exploited bug since November gives attackers root access, a Drupal JSON:API flaw is under attack, and SonicWall SMA 1000 faces suspected exploitation attempts."
 description: "Barracuda ESG's third exploited bug since November gives attackers root access, a Drupal JSON:API flaw is under attack, and SonicWall SMA 1000 faces suspected exploitation attempts."
+last_modified_at: 2026-12-18 20:00:00 +00:00
 ---
 
 *Correction, December 18: This note first overstated the SonicWall flaw. Exploitation of customer systems is unconfirmed, and taking over the device needs SSH to be reachable.*
