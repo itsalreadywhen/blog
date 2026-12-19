@@ -171,12 +171,13 @@ for rule,cat,n_ in (('never','advisory',0),('only from an official source','news
     st['orders']={'research':'none','single_source_stories':rule}; st['pending']=[]; script=base(); w=wire.run(None,st,D3,[art(9200+len(rule)*2+n_,cat=cat,at=D3)]); assert len(w)==n_,(rule,cat,len(w)); [x.unlink() for x in w]
 # a missed target needs an order: asked again once, then on the boss's record
 for second,want in ((O('daily_huddle','none'),[]),(None,['dollars_per_brief'])):
-    V=dict(scores={'2026-12-19':{'published_first_time':4}},spend={'2026-12-19':4.0},seen={},pending=[]); calls.clear(); n0={'i':0}
+    V=dict(scores={'2026-12-19':{'published_first_time':8}},spend={'2026-12-19':7.2},seen={},pending=[]); calls.clear(); n0={'i':0}
     class Seq(list):
         def pop(s,i=0): n0['i']+=1; return {**script0,'decisions':[]} if n0['i']==1 else dict(decisions=[second] if second else [])
     script0={k:v for k,v in dict(summary='s',missed=[],sources=[],**{r:M([]) for r in wire.COACHED}).items()}; script={'review':Seq([1])}
     TV=wire.Team(None,V,D3); wire.review(TV,D3); e=V['reviews'][-1]; assert calls.count('review')==2 and e['undecided']==want and len(e['orders'])==(1 if second else 0),(calls,e)
     assert second is None or TV.order('daily_huddle')=='none'
+VF=dict(scores={'2026-12-19':{'published_first_time':4}},spend={'2026-12-19':7.2},seen={},pending=[],orders={'daily_huddle':'none'}); _s=script; script={'review':{**script0,'decisions':[O('checker_effort','high')]}}; wire.review(wire.Team(None,VF,D3),D3); script=_s; assert VF['reviews'][-1]['orders']==[] and VF['reviews'][-1]['misses']=={} and 'checker_effort' not in VF['orders']  # four stories prove nothing
 calls.clear(); V['orders']={'daily_huddle':'none'}; V['spend']['2026-12-19']=.4; n0['i']=0; wire.review(TV,D3); assert 'huddle' not in calls and calls.count('review')==1,calls
 # money: what a pass may start with, in dollars, with the review set aside
 wire.choose=CHOOSE; wire.released=REL
@@ -293,7 +294,7 @@ LEARN={**LEARN,'mine':False,'cause':'The page was cut off.'}; t3=wire.Team(None,
 W='amber birch cedar dogwood elder fern ginkgo hazel'.split()
 def add(i,rep):
     global LEARN
-    LEARN=dict(mine=True,cause='c',rule=f'Confirm {W[i]}{W[i][::-1]} {W[i][::-1]}side wording.',repeat_of=0,replaces=rep,tell='none',tell_what=''); tx=wire.Team(None,LS,AT(13)); tx.log('checker_fix','N','x'); wire.learn_all(tx); return [n['note'] for n in wire.load_notes()['reporter']]
+    LEARN=dict(mine=True,cause='c',rule=f'{W[i]} {W[i][::-1]} {W[i][:3]}zzq {W[i][-3:]}kkv',repeat_of=0,replaces=rep,tell='none',tell_what=''); tx=wire.Team(None,LS,AT(13)); tx.log('checker_fix','N','x'); wire.learn_all(tx); return [n['note'] for n in wire.load_notes()['reporter']]
 for i in range(4): got=add(i,0)
 assert len(got)==5; assert add(4,0)==got; x=add(5,2); assert len(x)==5 and 'fern' in x[1] and x[0]==got[0] and x[2:]==got[2:]
 LEARN={**LEARN,'rule':'Use CVE-2026-12345 as the model for https://x.test stories.','replaces':1}; tx=wire.Team(None,LS,AT(20)); tx.log('sent_back','N','x'); wire.learn_all(tx); assert 'x.test' not in wire.NOTES.read_text()

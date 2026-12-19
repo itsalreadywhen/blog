@@ -279,6 +279,22 @@ def save_notes(notes):
     NOTES.write_text(json.dumps(notes, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
+def overrule(state):
+    """The publisher's veto, from wire_publisher.json: {"strike": [first words of a rule], "cancel": {order: value}}."""
+    try:
+        veto = json.loads((NOTES.parent / "wire_publisher.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return
+    notes = load_notes()
+    kept = {r: [n for n in rows if not n["note"].startswith(tuple(veto.get("strike", [])) or "\0")] for r, rows in notes.items()}
+    if kept != notes:
+        save_notes(kept)
+    for d in state.get("decisions", []):
+        if d["status"] == "open" and veto.get("cancel", {}).get(d["order"]) == [d["value"], d["day"]]:
+            d["status"] = "cancelled by the publisher"
+            state["orders"].pop(d["order"], None)
+
+
 def coaching(role):
     notes = load_notes()[role]
     return ("\nYOUR CHECKLIST. Before you hand work on, check it against every line and fix what fails. It sharpens the rules above and never loosens them:\n"
@@ -1460,7 +1476,7 @@ def learn(team, role, mistakes):
 
 - mine: true if it was yours to get right under your job card. If it wasn't, say false and put whose it was, or what in the process caused it, in "cause"
 - cause: the real reason, in under 30 words: what you did or skipped, not what the story was about
-- rule: one check you will run on your own work before handing it on, under 35 words. General: no company, product, CVE, date or link. It must catch something false, misleading or unsafe, never ask for more detail: briefs have a word limit, and a rule that adds content pushes something else out. It must catch this kind of mistake, and must never loosen accuracy, attribution or length. Pick the one mistake that matters most. Use "" if mine is false, or if it was a one-off no check would catch
+- rule: one check you will run on your own work before handing it on, under 35 words. General: no company, product, CVE, date or link. It must catch something false, misleading or unsafe, never ask for more detail: briefs have a word limit, and a rule that adds content pushes something else out. It must catch this kind of mistake, and must never loosen accuracy, attribution or length, or change what a label means for everyone: urgent always means a defender should act today on systems they run. If a line already on your checklist covers this subject, sharpen that line and give its number in repeat_of Pick the one mistake that matters most. Use "" if mine is false, or if it was a one-off no check would catch
 - repeat_of: the number of your own rule below that was written for this same kind of mistake, or 0. Use a number only if following that rule would have caught this one. Then write "rule" as a better version that still catches everything the old one did. A different mistake is a new rule with 0
 - replaces: your checklist holds at most {MAX_NOTES}. If it is full and this is a new rule, the number of the line that does the least good now; otherwise 0. If none of them should go, put 0 and the new rule is not added
 - tell, tell_what: usually "none" and "". Only when a colleague is likely to make this mistake in their own job, and can act on it there, name one and give a general tip under 30 words. Don't hand your own check to someone else
@@ -1491,6 +1507,10 @@ WHAT WENT WRONG:
         x = own[r["repeat_of"] - 1]
         x.update(note=r["rule"], why=r["cause"], last=team.day, repeats=x.get("repeats", 0) + 1)
     else:
+        covered = next((n["note"] for n in own if same_subject(r["rule"], n["note"])), None)
+        if covered:  # two lines on one subject end up pulling apart
+            print(f"[wire:{role}] rule not added, this line covers it: {covered}")
+            return
         x = {"note": r["rule"], "why": r["cause"], "since": team.day, "by": role, "repeats": 0}
         if len(own) < MAX_NOTES:
             own.append(x)
@@ -1697,7 +1717,7 @@ def missed_targets(team):
     got = results(state, sorted(state["scores"])[-7:])
     busy = {d["measure"] for d in state["decisions"] if d["status"] == "open"}
     return {k: {"now": got[k], "target": goal} for k, goal in targets(team).items()
-            if k not in busy and (got[k] - goal) * RESULTS[k] < 0} if got else {}
+            if k not in busy and (got[k] - goal) * RESULTS[k] < 0} if got and got["briefs"] >= TRIAL_BRIEFS else {}  # a handful proves nothing
 
 
 def social_record(state):
@@ -1912,7 +1932,8 @@ This is a strong team, not one you babysit. People add to and sharpen their own 
 
 In "decisions", give orders. Code carries them out from the next story on, and checks on the day you set whether you got the result you promised. Your record of hits and misses goes to the publisher.
 - decide when the numbers show a problem that notes haven't fixed, when money is buying nothing, or when readers are at risk. Don't wait for perfect data, and don't order for show: no order is right on a good day
-- when a target is missed you must give an order. Sharper notes are not an answer, and neither is waiting for more data: every order can be reversed, and a wrong one teaches you something
+- with fewer than {TRIAL_BRIEFS} stories in the last week, give none: code holds it
+- when a target is listed under TARGETS MISSED you must give an order. Sharper notes are not an answer, and neither is waiting for more data: every order can be reversed, and a wrong one teaches you something
 - at most {MAX_DECISIONS}. Each names one order, a value copied exactly from its list, why, the measure it will move, the number you promise and in how many days (2 to 7)
 - an order that missed its target is yours to fix: change it or reverse it, and say which. One that worked stays
 - "social_posts" sets which briefs go out on X, Bluesky and Mastodon. Posting starts some time after the site itself; until SOCIAL POSTS below lists any, leave this order alone. The publisher wants you to adjust it from what readers do. A handful of views is noise: change it only on at least 20 posts with counts, and not on one good or bad post. Too many posts that nobody opens tire the followers you have
@@ -1974,6 +1995,10 @@ LEFT OUT BY THE DESK:
 {text([f"[{n}] {a['source']} | {a['title']} | {a['summary'][:160]}" for n, a in enumerate(skipped, 1)])}
 """
     r = team.ask("review", ask, REVIEW_SCHEMA, "high", max_tokens=32000)
+    week = results(state, sorted(state["scores"])[-7:])
+    if r["decisions"] and (not week or week["briefs"] < TRIAL_BRIEFS):
+        print(f"[wire:boss] orders held until {TRIAL_BRIEFS} stories have run: {[d['order'] for d in r['decisions']]}")
+        r["decisions"] = []
     people = {m["role"]: m for m in r.get("team", [])}
     for role in COACHED:
         if role not in r:  # someone the boss left out keeps the notes they have
@@ -2306,6 +2331,7 @@ def main():
         print(f"[wire] replay total ${sum(state['spend'].values()):.2f}")
     else:
         try:
+            overrule(state)
             run(client, state, now)
         finally:  # money already spent must count, whatever went wrong
             save_state(state, now)
