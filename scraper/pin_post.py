@@ -5,7 +5,7 @@
 
 Safe to run twice: an introduction that is already up is found and reused, and
 something else that is already pinned is never replaced. X has no way to pin
-through its API, so that one is pinned on the site.
+through its API, so that one is pinned on the site, as is Mastodon's while our key may only post.
 """
 import os
 import re
@@ -86,19 +86,20 @@ def mastodon(go):
     base = os.environ["MASTODON_INSTANCE"].strip().rstrip("/")
     base = base if base.startswith("http") else f"https://{base}"
     h = {"Authorization": f"Bearer {os.environ['MASTODON_ACCESS_TOKEN'].strip()}"}
-    me = ok(requests.get(f"{base}/api/v1/accounts/verify_credentials", headers=h, timeout=TIMEOUT))
+    # our key may only post, so the profile is read the way any visitor sees it
+    me = ok(requests.get(f"{base}/api/v1/accounts/lookup", params={"acct": "itsalreadywhen"}, timeout=TIMEOUT))
     api = f"{base}/api/v1/accounts/{me['id']}/statuses"
-    pinned = ok(requests.get(api, headers=h, params={"pinned": "true"}, timeout=TIMEOUT))
+    pinned = ok(requests.get(api, params={"pinned": "true"}, timeout=TIMEOUT))
     print(f"[mastodon] @{me['acct']}, pinned now: {[p['url'] for p in pinned] or 'nothing'}")
     plain = lambda p: re.sub(r"<[^>]+>", "", p["content"]).replace("&#39;", "'")
-    up = next((p for p in ok(requests.get(api, headers=h, params={"limit": 40}, timeout=TIMEOUT)) if plain(p).startswith(OPENING)), None)
+    up = next((p for p in ok(requests.get(api, params={"limit": 40}, timeout=TIMEOUT)) if plain(p).startswith(OPENING)), None)
     if go and not up:
         up = ok(requests.post(f"{base}/api/v1/statuses", headers={**h, "Idempotency-Key": "iaw-introduction"}, timeout=TIMEOUT,
                               data={"status": words() + "\n\n#infosec #cybersecurity #vulnerability", "visibility": "public", "language": "en"}))
     print(f"[mastodon] introduction: {up['url'] if up else 'not posted'}")
     if go and not pinned:
-        ok(requests.post(f"{base}/api/v1/statuses/{up['id']}/pin", headers=h, timeout=TIMEOUT))
-        print("[mastodon] pinned")
+        r = requests.post(f"{base}/api/v1/statuses/{up['id']}/pin", headers=h, timeout=TIMEOUT)
+        print("[mastodon] pinned" if r.ok else f"::warning::[mastodon] not pinned, the key isn't allowed to ({r.status_code}): pin it on the site")
 
 
 if __name__ == "__main__":
