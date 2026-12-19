@@ -889,7 +889,7 @@ def _line(start):
 
 
 QUICK_RULES = FULL_RULES.replace(_line("- brief: 60"), """- brief: 50 to 60 words in one paragraph, never over 70. Two to four plain sentences a busy person reads once on a phone: what happened, who it affects and why it matters. Say whether attackers are using it, if it is a flaw. Keep "may", "claims", "suspected" and "up to" where the facts have them, and say who is making a claim that isn't confirmed. Leave the rest out: the sources are one tap away
-- No version numbers, CVE IDs, KEV dates or severity scores in the headline, brief or action. The page shows the flaw IDs, the KEV status with its deadline and a link to the vendor's advisory beside your text, added by code from the official records""").replace(
+- No version numbers, CVE IDs, KEV dates or severity scores in the headline, brief or action. The page shows the flaw IDs, the KEV status with its deadline and a link to the vendor's advisory beside your text, added by code from the official records, so don't write that a flaw is or isn't in KEV either. One exception: when the facts hold no part headed THE VENDOR'S OWN ADVISORY, there may be no link, so the action names the fixed version if the facts give one""").replace(
     _line("- action: the one"), """- action: one sentence, 20 words at most: the one thing a defender should do now. For a flaw, name what to update and let the advisory give the versions. If the facts say there is no fix yet, or that an update alone is not enough, say that. Use "" when there is nothing useful to do, rather than generic advice
 - cves: the IDs of the flaws this brief is about, the main one first, four at most. [] if it isn't about a flaw""").replace(
     _line("- For a flaw with a fix") + "\n", "").replace("the brief is about the whole batch: how many, the most widely used products by name (as many as fit, newest flaws first, saying which are years old), and the federal deadlines", "the brief is about the whole batch: how many, and the most widely used products by name")
@@ -1071,14 +1071,14 @@ BOSS_SCHEMA = _schema(verdict={"type": "string", "enum": ["publish", "revise", "
                           changes_brief={"type": "boolean"}, why=_STR)})
 
 
-QUICK_NOTE = """This is a quick brief: about 55 words for someone reading on a phone. The page shows the flaw IDs in "cves", CISA's status and deadline, and a link to the advisory beside it, so versions, scores and dates missing from the text are not a fault. Judge whether what it does say is right, clear and worth knowing.
+QUICK_NOTE = """This is a quick brief: about 55 words for someone reading on a phone. The page shows the flaw IDs in "cves", CISA's status and deadline, and a link to the advisory beside it, so versions, scores and dates missing from the text are not a fault. If the facts hold no part headed THE VENDOR'S OWN ADVISORY, there may be no link: then the action must name the fixed version the facts give, or say whose notice has it. Judge whether what it does say is right, clear and worth knowing.
 
 """
 
 
 def boss_prompt(b, story, facts, recent, now, final, sources, challenges, prior_title=""):
     quick = "cves" in b
-    limits = "aim for 55 words in the brief and never over 70, 20 for the action, no URLs, and no version numbers or CVE IDs in the text" if quick else "aim for 95 words in the brief and never over 110, 35 for the action, no URLs"
+    limits = "aim for 55 words in the brief and never over 70, 20 for the action, no URLs, and no CVE IDs in the text; a version only in the action, and only when no vendor advisory is linked" if quick else "aim for 95 words in the brief and never over 110, 35 for the action, no URLs"
     ran = "\n".join(f"- {r['title']} | {r.get('summary', '')}" for r in recent) or "- (nothing yet)"
     options = ('"publish" or "kill". It has already been sent back once.' if final else
                '"publish", "revise" (send it back once; say exactly what to change in "notes") or "kill". A send-back must be something the reporter can do from the facts below, '
