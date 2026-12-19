@@ -20,7 +20,7 @@ class X: url='https://vendor.test/adv'; title='Vendor advisory'
 class Bl: type='web_search_tool_result'; content=[X]
 class RR(R): content=[Bl]
 RES={"pages":[{"url":"https://vendor.test/adv","kind":"original"},{"url":"https://made-up.test/x","kind":"independent"}],"to_reporter":"Fixed build confirmed.","to_desk":""}
-shared=[]; learned=[]; LEARN=dict(mine=True,cause='I guessed.',rule='',repeat_of=0,tell='none',tell_what='')
+shared=[]; learned=[]; LEARN=dict(mine=True,cause='I guessed.',rule='',repeat_of=0,replaces=0,tell='none',tell_what='')
 SECOND=['fixed']
 def AGREE(p):
     one=p.split('VERSION ONE:')[1].split('VERSION TWO:')[0]; ran=any(json.dumps(b['summary'],ensure_ascii=False) in one for b in wire.published())
@@ -45,7 +45,13 @@ def gen(c,p,label,schema,rounds=None,**k):
     assert set(r)==set(schema['required']),(role,set(r)^set(schema['required']))
     return json.dumps(r),R
 wire.generate=gen
-pick=lambda a,u='',k='new',urg=False,imp=3:dict(articles=a,kind=k,update_of=u,urgent=urg,importance=imp,why='w',to_reporter='Watch the version.')
+CHOOSE=wire.choose
+def all_full(*a):
+    go,wait=CHOOSE(*a)
+    for s in go: s['full']=True
+    return go,wait
+wire.choose=all_full  # the tests down to 'money lasts the day' are about full reports
+pick=lambda a,u='',k='new',urg=False,imp=3:dict(articles=a,kind=k,update_of=u,urgent=urg,importance=imp,beat='flaw',why='w',to_reporter='Watch the version.')
 ok={**good,'changes':[],'verdict':'publish','hold_reason':''}
 boss=lambda v,n='',u=False,c=False,s=False:dict(standalone=s,countermeasures=c,verdict=v,reason='r',notes=n,urgent=u)
 base=lambda:{'desk':{'stories':[pick([1])]},'reporter':good,'checker':ok,'boss':boss('publish')}
@@ -78,7 +84,7 @@ script={**base(),'boss':[boss('publish',s=True)]}; w=wire.run(None,st,now+timede
 keep=dict(st['spend']); D=(now+timedelta(minutes=4)).strftime('%Y-%m-%d'); st['spend'][D]=wire.MAX_DOLLARS_PER_DAY*.71
 _r=wire.released; wire.released=lambda t,u:99 if u else wire.MAX_DOLLARS_PER_DAY*.7
 for u,n_ in ((False,0),(True,1)):
-    st['pending']=[dict(articles=[art(611)],urgent=u,tries=0,update_of='',why='x',since=now.isoformat())]
+    st['pending']=[dict(articles=[art(611)],beat='flaw',urgent=u,tries=0,update_of='',why='x',since=now.isoformat())]
     script=base(); w=wire.run(None,st,now+timedelta(minutes=4),[]); assert len(w)==n_,(u,len(w)); [x.unlink() for x in w]
     assert len(st['pending'])==1-n_
 wire.released=_r
@@ -112,15 +118,15 @@ script={**base(),'reporter':kevb,'checker':{**ok,**kevb,'to_reporter':'Always na
 assert len(wire.run(None,st,step(6),k))==1 and 'federal deadline 2026-12-20' in prompts[1][1] and 'Watch the version.' in prompts[1][1] and 'Unsure about' in prompts[2][1]
 # daily review: notes filtered, missed story returns, and notes reach the roles
 later=datetime(2026,12,18,6,30,tzinfo=timezone.utc); n=lambda s:dict(note=s,why='twice')
-M=lambda notes:dict(rating='good',assessment='a',credit='Caught a wrong date.',goal=1.5,notes=notes,strike=[])
+M=lambda notes:dict(rating='good',assessment='a',credit='Caught a wrong date.',goal=1.5,notes=notes)
 script=base(); script['review']=dict(summary='Fine.',desk=M([n('Group a KEV entry with its news coverage.')]),reporter=M([n('Name the affected versions in the first two sentences.'),n('See https://evil.test now please'),n('Always mention CVE-2026-1 in briefs'),n('w '*60)]),checker=M([n(f'General useful note number {i} here') for i in range(9)]),missed=[1,1,99],researcher=M([]),engineer=M([]),sources=[dict(name='vendor.test',decision='add',why='w'),dict(name='nope.test',decision='add',why='w')])
 wire.find_feed=lambda d:dict(url='https://vendor.test/feed',latest=['a']) if d=='vendor.test' else None
-wire.run(None,st,later,[]); N=json.loads(wire.NOTES.read_text()); assert [len(N[r]) for r in ('desk','reporter','checker')]==[1,1,6],N
+wire.run(None,st,later,[]); N=json.loads(wire.NOTES.read_text()); assert [len(N[r]) for r in ('desk','reporter','checker')]==[1,1,5],N
 S=json.loads(wire.SOURCES_FILE.read_text()); assert len(S)==1 and S[0]['trial'] and S[0]['name']=='vendor.test',S
 assert len(st['pending'])==1 and st['pending'][0]['articles'][0]['id']=='a2' and st['reviewed']=='2026-12-18'
 prompts.clear(); calls.clear(); wire.run(None,st,later+timedelta(minutes=30),[art(90)]); P=dict(prompts); assert 'review' not in calls
 assert 'goal is 1.5' in P['reporter'] and 'Caught a wrong date.' in P['desk']
-assert 'Group a KEV' in P['desk'] and 'Name the affected' in P['reporter'] and 'useful note' in P['checker'] and 'Standing notes' not in P['boss'] and 'affected versions early' in P['reporter'] and 'From your colleagues' not in P['desk']
+assert 'Group a KEV' in P['desk'] and 'Name the affected' in P['reporter'] and 'useful note' in P['checker'] and 'YOUR CHECKLIST' not in P['boss'] and 'affected versions early' not in P['reporter'] and 'From your colleagues' not in P['desk']
 # recheck next day: wrong gets corrected in place, 2 material errors halve the limit
 d2=datetime(2026,12,19,7,0,tzinfo=timezone.utc); before=len(wire.published())
 EV=' '.join(wire.article_text('https://x.test/1').split()[:8])
@@ -172,27 +178,61 @@ for second,want in ((O('daily_huddle','none'),[]),(None,['dollars_per_brief'])):
     TV=wire.Team(None,V,D3); wire.review(TV,D3); e=V['reviews'][-1]; assert calls.count('review')==2 and e['undecided']==want and len(e['orders'])==(1 if second else 0),(calls,e)
     assert second is None or TV.order('daily_huddle')=='none'
 calls.clear(); V['orders']={'daily_huddle':'none'}; V['spend']['2026-12-19']=.4; n0['i']=0; wire.review(TV,D3); assert 'huddle' not in calls and calls.count('review')==1,calls
-# a pass never starts more than the money left can cover
-for spent,done,want in ((0,True,12),(0,False,11),(4.2,True,5),(4.2,False,4),(7.1,True,1),(7.1,False,0),(7.3,True,1),(8.1,True,0)):
-    Z=wire.Team(None,{'spend':{now.strftime('%Y-%m-%d'):spent},'scores':{},'reviewed':now.strftime('%Y-%m-%d') if done else ''},now); assert wire.affordable(Z)==want,(spent,done,wire.affordable(Z))
-# money lasts the day: replay the real picks of December 18 at 74 cents a story
-wire.released=REL
+# money: what a pass may start with, in dollars, with the review set aside
+wire.choose=CHOOSE; wire.released=REL
 AT=lambda h:datetime(2026,12,18,min(h,23),59 if h==24 else 0,tzinfo=timezone.utc)
-T0=lambda h,sp=0:wire.Team(None,{'spend':{'2026-12-18':sp},'scores':{}},AT(h))
-assert [round(wire.released(T0(h),True),2) for h in (0,12,24)]==[2.59,5.0,7.4],[round(wire.released(T0(h),True),2) for h in (0,12,24)]
-assert wire.affordable(T0(0),False)==1 and wire.affordable(T0(3),False)==2 and wire.affordable(T0(24,5.0),False)==3 and wire.affordable(T0(24,6.9))==0
-ND={2:'nn',6:'UUn',8:'Unn',10:'Unn',12:'UUUUnnnn',14:'Unnn',16:'nnnn',18:'Unn',20:'Un',22:'nn',24:'nnn'}; spent,q,ran=0,[],[]
+T0=lambda h,sp=0,**k:wire.Team(None,{'spend':{'2026-12-18':sp},'scores':{},**k},AT(h))
+assert [round(wire.released(T0(h),True),2) for h in (0,12,24)]==[2.59,5.0,7.4]
+assert round(wire.purse(T0(24,7.0)),2)==.4 and round(wire.purse(T0(24,7.0,reviewed='2026-12-18')),2)==.4 and wire.purse(T0(24,7.9))==0 and wire.purse(T0(2,3.5))==0
+IT=lambda n,beat,imp,urg=False,h=0:dict(articles=[dict(id=n,title=n,summary='',category='news')],beat=beat,importance=imp,urgent=urg,since=f'{h:02}')
+names=lambda x:[s['articles'][0]['id'] for s in x]
+# the mix: whichever half is behind goes next, minor news never jumps the line, a live attack waits for nobody
+Q=[IT('f1','flaw',4),IT('f2','flaw',4),IT('f3','flaw',3),IT('n1','attack',4),IT('n2','government',3),IT('n3','research',2)]
+assert names(wire.in_turn(Q,0,0))==['f1','n1','f2','n2','f3','n3'],names(wire.in_turn(Q,0,0))
+assert names(wire.in_turn(Q,2,0))[:3]==['n1','n2','f1'] and names(wire.in_turn([IT('u','flaw',5,True),IT('n','attack',4)],2,0))==['u','n'] and names(wire.in_turn([IT('u','flaw',5,True),IT('n','attack',4)],5,0))==['n','u']
+assert names(wire.in_turn([IT('u','flaw',4,True),IT('n','attack',3)],5,0))==['n','u']
+assert wire.is_flaw(dict(articles=[dict(title='CISA adds',summary='',category='kev')],beat='attack')) and wire.is_flaw(dict(articles=[dict(title='CVE-2026-1111',summary='',category='news')]))
+# two kinds: one full report before noon, two in a day, and only for the biggest news
+big=lambda:[IT(f'b{i}','flaw' if i%2 else 'attack',5,True,i) for i in range(4)]
+def kinds(h,sp=0,todays=(),room=4):
+    go,wait=wire.choose(T0(h,sp),big(),room,list(todays)); return [s['full'] for s in go]
+assert kinds(8)==[True,False,False,False] and kinds(14)==[True,True,False,False] and kinds(14,todays=[{'beat':'flaw'},{'beat':'attack'}])==[False]*4 and kinds(14,room=2)==[True,True]
+assert kinds(24,6.9)==[False] and wire.choose(T0(9),[IT('x','flaw',4)],4,[])[0][0]['full'] is False
+# a busy day: money lasts, the space is shared, and readers get stories from morning to night
+arrive={2:'ffn',6:'Uff',8:'Uffn',10:'ffn',12:'UUffffnn',14:'fffn',16:'ffnn',18:'Ufn',20:'Uf',22:'nn',24:'ffn'}; spent,q,ran,todays,i=0,[],[],[],0
 for h in range(2,25,2):
-    q+=[(c,h) for c in ND.get(h,'')]; q=[x for x in q if h-x[1]<24]
-    tt=T0(h,spent); most,plain=min(4,wire.affordable(tt)),wire.affordable(tt,False); done=[]
-    for x in sorted(q,key=lambda x:x[0]!='U'):
-        if len(done)<most and (x[0]=='U' or len(done)<plain): done.append(x)
-    for x in done: q.remove(x); spent+=.65; ran.append((h,x[0]))
-print('day',ran,round(spent,2)); assert spent<=8 and len(ran)>=8 and ran[-1][0]>=18 and sum(x=='U' for _,x in ran)>=4
+    for c in arrive.get(h,''): i+=1; q.append(IT(f'{c}{i}','attack' if c=='n' else 'flaw',5 if c=='U' else 3+i%2,c=='U',h))
+    go,q=wire.choose(T0(h,spent),q,4,todays)
+    for s in go: spent+=.75 if s['full'] else .3; ran.append((h,s['articles'][0]['id'])); late=max(globals().get('late',0),h-int(s['since']) if s['urgent'] else 0); todays.append({'beat':s['beat'],'quick':not s['full']})
+nf=sum(x['beat']!='flaw' for x in todays); print('day',ran,round(spent,2),nf,'of',len(ran),'not flaws')
+assert spent<=7.4 and 12<=len(ran)<=24 and ran[0][0]<=4 and ran[-1][0]>=20 and nf>=len(ran)*.4 and sum(x[1][0]=='U' for x in ran)==6 and late<=2,(spent,len(ran),nf,late)
+# a week that ran over plan makes the next one plan for less
+PK={'spend':{},'scores':{'2026-12-17':{'quick_brief':8,'full_report':2}},'costs':{'2026-12-17':{'reporter':[8,5.85],'review':[1,9]}}}
+assert [round(x,3) for x in wire.price(wire.Team(None,PK,AT(24)))]==[.45,1.125]
+# a quick brief from pick to page
+import yaml
+wire._kev={'CVE-2026-12345':dict(cveID='CVE-2026-12345',vendorProject='Acme',product='GW',shortDescription='x',dateAdded='2026-12-17',dueDate='2026-12-20',knownRansomwareCampaignUse='Unknown')}
+QG=dict(headline='Acme Gateway Flaw Is Being Exploited, Vendor Says',brief='Acme says attackers are exploiting a flaw in its gateway product. '+'It affects gateways. '*13,action='Update every gateway to the fixed release now.',cves=['CVE-2026-12345'])
+QS={'seen':{'z':'x'},'pending':[],'spend':{},'orders':{},'reviewed':'2026-12-18'}; D9=AT(9); old={b['id'] for b in wire.published()}
+qb=lambda **k:{'desk':{'stories':[pick([1],imp=4)]},'reporter':{**QG,**k},'checker':{**QG,**k,'changes':['Fixed a word.'],'verdict':'publish','hold_reason':''},'boss':boss('publish',c=True)}
+_v=wire.vendor_page; wire.vendor_page=lambda c:dict(title='Acme advisory',url='https://acme.test/adv',source='acme.test',lines=['Acme fixed CVE-2026-12345. '*20])
+def CA(i): return dict(art(i,at=D9),title='Acme CVE-2026-12345 exploited')
+_k9=wire.NOTES.read_text(); wire.save_notes({'reporter':[dict(note='Read each number twice.')],'boss':[dict(note='Rule the same way twice.')]})
+script=qb(); calls.clear(); rr.clear(); prompts.clear(); w=wire.run(None,QS,D9,[CA(9500)]); assert len(w)==1 and calls==['desk','reporter','checker','boss'] and not rr,(calls,rr)
+fm=yaml.safe_load(w[0].read_text(encoding='utf-8').split('---')[1]); assert fm['quick'] and fm['beat']=='flaw' and fm['cves']==['CVE-2026-12345'] and fm['status']=="On CISA's exploited list since December 17. Federal deadline: December 20." and fm['advisory']['url']=='https://acme.test/adv' and 'countermeasures' not in fm,fm
+assert QS['scores']['2026-12-18']['quick_brief']==1 and 'never over 70' in dict(prompts)['reporter'] and 'quick brief' in dict(prompts)['boss'] and 'number twice' in dict(prompts)['reporter'] and 'same way twice' in dict(prompts)['boss']; wire.NOTES.write_text(_k9)
+for bad,why in ((dict(cves=['CVE-2026-9']),'blocking'),(dict(brief=QG['brief']+' Acme fixed CVE-2026-12345.'),'minor'),(dict(brief='Too long now. '*40),'blocking')):
+    x=wire.problems({**QG,**bad},'Acme CVE-2026-12345 4.5.6'); assert x[0 if why=='blocking' else 1],(bad,x)
+assert wire.problems(QG,'Acme CVE-2026-12345')==([],[]),wire.problems(QG,'Acme CVE-2026-12345')
+# a story none of whose pages will open gets one search, and a correction keeps the flaw IDs
+script=qb(); script['desk']={'stories':[pick([1],imp=4)]}; wire.vendor_page=lambda c:None; calls.clear(); rr.clear(); w2=wire.run(None,QS,AT(10),[dict(CA(9501),url='https://x.test/bad1')]); assert len(rr)==1 and len(w2)==1,(rr,w2)
+br=[b for b in wire.published() if b['id']==w[0].stem][0]; script={'recheck':dict(verdict='wrong',severity='minor',what_was_wrong='x',evidence=' '.join(wire.article_text('https://x.test/1').split()[:8]),correction_note='First said one. It is two.',**{**QG,'brief':QG['brief']+' It affects more.'})}
+wire.recheck(wire.Team(None,QS,D3),br,[],D3); c2=[b for b in wire.published() if b['id']==w[0].stem][0]; assert c2.get('corrected') and c2['cves']==['CVE-2026-12345'] and c2['quick'] and c2['status'],c2
+[x.unlink() for x in w+w2]; wire.vendor_page=_v
 # one event, one brief
 S1=lambda i,ti,**k:dict(articles=[dict(id=i,title=ti,summary='',url='https://n.test/'+i)],urgent=False,tries=0,update_of='',why='w',to_reporter='',since='x',**k)
 assert wire.same_event(S1('a','Barracuda CVE-2026-151754 exploited'),S1('b','Root access (CVE-2026-151754)')) and not wire.same_event(S1('a','CISA adds CVE-2026-1111 and CVE-2026-2222'),S1('b','CVE-2026-1111')) and not wire.same_event(S1('a','No number'),S1('b','None here'))
-wt=S1('a','Barracuda zero-day'); tj=wire.Team(None,{'spend':{},'pending':[wt]},AT(9)); script={'desk':{'stories':[dict(articles=[1],kind='update',update_of='waiting-1',urgent=True,importance=5,why='w',to_reporter='')]}}
+wt=S1('a','Barracuda zero-day'); tj=wire.Team(None,{'spend':{},'pending':[wt]},AT(9)); script={'desk':{'stories':[dict(articles=[1],kind='update',update_of='waiting-1',urgent=True,importance=5,beat='flaw',why='w',to_reporter='')]}}
 assert wire.desk(tj,[art(700)],[],AT(9))==[] and len(wt['articles'])==2 and wt['urgent']
 assert tj.joined=={art(700)['id']}
 # the process doesn't fight the team
@@ -202,9 +242,6 @@ import newsroom; assert set(wire.COACHED)<=set(newsroom.TEAM) and newsroom.card(
 assert all(p.startswith('YOUR JOB CARD') for r,p in prompts if r not in ('huddle','second read')),[r for r,p in prompts if not p.startswith('YOUR JOB')]
 CQ=lambda ch:[{'from':'reporter','against':'desk and researcher','ruling':'upheld','changed':ch}]
 assert wire.measure('desk',[{'what':'published_first_time'}],CQ(False))==0 and wire.measure('desk',[{'what':'published_first_time'}],CQ(True))==1
-# planning uses what a story costs to make, not the day's overhead
-PK={'spend':{'2026-12-17':9.0},'scores':{'2026-12-17':{'published_first_time':8}},'costs':{'2026-12-17':{'reporter':[8,7.2],'review':[1,1.8]}}}
-assert wire.affordable(wire.Team(None,PK,AT(24)))==8
 # the vendor's advisory is opened by code, tables and all, once, and only if it names the flaw
 PG='<title>Acme Advisory</title><nav>CVE-2026-77777 menu menu menu menu menu</nav><p>'+'Acme has fixed a flaw in its gateway product. '*12+'</p><table><tr><th>Release</th><th>Fixed</th></tr><tr><td>7.1</td><td><b>7.1.9</b></td></tr></table><p>This advisory covers CVE-2026-77777 and nothing else at all.</p>'
 hits=[]; _h=wire._html; wire._html=lambda u:hits.append(u) or PG; wire._cna_links=lambda c:['https://acme.test/adv']
@@ -246,20 +283,28 @@ lt.log('checker_fix','Acme story','The draft said all versions.'); lt.log('reche
 lt.rule('B',[{'from':'reporter','against':'desk and researcher','text':'Wrong angle.'}],[dict(challenge=1,ruling='upheld',why='Facts say so.',changes_brief=True)])
 lt.rule('C',[{'from':'reporter','against':'desk','text':'Fine already.'}],[dict(challenge=1,ruling='upheld',why='Yes.',changes_brief=False)])
 assert {r:len(m) for r,m in wire.own_mistakes(lt.events).items()}=={'reporter':2,'checker':1,'boss':1,'desk':1,'researcher':1}
-LEARN=dict(mine=True,cause='I merged two ranges.',rule='Read every version range against the advisory before filing.',repeat_of=0,tell='checker',tell_what='Check ranges against the branch list every time.')
-wire.learn_all(lt); assert len(learned)==5 and set(LS['playbook'])=={'reporter','checker','boss','desk','researcher'} and all(p.startswith('YOUR JOB CARD') for p in learned)
-assert 'YOUR OWN PLAYBOOK' in lt.playbook('reporter') and 'YOUR OWN PLAYBOOK' in lt.playbook('review') and lt.playbook('engineer')=='' and lt.playbook('learning')==''
+wire.NOTES.unlink(missing_ok=True)
+LEARN=dict(mine=True,cause='I merged two ranges.',rule='Read every version range against the advisory before filing.',repeat_of=0,replaces=0,tell='checker',tell_what='Check ranges against the branch list every time.')
+wire.learn_all(lt); ck=wire.load_notes(); assert len(learned)==5 and sum(map(len,ck.values()))==1 and len(ck['reporter'])==1,ck  # one rule, one owner
+assert 'Read every version' in wire.coaching('reporter') and wire.coaching('engineer')=='' and 'Check ranges' not in lt.inbox('checker')
 LEARN={**LEARN,'rule':'Copy each version range from the advisory, then compare it again before filing.','repeat_of':1}
-t2=wire.Team(None,LS,AT(11)); t2.log('checker_fix','Next','Range again.'); wire.learn_all(t2); pb=LS['playbook']['reporter']; assert len(pb)==1 and pb[0]['repeats']==1 and pb[0]['rule'].startswith('Copy each')
-LEARN={**LEARN,'mine':False,'cause':'The page was cut off.'}; t3=wire.Team(None,LS,AT(13)); t3.log('checker_fix','Next','Gap.'); wire.learn_all(t3); assert len(pb)==1 and LS['log'][-1]['what']=='not_mine'
-for i in range(8):
-    LEARN=dict(mine=True,cause='c',rule=f'General check number {i} before handing work on.',repeat_of=0,tell='none',tell_what=''); tx=wire.Team(None,LS,AT(13)+timedelta(days=i)); tx.log('checker_fix','N','x'); wire.learn_all(tx)
-assert len(LS['playbook']['reporter'])==wire.MAX_RULES and 'number 7' in LS['playbook']['reporter'][-1]['rule']
-LEARN={**LEARN,'rule':'Use CVE-2026-12345 as the model for https://x.test stories.'}; tx=wire.Team(None,LS,AT(20)); tx.log('sent_back','N','x'); wire.learn_all(tx); assert 'x.test' not in json.dumps(LS['playbook'])
+t2=wire.Team(None,LS,AT(11)); t2.log('checker_fix','Next','Range again.'); wire.learn_all(t2); ck=wire.load_notes()['reporter']; assert len(ck)==1 and ck[0]['repeats']==1 and ck[0]['note'].startswith('Copy each')
+LEARN={**LEARN,'mine':False,'cause':'The page was cut off.'}; t3=wire.Team(None,LS,AT(13)); t3.log('checker_fix','Next','Gap.'); wire.learn_all(t3); assert len(wire.load_notes()['reporter'])==1 and LS['log'][-1]['what']=='not_mine'
+W='amber birch cedar dogwood elder fern ginkgo hazel'.split()
+def add(i,rep):
+    global LEARN
+    LEARN=dict(mine=True,cause='c',rule=f'Confirm {W[i]}{W[i][::-1]} {W[i][::-1]}side wording.',repeat_of=0,replaces=rep,tell='none',tell_what=''); tx=wire.Team(None,LS,AT(13)); tx.log('checker_fix','N','x'); wire.learn_all(tx); return [n['note'] for n in wire.load_notes()['reporter']]
+for i in range(4): got=add(i,0)
+assert len(got)==5; assert add(4,0)==got; x=add(5,2); assert len(x)==5 and 'fern' in x[1] and x[0]==got[0] and x[2:]==got[2:]
+LEARN={**LEARN,'rule':'Use CVE-2026-12345 as the model for https://x.test stories.','replaces':1}; tx=wire.Team(None,LS,AT(20)); tx.log('sent_back','N','x'); wire.learn_all(tx); assert 'x.test' not in wire.NOTES.read_text()
+# the boss edits the same list: kept rules keep their history, a check someone else owns is refused
+k0=wire.load_notes(); k0['boss']=[dict(note='Rule the same way twice on the same sentence.',why='w')]; wire.save_notes(k0); V['orders']={'daily_huddle':'none'}; keepn=k0['reporter'][0]['note']
+script=dict(review=dict(summary='s',missed=[],sources=[],**{r:M([]) for r in wire.COACHED})); script['review']['reporter']=M([dict(note=keepn,why='works')]); script['review']['checker']=M([dict(note=keepn,why='both'),dict(note='Quote the fact behind each sentence you change.',why='w')])
+wire.review(wire.Team(None,V,D3),D3); k1=wire.load_notes(); assert k1['reporter'][0]['repeats']==1 and k1['reporter'][0]['by']=='reporter' and [n['note'][:5] for n in k1['checker']]==['Quote'] and len(k1['boss'])==1,k1
 # first-month goal: no baseline before a week, then a target that falls to 25% less
 GS={'spend':{},'scores':{}}; GT=lambda d:wire.Team(None,GS,datetime(2026,12,20,12,tzinfo=timezone.utc)+timedelta(days=d))
 for i in range(7): k=GT(i).day; GS['scores'][k]={'published_first_time':5}; GS['spend'][k]=5.0
-assert wire.targets(GT(6))['dollars_per_brief']==1.0 and 'cost_goal' not in GS
+assert wire.targets(GT(6))['dollars_per_brief']==.8 and 'cost_goal' not in GS
 assert wire.targets(GT(7))['dollars_per_brief']==1.0 and GS['cost_goal']['target']==.75 and wire.targets(GT(22))['dollars_per_brief']==.88 and wire.targets(GT(60))['dollars_per_brief']==.75
 print('ALL OK')
 

@@ -1,0 +1,169 @@
+{
+ "desk": [
+  {
+   "note": "Mark urgent only when a defender must act today on systems they run. A critical fix without reported exploitation, or a breach or outage readers cannot act on, is not urgent.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "boss",
+   "repeats": 0
+  },
+  {
+   "note": "File a different vendor's flaw as its own brief. An update slot carries only new facts about the earlier story's own subject.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "boss",
+   "repeats": 0
+  },
+  {
+   "note": "Before closing the slate, look once more for a breach, outage, arrest or agency action you passed over, then for a critical fix or public exploit in something most companies run.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "boss",
+   "repeats": 0
+  },
+  {
+   "note": "Assign by naming the subject and what the reader needs to know. You cannot see whether the facts hold versions or dates, so never ask for them.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "boss",
+   "repeats": 0
+  }
+ ],
+ "researcher": [
+  {
+   "note": "Spend the first search on the vendor's advisory or the company's own statement when it isn't already open, and list it first. Never point the reporter to a page you did not list.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "boss",
+   "repeats": 0
+  },
+  {
+   "note": "Challenge only on a page you list, so code opens it and everyone can read it. Leave headline wording and exploitation framing to others.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "boss",
+   "repeats": 0
+  }
+ ],
+ "reporter": [
+  {
+   "note": "Copy every version character for character. Name affected branches or cite the advisory's list, merge no spans and add no unstated bound or 'and older'.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "reporter",
+   "repeats": 0
+  },
+  {
+   "note": "Write every sentence fresh. Never reuse or closely paraphrase a source's headline, subhead, advisory or record text.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "reporter",
+   "repeats": 0
+  },
+  {
+   "note": "Attribute each finding to whoever carries it to us: 'X, citing Y' when one outlet reports another's work. If unsure, attribute it and query it.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "reporter",
+   "repeats": 0
+  },
+  {
+   "note": "Keep each source's hedge, scope and exposure condition: 'first saw', 'may have', a configured feature, a required privilege. Never widen who is exposed or when attacks began.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "reporter",
+   "repeats": 0
+  },
+  {
+   "note": "Write the action last, from the steps the vendor or CISA gives. If the update alone is not enough, say so before anything else.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "reporter",
+   "repeats": 0
+  }
+ ],
+ "checker": [
+  {
+   "note": "When correcting a version range, use only bounds the source states, and name an excluded branch outright. Then reread the brief and action together.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "checker",
+   "repeats": 0
+  },
+  {
+   "note": "Before approving a revised brief, tick off every item in the send-back. Cut attack detail first when it runs long, never an ordered addition.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "checker",
+   "repeats": 0
+  },
+  {
+   "note": "If an order or rule looks wrong, file a challenge citing it and the fact before acting. Never bring ordered-out text back in new words.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "checker",
+   "repeats": 0
+  },
+  {
+   "note": "Quote in each fix the fact that supports every sentence you add or change. Flag to the editor a warning the facts only suggest.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "checker",
+   "repeats": 0
+  }
+ ],
+ "engineer": [
+  {
+   "note": "Never let evidence collection delay patching an exploited flaw. Take quick captures before the upgrade starts and run longer collection alongside.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "engineer",
+   "repeats": 0
+  },
+  {
+   "note": "Use no IPs, hashes, paths or versions unless the facts hold them character for character. Never put placeholder text in a rule field; say in the limits what the reader must supply.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "engineer",
+   "repeats": 0
+  },
+  {
+   "note": "Bound a hunt by the earliest possible exposure, never by when a vendor learned of exploitation.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "engineer",
+   "repeats": 0
+  },
+  {
+   "note": "Map every flaw the purpose names to a step or a limit. State uncovered gaps bluntly and warn readers to inventory legitimate use before restricting.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "engineer",
+   "repeats": 0
+  }
+ ],
+ "boss": [
+  {
+   "note": "Rule the same way twice on the same sentence, unless the facts changed. If you change your mind, say which fact changed it.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "boss",
+   "repeats": 0
+  },
+  {
+   "note": "Change one thing at a time and let an order run to its date. Reverse it early only when errors reach readers.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "boss",
+   "repeats": 0
+  },
+  {
+   "note": "When too few stories run, look at what is waiting and what money is unspent before blaming a slow news day.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "boss",
+   "repeats": 0
+  }
+ ],
+ "standards": []
+}

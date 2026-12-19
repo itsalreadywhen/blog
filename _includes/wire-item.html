@@ -8,6 +8,8 @@
 {% if include.full %}<h1>{{ w.title | escape }}</h1>{% else %}<h3 class="post-title"><a href="{{ w.url | relative_url }}">{{ w.title | escape }}</a></h3>{% endif %}
 <p class="wire-brief">{{ w.summary | escape }}</p>
 {% if w.action and w.action != "" %}<p class="wire-action"><span class="eyebrow">Do this</span> {{ w.action | escape }}</p>{% endif %}
+{% if w.status and w.status != "" %}<p class="wire-fix">{{ w.status | escape }}</p>{% endif %}
+{% if w.advisory %}<p class="wire-fix">Versions and full steps: <a href="{{ w.advisory.url | escape }}">{{ w.advisory.source | escape }} advisory</a></p>{% endif %}
 {% if w.corrected %}<p class="wire-fix"><em>Correction, {{ w.corrected | escape }}</em></p>{% endif %}
 {% if w.countermeasures and include.full != true %}<p class="wire-fix"><a href="{{ w.url | relative_url }}#cm">Countermeasures: {{ w.countermeasures.title | escape }}</a></p>{% endif %}
 <p class="wire-src">

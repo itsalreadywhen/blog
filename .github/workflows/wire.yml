@@ -72,6 +72,7 @@ jobs:
 
       # Which stories go out is the boss's standing order "social_posts".
       - name: Post the new briefs on X, Bluesky and Mastodon
+        if: vars.WIRE_SOCIAL == 'true'  # the site goes first; posting is switched on later
         continue-on-error: true
         timeout-minutes: 20
         env:
