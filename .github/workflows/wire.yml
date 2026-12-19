@@ -63,7 +63,7 @@ jobs:
         if: always()
         continue-on-error: true
         run: |
-          tar czf pack.tgz $(ls -d _wire scraper/wire.log scraper/wire_state.json scraper/wire_notes.json scraper/wire_team.json scraper/wire_sources.json 2>/dev/null)
+          tar czf pack.tgz $(ls -d _wire scraper/wire.log scraper/wire_state.json scraper/wire_notes.json scraper/wire_team.json scraper/wire_sources.json scraper/platform_check.json 2>/dev/null)
           openssl cms -encrypt -binary -aes256 -in pack.tgz -outform DER -out pack.enc scraper/record.pem
           rm -f pack.tgz
 
