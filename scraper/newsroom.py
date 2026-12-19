@@ -42,7 +42,7 @@ TEAM = {
         not_yours="Adding anything the facts don't contain, searching for more, or deciding whether the story runs.",
         hands_to="The fact checker, naming the claim you are least sure of.",
         done_right=["Every name, number, date and version is in the facts", "Claims are exactly as sure as their source",
-                    "The brief is 60 to 95 words and the action is 35 at most", "The reader knows whether they are affected and what to do"],
+                    "The brief is 60 to 95 words and never over 110, and the action is 35 at most", "The reader knows whether they are affected and what to do"],
         answers_for="Every correction the checker has to make."),
     "checker": dict(
         title="fact checker",

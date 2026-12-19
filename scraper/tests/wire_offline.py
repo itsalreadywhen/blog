@@ -21,6 +21,10 @@ class Bl: type='web_search_tool_result'; content=[X]
 class RR(R): content=[Bl]
 RES={"pages":[{"url":"https://vendor.test/adv","kind":"original"},{"url":"https://made-up.test/x","kind":"independent"}],"to_reporter":"Fixed build confirmed.","to_desk":""}
 learned=[]; LEARN=dict(mine=True,cause='I guessed.',rule='',repeat_of=0,tell='none',tell_what='')
+SECOND=['fixed']
+def AGREE(p):
+    one=p.split('VERSION ONE:')[1].split('VERSION TWO:')[0]; ran=any(json.dumps(b['summary'],ensure_ascii=False) in one for b in wire.published())
+    return (not ran) if SECOND[0]=='fixed' else ran
 def gen(c,p,label,schema,rounds=None,**k):
     role=label.split(':')[1]
     if role=='researcher':
@@ -32,6 +36,7 @@ def gen(c,p,label,schema,rounds=None,**k):
         learned.append(p); return json.dumps(LEARN(p) if callable(LEARN) else LEARN),R
     calls.append(role); prompts.append((role,p)); r=script.get(role,{}); r=r.pop(0) if isinstance(r,list) else r
     if isinstance(r,Exception): raise r
+    if role=='second read' and not r: r=dict(supported='one' if '\0' in p or AGREE(p) else 'two',why='w')
     if 'team' in schema['required'] and 'team' not in r: r={**{k:v for k,v in r.items() if k not in wire.COACHED},'team':[dict(role=k,**r[k]) for k in wire.COACHED if k in r]}
     r={**{k:v for k,v in FILL.items() if k in schema['required']},**r}
     assert set(r)==set(schema['required']),(role,set(r)^set(schema['required']))
@@ -191,7 +196,7 @@ assert tj.joined=={art(700)['id']}
 wire._kev={'CVE-2026-77777':dict(cveID='CVE-2026-77777',dateAdded='2026-12-17',dueDate='2026-12-20')}
 assert 'IN KEV: CVE-2026-77777' in wire.desk_prompt([dict(art(701),title='ASA CVE-2026-77777')],[],AT(9)) and 'IN KEV' not in wire.desk_prompt([art(702)],[],AT(9))
 import newsroom; assert set(wire.COACHED)<=set(newsroom.TEAM) and newsroom.card('recheck').startswith('YOUR JOB CARD: standards') and newsroom.card('huddle')=='' and all(set(c)==set(newsroom.TEAM['boss']) for c in newsroom.TEAM.values())
-assert all(p.startswith('YOUR JOB CARD') for r,p in prompts if r!='huddle'),[r for r,p in prompts if not p.startswith('YOUR JOB')]
+assert all(p.startswith('YOUR JOB CARD') for r,p in prompts if r not in ('huddle','second read')),[r for r,p in prompts if not p.startswith('YOUR JOB')]
 CQ=lambda ch:[{'from':'reporter','against':'desk and researcher','ruling':'upheld','changed':ch}]
 assert wire.measure('desk',[{'what':'published_first_time'}],CQ(False))==0 and wire.measure('desk',[{'what':'published_first_time'}],CQ(True))==1
 # planning uses what a story costs to make, not the day's overhead
@@ -210,6 +215,10 @@ wire._html=_h; wire._cna_links=lambda c:[]; wire._vendor.clear()
 _n=json.loads(wire.NOTES.read_text()); _n['engineer']=[dict(note='Keep this general engineer note',why='w',since='2026-12-18')]; wire.NOTES.write_text(json.dumps(_n))
 _s,script=script,dict(review=dict(summary='s',missed=[],sources=[],**{r:M([]) for r in wire.COACHED if r!='engineer'})); V['orders']={'daily_huddle':'none'}
 wire.review(wire.Team(None,V,D3),D3); _n=json.loads(wire.NOTES.read_text()); assert _n['engineer'][0]['note'].startswith('Keep this') and _n['desk']==[] and V['reviews'][-1]['team']['engineer']['assessment']=='Not reviewed today.'; script=_s
+# a correction needs a second reader who doesn't know which version ran; sources keep their own dates
+_u=wire.published()[-1]; SECOND[0]='ran'; _t=wire.Team(None,V,D3); _w=dict(verdict='wrong',severity='material',what_was_wrong='x',evidence=EV,correction_note='First said 1. It is 2.',**{**good,'brief':good['brief']+' It affects gateways again.'})
+_sv=script; script={'recheck':_w}; _f=(wire.WIRE_DIR/f"{_u['id']}.md").read_text(encoding='utf-8'); wire.recheck(_t,_u,[],D3); assert (wire.WIRE_DIR/f"{_u['id']}.md").read_text(encoding='utf-8')==_f and 'second reader' in V['log'][-1]['detail'],V['log'][-1]
+_pd=wire.page_date; wire.page_date=lambda u:'2026-12-10'; prompts.clear(); wire.recheck(_t,_u,[],D3); assert 'published Thursday, December 10, 2026' in prompts[0][1],prompts[0][1][-600:]; wire.page_date=_pd; SECOND[0]='fixed'; script=_sv
 # weekdays count from the source's own date; a short CISA alert isn't a second story; no advisory on a tie
 assert 'Sunday is December 6, 2026'[:20] in wire.dated('2026-12-10','back by Wednesday after an attack early Sunday') and 'Wednesday is December 9' in wire.dated('2026-12-10','Wednesday Sunday') and 'unknown' in wire.dated('','Sunday')
 _h=wire._html; wire._html=lambda u:'<meta property="article:published_time" content="2026-12-10T00:59:00+09:00">'; assert wire.page_date('https://a.test/x')=='2026-12-10'; wire._html=lambda u:''; assert wire.page_date('https://a.test/kr/20261210/story')=='2026-12-10' and wire.page_date('https://a.test/none')==''; wire._html=_h
