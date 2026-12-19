@@ -1123,7 +1123,7 @@ QUICK_NOTE = """This is a quick brief: about 55 words for someone reading on a p
 
 def boss_prompt(b, story, facts, recent, now, final, sources, challenges, prior_title=""):
     quick = "cves" in b
-    limits = "aim for 55 words in the brief and never over 70, 20 for the action, no URLs, and no CVE IDs in the text; a version only in the action, and only when no vendor advisory is linked" if quick else "aim for 95 words in the brief and never over 110, 35 for the action, no URLs"
+    limits = "aim for 55 words in the brief and never over 70, 20 for the action, no URLs, no CVE IDs and no line on whether a flaw is in KEV, since the page shows both; a version only in the action, and only when no vendor advisory is linked" if quick else "aim for 95 words in the brief and never over 110, 35 for the action, no URLs"
     ran = "\n".join(f"- {r['title']} | {r.get('summary', '')}" for r in recent) or "- (nothing yet)"
     options = ('"publish" or "kill". It has already been sent back once.' if final else
                '"publish", "revise" (send it back once; say exactly what to change in "notes") or "kill". A send-back must be something the reporter can do from the facts below, '
