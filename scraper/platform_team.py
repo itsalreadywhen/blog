@@ -172,7 +172,8 @@ def collect(days):
     for s in site:
         s["social"], s["settled"] = {}, []
     notices = [p for p in posts if p.get("notice")]
-    for p in [p for p in posts if not p.get("notice") and not p.get("reply_to")]:
+    intro = "It's Already When. Free, anonymous security news"  # the pinned post belongs to no page (pin_post.py)
+    for p in [p for p in posts if not p.get("notice") and not p.get("reply_to") and not p["text"].replace("\u2019", "'").lstrip().startswith(intro)]:
         near = [s for s in site if abs((p["at"].date() - s["date"]).days) <= 1]
         score = lambda s: max(difflib.SequenceMatcher(None, p["text"].lower(), x.lower()).ratio()
                               for x in (s["summary"], f"{s['title']} {s['summary']}"))
