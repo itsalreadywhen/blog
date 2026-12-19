@@ -26,12 +26,14 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           sudo apt-get install -y -qq fonts-liberation >/dev/null || true
-          python scraper/platform_team.py --review
+          python scraper/platform_team.py & python scraper/post_trial.py; wait
+          python -c "import json;d=json.load(open('scraper/platform_notes.json'));print(d['problems'],[(f['channel'],f['severity'],f['problem']) for f in d['findings']])"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: wire
           path: |
+            cards
             scraper/platform_notes.json
             scraper/wire_team.json
             scraper/wire_notes.json

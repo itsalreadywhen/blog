@@ -78,7 +78,8 @@ def latest(kind):
 
 
 def _trim(text, limit):
-    return text if len(text) <= limit else text[: limit - 3].rstrip() + "..."
+    from x_thread import trim
+    return trim(text, limit)
 
 
 # --- Bluesky ------------------------------------------------------------------

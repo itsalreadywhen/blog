@@ -10,7 +10,7 @@ import re
 import tweepy
 from pathlib import Path
 
-from x_thread import utm
+from x_thread import trim, unlinked, utm
 
 NOTES_DIR = Path(__file__).parent.parent / "_field_notes"
 BLOG_URL = "https://itsalreadywhen.com"
@@ -65,11 +65,10 @@ def build_tweet(summary, url):
     hook directly instead of a brand+type prefix eating the preview text."""
     topic_tag = extract_topic_tag(summary)
     tags = "#CyberSecurity #BlueTeam" + (f" {topic_tag}" if topic_tag else "")
+    summary = unlinked(summary)
     main = f"{summary}\n\n{tags}"
     if len(main) > 280:
-        overhead = len(f"\n\n{tags}") + 3
-        summary = summary[: max(0, 280 - overhead)] + "..."
-        main = f"{summary}\n\n{tags}"
+        main = f"{trim(summary, 278 - len(tags))}\n\n{tags}"
     reply = f"Full field note: {utm(url, 'field_note')}"
     return main, reply
 

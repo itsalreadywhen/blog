@@ -10,7 +10,7 @@ import re
 import tweepy
 from pathlib import Path
 
-from x_thread import utm, patch_now_thread
+from x_thread import patch_now_thread, trim, unlinked, utm
 
 POSTS_DIR = Path(__file__).parent.parent / "_posts"
 BLOG_URL = "https://itsalreadywhen.com"
@@ -75,11 +75,10 @@ def build_tweet(issue_num, summary, url):
     on branding rather than the scroll-stopping content."""
     topic_tag = extract_topic_tag(summary)
     tags = "#CyberSecurity #ThreatIntel" + (f" {topic_tag}" if topic_tag else "")
+    summary = unlinked(summary)
     main = f"{summary}\n\n{tags}"
     if len(main) > 280:
-        overhead = len(f"\n\n{tags}") + 3
-        summary = summary[: max(0, 280 - overhead)] + "..."
-        main = f"{summary}\n\n{tags}"
+        main = f"{trim(summary, 278 - len(tags))}\n\n{tags}"
     reply = f"Full breakdown (Issue #{issue_num:03d}): {utm(url, 'issue')}"
     return main, reply
 

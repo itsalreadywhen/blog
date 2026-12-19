@@ -12,7 +12,8 @@ python scraper/platform_team.py            check the last 4 days
 python scraper/platform_team.py --review   check 14 days, then the weekly review
 
 It reads the channels and writes platform_notes.json. It never posts, edits or
-deletes anything in public.
+deletes anything in public. The notes are the team's own business: the repo and its
+logs are public, so the file lives in the workflow cache and the log shows only counts.
 """
 import argparse
 import difflib
@@ -71,6 +72,15 @@ def site_posts(since):
     return out
 
 
+def seen(t):
+    """The post as a reader sees it: X's raw text swaps every link for a t.co code."""
+    import html
+    text = t.text
+    for u in (t.entities or {}).get("urls", []):
+        text = text.replace(u["url"], "" if u.get("media_key") or "pic." in u.get("display_url", "") else u.get("display_url", ""))
+    return html.unescape(text).strip()
+
+
 def from_x(days):
     import tweepy
     c = tweepy.Client(consumer_key=os.environ["X_API_KEY"], consumer_secret=os.environ["X_API_SECRET"],
@@ -78,7 +88,7 @@ def from_x(days):
     me = c.get_me(user_auth=True, user_fields=["public_metrics"]).data
     r = c.get_users_tweets(me.id, max_results=min(100, max(10, days * 4)), user_auth=True, exclude=["retweets"],
                            start_time=(datetime.now(timezone.utc) - timedelta(days=days)).replace(microsecond=0),
-                           tweet_fields=["created_at", "public_metrics", "attachments"],
+                           tweet_fields=["created_at", "public_metrics", "attachments", "entities"],
                            expansions=["attachments.media_keys"], media_fields=["alt_text"])
     alt = {m.media_key: m.alt_text or "" for m in (r.includes or {}).get("media", [])}
     posts = []
@@ -87,7 +97,7 @@ def from_x(days):
         if not keys:  # thread parts and link replies
             continue
         m = t.public_metrics
-        posts.append({"channel": "X", "at": t.created_at, "text": t.text, "views": m["impression_count"],
+        posts.append({"channel": "X", "at": t.created_at, "text": seen(t), "views": m["impression_count"],
                       "likes": m["like_count"], "reposts": m["retweet_count"] + m["quote_count"],
                       "card": alt.get(keys[0], "")})
     return {"followers": me.public_metrics["followers_count"]}, posts
@@ -114,7 +124,7 @@ def from_mastodon(days):
     me = requests.get(f"{base}/api/v1/accounts/verify_credentials", headers=h, timeout=30)
     me.raise_for_status()
     me = me.json()
-    r = requests.get(f"{base}/api/v1/accounts/{me['id']}/statuses", headers=h, timeout=30,
+    r = requests.get(f"{base}/api/v1/accounts/{me['id']}/statuses", timeout=30,
                      params={"limit": 40, "exclude_replies": "true", "exclude_reblogs": "true"})
     r.raise_for_status()
     import html
@@ -133,7 +143,7 @@ def collect(days):
             posts += [p for p in got if p["at"] >= since]
         except Exception as e:  # one channel down never hides the others
             problems.append(f"{name} could not be read: {type(e).__name__}")
-            print(f"::warning::{name}: {type(e).__name__}: {str(e)[:200]}")
+            print(f"::warning::{name}: {type(e).__name__}")
     for s in site:
         s["social"] = {}
     for p in posts:
@@ -186,7 +196,6 @@ For each, "post" is its number, "page_says" quotes the page in under 25 words, a
     for f in r["findings"]:
         if 1 <= f["post"] <= len(rows):
             out.append({**f, "url": rows[f["post"] - 1]["url"]})
-            print(f"[standards] {f['severity']} on {f['channel']}: {out[-1]['url']}\n  {f['problem']}\n  fix: {f['fix']}")
     return out
 
 
@@ -211,8 +220,8 @@ def load():
     return d
 
 
-def usable(text):
-    return 4 <= len(text.split()) <= MAX_WORDS and not re.search(r"https?:|www\.|CVE-\d|\u2014", text)
+def usable(text, most=MAX_WORDS):
+    return 4 <= len(text.split()) <= most and not re.search(r"https?:|www\.|CVE-\d|\u2014", text)
 
 
 def enough(exp, site):
@@ -285,7 +294,6 @@ LAST REVIEW: {json.dumps(data['reviews'][-1:], ensure_ascii=False)}
 {record}
 """, BOSS, effort="high", max_tokens=32000)
     apply_review(data, p, r, ready, channels, now)
-    print("[platform review]\n" + json.dumps({"proposal": p, "boss": r}, ensure_ascii=False, indent=1))
 
 
 def apply_review(data, p, r, ready, channels, now):
@@ -295,7 +303,9 @@ def apply_review(data, p, r, ready, channels, now):
     if exp and (e["decision"] in ("stop", "start")):
         data["past"].append({**exp, "ended": day, "result": e["why"] if ready else "Stopped before there was enough to judge. " + e["why"]})
         data["experiment"] = exp = None
-    if e["decision"] == "start" and usable(e["instruction"]):
+    if e["decision"] == "start" and not usable(e["instruction"], 90):
+        print("::warning::The approved experiment broke the rules for notes and was not started")
+    elif e["decision"] == "start":
         data["experiment"] = {"idea": e["idea"], "instruction": e["instruction"], "measure": e["measure"], "since": day}
     data["priorities"] = r["priorities"][:3]
     data["reviews"] = (data["reviews"] + [{
@@ -310,8 +320,6 @@ def main():
     a = a.parse_args()
     now, client, data = datetime.now(timezone.utc), make_client(), load()
     site, channels, problems = collect(14 if a.review else 4)
-    for p in problems:
-        print(f"[collector] {p}")
     findings = audit(client, site)
     data["findings"] = [{k: f[k] for k in ("url", "channel", "severity", "problem", "fix")} for f in findings]
     data["problems"], data["checked"] = problems, now.isoformat()
@@ -319,7 +327,7 @@ def main():
         weekly(client, data, site, channels, problems, findings, now)
     NOTES.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     if problems or any(f["severity"] == "wrong" for f in findings):
-        print(f"::warning::{len(problems)} platform problems and {len(findings)} content findings; see the log")
+        print(f"::warning::{len(problems)} platform problems and {len(findings)} content findings")
 
 
 if __name__ == "__main__":
