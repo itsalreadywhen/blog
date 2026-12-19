@@ -210,6 +210,12 @@ wire._html=_h; wire._cna_links=lambda c:[]; wire._vendor.clear()
 _n=json.loads(wire.NOTES.read_text()); _n['engineer']=[dict(note='Keep this general engineer note',why='w',since='2026-12-18')]; wire.NOTES.write_text(json.dumps(_n))
 _s,script=script,dict(review=dict(summary='s',missed=[],sources=[],**{r:M([]) for r in wire.COACHED if r!='engineer'})); V['orders']={'daily_huddle':'none'}
 wire.review(wire.Team(None,V,D3),D3); _n=json.loads(wire.NOTES.read_text()); assert _n['engineer'][0]['note'].startswith('Keep this') and _n['desk']==[] and V['reviews'][-1]['team']['engineer']['assessment']=='Not reviewed today.'; script=_s
+# a day with many CISA additions is one story that names every product; a quiet day stays one per vendor
+_k=wire._kev; _one=lambda n,v:dict(cveID=f'CVE-{2020+n}-100{n}',vendorProject=v,product='P'+str(n),shortDescription='Flaw.',dateAdded='2026-12-16',dueDate='2026-12-19',knownRansomwareCampaignUse='Unknown')
+wire._kev={x['cveID']:x for x in [_one(n,'V'+str(n)) for n in range(6)]}; _d=datetime(2026,12,16,tzinfo=timezone.utc); _b=wire.kev_articles(_d)
+assert len(_b)==1 and '6 flaws from 6 vendors' in _b[0]['title'] and all(f'V{n} P{n}' in _b[0]['summary'] for n in range(6)) and _b[0]['summary'].index('V5')<_b[0]['summary'].index('V0')
+_p=wire.desk_prompt(_b,[],_d); assert all(f'V{n} P{n}' in _p.split('JUST IN:')[1] for n in range(6)); _f,_src=wire.gather({'articles':_b}); assert _f.count('Added to CISA KEV 2026-12-16')==6 and _src[0]['url']==wire.KEV_HOME
+wire._kev={x['cveID']:x for x in [_one(n,'V'+str(n)) for n in range(3)]}; assert len(wire.kev_articles(_d))==3; wire._kev=_k
 # the review form: one list of people; anyone left out keeps their notes
 import json as _j
 assert wire.REVIEW_SCHEMA['properties']['team']['type']=='array' and len(_j.dumps(wire.REVIEW_SCHEMA))<4000,len(_j.dumps(wire.REVIEW_SCHEMA))

@@ -13,6 +13,13 @@ state["seen"] = {"replay": days[0].isoformat()}
 articles = wire.fetch_all(datetime.now(timezone.utc))
 at = lambda a: datetime.fromisoformat(a["published_at"])
 kev = dict(wire.kev_catalog())
+# CISA's own list, arriving at 11:00 on the day of each addition; a live run reads it every hour
+articles = [a for a in articles if a["category"] != "kev"]
+for day in days:
+    wire._kev = {c: v for c, v in kev.items() if v["dateAdded"] == f"{day:%Y-%m-%d}"}
+    articles += [{**a, "published_at": (day + timedelta(hours=11)).isoformat()} for a in wire.kev_articles(day)]
+wire._kev = kev
+print(f"[wire] CISA additions: {[a['title'] for a in articles if a['category'] == 'kev']}")
 wire.REHEARSAL = ("This is a rehearsal on news from the last few days. Pages may have been updated since the time shown below. "
                   "Use the newest version of every fact, and never discuss, or object to, anything because it is later than that time.\n\n")
 wire.REVIEW_HOUR = 25  # the review comes at each day's end; its cost stays set aside
