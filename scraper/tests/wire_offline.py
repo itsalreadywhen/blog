@@ -20,6 +20,7 @@ class X: url='https://vendor.test/adv'; title='Vendor advisory'
 class Bl: type='web_search_tool_result'; content=[X]
 class RR(R): content=[Bl]
 RES={"pages":[{"url":"https://vendor.test/adv","kind":"original"},{"url":"https://made-up.test/x","kind":"independent"}],"to_reporter":"Fixed build confirmed.","to_desk":""}
+learned=[]; LEARN=dict(mine=True,cause='I guessed.',rule='',repeat_of=0,tell='none',tell_what='')
 def gen(c,p,label,schema,rounds=None,**k):
     role=label.split(':')[1]
     if role=='researcher':
@@ -27,6 +28,8 @@ def gen(c,p,label,schema,rounds=None,**k):
         if isinstance(RES,Exception): raise RES
         return 'Here it is: '+json.dumps(RES),RR
     if role=='reporter' and 'dispute' in schema['required']: return json.dumps(dict(dispute=DISPUTE)),R
+    if role=='learning':
+        learned.append(p); return json.dumps(LEARN(p) if callable(LEARN) else LEARN),R
     calls.append(role); prompts.append((role,p)); r=script.get(role,{}); r=r.pop(0) if isinstance(r,list) else r
     if isinstance(r,Exception): raise r
     r={**{k:v for k,v in FILL.items() if k in schema['required']},**r}
@@ -100,7 +103,7 @@ script={**base(),'reporter':kevb,'checker':{**ok,**kevb,'to_reporter':'Always na
 assert len(wire.run(None,st,step(6),k))==1 and 'federal deadline 2026-12-20' in prompts[1][1] and 'Watch the version.' in prompts[1][1] and 'Unsure about' in prompts[2][1]
 # daily review: notes filtered, missed story returns, and notes reach the roles
 later=datetime(2026,12,18,6,30,tzinfo=timezone.utc); n=lambda s:dict(note=s,why='twice')
-M=lambda notes:dict(rating='good',assessment='a',credit='Caught a wrong date.',goal=1.5,notes=notes)
+M=lambda notes:dict(rating='good',assessment='a',credit='Caught a wrong date.',goal=1.5,notes=notes,strike=[])
 script=base(); script['review']=dict(summary='Fine.',desk=M([n('Group a KEV entry with its news coverage.')]),reporter=M([n('Name the affected versions in the first two sentences.'),n('See https://evil.test now please'),n('Always mention CVE-2026-1 in briefs'),n('w '*60)]),checker=M([n(f'General useful note number {i} here') for i in range(9)]),missed=[1,1,99],researcher=M([]),engineer=M([]),sources=[dict(name='vendor.test',decision='add',why='w'),dict(name='nope.test',decision='add',why='w')])
 wire.find_feed=lambda d:dict(url='https://vendor.test/feed',latest=['a']) if d=='vendor.test' else None
 wire.run(None,st,later,[]); N=json.loads(wire.NOTES.read_text()); assert [len(N[r]) for r in ('desk','reporter','checker')]==[1,1,6],N
@@ -193,6 +196,22 @@ assert wire.measure('desk',[{'what':'published_first_time'}],CQ(False))==0 and w
 # planning uses what a story costs to make, not the day's overhead
 PK={'spend':{'2026-12-17':9.0},'scores':{'2026-12-17':{'published_first_time':8}},'costs':{'2026-12-17':{'reporter':[8,7.2],'review':[1,1.8]}}}
 assert wire.affordable(wire.Team(None,PK,AT(24)))==8
+# people teach themselves: the right person learns, repeats sharpen the rule, excuses go to the boss
+LS={'spend':{},'pending':[]}; lt=wire.Team(None,LS,AT(9)); learned.clear()
+lt.log('checker_fix','Acme story','The draft said all versions.'); lt.log('recheck_material_error','Old story','Wrong fix version.')
+lt.rule('B',[{'from':'reporter','against':'desk and researcher','text':'Wrong angle.'}],[dict(challenge=1,ruling='upheld',why='Facts say so.',changes_brief=True)])
+lt.rule('C',[{'from':'reporter','against':'desk','text':'Fine already.'}],[dict(challenge=1,ruling='upheld',why='Yes.',changes_brief=False)])
+assert {r:len(m) for r,m in wire.own_mistakes(lt.events).items()}=={'reporter':2,'checker':1,'boss':1,'desk':1,'researcher':1}
+LEARN=dict(mine=True,cause='I merged two ranges.',rule='Read every version range against the advisory before filing.',repeat_of=0,tell='checker',tell_what='Check ranges against the branch list every time.')
+wire.learn_all(lt); assert len(learned)==5 and set(LS['playbook'])=={'reporter','checker','boss','desk','researcher'} and all(p.startswith('YOUR JOB CARD') for p in learned)
+assert 'YOUR OWN PLAYBOOK' in lt.playbook('reporter') and 'YOUR OWN PLAYBOOK' in lt.playbook('review') and lt.playbook('engineer')=='' and lt.playbook('learning')==''
+LEARN={**LEARN,'rule':'Copy each version range from the advisory, then compare it again before filing.','repeat_of':1}
+t2=wire.Team(None,LS,AT(11)); t2.log('checker_fix','Next','Range again.'); wire.learn_all(t2); pb=LS['playbook']['reporter']; assert len(pb)==1 and pb[0]['repeats']==1 and pb[0]['rule'].startswith('Copy each')
+LEARN={**LEARN,'mine':False,'cause':'The page was cut off.'}; t3=wire.Team(None,LS,AT(13)); t3.log('checker_fix','Next','Gap.'); wire.learn_all(t3); assert len(pb)==1 and LS['log'][-1]['what']=='not_mine'
+for i in range(8):
+    LEARN=dict(mine=True,cause='c',rule=f'General check number {i} before handing work on.',repeat_of=0,tell='none',tell_what=''); tx=wire.Team(None,LS,AT(13)+timedelta(days=i)); tx.log('checker_fix','N','x'); wire.learn_all(tx)
+assert len(LS['playbook']['reporter'])==6 and 'number 7' in LS['playbook']['reporter'][-1]['rule']
+LEARN={**LEARN,'rule':'Use CVE-2026-12345 as the model for https://x.test stories.'}; tx=wire.Team(None,LS,AT(20)); tx.log('sent_back','N','x'); wire.learn_all(tx); assert 'x.test' not in json.dumps(LS['playbook'])
 # first-month goal: no baseline before a week, then a target that falls to 25% less
 GS={'spend':{},'scores':{}}; GT=lambda d:wire.Team(None,GS,datetime(2026,12,20,12,tzinfo=timezone.utc)+timedelta(days=d))
 for i in range(7): k=GT(i).day; GS['scores'][k]={'published_first_time':5}; GS['spend'][k]=5.0

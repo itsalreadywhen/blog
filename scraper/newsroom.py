@@ -14,7 +14,8 @@ TEAM = {
         hands_to="Approved stories go to readers. Notes and orders go to the team. What only the publisher can change goes in the daily summary.",
         done_right=["Every ruling rests on the facts in hand, not on who argued harder",
                     "A send-back names the one or two changes that matter and fits the word limits",
-                    "A missed target gets an order, and each person is graded on their own card"],
+                    "A missed target gets an order, and each person is graded on their own card",
+                    "People fix and learn from their own mistakes without waiting for you, and you step in when that isn't working"],
         answers_for="Anything wrong that reached readers, because nothing runs without you."),
     "desk": dict(
         title="news desk",
@@ -113,7 +114,7 @@ def card(role):
     return (f"YOUR JOB CARD: {c['title']}\nYour job: {c['job']}\nYou decide: {c['decides']}\nNot yours: {c['not_yours']}\n"
             f"You hand on to: {c['hands_to']}\nDone right means: {'; '.join(c['done_right'])}.\nYou answer for: {c['answers_for']}\n"
             + (roster() if who(role) == "boss" else "") +
-            "Do your own job fully and trust colleagues with theirs. If something you need is missing, say so instead of guessing.\n\n")
+            "Do your own job fully and trust colleagues with theirs. Catch and fix your own mistakes before anyone else has to, and learn from the ones you miss. If something you need is missing, say so instead of guessing.\n\n")
 
 
 def grading(roles):
