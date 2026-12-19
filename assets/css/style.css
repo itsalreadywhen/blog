@@ -388,6 +388,7 @@ mark { background: color-mix(in srgb, var(--accent2) 35%, transparent); color: i
 .wire-brief { color: var(--text2); font-size: 1rem; line-height: 1.6; }
 .wire-action { margin-top: 0.6rem; font-size: 0.98rem; line-height: 1.55; }
 .wire-action .eyebrow { margin-right: 0.35rem; }
+.wire-fix { margin-top: 0.55rem; font-size: 0.93rem; color: var(--text2); }
 .wire-src { margin-top: 0.55rem; font-size: 0.85rem; color: var(--muted); overflow-wrap: anywhere; }
 .wire-src a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
 .wire-src a:hover { color: var(--accent); }

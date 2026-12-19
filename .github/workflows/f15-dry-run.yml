@@ -20,4 +20,10 @@ jobs:
         run: python scraper/wire.py --replay ${{ inputs.posts }} --slots ${{ inputs.at }} && python scraper/check_front_matter.py
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: wire, path: _wire, retention-days: 3}
+        with:
+          name: wire
+          path: |
+            _wire
+            scraper/wire_team.json
+            scraper/wire_notes.json
+          retention-days: 3

@@ -8,6 +8,7 @@
 {% if include.full %}<h1>{{ w.title | escape }}</h1>{% else %}<h3 class="post-title"><a href="{{ w.url | relative_url }}">{{ w.title | escape }}</a></h3>{% endif %}
 <p class="wire-brief">{{ w.summary | escape }}</p>
 {% if w.action and w.action != "" %}<p class="wire-action"><span class="eyebrow">Do this</span> {{ w.action | escape }}</p>{% endif %}
+{% if w.corrected %}<p class="wire-fix"><em>Correction, {{ w.corrected | escape }}</em></p>{% endif %}
 <p class="wire-src">
   {%- for s in w.sources %}<a href="{{ s.url | escape }}" title="{{ s.title | escape }}">{{ s.source | escape }}</a>{% unless forloop.last %} &middot; {% endunless %}{% endfor -%}
   {%- for c in w.cves %} &middot; <a href="https://nvd.nist.gov/vuln/detail/{{ c }}">{{ c }}</a>{% endfor -%}

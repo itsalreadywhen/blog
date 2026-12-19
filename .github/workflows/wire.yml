@@ -47,6 +47,13 @@ jobs:
           WIRE_MAX_DOLLARS_PER_DAY: ${{ vars.WIRE_MAX_DOLLARS_PER_DAY || '5' }}
         run: python scraper/wire.py
 
+      - name: Keep the team's record
+        uses: actions/upload-artifact@v4
+        with:
+          name: wire-team
+          path: scraper/wire_team.json
+          retention-days: 7
+
       - name: Check the briefs
         run: python scraper/check_front_matter.py
 
@@ -54,7 +61,7 @@ jobs:
         run: |
           git config user.name "itsalreadywhen-bot"
           git config user.email "actions@github.com"
-          git add _wire/ 2>/dev/null || true
+          for p in _wire scraper/wire_notes.json; do if [ -e "$p" ]; then git add "$p"; fi; done
           if git diff --staged --quiet; then echo "Nothing to publish."; exit 0; fi
           git commit -q -m "Wire $(date -u +'%Y-%m-%d %H:%M')"
           for attempt in 1 2 3 4 5; do
