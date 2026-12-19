@@ -6,7 +6,6 @@ on:
       at: {description: "slots", required: true, default: "6"}
 permissions:
   contents: read
-  actions: read
 jobs:
   replay:
     runs-on: ubuntu-latest
@@ -17,15 +16,12 @@ jobs:
       - run: pip install --quiet -r scraper/requirements.txt && pip install --quiet pysigma==2.5.0
       - name: Replay
         env:
-          GH_TOKEN: ${{ github.token }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: |
-          gh run download 50416520138 -n wire -D in/wire
-          gh run download 50418681221 -n wire -D in/plat
-          python scraper/review_trial.py >/dev/null
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: wire
-          path: review_trial.json
-          retention-days: 3
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          MASTODON_INSTANCE: ${{ secrets.MASTODON_INSTANCE }}
+          MASTODON_ACCESS_TOKEN: ${{ secrets.MASTODON_ACCESS_TOKEN }}
+        run: python scraper/correct_dec17.py
