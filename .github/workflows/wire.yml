@@ -61,7 +61,7 @@ jobs:
         run: |
           git config user.name "itsalreadywhen-bot"
           git config user.email "actions@github.com"
-          for p in _wire scraper/wire_notes.json; do if [ -e "$p" ]; then git add "$p"; fi; done
+          for p in _wire scraper/wire_notes.json scraper/wire_sources.json; do if [ -e "$p" ]; then git add "$p"; fi; done
           if git diff --staged --quiet; then echo "Nothing to publish."; exit 0; fi
           git commit -q -m "Wire $(date -u +'%Y-%m-%d %H:%M')"
           for attempt in 1 2 3 4 5; do

@@ -26,4 +26,5 @@ jobs:
             _wire
             scraper/wire_team.json
             scraper/wire_notes.json
+            scraper/wire_sources.json
           retention-days: 3
