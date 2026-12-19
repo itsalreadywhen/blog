@@ -183,6 +183,12 @@ assert wire.same_event(S1('a','Barracuda CVE-2026-151754 exploited'),S1('b','Roo
 wt=S1('a','Barracuda zero-day'); tj=wire.Team(None,{'spend':{},'pending':[wt]},AT(9)); script={'desk':{'stories':[dict(articles=[1],kind='update',update_of='waiting-1',urgent=True,importance=5,why='w',to_reporter='')]}}
 assert wire.desk(tj,[art(700)],[],AT(9))==[] and len(wt['articles'])==2 and wt['urgent']
 assert tj.joined=={art(700)['id']}
+# the process doesn't fight the team
+wire._kev={'CVE-2026-77777':dict(cveID='CVE-2026-77777',dateAdded='2026-12-17',dueDate='2026-12-20')}
+assert 'IN KEV: CVE-2026-77777' in wire.desk_prompt([dict(art(701),title='ASA CVE-2026-77777')],[],AT(9)) and 'IN KEV' not in wire.desk_prompt([art(702)],[],AT(9))
+assert set(wire.CAN)==set(wire.COACHED)
+CQ=lambda ch:[{'from':'reporter','against':'desk and researcher','ruling':'upheld','changed':ch}]
+assert wire.measure('desk',[{'what':'published_first_time'}],CQ(False))==0 and wire.measure('desk',[{'what':'published_first_time'}],CQ(True))==1
 # first-month goal: no baseline before a week, then a target that falls to 25% less
 GS={'spend':{},'scores':{}}; GT=lambda d:wire.Team(None,GS,datetime(2026,12,20,12,tzinfo=timezone.utc)+timedelta(days=d))
 for i in range(7): k=GT(i).day; GS['scores'][k]={'published_first_time':5}; GS['spend'][k]=5.0
