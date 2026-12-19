@@ -73,7 +73,7 @@ KEV_PAGE = "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_c
 
 MAX_PER_RUN = 4          # a burst waits for the next pass
 MAX_PER_DAY = 24
-MAX_DOLLARS_PER_DAY = float(os.environ.get("WIRE_MAX_DOLLARS_PER_DAY", "5"))
+MAX_DOLLARS_PER_DAY = float(os.environ.get("WIRE_MAX_DOLLARS_PER_DAY", "6"))
 MAX_AGE_HOURS = 36       # feeds re-surface old posts; those are not news
 COLD_START_HOURS = 12    # with no saved state, don't replay a day and a half
 MEMORY_HOURS = 96        # how far back the desk checks for repeats
