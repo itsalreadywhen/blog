@@ -63,9 +63,10 @@
   {
    "since": "2026-12-19",
    "by": "boss",
-   "repeats": 0,
-   "note": "Attribute each finding to whoever carries it to us: 'X, citing Y' when one outlet reports another's work. If unsure, attribute it and query it. Name who gives any figure only one outlet reports.",
-   "why": "A one-outlet figure ran unattributed in the draft. Sharpened from the reporter's own huddle proposal, credited to them."
+   "repeats": 1,
+   "note": "Attribute each finding, figure and date to the document that states it: 'X, citing Y' when one outlet reports another's work. Split any sentence mixing sources. If unsure, attribute and query.",
+   "why": "I merged details from two documents into one sentence and credited the date to the filing that only gave counts, without checking which document stated each detail.",
+   "last": "2026-12-19"
   },
   {
    "since": "2026-12-19",
