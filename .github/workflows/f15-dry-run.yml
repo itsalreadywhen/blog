@@ -17,13 +17,13 @@ jobs:
       - name: Replay
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: sudo apt-get install -y -qq fonts-liberation >/dev/null && python scraper/art_trial.py
+        run: python scraper/wire.py --replay ${{ inputs.posts }} --slots ${{ inputs.at }} && python scraper/check_front_matter.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: wire
           path: |
-            cards
+            _wire
             scraper/wire_team.json
             scraper/wire_notes.json
             scraper/wire_sources.json

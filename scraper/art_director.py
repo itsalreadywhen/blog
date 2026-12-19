@@ -84,6 +84,9 @@ POST:
         for attempt in (1, 2, 3):
             c = ask(client, prompt + extra, CARD, "art director")
             wrong = problems(c, title, text)
+            if wrong and attempt == 3:  # a good headline without a number beats the plain card
+                c = {**c, "stat": "", "stat_label": ""}
+                wrong = problems(c, title, text)
             if not wrong:
                 path = x_card.render(kind, c["headline"].strip(), date_text, c["stat"].strip(), c["stat_label"].strip(),
                                      bold, out_path)
