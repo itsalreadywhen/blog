@@ -18,6 +18,7 @@ def fake(c,post,b,pic,dry,linked=True):
     links.append((c,b["id"],linked))
     if c in down: raise RuntimeError('429')
     assert Path(pic).exists(); sent.append((c,b['id'])); return {'id':f'{c}-{b["id"]}','cid':'c'}
+OUT={c:[] for c in S.CHANNELS}; looked=[]; S.on_network=lambda c,since:looked.append(c) or list(OUT[c])  # what each network already shows
 real=S.send; S.send=fake; S.live=lambda u:True; S.time.sleep=lambda s:None
 PP=S.PER_PASS; S.PER_PASS=99
 now=max(b['date'] for b in B)+timedelta(minutes=10); fresh=[b for b in B if now-b['date']<=S.FRESH]
@@ -25,6 +26,19 @@ st={'seen':{},'pending':[],'spend':{}}
 down.add('X'); S.post_new(st,B,now,False); n=len(fresh); assert len(sent)==2*n,(len(sent),n)
 down.clear(); S.post_new(st,B,now,False); assert len(sent)==3*n and len(set(sent))==3*n
 S.post_new(st,B,now,False); assert len(sent)==3*n                         # never twice
+# a run cut off after posting but before noting it: we look first, and don't post again
+f0=fresh[0]; t0=f0['title'].rstrip('.').replace('\u2019',"'"); OUT['X']=[{'id':'77','text':t0.replace('&','&amp;')+'\n\nmore'}]; OUT['Bluesky']=[{'id':'at://b','cid':'q','text':t0+'\n\nmore'}]; sent.clear()
+v={'seen':{}}; S.post_new(v,[f0],now,False); assert sent==[('Mastodon',f0['id'])] and v['posted'][f0['id']]['ids']['X']=={'id':'77'} and v['posted'][f0['id']]['ids']['Bluesky']=={'id':'at://b','cid':'q'},(sent,v)
+# the same when the network took the post but the answer got lost
+v={'seen':{},'posted':{f0['id']:{'at':now.isoformat(),'ids':{},'tries':{'X':1}}}}; sent.clear(); S.post_new(v,[f0],now,False); assert ('X',f0['id']) not in sent
+for c in OUT: OUT[c]=[]
+# a network we can't read: wait, don't risk a second post; then go when it can be read
+S.on_network=lambda c,s:1/0; v={'seen':{}}; sent.clear(); S.post_new(v,[f0],now,False); S.post_new(v,[f0],now,False); assert not sent and not v['posted'][f0['id']]['ids']
+S.on_network=lambda c,since:looked.append(c) or list(OUT[c]); S.post_new(v,[f0],now,False); assert len(sent)==3
+# a brief from this very pass can't be out yet, so nothing is read (X charges for reading)
+looked.clear(); sent.clear(); S.post_new({'seen':{},'last_pass':f0['date'].isoformat()},[f0],now,False); assert len(sent)==3 and not looked
+# the try is on disk before the post, and the result right after it
+disk=[]; v={'seen':{},'last_pass':f0['date'].isoformat()}; S.post_new(v,[f0],now,False,save=lambda:disk.append(json.dumps(v['posted'][f0['id']]))); assert json.loads(disk[0])['tries']=={'X':1} and not json.loads(disk[0])['ids'] and 'X' in json.loads(disk[1])['ids'] and len(disk)==6,disk
 for order,want in (('urgent stories only',sum(bool(b.get('urgent')) for b in fresh)),('none',0)):
     sent.clear(); S.post_new({'seen':{},'orders':{'social_posts':order}},B,now,False); assert len(sent)==3*want,(order,len(sent),want)
 sent.clear(); S.live=lambda u:False; S.post_new({'seen':{}},B,now,False,wait=0); assert not sent; S.live=lambda u:True
@@ -40,10 +54,16 @@ down.add('X'); q={'seen':{}}; [S.post_new(q,fresh[:1],now,False) for _ in range(
 told=[]; D.REPLY={c:(lambda p,t,c=c:told.append((c,p['id'],t)) or 'r') for c in S.CHANNELS}
 fresh[0]['corrected']='December 19: This brief first said 9.1. The fix is 9.2.'
 S.correct(st,B,False); S.correct(st,B,False); assert len(told)==3 and told[0][2]=='Correction: This brief first said 9.1. The fix is 9.2.',told
+# corrected again: told again. A network that refuses gets three tries, then the publisher hears of it
+fresh[0]['corrected']='December 20: And the deadline is the 22nd.'; S.correct(st,B,False); assert len(told)==6
+D.REPLY['X']=lambda p,t:1/0; fresh[0]['corrected']='December 21: Third note.'; told.clear(); st['log']=[]; [S.correct(st,B,False,now) for _ in range(5)]; assert len(told)==2 and st['posted'][fresh[0]['id']]['corrected_tries']['X']==3 and [e['what'] for e in st['log']]==['correction_unsent']
+def dup(p,t): raise RuntimeError('403 You are not allowed to create a Tweet with duplicate content.')
+D.REPLY['X']=dup; fresh[0]['corrected']='December 21: Fourth note.'; S.correct(st,B,False,now); assert st['posted'][fresh[0]['id']]['corrected']['X']=='already there' and len(st['log'])==1
 fresh[0].pop('corrected')
 # numbers and the order
 st['posted'][fresh[0]['id']]['X_numbers']={'views':40,'likes':1}; st['scores']={now.strftime('%Y-%m-%d'):{'published_first_time':4}}
 assert wire.results(st,[now.strftime('%Y-%m-%d')])['x_views_per_post']==40; print(wire.social_record(st).splitlines()[0])
+st['scores'][now.strftime('%Y-%m-%d')]['published_first_time']=8; st['posted'].update({f'old{i}':dict(at=now.isoformat(),ids={},X_numbers={'views':1}) for i in range(20)})
 tm=wire.Team(None,st,now); assert tm.order('social_posts')=='every story'
 wire.give_orders(tm,[dict(order='social_posts',value='urgent stories only',why='w',measure='x_views_per_post',target=60,days=3)]); assert tm.order('social_posts')=='urgent stories only'
 wire.save_state(st,now); assert json.loads(wire.STATE.read_text(encoding='utf-8'))['posted']

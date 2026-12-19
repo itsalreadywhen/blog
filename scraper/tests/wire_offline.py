@@ -6,6 +6,7 @@ from pathlib import Path
 T=Path('../wtest'); shutil.rmtree(T,ignore_errors=True); (T/'_wire').mkdir(parents=True)
 wire.WIRE_DIR=T/'_wire'; wire.NOTES=T/'notes.json'; wire.STATE=T/'state.json'; wire.SOURCES_FILE=T/'sources.json'
 now=datetime(2026,12,18,2,0,tzinfo=timezone.utc)
+import types, time as _time; wire.time=types.SimpleNamespace(**{**vars(_time),'sleep':lambda s:None})  # no real waiting for NVD's rate limit
 def art(i,h=1,cat='news',at=None): return dict(id=f'a{i}',title=f'Story {i}',url=f'https://x.test/{i}',source='Src',category=cat,summary='s'*50,published_at=((at or now)-timedelta(hours=h)).isoformat())
 wire.article_text=lambda u:'Acme fixed CVE-2026-12345 in 4.5.6 after 1,200 hosts. '*20 if 'bad' not in u else ''
 REAL_LINKS=wire._cna_links; wire._cna_links=lambda c:[]; wire.nvd_facts=lambda c,**k:[f'{x} (NVD)' for x in c]; wire._nvd_last[0]=-99

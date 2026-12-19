@@ -33,6 +33,27 @@ def platform_lines(state, review, now):
     return lines(rows[:5] + more, "Everything matches.") + (f"\n{said}" if rows and said else "")
 
 
+def trouble(state, of, since, now):
+    """What broke and what it means for readers. Empty on a normal day."""
+    out = []
+    hours = {e["at"] for e in of("outage")}
+    if hours:
+        out.append(f"The AI service failed in {len(hours)} run{'s' if len(hours) > 1 else ''}. The stories were kept and tried again.")
+    ran_out = state.get("money_out")
+    if ran_out and since < datetime.fromisoformat(ran_out) <= now:
+        out.append(f"The day's ${wire.MAX_DOLLARS_PER_DAY:.0f} ran out at {datetime.fromisoformat(ran_out).astimezone(HOME):%H:%M} Mountain. Paid work stopped until the next day.")
+    out += [f"The daily review failed twice and stopped for the day ({e['detail']})." for e in of("review_stuck")]
+    out += [f"Not settled when read again: {e['title']}. {e['detail']}" for e in of("recheck_stuck")]
+    out += [f"The correction to \"{e['title']}\" could not be posted on {e['detail']} after three tries." for e in of("correction_unsent")]
+    unposted = {}
+    for k, r in state.get("posted", {}).items():
+        if since < datetime.fromisoformat(r["at"]) <= now:
+            for c, n in r.get("tries", {}).items():
+                if n >= 3 and c not in r["ids"]:
+                    unposted.setdefault(c, []).append(k)
+    return out + [f"{c} refused {len(k)} post{'s' if len(k) > 1 else ''} after three tries." for c, k in unposted.items()]
+
+
 def summary(state, briefs, now):
     since = datetime.fromisoformat(state["summary_sent"]) if state.get("summary_sent") else now - timedelta(days=1)
     new = [b for b in briefs if since < b["date"] <= now]
@@ -41,8 +62,10 @@ def summary(state, briefs, now):
     flaws = sum(b.get("beat") == "flaw" for b in new)
     days = sorted(state.get("spend", {}))[-2:]
     review = next((r for r in reversed(state.get("reviews", [])) if datetime.fromisoformat(r["at"]) > since), None)
-    changed = [b for b in briefs if b.get("corrected") and any(e["title"] == b["title"] for e in of("recheck_material_error", "recheck_minor_error"))]
-    missed, put_back = of("missed_urgent", "missed_big_story"), of("desk_missed")
+    changed = [b for b in briefs if b.get("corrected") and any(b["id"] == e["brief"] if "brief" in e else e["title"] == b["title"]
+                                                               for e in of("recheck_material_error", "recheck_minor_error"))]
+    missed, put_back = of("missed_urgent", "missed_big_story", "dropped_big"), of("desk_missed")
+    broke = trouble(state, of, since, now)
     rules = wire.load_notes()  # only what is still on somebody's checklist
     learned = [f"{NAMES.get(e['title'], e['title'])}{' (sharpened an earlier rule)' if e['what'] == 'repeated' else ''}: {e['detail']}"
                for e in of("learned", "repeated") if any(e["detail"].startswith(n["note"] + " Because:") for n in rules.get(e["title"], []))][:8]
@@ -56,7 +79,7 @@ def summary(state, briefs, now):
     social = "on" if os.environ.get("WIRE_SOCIAL") == "true" else "off, the site goes first"
     body = f"""NEEDS YOU
 {lines(needs, 'Nothing today.')}
-
+{chr(10) + "WHAT BROKE" + chr(10) + lines(broke, "") + chr(10) if broke else ""}
 STORIES: {len(new)}, of which {len(new) - flaws} are not about software flaws
 {lines([b['title'] + (' [Act today]' if b.get('urgent') else '') + chr(10) + '  ' + one('wire', wire.WIRE_DIR / (b['id'] + '.md'))['url'] for b in new], 'None.')}
 

@@ -8,6 +8,7 @@ per network; a network that failed gets another try on the next pass.
 
     python scraper/wire_social.py          posts (SOCIAL_DRY_RUN=1 prints instead)
 """
+import html
 import os
 import re
 import tempfile
@@ -98,20 +99,61 @@ def live(url):
         return False
 
 
+def plain(text):
+    return " ".join(html.unescape(text).replace("\u2060", "").replace("\u2019", "'").lower().split())
+
+
+def on_x(since):
+    import tweepy
+    c = tweepy.Client(consumer_key=os.environ["X_API_KEY"], consumer_secret=os.environ["X_API_SECRET"],
+                      access_token=os.environ["X_ACCESS_TOKEN"], access_token_secret=os.environ["X_ACCESS_TOKEN_SECRET"])
+    got = c.get_users_tweets(c.get_me(user_auth=True).data.id, max_results=20, user_auth=True, exclude=["retweets", "replies"], start_time=since)
+    return [{"id": str(t.id), "text": t.text} for t in got.data or []]
+
+
+def on_network(channel, since):
+    """Our own posts there since a moment."""
+    if channel == "X":  # X charges for what we read, so only the hours that matter
+        return on_x(since)
+    import platform_team
+    _, posts = {"Bluesky": platform_team.from_bluesky, "Mastodon": platform_team.from_mastodon}[channel](1)
+    return [p for p in posts if p["at"] >= since]
+
+
+def there(channel, b, cache):
+    """The post a brief already has on a network, if an earlier run was cut off before it could note it. None if it has none."""
+    if channel not in cache:
+        cache[channel] = on_network(channel, b["date"])
+    elif cache[channel] and b["date"] < cache[f"{channel} since"]:
+        cache[channel] = on_network(channel, b["date"])
+    cache[f"{channel} since"] = min(b["date"], cache.get(f"{channel} since", b["date"]))
+    title = plain(b["title"].rstrip("."))
+    p = next((p for p in cache[channel] if plain(p["text"]).startswith(title)), None)
+    return p and {k: p[k] for k in ("id", "cid") if k in p}
+
+
 def wanted(order, b):
     return order == "every story" or (order == "urgent stories only" and bool(b.get("urgent")))
 
 
-def post_new(state, briefs, now, dry, wait=240):
+def post_new(state, briefs, now, dry, wait=240, save=lambda: None):
+    """A try is written down before it is made and its result right after, so a run that is cut off leaves a
+    trace. Where the record can't say whether a post went out, we look on the network before posting."""
+    fresh_ids = {b["id"] for b in briefs if state.get("last_pass", "")[:19] == f"{b['date']:%Y-%m-%dT%H:%M:%S}"}
+    cache = {}
     posted, order = state.setdefault("posted", {}), wire.Team(None, state, now).order("social_posts")
     down = set()
     out = 0
     for b in sorted(briefs, key=lambda b: not b.get("urgent")):  # urgent first, then oldest first
-        if out >= PER_PASS:
-            break
         row = posted.get(b["id"], {})
         todo = [c for c in CHANNELS if c not in row.get("ids", {}) and row.get("tries", {}).get(c, 0) < MAX_TRIES]
         if b.get("corrected") or not wanted(order, b) or not timedelta(0) <= now - b["date"] <= FRESH or not todo:
+            continue
+        new = lambda: {"at": now.isoformat(), "urgent": bool(b.get("urgent")), "ids": {}, "tries": {}}
+        known = b["id"] in fresh_ids or b["id"] in posted and not posted[b["id"]].get("unsure")
+        if out >= PER_PASS:
+            if known:  # on the record as not sent yet, so the next pass needn't look
+                posted.setdefault(b["id"], new())
             continue
         path = wire.WIRE_DIR / f"{b['id']}.md"
         post = post_social.one("wire", path)
@@ -120,6 +162,8 @@ def post_new(state, briefs, now, dry, wait=240):
             time.sleep(10)
         if not dry and not live(post["url"]):
             print(f"::warning::{b['id']} is not on the site yet; the next pass will post it")
+            if known:
+                posted.setdefault(b["id"], new())
             wait = 0  # the rest came in the same push
             continue
         try:
@@ -127,42 +171,72 @@ def post_new(state, briefs, now, dry, wait=240):
         except Exception as e:
             print(f"::warning::No card for {b['id']}: {type(e).__name__}")
             picture = None
-        row = posted.setdefault(b["id"], {"at": now.isoformat(), "urgent": bool(b.get("urgent")), "ids": {}, "tries": {}})
+        row = posted.setdefault(b["id"], new())
         links = sum(r.get("x_link", "") == f"{now:%Y-%m-%d}" for r in posted.values())
         linked = bool(b.get("urgent")) or links < X_LINKS_A_DAY
         out += 1
         for c in todo:
             if c in down:
                 continue
+            if not dry and (not known or row["tries"].get(c)):  # it may be out there already
+                try:
+                    found = there(c, b, cache)
+                except Exception as e:  # better late than twice
+                    down.add(c)
+                    if not known:
+                        row["tries"].setdefault(c, 0)
+                        row["unsure"] = True
+                    print(f"::warning::{c} could not be read, so {b['id']} waits: {type(e).__name__}")
+                    continue
+                if found:
+                    row["ids"][c] = found
+                    save()
+                    print(f"[{c}] {b['id']} was already posted")
+                    continue
             row["tries"][c] = row["tries"].get(c, 0) + 1
+            save()
             try:
                 got = send(c, post, b, picture, dry, linked)
                 if got:
                     row["ids"][c] = got
                     if c == "X" and linked:
                         row["x_link"] = f"{now:%Y-%m-%d}"
+                    save()
             except Exception as e:
                 down.add(c)  # a network that is down or over its limit rests until the next pass
                 print(f"::warning::{c} did not take {b['id']}: {type(e).__name__}: {str(e)[:120]}")
 
 
-def correct(state, briefs, dry):
-    """A corrected brief's posts get a reply that says so."""
+def correct(state, briefs, dry, now=None, save=lambda: None):
+    """A corrected brief's posts get a reply that says so. Three tries each, then the publisher hears about it."""
     from standards_desk import REPLY
     for b in briefs:
         row = state["posted"].get(b["id"])
         if not row or not b.get("corrected"):
             continue
         told = row.setdefault("corrected", {})
+        if row.setdefault("corrected_note", b["corrected"]) != b["corrected"]:  # corrected a second time
+            told.clear()
+            row.update(corrected_note=b["corrected"], corrected_tries={})
+        tries = row.setdefault("corrected_tries", {})
         text = post_social._trim("Correction: " + b["corrected"].split(": ", 1)[-1], 278)
         for c, p in row["ids"].items():
-            if c in told:
+            if c in told or tries.get(c, 0) >= MAX_TRIES:
                 continue
+            tries[c] = tries.get(c, 0) + 1
+            save()
             try:
                 told[c] = "test" if dry else REPLY[c](p, text)
                 print(f"[{c}] {text}")
             except Exception as e:
+                if "duplicate content" in str(e).lower():  # X took it last time after all
+                    told[c] = "already there"
+                    continue
                 print(f"::warning::The correction to {b['id']} did not reach {c}: {type(e).__name__}")
+                if tries[c] >= MAX_TRIES and now:
+                    wire.Team(None, state, now).log("correction_unsent", b["title"], c, brief=b["id"])
+            finally:
+                save()
 
 
 def numbers(state, now):
@@ -198,9 +272,10 @@ def numbers(state, now):
 def main():
     now, dry = datetime.now(timezone.utc), os.environ.get("SOCIAL_DRY_RUN") == "1"
     state, briefs = wire.load_state(), wire.published()
+    save = (lambda: None) if dry else lambda: wire.save_state(state, now)
     try:
-        post_new(state, briefs, now, dry)
-        correct(state, briefs, dry)
+        post_new(state, briefs, now, dry, save=save)
+        correct(state, briefs, dry, now, save)
         if not dry:
             numbers(state, now)
     finally:

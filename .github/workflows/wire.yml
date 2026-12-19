@@ -38,7 +38,7 @@ jobs:
         uses: actions/cache/restore@v5
         with:
           path: scraper/wire_state.json
-          key: wire-state-${{ github.run_id }}
+          key: wire-state-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: wire-state-
 
       # The daily platform check keeps its findings in this cache; the boss reads a copy at the review.
@@ -79,17 +79,15 @@ jobs:
         run: python scraper/check_front_matter.py
 
       - name: Publish
+        id: publish
         run: |
           git config user.name "itsalreadywhen-bot"
           git config user.email "actions@github.com"
           for p in _wire _data/corrections.yml scraper/wire_notes.json scraper/wire_sources.json; do if [ -e "$p" ]; then git add "$p"; fi; done
           if git diff --staged --quiet; then echo "Nothing to publish."; exit 0; fi
+          if [ -e scraper/wire_posted.json ]; then git add scraper/wire_posted.json; fi  # rides along, never a commit of its own
           git commit -q -m "Wire $(date -u +'%Y-%m-%d %H:%M')"
-          for attempt in 1 2 3 4 5; do
-            if git pull --rebase --autostash origin main && git push; then exit 0; fi
-            sleep $((attempt * 5))
-          done
-          echo "::error::push to main failed after 5 attempts"; exit 1
+          python scraper/push_main.py
 
       # Which stories go out is the boss's standing order "social_posts".
       - name: Post the new briefs on X, Bluesky and Mastodon
@@ -118,15 +116,17 @@ jobs:
           WIRE_MAX_DOLLARS_PER_DAY: ${{ vars.WIRE_MAX_DOLLARS_PER_DAY || '8' }}
         run: python scraper/wire_summary.py
 
-      # If publishing failed, the next pass must see the stories again, but the money is spent either way.
-      - name: After a failure, keep only the spending
-        if: failure() || cancelled()
+      # If the stories never reached the site, the next pass must see them again. What was spent, posted
+      # and tried stays on the record either way. Once they are published, nothing is undone.
+      - name: After a failed publish, let the next pass see the stories again
+        if: (failure() || cancelled()) && steps.publish.outcome != 'success'
         run: |
           python - "$RUNNER_TEMP/before.json" <<'PY'
           import json, os, sys
           before, path = json.load(open(sys.argv[1])), "scraper/wire_state.json"
           if os.path.exists(path):
-              before["spend"] = json.load(open(path))["spend"]
+              after = json.load(open(path))
+              before.update({k: after[k] for k in ("spend", "costs", "posted", "review_tries", "money_out", "summary_sent") if k in after})
           json.dump(before, open(path, "w"), indent=1)
           PY
 
@@ -135,4 +135,4 @@ jobs:
         uses: actions/cache/save@v5
         with:
           path: scraper/wire_state.json
-          key: wire-state-${{ github.run_id }}
+          key: wire-state-${{ github.run_id }}-${{ github.run_attempt }}

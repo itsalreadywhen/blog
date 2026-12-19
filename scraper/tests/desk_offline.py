@@ -53,4 +53,9 @@ NVD['CVE-2026-152654']='CVSS 9.6 (psirt)'; c,t,_=go({**base,**sc,'channels':[]},
 NVD.clear(); DOWN.append(1); c,t,_=go({**base,**sc,'channels':[]},ruling=RN); assert c['status']=='held' and 'could not be read' in ' '.join(c['problems']); DOWN.clear()
 def boom(p,t): raise RuntimeError
 D.REPLY['X']=boom; c,t,_=go(base); assert c['replies']=={'X':'failed: RuntimeError','Mastodon':'id'}
+# a refused correction is tried on the next two days, then given up, and the report says so each day
+def no(p,t): raise RuntimeError('500')
+D.REPLY['X']=no; c,_,data=go(base); assert c['unsent']['X']['tries']==1; json.dumps(data['cases'][-1]['unsent'])
+for want in ('tried again tomorrow','after three tries','after three tries',None): data['problems']=[]; D.retry_unsent(data); assert (want is None and not data['problems']) or want in data['problems'][0],(want,data['problems'])
+c,_,data=go(base); D.REPLY['X']=lambda p,t:(sent.append(('X',p['id'],t)),'id')[1]; data['problems']=[]; sent.clear(); D.retry_unsent(data); assert [s[0] for s in sent]==['X'] and not data['problems'] and not data['cases'][-1]['unsent'] and sent[0][2].startswith('Correction to our'); D.retry_unsent(data); assert len(sent)==1
 print('DESK OK')

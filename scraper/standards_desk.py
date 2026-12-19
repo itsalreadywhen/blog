@@ -293,7 +293,33 @@ def carry_out(case, page, day):
                 case["replies"][c] = REPLY[c](post, prefix(case) + case["social"])
             except Exception as e:
                 case["replies"][c] = f"failed: {type(e).__name__}"
+                case.setdefault("unsent", {})[c] = {"post": {k: post[k] for k in ("id", "cid") if k in post},
+                                                    "text": prefix(case) + case["social"], "tries": 1}
                 print(f"::warning::The correction did not reach {c}: {type(e).__name__}")
+
+
+def retry_unsent(data):
+    """A correction a network refused is tried again on the next two days. Until it is out, the daily report says so."""
+    for case in data.get("cases", []):
+        for c, u in list(case.get("unsent", {}).items()):
+            if u["tries"] < 3:
+                u["tries"] += 1
+                try:
+                    case["replies"][c] = REPLY[c](u["post"], u["text"])
+                    del case["unsent"][c]
+                    continue
+                except Exception as e:
+                    if "duplicate content" in str(e).lower():
+                        case["replies"][c] = "already there"
+                        del case["unsent"][c]
+                        continue
+                    print(f"::warning::The correction did not reach {c} again: {type(e).__name__}")
+            elif u["tries"] > 3:
+                continue
+            else:
+                u["tries"] += 1  # reported once more as given up, then left alone
+            data.setdefault("problems", []).append(
+                f"{c}: our correction to \"{case['title']}\" has not been posted" + ("; it is tried again tomorrow" if u["tries"] < 3 else " after three tries"))
 
 
 def repost_missing(site, channels, now, live):
@@ -321,6 +347,8 @@ def work(ask, client, data, site, channels, findings, now, live, pages=None):
     """Every case from start to finish. Returns the cases, and keeps them in data."""
     day, cases = f"{now:%B} {now.day}", []
     old = data.setdefault("cases", [])
+    if live:
+        retry_unsent(data)
     read = data.setdefault("reread", [])
     done = sum(c["status"] == "done" and c["at"][:10] == f"{now:%Y-%m-%d}" for c in old)
     for p in site + (pages or []):

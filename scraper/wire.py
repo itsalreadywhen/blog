@@ -58,6 +58,7 @@ import anthropic
 import feedparser
 import requests
 
+from check_front_matter import check_file
 from claude_client import RefusedError, generate, make_client
 from feeds import FEEDS
 from fix_facts import CVE_RE, FIX_LINE, UA, VERSION_RE, _figures, article_text, fetch, nvd_facts
@@ -73,6 +74,7 @@ NOTES = Path(__file__).parent / "wire_notes.json"
 SOURCES_FILE = Path(__file__).parent / "wire_sources.json"
 PLATFORM_FILE = Path(__file__).parent / "platform_check.json"  # restored from the platform check's cache by wire.yml
 TEAM_FILE = Path(__file__).parent / "wire_team.json"
+POSTED_FILE = Path(__file__).parent / "wire_posted.json"  # which posts went out, kept with the site in case the state is lost
 KEV_URL = "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json"
 KEV_PAGE = "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve="
 
@@ -102,6 +104,7 @@ DIALS = {"searches_per_story": (1, 3, SEARCHES_PER_STORY),
          "characters_read_per_found_page": (2500, 8000, RESEARCH_CHARS),
          "percent_of_budget_before_only_urgent_stories": (50, 90, round(SAVE_FOR_URGENT * 100)),
          "stories_a_day": (8, MAX_PER_DAY, MAX_PER_DAY)}
+CALL_DOLLARS = {"review": 0.35, "auditor": 0.12, "researcher": 0.15}  # what one call may cost, held back while it runs
 QUICK_DOLLARS, FULL_DOLLARS, REVIEW_DOLLARS = 0.3, 0.75, 0.6  # what a pass must be able to pay for before it starts
 FULL_PER_DAY = 2         # stories that get the whole team; the rest are quick briefs
 # What the boss can order. Code carries it out from the next story on. The first choice is normal.
@@ -123,6 +126,7 @@ TARGETS = {"dollars_per_brief": 0.8, "right_first_time": 0.8, "corrections_per_b
 # The publisher's first-month goal for the cost controller and the boss: better work, less money.
 GOAL_DAYS, GOAL_BRIEFS, GOAL_SAVING, GOAL_LENGTH = 7, 20, 0.25, 30
 MAX_DECISIONS = 2
+SOCIAL_EVIDENCE = 20  # posts with reader numbers before the posting order can change
 TRIAL_DAYS, TRIAL_BRIEFS = 3, 8  # how much evidence a budget change needs
 MAX_TEAM_SOURCES = 15
 # Not sources: social posts, our own site, and pages anyone can write.
@@ -136,9 +140,47 @@ NOT_SOURCES = ["itsalreadywhen.com", "x.com", "twitter.com", "reddit.com", "face
 # --- state ------------------------------------------------------------------
 def load_state():
     try:
-        return json.loads(STATE.read_text(encoding="utf-8"))
+        state = json.loads(STATE.read_text(encoding="utf-8"))
     except (OSError, ValueError):
-        return {"seen": {}, "pending": [], "spend": {}}
+        state = {"seen": {}, "pending": [], "spend": {}}
+    if "posted" not in state:  # a lost record must not mean everything is posted again
+        try:
+            state["posted"] = json.loads(POSTED_FILE.read_text(encoding="utf-8"))
+            print(f"[wire] the record of {len(state['posted'])} social posts came from the backup")
+        except (OSError, ValueError):
+            pass
+    return state
+
+
+def back_up_posts(state):
+    """The small copy wire.yml commits along with the next story."""
+    rows = {k: {f: r[f] for f in ("at", "urgent", "ids", "tries", "corrected", "corrected_note") if f in r}
+            for k, r in list(state.get("posted", {}).items())[-100:]}
+    if rows:
+        POSTED_FILE.write_text(json.dumps(rows, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
+_ODD = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\ud800-\udfff\ufeff\ufffe\uffff]")
+
+
+def scrub(x):
+    """Text without the stray control characters that break a file, a page or a request."""
+    if isinstance(x, str):
+        return _ODD.sub("", x)
+    if isinstance(x, dict):
+        return {k: scrub(v) for k, v in x.items()}
+    return [scrub(v) for v in x] if isinstance(x, list) else x
+
+
+class OutOfMoney(RuntimeError):
+    """The day's limit is reached. Nothing more is bought until tomorrow."""
+
+
+def our_side(e):
+    """True when the AI service or the budget stopped us, and not anything about the story."""
+    if isinstance(e, anthropic.APIStatusError):
+        return e.status_code not in (400, 404, 413, 422) or "credit balance" in str(e)
+    return isinstance(e, (OutOfMoney, anthropic.APIError)) or type(e).__module__.startswith(("httpx", "httpcore"))  # a line cut mid-answer
 
 
 def save_state(state, now):
@@ -158,7 +200,9 @@ def save_state(state, now):
     state["decisions"] = state.get("decisions", [])[-60:]
     state["files"] = dict(list(state.get("files", {}).items())[-80:])
     state["posted"] = dict(list(state.get("posted", {}).items())[-300:])
-    STATE.write_text(json.dumps(state, indent=1), encoding="utf-8")
+    fresh = STATE.with_suffix(".new")  # swapped in whole, so a run cut off here can't leave half a file
+    fresh.write_text(json.dumps(state, indent=1), encoding="utf-8")
+    os.replace(fresh, STATE)
 
 
 class Team:
@@ -167,6 +211,7 @@ class Team:
     def __init__(self, client, state, now):
         self.client, self.state, self.day = client, state, now.strftime("%Y-%m-%d")
         self.now, self.lock, self.joined, self.events = now, threading.Lock(), set(), []
+        self.flying = 0.0  # what calls still running may cost
         for key, empty in (("log", []), ("skipped", []), ("rechecked", []), ("scores", {}),
                            ("messages", []), ("reviews", []), ("conflicts", []), ("costs", {}), ("dials", {}), ("budget_log", []), ("orders", {}), ("decisions", [])):
             state.setdefault(key, empty)
@@ -190,8 +235,19 @@ class Team:
 
     def _ask(self, role, prompt, schema, effort, max_tokens, tools=None, rounds=None, shared="", shape=None):
         rounds = [] if rounds is None else rounds
-        text, r = generate(self.client, card(role) + REHEARSAL + prompt, max_tokens=max_tokens, effort=effort,
-                           label=f"wire:{role}", schema=schema, tools=tools, rounds=rounds, shared=shared, cache=bool(tools))
+        likely = CALL_DOLLARS.get(role, 0.08)
+        with self.lock:
+            if self.spent + self.flying + likely > MAX_DOLLARS_PER_DAY:
+                if self.state.get("money_out", "")[:10] != self.day:
+                    self.state["money_out"] = datetime.now(timezone.utc).isoformat()
+                raise OutOfMoney(f"${self.spent:.2f} of ${MAX_DOLLARS_PER_DAY:.2f} is spent; the {role} waits for tomorrow")
+            self.flying += likely
+        try:
+            text, r = generate(self.client, scrub(card(role) + REHEARSAL + prompt), max_tokens=max_tokens, effort=effort,
+                               label=f"wire:{role}", schema=schema, tools=tools, rounds=rounds, shared=scrub(shared), cache=bool(tools))
+        finally:
+            with self.lock:
+                self.flying -= likely
         cost = sum(x.usage.input_tokens * PRICE_IN + (getattr(x.usage, "cache_creation_input_tokens", 0) or 0) * PRICE_IN * 1.25
                    + (getattr(x.usage, "cache_read_input_tokens", 0) or 0) * PRICE_CACHED + x.usage.output_tokens * PRICE_OUT + PRICE_SEARCH * (getattr(
             getattr(x.usage, "server_tool_use", None), "web_search_requests", 0) or 0) for x in rounds or [r])
@@ -203,7 +259,7 @@ class Team:
             raise ValueError(f"{role} reply was cut off")
         if not schema:  # search replies carry citations, which rule out a schema
             text = text[text.index("{"):text.rindex("}") + 1]
-        reply = json.loads(text)
+        reply = scrub(json.loads(text))
         if shape and not fits(reply, shape):
             raise ValueError(f"{role} reply does not fit its form")
         return reply
@@ -214,10 +270,10 @@ class Team:
     def order(self, name):
         return self.state["orders"].get(name, ORDERS[name][0])
 
-    def log(self, what, title, detail=""):
+    def log(self, what, title, detail="", brief=""):
         """One line of the team's record, read by the boss at the daily review."""
         with self.lock:
-            self.state["log"].append({"at": self.now.isoformat(), "what": what, "title": title, "detail": detail})
+            self.state["log"].append({"at": self.now.isoformat(), "what": what, "title": title, "detail": detail, **({"brief": brief} if brief else {})})
             day = self.state["scores"].setdefault(self.day, {})
             day[what] = day.get(what, 0) + 1
             self.events.append({"what": what, "title": title, "detail": detail})
@@ -375,8 +431,13 @@ def published():
     import yaml
     out = []
     for p in sorted(WIRE_DIR.glob("*.md")):
-        fm = yaml.safe_load(p.read_text(encoding="utf-8").split("---\n", 2)[1])
-        d = fm["date"]
+        try:
+            fm = yaml.safe_load(p.read_text(encoding="utf-8").split("---\n", 2)[1])
+            d = fm["date"]
+            assert isinstance(d, datetime) and fm["title"]
+        except Exception as e:  # one broken page never stops the desk
+            print(f"::warning::{p.name} could not be read: {type(e).__name__}")
+            continue
         fm["date"] = d.replace(tzinfo=timezone.utc) if d.tzinfo is None else d
         out.append({**fm, "id": p.stem})
     return out
@@ -402,8 +463,18 @@ def fetch_all(now):
     if not articles:
         raise SystemExit("ERROR: every feed came back empty; nothing to work from.")
     # an item that links to a topic page instead of a story gives readers nothing to check
-    articles = [a for a in articles if not INDEX_PAGE.search(urlparse(a["url"]).path)]
-    return articles + kev_articles(now)
+    good = []
+    for a in articles:
+        try:
+            if not INDEX_PAGE.search(urlparse(a["url"]).path) and datetime.fromisoformat(a["published_at"]).tzinfo:
+                good.append(a)
+        except (ValueError, TypeError, KeyError) as e:
+            print(f"::warning::One item from {a.get('source')} was skipped: {type(e).__name__}")
+    try:
+        return good + kev_articles(now)
+    except Exception as e:  # the rest of the news still runs
+        print(f"::warning::CISA's list could not be turned into stories: {type(e).__name__}: {e}")
+        return good
 
 
 def find_feed(site):
@@ -557,9 +628,13 @@ def page_date(url):
     if url not in _dates:
         raw = _html(url)
         first = re.search(r"First Published:?(?:\s|&nbsp;|<[^>]+>)*(\d{4}) ([A-Z][a-z]+) +(\d{1,2})\b", raw)  # Cisco's advisories
-        if first:
-            _dates[url] = datetime.strptime(" ".join(first.groups()), "%Y %B %d").strftime("%Y-%m-%d")
-            return _dates[url]
+        try:
+            if first:  # "Sept" or "Dec" isn't a month name to strptime, so the first three letters decide
+                y, m, d = first.groups()
+                _dates[url] = datetime.strptime(f"{y} {m[:3]} {d}", "%Y %b %d").strftime("%Y-%m-%d")
+                return _dates[url]
+        except ValueError:
+            pass
         # datePublished is the day readers see; published_time can be when the page was first saved
         found = (re.search(r""""datePublished"\s*:\s*"(\d{4}-\d\d-\d\d)""", raw)
                  or re.search(r"""article:published_time["'][^>]*content=["'](\d{4}-\d\d-\d\d)""", raw)
@@ -1450,8 +1525,9 @@ RECHECK_SCHEMA = _schema(verdict={"type": "string", "enum": ["right", "wrong"]},
 SECOND_SCHEMA = _schema(supported={"type": "string", "enum": ["one", "two", "neither"]}, why=_STR)
 
 
-def recheck(team, brief, pool, now):
-    """Read a day-old brief against fresh facts and correct it if it was wrong."""
+def recheck(team, brief, pool, now, last=True, told=""):
+    """Read a day-old brief against fresh facts and correct it if it was wrong.
+    Returns what stood in the way if it isn't settled; unless this is the last try, the next pass tries again."""
     cves = set(brief.get("cves") or [])
     known = {s["url"] for s in brief["sources"]}
     articles = [{**s, "summary": "", "category": "kev" if s["url"].startswith(KEV_PAGE) else "news",
@@ -1463,7 +1539,7 @@ def recheck(team, brief, pool, now):
                  and cves & set(CVE_RE.findall(a["title"] + " " + a["summary"]))][:2]
     facts, _ = gather({"articles": articles})
     if not facts:
-        return
+        return "none of its sources could be read"
     ran = {"headline": brief["title"], "brief": brief["summary"], "action": brief.get("action", "")}
     if brief.get("quick"):
         ran["cves"] = brief.get("cves") or []
@@ -1474,7 +1550,9 @@ Answer "wrong" only if the brief says something that was false, misleading, or w
 If it is wrong, return the corrected headline, brief and action with as few changes as possible, following the rules below, and a correction_note: one plain sentence under 30 words that says what the brief first said and what is right. If it is right, return them unchanged with correction_note "".
 
 {rules(ran)}
-{coaching("standards")}{case_file(team.state.get("files", {}).get(brief["id"]))}
+{coaching("standards")}{case_file(team.state.get("files", {}).get(brief["id"]))}{f"""
+Your last correction of this brief could not run, because: {told}. If the brief is wrong, write one that passes.
+""" if told else ""}
 BRIEF:
 {json.dumps(ran, ensure_ascii=False, indent=1)}
 
@@ -1515,10 +1593,13 @@ FACTS:
     note = r["correction_note"].strip()
     if not note or "\u2014" in note or "http" in note:
         blocking.append("no usable correction note")
-    team.log(f"recheck_{'material' if r['severity'] == 'material' else 'minor'}_error", brief["title"], r["what_was_wrong"])
     if blocking:
         print(f"::warning::The standards editor found an error in {brief['id']} but the correction failed the rules: {blocking}. {r['what_was_wrong']}")
-        return
+        if not last:
+            return "; ".join(map(str, blocking))
+    team.log(f"recheck_{'material' if r['severity'] == 'material' else 'minor'}_error", brief["title"], r["what_was_wrong"], brief=brief["id"])
+    if blocking:
+        return f"an error was found but the correction broke our rules twice. {r['what_was_wrong']}"
     fm = {k: v for k, v in brief.items() if k != "id"
           and not (k == "countermeasures" and r["severity"] == "material")}  # built on the mistake
     fm.update(title=headline_case(r["headline"].strip().rstrip(".")), summary=r["brief"].strip(),
@@ -1850,11 +1931,34 @@ def must_decide(state, now_at):
     return out
 
 
+def too_thin(team, d):
+    """Why there isn't enough on the record yet for this order, or "" if there is. Code holds the line, not the boss."""
+    state = team.state
+    week = results(state, sorted(state["scores"])[-7:])
+    if not week or week["briefs"] < TRIAL_BRIEFS:
+        return f"fewer than {TRIAL_BRIEFS} stories have run this week"
+    if d["order"] == "social_posts":
+        seen = sum("X_numbers" in r or "Bluesky_numbers" in r for r in state.get("posted", {}).values())
+        if seen < SOCIAL_EVIDENCE:
+            return f"only {seen} posts have reader numbers, and it takes {SOCIAL_EVIDENCE}"
+    now_on = next((o for o in reversed(state["decisions"]) if o["order"] == d["order"] and o["status"] == "open"), None)
+    if now_on:  # an order gets a fair run before it is changed again, unless errors are reaching readers
+        since = results(state, [x for x in state["scores"] if now_on["day"] < x])
+        if (not since or since["briefs"] < TRIAL_BRIEFS) and not (since and since["recheck_errors"]):
+            return f"the order given on {now_on['day']} hasn't had {TRIAL_BRIEFS} stories yet"
+    return ""
+
+
 def give_orders(team, decisions):
     """Put the boss's orders into force. Returns the ones that count."""
     state, given = team.state, []
     for d in decisions[:MAX_DECISIONS]:
         if d["value"] not in ORDERS[d["order"]] or d["value"] == team.order(d["order"]):
+            continue
+        thin = too_thin(team, d)
+        if thin:
+            print(f"[wire:boss] order held, {d['order']} to {d['value']}: {thin}")
+            team.log("order_held", d["order"], f"{d['value']}: {thin}")
             continue
         for old in state["decisions"]:
             if old["order"] == d["order"] and old["status"] == "open":
@@ -2052,7 +2156,7 @@ This is a strong team, not one you babysit. People add to and sharpen their own 
 
 In "decisions", give orders. Code carries them out from the next story on, and checks on the day you set whether you got the result you promised. Your record of hits and misses goes to the publisher.
 - decide when the numbers show a problem that notes haven't fixed, when money is buying nothing, or when readers are at risk. Don't wait for perfect data, and don't order for show: no order is right on a good day
-- with fewer than {TRIAL_BRIEFS} stories in the last week, give none: code holds it
+- code holds an order without enough behind it: fewer than {TRIAL_BRIEFS} stories in the last week, an order on the same thing that hasn't had {TRIAL_BRIEFS} stories yet (unless errors are reaching readers), or "social_posts" with fewer than {SOCIAL_EVIDENCE} counted posts. "order_held" in the record shows which
 - when a target is listed under TARGETS MISSED you must give an order. Sharper notes are not an answer, and neither is waiting for more data: every order can be reversed, and a wrong one teaches you something
 - at most {MAX_DECISIONS}. Each names one order, a value copied exactly from its list, why, the measure it will move, the number you promise and in how many days (2 to 7)
 - an order that missed its target is yours to fix: change it or reverse it, and say which. One that worked stays
@@ -2133,7 +2237,7 @@ LEFT OUT BY THE DESK:
             r[role] = people.get(role) or {"rating": "good", "assessment": "Not reviewed today.", "credit": "", "notes": old[role],
                                            "goal": goals[role]["goal_you_set"] or now_at[role] or 0}
     usable = lambda: [d for d in r["decisions"] if d["value"] in ORDERS[d["order"]] and d["value"] != team.order(d["order"])]
-    if (misses or stuck) and not usable():
+    if (misses or stuck) and week and week["briefs"] >= TRIAL_BRIEFS and not usable():
         print("[wire:boss] no order on a missed target; asked again")
         try:
             r["decisions"] = team.ask("review", ask + f"""
@@ -2195,6 +2299,7 @@ You already wrote the review. You gave no order, and the newsroom is missing {",
 # --- publisher ------------------------------------------------------------------
 def write_brief(path, fm):
     """Front matter strings are JSON, which is valid YAML."""
+    fm = {k: scrub(v) for k, v in fm.items()}
     out = ["---", "layout: wire"]
     for k, v in fm.items():
         if k == "date":
@@ -2204,7 +2309,12 @@ def write_brief(path, fm):
         elif k != "layout":
             out.append(f"{k}: {json.dumps(v, ensure_ascii=False)}")
     WIRE_DIR.mkdir(exist_ok=True)
+    before = path.read_text(encoding="utf-8") if path.exists() else None
     path.write_text("\n".join(out + ["---", ""]), encoding="utf-8", newline="\n")
+    bad = check_file(path)
+    if bad:  # one bad file would stop the whole site from publishing
+        path.unlink() if before is None else path.write_text(before, encoding="utf-8", newline="\n")
+        raise ValueError(f"the page would not load: {bad[0]}")
 
 
 def kev_status(cves):
@@ -2271,17 +2381,36 @@ def boss_rounds(team, briefs, pool, now):
     state = team.state
     due = [b for b in briefs if b["id"] not in state["rechecked"] and not b.get("corrected")
            and timedelta(hours=RECHECK_AFTER_HOURS) <= now - b["date"] <= timedelta(days=3)]
+    tried = state.setdefault("recheck_tries", {})
     for b in due[:RECHECKS_PER_RUN]:
-        state["rechecked"].append(b["id"])
+        n, told = tried.get(b["id"], [0, ""])
+        last = n + 1 >= MAX_TRIES
         try:
-            recheck(team, b, pool, now)
+            stuck = recheck(team, b, pool, now, last, told)
         except Exception as e:
             print(f"::warning::The boss could not recheck {b['id']}: {type(e).__name__}: {e}")
-    if state["log"] and review_due(state, now):
+            if our_side(e):  # not the brief's fault, so it isn't a try
+                break
+            stuck = type(e).__name__
+        if stuck and not last:
+            tried[b["id"]] = [n + 1, stuck[:300]]
+            continue
+        tried.pop(b["id"], None)
+        state["rechecked"].append(b["id"])
+        if stuck:
+            team.log("recheck_stuck", b["title"], stuck, brief=b["id"])
+    day, n = state.get("review_tries", ["", 0])
+    n = n if day == team.day else 0
+    if state["log"] and review_due(state, now) and n < MAX_TRIES:
+        state["review_tries"], before = [team.day, n + 1], team.spent
         try:
             review(team, now)
         except Exception as e:
-            print(f"::warning::The daily review failed and will run on the next pass: {type(e).__name__}: {e}")
+            print(f"::warning::The daily review failed (try {n + 1} of {MAX_TRIES} today): {type(e).__name__}: {e}")
+            if our_side(e) and team.spent == before:  # nothing was bought, so it isn't a try
+                state["review_tries"] = [team.day, n]
+            elif n + 1 >= MAX_TRIES:
+                team.log("review_stuck", "The daily review", type(e).__name__)
 
 
 def released(team, urgent):
@@ -2347,6 +2476,7 @@ def run(client, state, now, articles=None, pool=None):
     start = team.spent
     if articles is None:
         articles = fetch_all(now)
+    articles = scrub(articles)
     fresh = scout(state, briefs, now, articles)
     print(f"[wire:scout] {now:%Y-%m-%d %H:%M} UTC: {len(fresh)} new stories, {len(state['pending'])} waiting")
     today = sum(b["date"].strftime("%Y-%m-%d") == team.day for b in briefs)
@@ -2361,6 +2491,8 @@ def run(client, state, now, articles=None, pool=None):
         except Exception as e:
             for a in fresh:  # let the next pass see them again
                 state["seen"].pop(a["id"], None)
+            if not isinstance(e, OutOfMoney):
+                team.log("outage", "The news desk", type(e).__name__)
             print(f"::warning::The Wire's desk call failed, retrying next pass: {e}")
             picks, desk_ok = [], False
         for p in picks:
@@ -2403,7 +2535,13 @@ def run(client, state, now, articles=None, pool=None):
         open_file(team, s)
     with ThreadPoolExecutor(MAX_PER_RUN) as ex:
         list(ex.map(look_up, batch))
-    read = lambda s: gather(s, team.dial("characters_read_per_found_page"))
+    def read(s):
+        try:
+            return gather(s, team.dial("characters_read_per_found_page"))
+        except Exception as e:  # a page nobody can parse costs us that story, not the pass
+            print(f"::warning::The facts for a story could not be gathered: {type(e).__name__}: {e}")
+            return "", []
+
     gathered = [read(s) for s in batch]  # one at a time: NVD limits requests
     for n, s in enumerate(batch):
         if not gathered[n][0] and "research" not in s and team.order("research") != "none":
@@ -2419,20 +2557,32 @@ def run(client, state, now, articles=None, pool=None):
             return report(team, story, prior, recent, facts, now)
         except Exception as e:
             print(f"::warning::The Wire could not finish a brief: {type(e).__name__}: {e}")
+            if our_side(e):
+                if not isinstance(e, OutOfMoney):
+                    team.log("outage", story["articles"][0]["title"], type(e).__name__)
+                return "waits", None
             return "held", None
 
     with ThreadPoolExecutor(MAX_PER_RUN) as ex:
         results = list(ex.map(work, zip(batch, gathered)))
     for story, (outcome, b) in zip(batch, results):
         if outcome == "published":
-            wrote.append(publish(b, story, now))
-            state.setdefault("files", {})[wrote[-1].stem] = story["file"]  # for updates, rechecks and corrections
+            try:
+                wrote.append(publish(b, story, now))
+                state.setdefault("files", {})[wrote[-1].stem] = story["file"]  # for updates, rechecks and corrections
+            except Exception as e:
+                print(f"::warning::An approved brief could not be saved: {type(e).__name__}: {e}")
+                outcome = "held"
+        if outcome == "waits":  # an outage or an empty purse says nothing about the story
+            keep.append(story)
         elif outcome == "held":
             story["tries"] += 1
             if story["tries"] < MAX_TRIES:
                 keep.append(story)
             else:
                 team.log("dropped", story["articles"][0]["title"], f"could not be confirmed in {MAX_TRIES} tries")
+                if story["urgent"] or story.get("importance", 3) >= 4:
+                    team.log("dropped_big", story["articles"][0]["title"])
                 print(f"[wire:editor] dropped after {MAX_TRIES} tries: {story['articles'][0]['title']}")
     state["pending"] = keep
     if team.spent >= MAX_DOLLARS_PER_DAY:
@@ -2483,10 +2633,12 @@ def main():
     else:
         try:
             overrule(state)
+            state["last_pass"] = now.isoformat()  # wire_social.py: a brief from this pass can't have been posted yet
             run(client, state, now)
         finally:  # money already spent must count, whatever went wrong
             save_state(state, now)
     save_state(state, now)
+    back_up_posts(state)
     export_team(state, now, "test" if "--replay" in args else "live")
 
 
