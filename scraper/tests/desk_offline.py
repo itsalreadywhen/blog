@@ -1,0 +1,47 @@
+import sys,json,shutil,copy; sys.path.insert(0,'w/scraper')
+from pathlib import Path
+from datetime import datetime,timezone,date
+import yaml, standards_desk as D, platform_team as P
+T=Path('dtest'); shutil.rmtree(T,ignore_errors=True); T.mkdir(); D.LEDGER=T/'_data/corrections.yml'
+src=Path('mainsrc/_field_notes/2026-12-18-field-note.md'); raw=src.read_text(encoding='utf-8')
+now=datetime(2026,12,19,17,30,tzinfo=timezone.utc)
+FACTS='The vendor says the flaw affects version 9.1.5 and earlier, and that version 9.1.6 fixes the problem for all customers. Attackers used it.'
+Q='version 9.1.6 fixes the problem for all customers'
+def page(settled=()):
+    f=T/'2026-12-18-field-note.md'; f.write_text(raw,encoding='utf-8'); fm=yaml.safe_load(raw.split('---',2)[1])
+    po=lambda c:[dict(channel=c,id=c+'1',cid='c',text='t')]
+    return dict(kind='field_note',path=f,date=date(2026,12,18),title=fm['title'],summary=fm['summary'],url='https://itsalreadywhen.com/field-notes/2026/12/18/field-note/',social={c:po(c) for c in D.CHANNELS},settled=list(settled),facts=FACTS)
+w=page()['summary'].split()[0]
+base=dict(verdict='correct',what_was_wrong='x',evidence=Q,edits=[dict(find=w,replace='Vendor 9.1.6')],note='This note first said 9.1.5. The fix is 9.1.6.',social='we first said 9.1.5 fixes it. The fix is 9.1.6.',channels=['X','Mastodon'])
+ok=dict(approve=True,why='y',note=base['note'],social=base['social'],lesson='')
+sent=[]; D.REPLY={c:(lambda c:lambda p,t:(sent.append((c,p['id'],t)),'id')[1])(c) for c in D.CHANNELS}
+D.repost_missing=lambda *a:[]
+def go(case,ruling=ok,second='no',live=True,settled=(),data=None,findings=(),whole=True):
+    sent.clear(); asked.clear(); D.LEDGER.unlink(missing_ok=True); pg=page(settled); data={} if data is None else data
+    def ask(c,role,prompt,schema,**k):
+        asked.append(role); r={'standards editor':case,'second reader':dict(main_claim='m',holds=second,why='w'),'boss':ruling}[role]
+        assert set(r)==set(schema['required']); return copy.deepcopy(r)
+    c=D.work(ask,None,data,[pg],D.CHANNELS,list(findings),now,live,pages=[pg] if whole else None); return c[-1] if c else None,pg['path'].read_text(encoding='utf-8'),data
+asked=[]
+c,t,d=go(base); assert c['status']=='done',c['problems']; assert '*Correction, December 19: This note first said 9.1.5.' in t and [s[0] for s in sent]==['X','Mastodon'] and sent[0][2].startswith('Correction to our December 18 post: we first') and t.count('Vendor 9.1.6')>=2 and yaml.safe_load(D.LEDGER.read_text())[0]['kind']=='correction'
+assert t.split('## Resources')[1]==raw.replace('\r\n','\n').split('## Resources')[1]; json.dumps(d)
+c,t,_=go(base,live=False); assert c['status']=='test' and t==raw.replace('\r\n','\n') and not sent and not D.LEDGER.exists()
+c,t,_=go(base,ruling={**ok,'approve':False}); assert c['status']=='refused' and not sent and t==raw.replace('\r\n','\n')
+for ch,bad in (({'evidence':'this sentence is not found anywhere in those facts'},'word for word'),({'edits':[dict(find='zzz nothing',replace='a')]},"doesn't match"),({'edits':[]},'no edits'),({'edits':[dict(find=w,replace='CVE-2026-999999')]},'CVE'),({'edits':[dict(find=w,replace='Vendor 8.8.8')]},'versions')):
+    c,t,_=go({**base,**ch}); assert c['status']=='held' and bad in ' '.join(c['problems']) and not sent,(ch,c['problems'])
+for n in (dict(note='See https://x.test now'),dict(social='a'*260),dict(note='a \u2014 b')):
+    c,_,_=go(base,ruling={**ok,**n}); assert c['status']=='held' and not sent,n
+R={**base,'verdict':'retract','edits':[],'channels':[]}
+c,t,_=go(R); assert c['status']=='done' and 'title: "Retracted: ' in t and 'retracted: true' in t and '*Retracted, December 19:' in t and [s[0] for s in sent]==D.CHANNELS and sent[0][2].startswith('Retraction of our'),c
+for s in ('partly','yes'):
+    c,t,_=go(R,second=s); assert c['status']=='held' and not sent and 'second reader' in c['problems'][0]
+d={'cases':[{'status':'done','at':'2026-12-19T01:00'}]*2}; c,_,_=go(base,data=d); assert c['status']=='held' and 'already 2' in c['problems'][0]
+# a post that contradicts a page that is already right: no page change, no repeat once settled
+F=[dict(url=page()['url'],severity='wrong',channel='Bluesky',problem='says both')]; body=D._draft_from_post(raw)[1]; q=' '.join(max(body.split('\n'),key=len).split()[:12])
+A={**base,'social':'we first tied both flaws to the breach. Only one is.','evidence':q,'edits':[],'note':'','channels':['Bluesky']}; data={'reread':[page()['url']]}
+c,t,_=go(A,ruling={**ok,'note':'','social':A['social']},findings=F,whole=False,data=data); assert c['status']=='done' and [s[0] for s in sent]==['Bluesky'] and t==raw.replace('\r\n','\n'),c
+c,_,_=go(A,findings=F,whole=False,settled=['Bluesky'],data={'reread':[page()['url']]}); assert c is None and not sent
+c,_,_=go({**base,'verdict':'right'}); assert c['status']=='right' and asked==['standards editor']
+def boom(p,t): raise RuntimeError
+D.REPLY['X']=boom; c,t,_=go(base); assert c['replies']=={'X':'failed: RuntimeError','Mastodon':'id'}
+print('DESK OK')

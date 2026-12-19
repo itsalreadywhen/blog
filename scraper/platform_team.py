@@ -11,8 +11,9 @@ and learns what readers respond to.
 python scraper/platform_team.py            check the last 4 days
 python scraper/platform_team.py --review   check 14 days, then the weekly review
 
-It reads the channels and writes platform_notes.json. It never posts, edits or
-deletes anything in public. The notes are the team's own business: the repo and its
+It reads the channels and writes platform_notes.json. Only the standards desk
+(standards_desk.py) corrects or posts anything in public, and only when the
+repository variable STANDARDS_DESK_LIVE is "true". Nothing is ever deleted. The notes are the team's own business: the repo and its
 logs are public, so the file lives in the workflow cache and the log shows only counts.
 """
 import argparse
@@ -33,6 +34,7 @@ NOTES = Path(__file__).parent / "platform_notes.json"
 SITE = "https://itsalreadywhen.com"
 FOLDERS = {"_posts": ("issue", ""), "_field_notes": ("field_note", "/field-notes"), "_rtfm": ("rtfm", "/rtfm")}
 MAX_NOTES, MAX_WORDS = 6, 45
+NOTICE = re.compile(r"\s*(Correction|Retraction)\b")
 # An experiment is not judged on noise. Code holds this line, not the model.
 MIN_POSTS, MIN_VIEWS = 8, 400
 
@@ -68,7 +70,7 @@ def site_posts(since):
             _, fm, body = p.read_text(encoding="utf-8").split("---", 2)
             fm = yaml.safe_load(fm)
             out.append({"kind": kind, "date": d, "title": str(fm.get("title", "")), "summary": str(fm.get("summary", "")),
-                        "body": body.strip(), "url": f"{SITE}{prefix}/{d:%Y/%m/%d}/{p.stem[11:]}/"})
+                        "path": p, "body": body.strip(), "url": f"{SITE}{prefix}/{d:%Y/%m/%d}/{p.stem[11:]}/"})
     return out
 
 
@@ -88,16 +90,19 @@ def from_x(days):
     me = c.get_me(user_auth=True, user_fields=["public_metrics"]).data
     r = c.get_users_tweets(me.id, max_results=min(100, max(10, days * 4)), user_auth=True, exclude=["retweets"],
                            start_time=(datetime.now(timezone.utc) - timedelta(days=days)).replace(microsecond=0),
-                           tweet_fields=["created_at", "public_metrics", "attachments", "entities"],
+                           tweet_fields=["created_at", "public_metrics", "attachments", "entities", "referenced_tweets"],
                            expansions=["attachments.media_keys"], media_fields=["alt_text"])
     alt = {m.media_key: m.alt_text or "" for m in (r.includes or {}).get("media", [])}
     posts = []
     for t in r.data or []:
         keys = (t.attachments or {}).get("media_keys", [])
-        if not keys:  # thread parts and link replies
+        if not keys:  # thread parts and link replies; corrections are kept
+            if NOTICE.match(t.text):
+                parent = next((r.id for r in t.referenced_tweets or [] if r.type == "replied_to"), "")
+                posts.append({"channel": "X", "at": t.created_at, "text": seen(t), "id": str(t.id), "notice": True, "reply_to": str(parent)})
             continue
         m = t.public_metrics
-        posts.append({"channel": "X", "at": t.created_at, "text": seen(t), "views": m["impression_count"],
+        posts.append({"channel": "X", "id": str(t.id), "at": t.created_at, "text": seen(t), "views": m["impression_count"],
                       "likes": m["like_count"], "reposts": m["retweet_count"] + m["quote_count"],
                       "card": alt.get(keys[0], "")})
     return {"followers": me.public_metrics["followers_count"]}, posts
@@ -109,9 +114,10 @@ def from_bluesky(days):
     who = requests.get(f"{api}/app.bsky.actor.getProfile", params={"actor": actor}, timeout=30)
     who.raise_for_status()
     feed = requests.get(f"{api}/app.bsky.feed.getAuthorFeed", timeout=30,
-                        params={"actor": actor, "limit": 60, "filter": "posts_no_replies"})
+                        params={"actor": actor, "limit": 60, "filter": "posts_with_replies"})
     feed.raise_for_status()
-    posts = [{"channel": "Bluesky", "at": datetime.fromisoformat(p["record"]["createdAt"].replace("Z", "+00:00")),
+    posts = [{"channel": "Bluesky", "id": p["uri"], "cid": p["cid"], "notice": bool(NOTICE.match(p["record"]["text"])),
+              "reply_to": p["record"].get("reply", {}).get("parent", {}).get("uri", ""), "at": datetime.fromisoformat(p["record"]["createdAt"].replace("Z", "+00:00")),
               "text": p["record"]["text"], "views": None, "likes": p.get("likeCount", 0), "reposts": p.get("repostCount", 0),
               "card": ""} for p in (x["post"] for x in feed.json()["feed"] if "reason" not in x)]
     return {"followers": who.json().get("followersCount", 0)}, posts
@@ -125,11 +131,12 @@ def from_mastodon(days):
     me.raise_for_status()
     me = me.json()
     r = requests.get(f"{base}/api/v1/accounts/{me['id']}/statuses", timeout=30,
-                     params={"limit": 40, "exclude_replies": "true", "exclude_reblogs": "true"})
+                     params={"limit": 40, "exclude_reblogs": "true"})
     r.raise_for_status()
     import html
     return {"followers": me["followers_count"]}, [
-        {"channel": "Mastodon", "at": datetime.fromisoformat(s["created_at"].replace("Z", "+00:00")),
+        {"channel": "Mastodon", "id": s["id"], "reply_to": s.get("in_reply_to_id") or "",
+         "notice": bool(NOTICE.match(re.sub(r"<[^>]+>", "", s["content"]))), "at": datetime.fromisoformat(s["created_at"].replace("Z", "+00:00")),
          "text": html.unescape(re.sub(r"<[^>]+>", " ", s["content"])), "views": None, "likes": s["favourites_count"],
          "reposts": s["reblogs_count"], "card": ""} for s in r.json()]
 
@@ -145,8 +152,9 @@ def collect(days):
             problems.append(f"{name} could not be read: {type(e).__name__}")
             print(f"::warning::{name}: {type(e).__name__}")
     for s in site:
-        s["social"] = {}
-    for p in posts:
+        s["social"], s["settled"] = {}, []
+    notices = [p for p in posts if p.get("notice")]
+    for p in [p for p in posts if not p.get("notice") and not p.get("reply_to")]:
         near = [s for s in site if abs((p["at"].date() - s["date"]).days) <= 1]
         score = lambda s: max(difflib.SequenceMatcher(None, p["text"].lower(), x.lower()).ratio()
                               for x in (s["summary"], f"{s['title']} {s['summary']}"))
@@ -155,6 +163,12 @@ def collect(days):
             best["social"].setdefault(p["channel"], []).append(p)
         else:
             problems.append(f"{p['channel']}, {p['at']:%B %d}: this post matches no page on the site: {p['text'][:90]!r}")
+    for s in site:  # a post we already corrected in public is settled
+        dated = f"our {s['date']:%B} {s['date'].day} post"
+        for n in notices:
+            ids = [p["id"] for p in s["social"].get(n["channel"], [])]
+            if n["reply_to"] in ids if n["reply_to"] else dated in n["text"] and s["kind"] != "rtfm":
+                s["settled"].append(n["channel"])
     today = datetime.now(timezone.utc).date()
     for s in site:
         if s["date"] > since.date() and s["date"] < today:
@@ -194,7 +208,7 @@ For each, "post" is its number, "page_says" quotes the page in under 25 words, a
 """, AUDIT)
     out = []
     for f in r["findings"]:
-        if 1 <= f["post"] <= len(rows):
+        if 1 <= f["post"] <= len(rows) and f["channel"] not in rows[f["post"] - 1]["settled"]:
             out.append({**f, "url": rows[f["post"] - 1]["url"]})
     return out
 
@@ -323,6 +337,8 @@ def main():
     findings = audit(client, site)
     data["findings"] = [{k: f[k] for k in ("url", "channel", "severity", "problem", "fix")} for f in findings]
     data["problems"], data["checked"] = problems, now.isoformat()
+    import standards_desk
+    standards_desk.work(ask, client, data, site, channels, findings, now, os.environ.get("STANDARDS_DESK_LIVE") == "true")
     if a.review:
         weekly(client, data, site, channels, problems, findings, now)
     NOTES.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")

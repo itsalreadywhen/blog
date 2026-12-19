@@ -15,7 +15,7 @@ class U: input_tokens=5000; output_tokens=1000
 class R: stop_reason='end_turn'; usage=U
 good=dict(headline='Acme Fixes Exploited Gateway Flaw in Version 4.5.6',brief='Acme fixed CVE-2026-12345 in version 4.5.6 after attackers reached 1,200 hosts. '+'It affects gateways. '*12,action='Upgrade to 4.5.6.')
 kevb=dict(headline='Cisco ASA Overflow Is Being Exploited, CISA Says',brief='CISA added CVE-2026-777 to KEV. '+'It affects gateways. '*13,action='Patch by the deadline.')
-FILL=dict(objection='',dispute='',rulings=[],to_checker='Unsure about the host count.',to_reporter='',to_desk='',summary='Fine.',waste=[],dial='none',to=0,why='',for_publisher='',budget=dict(approve=False,why='No proposal.'),own_mistakes='None found.',says='I was slow.',proposal='Lead with the affected product every time.',proposal_for='reporter')
+FILL=dict(objection='',dispute='',rulings=[],to_checker='Unsure about the host count.',to_reporter='',to_desk='',summary='Fine.',waste=[],dial='none',to=0,why='',for_publisher='',budget=dict(approve=False,why='No proposal.'),decisions=[],own_mistakes='None found.',says='I was slow.',proposal='Lead with the affected product every time.',proposal_for='reporter')
 class X: url='https://vendor.test/adv'; title='Vendor advisory'
 class Bl: type='web_search_tool_result'; content=[X]
 class RR(R): content=[Bl]
@@ -130,6 +130,19 @@ for fixes,cost,err,days,want in ((8,3.0,0,3,('kept',1)),(16,3.0,0,3,('reversed',
 thin={'scores':{'2026-12-01':{'published_first_time':2}},'spend':{}}; assert wire.start_trial(wire.Team(None,thin,now),A,dict(approve=True,why='y'))=='waiting'
 assert wire.measure('reporter',[dict(what='checker_fix')]*3+[dict(what='published_first_time')]*2,[])==1.5 and wire.measure('engineer',[],[]) is None
 assert X['costs'] and 'reporter' in next(iter(X['costs'].values())) and X['reviews'][0]['audit']['outcome']=='none' and X['reviews'][0]['team']['reporter']['goal']==1.5
+# the boss's orders: only listed values, carried out, and judged on the date they set
+O=lambda o,v,m='dollars_per_brief',g=0.5: dict(order=o,value=v,why='w',measure=m,target=g,days=2)
+Q={'scores':{f'2026-12-0{i}':{'published_first_time':4} for i in range(1,8)},'spend':{f'2026-12-0{i}':(1.6 if i>3 else 4.0) for i in range(1,8)}}
+TQ=wire.Team(None,Q,datetime(2026,12,3,7,tzinfo=timezone.utc)); g=wire.give_orders(TQ,[O('stories_a_day','99'),O('research','none')]); assert [x['order'] for x in g]==['research'] and TQ.order('research')=='none' and g[0]['due']=='2026-12-06'
+TL=wire.Team(None,Q,datetime(2026,12,5,7,tzinfo=timezone.utc)); wire.judge_decisions(TL); assert Q['decisions'][0]['status']=='open'
+TL=wire.Team(None,Q,datetime(2026,12,7,7,tzinfo=timezone.utc)); wire.judge_decisions(TL); assert Q['decisions'][0]['status']=='worked' and Q['decisions'][0]['result']==0.4,Q['decisions']
+Q['decisions'][0].update(status='open',target=0.2); wire.judge_decisions(TL); assert Q['decisions'][0]['status']=='missed'
+m=lambda r,a,g: dict(result=r,asked=a,goal=g); NA=dict.fromkeys(wire.COACHED); 
+assert wire.must_decide({'reviews':[{'team':{'reporter':m(4,3,2.5),'engineer':m(.6,.5,.7)}}]},{**NA,'reporter':3.0,'engineer':.4})==['reporter']
+rr.clear(); calls.clear(); script={**base(),'boss':boss('publish',c=True)}; st['orders']={'research':'none','countermeasures':'none'}; D3=datetime(2026,12,19,9,tzinfo=timezone.utc); st['spend']['2026-12-19']=0; st['pending']=[]
+w=wire.run(None,st,D3,[art(9100,at=D3)]); assert not rr and 'engineer' not in calls and len(w)==1,(calls,len(w)); w[0].unlink()
+for rule,cat,n_ in (('never','advisory',0),('only from an official source','news',0),('only from an official source','advisory',1)):
+    st['orders']={'research':'none','single_source_stories':rule}; st['pending']=[]; script=base(); w=wire.run(None,st,D3,[art(9200+len(rule)*2+n_,cat=cat,at=D3)]); assert len(w)==n_,(rule,cat,len(w)); [x.unlink() for x in w]
 # a pass never starts more than the money left can cover
 for spent,done,want in ((0,True,10),(0,False,8),(4.2,True,1),(4.2,False,0),(5.5,True,0)):
     Z=wire.Team(None,{'spend':{now.strftime('%Y-%m-%d'):spent},'scores':{},'reviewed':now.strftime('%Y-%m-%d') if done else ''},now); assert wire.affordable(Z)==want,(spent,done,wire.affordable(Z))
