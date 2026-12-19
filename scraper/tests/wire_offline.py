@@ -15,7 +15,7 @@ class U: input_tokens=5000; output_tokens=1000
 class R: stop_reason='end_turn'; usage=U
 good=dict(headline='Acme Fixes Exploited Gateway Flaw in Version 4.5.6',brief='Acme fixed CVE-2026-12345 in version 4.5.6 after attackers reached 1,200 hosts. '+'It affects gateways. '*12,action='Upgrade to 4.5.6.')
 kevb=dict(headline='Cisco ASA Overflow Is Being Exploited, CISA Says',brief='CISA added CVE-2026-777 to KEV. '+'It affects gateways. '*13,action='Patch by the deadline.')
-FILL=dict(objection='',dispute='',rulings=[],to_checker='Unsure about the host count.',to_reporter='',to_desk='',summary='Fine.',waste=[],dial='none',to=0,why='',for_publisher='',budget=dict(approve=False,why='No proposal.'),decisions=[],own_mistakes='None found.',says='I was slow.',proposal='Lead with the affected product every time.',proposal_for='reporter')
+FILL=dict(objection='',dispute='',rulings=[],to_checker='Unsure about the host count.',to_reporter='',to_desk='',unconfirmed='',summary='Fine.',waste=[],dial='none',to=0,why='',for_publisher='',budget=dict(approve=False,why='No proposal.'),decisions=[],own_mistakes='None found.',says='I was slow.',proposal='Lead with the affected product every time.',proposal_for='reporter')
 class X: url='https://vendor.test/adv'; title='Vendor advisory'
 class Bl: type='web_search_tool_result'; content=[X]
 class RR(R): content=[Bl]
@@ -287,7 +287,7 @@ assert {r:len(m) for r,m in wire.own_mistakes(lt.events).items()}=={'reporter':2
 wire.NOTES.unlink(missing_ok=True)
 LEARN=dict(mine=True,cause='I merged two ranges.',rule='Read every version range against the advisory before filing.',repeat_of=0,replaces=0,tell='checker',tell_what='Check ranges against the branch list every time.')
 wire.learn_all(lt); ck=wire.load_notes(); assert len(learned)==5 and sum(map(len,ck.values()))==1 and len(ck['reporter'])==1,ck  # one rule, one owner
-assert 'Read every version' in wire.coaching('reporter') and wire.coaching('engineer')=='' and 'Check ranges' not in lt.inbox('checker')
+assert 'Read every version' in wire.coaching('reporter') and wire.coaching('engineer')=='' and 'Check ranges' in lt.inbox('checker')
 LEARN={**LEARN,'rule':'Copy each version range from the advisory, then compare it again before filing.','repeat_of':1}
 t2=wire.Team(None,LS,AT(11)); t2.log('checker_fix','Next','Range again.'); wire.learn_all(t2); ck=wire.load_notes()['reporter']; assert len(ck)==1 and ck[0]['repeats']==1 and ck[0]['note'].startswith('Copy each')
 LEARN={**LEARN,'mine':False,'cause':'The page was cut off.'}; t3=wire.Team(None,LS,AT(13)); t3.log('checker_fix','Next','Gap.'); wire.learn_all(t3); assert len(wire.load_notes()['reporter'])==1 and LS['log'][-1]['what']=='not_mine'
