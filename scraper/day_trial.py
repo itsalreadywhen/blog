@@ -1,30 +1,35 @@
-"""One whole day of the Wire under one day's budget. Publishes nothing."""
+"""Whole days of the Wire, one after another, each under its own budget. Publishes nothing."""
 import json, sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import wire
 from claude_client import make_client
-day = datetime.fromisoformat(sys.argv[1]).replace(tzinfo=timezone.utc)
+days = [datetime.fromisoformat(d).replace(tzinfo=timezone.utc) for d in sys.argv[1].split(",")]
 seed = json.loads((Path(__file__).parent / "day_seed.json").read_text(encoding="utf-8"))
 wire.NOTES.write_text(json.dumps(seed.pop("notes"), ensure_ascii=False), encoding="utf-8")
 state, client = wire.load_state(), make_client()
 state.update(seed)
-state["seen"] = {"replay": day.isoformat()}
+state["seen"] = {"replay": days[0].isoformat()}
 articles = wire.fetch_all(datetime.now(timezone.utc))
 at = lambda a: datetime.fromisoformat(a["published_at"])
-begin = day
-wire.REVIEW_HOUR = 25  # the review comes at the end, when it has the whole day to judge; its cost stays set aside
-for h in range(2, 25, 2):
-    end = day + timedelta(hours=h) - (timedelta(minutes=1) if h == 24 else timedelta(0))
-    new = [a for a in articles if begin < at(a) <= end]
-    try:
-        wire.run(client, state, end, new, [a for a in articles if at(a) <= end])
-    finally:
-        wire.save_state(state, end)
-        wire.export_team(state, end, "test")
-    begin = end
-if state.get("reviewed") != f"{day:%Y-%m-%d}":
-    wire.review(wire.Team(client, state, end), end)
-wire.save_state(state, end)
-wire.export_team(state, end, "test")
-print(f"[wire] day total ${sum(state['spend'].values()):.2f} of ${wire.MAX_DOLLARS_PER_DAY:.2f}")
+kev = dict(wire.kev_catalog())
+wire.REVIEW_HOUR = 25  # the review comes at each day's end; its cost stays set aside
+for day in days:
+    begin = day
+    wire._kev = {c: v for c, v in kev.items() if v["dateAdded"] <= f"{day:%Y-%m-%d}"}  # no peeking at tomorrow
+    print(f"[wire] ===== {day:%Y-%m-%d}: {sum(day < at(a) <= day + timedelta(days=1) for a in articles)} articles")
+    for h in range(2, 25, 2):
+        end = day + timedelta(hours=h) - (timedelta(minutes=1) if h == 24 else timedelta(0))
+        try:
+            wire.run(client, state, end, [a for a in articles if begin < at(a) <= end], [a for a in articles if at(a) <= end])
+        finally:
+            wire.save_state(state, end)
+            wire.export_team(state, end, "test")
+        begin = end
+    if state.get("reviewed") != f"{day:%Y-%m-%d}":
+        wire.review(wire.Team(client, state, end), end)
+    wire.save_state(state, end)
+    wire.export_team(state, end, "test")
+    for s in state["pending"]:
+        print(f"[wire] still waiting at day's end: {'URGENT ' if s['urgent'] else ''}{s.get('importance', 3)} {s['articles'][0]['title']}")
+    print(f"[wire] {day:%Y-%m-%d} total ${state['spend'].get(f'{day:%Y-%m-%d}', 0):.2f} of ${wire.MAX_DOLLARS_PER_DAY:.2f}")

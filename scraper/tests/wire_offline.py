@@ -33,7 +33,7 @@ def gen(c,p,label,schema,rounds=None,**k):
     assert set(r)==set(schema['required']),(role,set(r)^set(schema['required']))
     return json.dumps(r),R
 wire.generate=gen
-pick=lambda a,u='',k='new',urg=False:dict(articles=a,kind=k,update_of=u,urgent=urg,why='w',to_reporter='Watch the version.')
+pick=lambda a,u='',k='new',urg=False,imp=3:dict(articles=a,kind=k,update_of=u,urgent=urg,importance=imp,why='w',to_reporter='Watch the version.')
 ok={**good,'changes':[],'verdict':'publish','hold_reason':''}
 boss=lambda v,n='',u=False,c=False,s=False:dict(standalone=s,countermeasures=c,verdict=v,reason='r',notes=n,urgent=u)
 base=lambda:{'desk':{'stories':[pick([1])]},'reporter':good,'checker':ok,'boss':boss('publish')}
@@ -180,6 +180,6 @@ print('day',ran,round(spent,2)); assert spent<=6.3 and ran[-1][0]>=18 and sum(x=
 # one event, one brief
 S1=lambda i,ti,**k:dict(articles=[dict(id=i,title=ti,summary='',url='https://n.test/'+i)],urgent=False,tries=0,update_of='',why='w',to_reporter='',since='x',**k)
 assert wire.same_event(S1('a','Barracuda CVE-2026-151754 exploited'),S1('b','Root access (CVE-2026-151754)')) and not wire.same_event(S1('a','CISA adds CVE-2026-1111 and CVE-2026-2222'),S1('b','CVE-2026-1111')) and not wire.same_event(S1('a','No number'),S1('b','None here'))
-wt=S1('a','Barracuda zero-day'); tj=wire.Team(None,{'spend':{},'pending':[wt]},AT(9)); script={'desk':{'stories':[dict(articles=[1],kind='update',update_of='waiting-1',urgent=True,why='w',to_reporter='')]}}
+wt=S1('a','Barracuda zero-day'); tj=wire.Team(None,{'spend':{},'pending':[wt]},AT(9)); script={'desk':{'stories':[dict(articles=[1],kind='update',update_of='waiting-1',urgent=True,importance=5,why='w',to_reporter='')]}}
 assert wire.desk(tj,[art(700)],[],AT(9))==[] and len(wt['articles'])==2 and wt['urgent']
 print('ALL OK')

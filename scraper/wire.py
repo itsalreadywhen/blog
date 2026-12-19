@@ -117,7 +117,9 @@ TRIAL_DAYS, TRIAL_BRIEFS = 3, 8  # how much evidence a budget change needs
 MAX_TEAM_SOURCES = 15
 # Not sources: social posts, our own site, and pages anyone can write.
 NOT_SOURCES = ["itsalreadywhen.com", "x.com", "twitter.com", "reddit.com", "facebook.com", "linkedin.com",
-               "youtube.com", "tiktok.com", "medium.com", "wikipedia.org", "quora.com", "substack.com"]
+               "youtube.com", "tiktok.com", "medium.com", "wikipedia.org", "quora.com", "substack.com",
+               # these repeat the official record, which gather() reads itself
+               "cve.org", "nvd.nist.gov", "osv.dev", "cvedetails.com", "cve.threatint.eu"]
 
 
 # --- state ------------------------------------------------------------------
@@ -389,7 +391,7 @@ DESK_SCHEMA = _schema(stories={"type": "array", "items": _schema(
     articles={"type": "array", "items": {"type": "integer"}},
     kind={"type": "string", "enum": ["new", "update"]},
     update_of=_STR,
-    urgent={"type": "boolean"},
+    urgent={"type": "boolean"}, importance={"type": "integer", "enum": [1, 2, 3, 4, 5]},
     why=_STR, to_reporter=_STR)})
 
 
@@ -416,7 +418,9 @@ Group every article about the same event into one story, most detailed article f
 - otherwise: kind "new", with update_of set to ""
 A catalog roundup that lists flaws in several vendors' products is not a story of its own when one of those flaws is in the list or already covered: pick the flaws that matter, each from its best article.
 
-Set urgent to true only when a defender should act today. Put the most important story first. In "why", give the reason in under 15 words. In "to_reporter", tell the reporter in under 30 words what angle matters most or what to be careful with.
+The day's money pays for about eight stories, so pick as if space were scarce. A library or tool few readers run, a flaw that is hard to exploit and not exploited, or a settlement with no new lesson is not worth one of the eight.
+
+Set urgent to true only when a defender should act today. In importance, rank the story against a whole day's news: 5 is widely deployed and under active attack, 4 is serious for many readers, 3 is solid news, 2 and 1 are fine to lose. Put the most important story first. In "why", give the reason in under 15 words. In "to_reporter", tell the reporter in under 30 words what angle matters most or what to be careful with.
 
 JUST IN:
 {listing}
@@ -437,6 +441,7 @@ def join(team, story, into):
     have = {a["url"] for a in into["articles"]}
     into["articles"] = (into["articles"] + [a for a in story["articles"] if a["url"] not in have])[:5]
     into["urgent"] = into["urgent"] or story["urgent"]
+    into["importance"] = max(into.get("importance", 3), story.get("importance", 3))
     print(f"[wire:desk] joined: {story['articles'][0]['title']} -> {into['articles'][0]['title']}")
 
 
@@ -450,9 +455,9 @@ def desk(team, fresh, recent, now):
         taken.update(nums)
         waiting = {f"waiting-{n}": w for n, w in enumerate(team.state["pending"], 1)}
         if s["update_of"] in waiting:
-            join(team, {"articles": [fresh[n - 1] for n in nums], "urgent": s["urgent"]}, waiting[s["update_of"]])
+            join(team, {"articles": [fresh[n - 1] for n in nums], "urgent": s["urgent"], "importance": s["importance"]}, waiting[s["update_of"]])
             continue
-        picked.append({"articles": [fresh[n - 1] for n in nums][:5], "urgent": s["urgent"], "tries": 0,
+        picked.append({"articles": [fresh[n - 1] for n in nums][:5], "urgent": s["urgent"], "importance": s["importance"], "tries": 0,
                        "update_of": s["update_of"] if s["kind"] == "update" and s["update_of"] in ids else "",
                        "why": s["why"], "to_reporter": s["to_reporter"], "since": now.isoformat()})
     return picked
@@ -490,9 +495,13 @@ def gather(story, chars=RESEARCH_CHARS):
         return "", sources
     cves = [c for c, _ in _by_count(CVE_RE.findall("\n".join(blocks)))]
     kev = [_kev_line(kev_catalog()[c]) for c in cves if c in kev_catalog()]
-    if kev:
-        blocks.insert(0, "CISA KEV CATALOG (current; it outranks any NVD line about KEV):\n" + "\n".join(kev))
-    return "\n\n---\n\n".join(nvd(cves[:4]) + blocks), sources
+    absent = [c for c in cves if c not in kev_catalog()]
+    if kev_catalog() and cves:
+        blocks.insert(0, "CISA'S KEV CATALOG, READ DIRECTLY BY US JUST NOW. This settles KEV status; state it without naming NVD and without a hedge.\n"
+                      + "\n".join([*kev, *([f"Not in the catalog: {', '.join(absent)}."] if absent else [])]))
+    records = [line.replace(" The NVD record shows no CISA KEV listing (it can lag a day or two).", "")
+               if kev_catalog() else line for line in nvd(cves[:8])]
+    return "\n\n---\n\n".join(records + blocks), sources
 
 
 def _by_count(items):
@@ -517,6 +526,8 @@ Search (at most {team.dial('searches_per_story')} times) for, in this order:
 1. The original source: the vendor's advisory, the company's statement or regulatory filing, the court record, the government alert, or the researchers' own write-up. News articles repeat it; we want it first-hand.
 2. One independent source that confirms the main claim or challenges it: another research team, another newsroom's own reporting, or scan and exploitation data.
 3. What a defender needs and the first report leaves out: exact affected and fixed versions, signs of compromise, a workaround, how widely it is exposed, whether it fits a pattern.
+
+Stop searching once you have the original source and one independent page; most stories need one search. CVE and KEV records are already read for you, so don't look for them.
 
 Choose at most 3 pages, and only ones about this event. Leave out aggregators, rewrites of a source you already have, marketing pages and anything you would not cite to a skeptical CISO. Fewer good ones beat three weak ones, and an empty list is an honest answer.
 {OBJECT.format(what="the desk got this wrong (it isn't news, it's already settled, the claim doesn't hold up, or the coverage exaggerates it)")}
@@ -554,7 +565,7 @@ Finish with only this JSON object, with URLs copied exactly from the search resu
 
 # --- reporter and checker -------------------------------------------------------
 RULES = f"""- headline: 40 to 75 characters, title case, a plain statement of what happened, led by the vendor, product, victim or actor. Never more certain than the facts
-- brief: 50 to 110 words in one paragraph. What happened, who is affected, and how bad it is. Work from the original source where the facts include one. End with the one piece of analysis the facts support that a defender would not get from the headline: a pattern, what it exposes, what is still unconfirmed. Where sources disagree, say so. Include the CVE ID and whether it is exploited, if either applies. Keep "may", "claims", "suspected" and "up to" where the facts have them, and say who is making a claim that isn't confirmed
+- brief: 60 to 95 words in one paragraph, never over 110. Choose what matters instead of squeezing everything in. What happened, who is affected, and how bad it is. Work from the original source where the facts include one. End with the one piece of analysis the facts support that a defender would not get from the headline: a pattern, what it exposes, what is still unconfirmed. Where sources disagree, say so. Include the CVE ID and whether it is exploited, if either applies. Keep "may", "claims", "suspected" and "up to" where the facts have them, and say who is making a claim that isn't confirmed
 - action: one sentence, 35 words at most, with what a defender should do now and the exact fixed version where the facts give up to three of them; with more, point to the vendor's advisory. Use "" when there is nothing useful to do, rather than generic advice
 - Every name, number, date, version and CVE ID must appear in the facts. Never guess. A CISA alert, an advisory, a KEV listing and an emergency directive are four different things
 - Give dates as dates, not "today" or "yesterday"; briefs are read days later
@@ -593,14 +604,14 @@ def check_prompt(draft, facts, prior, now, talk=""):
 
 Check every claim against the facts: names, numbers, dates, versions, scores, which CVE belongs to which product, who said it and how sure they were, whether it is exploited, patched or in KEV, and which versions are affected and which are fixed. Then check the action would work against this attack as the facts describe it: not a fix that isn't out yet, a check the attacker evades, or half of a two-step fix. Check that no sentence is copied from an article.
 
-Correct what is wrong and leave the rest as it is. List each correction in "changes" with what the facts say. Set verdict to "hold", with a reason, only when the facts contradict each other on the main point or don't support the story at all; otherwise "publish". Return the full headline, brief and action either way, following these rules:
+Correct what is wrong and leave the rest as it is. In "changes", list only real corrections, each with what the facts say: something the draft got wrong, stated more surely than the facts do, or pinned on the wrong source, or an action that would fail. Trims, smoother wording and points that check out don't belong there. Set verdict to "hold", with a reason, only when the facts contradict each other on the main point or don't support the story at all; otherwise "publish". Return the full headline, brief and action either way, following these rules:
 {_earlier(prior)}
 {RULES}
 {coaching("checker")}{talk}
 You work with the same reporter and desk every day. If this draft shows a habit worth changing, put one general lesson for the reporter in "to_reporter", and one for the desk in "to_desk" if the story was badly chosen or grouped. Under 30 words each, what to do next time, with no company, product, CVE or link in it. Use "" when there is nothing to teach, which is most of the time.
 {OBJECT.format(what="the story should not run, or leads with the wrong thing, even after your corrections")}
 
-DRAFT:
+DRAFT (the brief is {len(draft["brief"].split())} words and the action {len(draft["action"].split())}, counted by code):
 {json.dumps(draft, ensure_ascii=False, indent=1)}
 
 FACTS:
@@ -1610,10 +1621,13 @@ def run(client, state, now, articles=None, pool=None):
 
     stale = (now - timedelta(hours=24)).isoformat()
     queue, wrote = [s for s in state["pending"] if s["since"] > stale], []
+    for s in state["pending"]:
+        if s["since"] <= stale:
+            team.log("missed_urgent" if s["urgent"] else "expired", s["articles"][0]["title"], "waited a day without money or room")
     room = min(MAX_PER_RUN, min(state.get("day_limit", MAX_PER_DAY), team.dial("stories_a_day"), int(team.order("stories_a_day"))) - today)
     batch, keep, plain = [], [], affordable(team, urgent=False)
     most = min(room, affordable(team))
-    for s in sorted(queue, key=lambda s: not s["urgent"]):  # urgent first; ordinary stories can't use its money
+    for s in sorted(queue, key=lambda s: (not s["urgent"], -s.get("importance", 3))):  # ordinary stories can't use urgent money
         if len(batch) < most and (s["urgent"] or len(batch) < plain):
             batch.append(s)
         else:
