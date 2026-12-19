@@ -106,6 +106,13 @@ def trim(text, limit):
     return cut + "..."
 
 
+def with_link(words, label, link, tags):
+    """One X post: what happened, then the link, then the tags. X counts any link as 23 characters."""
+    words = unlinked(words.strip())
+    room = 276 - 23 - len(label) - len(tags) - 6  # two blank lines, ": " and the link
+    return f"{trim(words, room)}\n\n{label}: {link}\n\n{tags}"
+
+
 def unlinked(text):
     """X turns ASP.NET into a link to a website; an invisible joiner stops that."""
     return text.replace("ASP.NET", "ASP.\u2060NET")

@@ -78,11 +78,13 @@ def site_posts(since):
     return out
 
 
-def seen(t):
+def seen(t, own=True):
     """The post as a reader sees it: X's raw text swaps every link for a t.co code."""
     import html
     text = t.text
     for u in (t.entities or {}).get("urls", []):
+        if not own and "itsalreadywhen.com" in (u.get("expanded_url") or ""):
+            text = re.sub(r"(?:\n\n[\w #]+: )?" + re.escape(u["url"]), "", text)  # the link line, not part of the story
         text = text.replace(u["url"], "" if u.get("media_key") or "pic." in u.get("display_url", "") else u.get("display_url", ""))
     return html.unescape(text).strip()
 
@@ -107,7 +109,7 @@ def from_x(days):
                 posts.append({"channel": "X", "at": t.created_at, "text": seen(t), "id": str(t.id), "notice": True, "reply_to": str(parent)})
             continue
         m = t.public_metrics
-        posts.append({"channel": "X", "id": str(t.id), "at": t.created_at, "text": seen(t), "views": m["impression_count"],
+        posts.append({"channel": "X", "id": str(t.id), "at": t.created_at, "text": seen(t, own=False), "views": m["impression_count"],
                       "likes": m["like_count"], "reposts": m["retweet_count"] + m["quote_count"],
                       "card": alt.get(keys[0], "")})
     return {"followers": me.public_metrics["followers_count"]}, posts
