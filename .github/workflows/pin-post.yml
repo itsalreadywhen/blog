@@ -7,7 +7,7 @@ on:
     inputs:
       mode:
         type: choice
-        options: [check, post]
+        options: [check, post, look]
         default: check
 
 permissions:

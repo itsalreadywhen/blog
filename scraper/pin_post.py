@@ -2,6 +2,8 @@
 
   pin_post.py check   shows what is pinned now and the text; changes nothing
   pin_post.py post    publishes the post where it is missing, then pins it
+  pin_post.py look    puts assets/brand's picture and banner on Bluesky; X and
+                      Mastodon are changed on their own sites
 
 Safe to run twice: an introduction that is already up is found and reused, and
 something else that is already pinned is never replaced. X has no way to pin
@@ -82,6 +84,22 @@ def bluesky(go):
     print(f"[bluesky] introduction: {link}")
 
 
+def bluesky_look():
+    from pathlib import Path
+    s = ok(requests.post(f"{BSKY}/com.atproto.server.createSession", timeout=TIMEOUT, json={
+        "identifier": os.environ["BLUESKY_HANDLE"].strip().lstrip("@"), "password": os.environ["BLUESKY_APP_PASSWORD"].strip()}))
+    h = {"Authorization": f"Bearer {s['accessJwt']}"}
+    where = {"repo": s["did"], "collection": "app.bsky.actor.profile", "rkey": "self"}
+    profile = ok(requests.get(f"{BSKY}/com.atproto.repo.getRecord", params=where, headers=h, timeout=TIMEOUT))
+    brand = Path(__file__).parent.parent / "assets" / "brand"
+    new = {k: ok(requests.post(f"{BSKY}/com.atproto.repo.uploadBlob", data=(brand / f).read_bytes(), timeout=TIMEOUT,
+                               headers={**h, "Content-Type": "image/png"}))["blob"]
+           for k, f in (("avatar", "profile-picture.png"), ("banner", "banner.png"))}
+    ok(requests.post(f"{BSKY}/com.atproto.repo.putRecord", headers=h, timeout=TIMEOUT, json={
+        **where, "swapRecord": profile["cid"], "record": {**profile["value"], **new}}))
+    print("[bluesky] new picture and banner are up")
+
+
 def mastodon(go):
     base = os.environ["MASTODON_INSTANCE"].strip().rstrip("/")
     base = base if base.startswith("http") else f"https://{base}"
@@ -103,6 +121,8 @@ def mastodon(go):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["look"]:
+        sys.exit(bluesky_look())
     go, failed = sys.argv[1:] == ["post"], False
     assert len(words(short=True)) <= 300 and len(re.sub(r"https://\S+", "x" * 23, words())) <= 280
     print(words(short=True) + "\n")
