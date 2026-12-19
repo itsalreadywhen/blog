@@ -19,10 +19,12 @@ import requests
 
 import post_social
 import wire
-from x_thread import utm, with_link, x_len
+from x_thread import unlinked, utm, with_link, x_len
 
 FRESH = timedelta(hours=6)   # older than this is not news on a timeline
 MAX_TRIES = 3
+PER_PASS = 3                 # a burst reads like a bot; the rest go out on the next pass
+X_LINKS_A_DAY = 8            # X charges about 20 cents for a post with a link and 1.5 cents without one
 CHANNELS = ("X", "Bluesky", "Mastodon")
 ABBREVIATION = re.compile(r"(?:\b(?:U\.S|U\.K|Inc|Corp|Co|Ltd|No|vs|St|Dr|Mr|Ms|e\.g|i\.e|approx)|\b[A-Z])\.$")
 
@@ -74,10 +76,11 @@ def post_x(post, text, picture):
     return {"id": made}
 
 
-def send(channel, post, b, picture, dry):
+def send(channel, post, b, picture, dry, linked=True):
     tags = " ".join("#" + t for t in post["tags"])
     if channel == "X":
-        text = with_link(words(b["title"], b["summary"], 276 - 23 - len("Full brief") - len(tags) - 6), "Full brief", utm(post["url"], "wire"), tags)
+        text = with_link(words(b["title"], b["summary"], 276 - 23 - len("Full brief") - len(tags) - 6), "Full brief", utm(post["url"], "wire"), tags) if linked else \
+            unlinked(words(b["title"], b["summary"], 276 - len(tags) - 4)) + "\n\n" + tags
         if dry:
             print(f"[x] {x_len(text)} chars:\n{text}")
             return {"id": "test"}
@@ -102,7 +105,10 @@ def wanted(order, b):
 def post_new(state, briefs, now, dry, wait=240):
     posted, order = state.setdefault("posted", {}), wire.Team(None, state, now).order("social_posts")
     down = set()
-    for b in briefs:
+    out = 0
+    for b in sorted(briefs, key=lambda b: not b.get("urgent")):  # urgent first, then oldest first
+        if out >= PER_PASS:
+            break
         row = posted.get(b["id"], {})
         todo = [c for c in CHANNELS if c not in row.get("ids", {}) and row.get("tries", {}).get(c, 0) < MAX_TRIES]
         if b.get("corrected") or not wanted(order, b) or not timedelta(0) <= now - b["date"] <= FRESH or not todo:
@@ -122,14 +128,19 @@ def post_new(state, briefs, now, dry, wait=240):
             print(f"::warning::No card for {b['id']}: {type(e).__name__}")
             picture = None
         row = posted.setdefault(b["id"], {"at": now.isoformat(), "urgent": bool(b.get("urgent")), "ids": {}, "tries": {}})
+        links = sum(r.get("x_link", "") == f"{now:%Y-%m-%d}" for r in posted.values())
+        linked = bool(b.get("urgent")) or links < X_LINKS_A_DAY
+        out += 1
         for c in todo:
             if c in down:
                 continue
             row["tries"][c] = row["tries"].get(c, 0) + 1
             try:
-                got = send(c, post, b, picture, dry)
+                got = send(c, post, b, picture, dry, linked)
                 if got:
                     row["ids"][c] = got
+                    if c == "X" and linked:
+                        row["x_link"] = f"{now:%Y-%m-%d}"
             except Exception as e:
                 down.add(c)  # a network that is down or over its limit rests until the next pass
                 print(f"::warning::{c} did not take {b['id']}: {type(e).__name__}: {str(e)[:120]}")
