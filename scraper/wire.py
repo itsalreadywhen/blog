@@ -103,11 +103,13 @@ ORDERS = {"stories_a_day": ("24", "12", "8", "6", "4"),
           "research": ("every story", "only single-source stories", "none"),
           "countermeasures": ("any story", "only exploited flaws", "none"),
           "daily_huddle": ("every day", "Mondays only", "none"),
+          "social_posts": ("every story", "urgent stories only", "none"),
           "reporter_effort": ("medium", "high"),
           "checker_effort": ("medium", "high"),
           "researcher_effort": ("low", "medium")}
 # What a decision can promise: (name, 1 if higher is better)
-RESULTS = {"dollars_per_brief": -1, "right_first_time": 1, "corrections_per_brief": -1, "recheck_errors": -1}
+RESULTS = {"dollars_per_brief": -1, "right_first_time": 1, "corrections_per_brief": -1, "recheck_errors": -1,
+           "x_views_per_post": 1}
 # What the newsroom must hit. A miss is the boss's to fix, with an order and not another note.
 TARGETS = {"dollars_per_brief": 0.5, "right_first_time": 0.8, "corrections_per_brief": 2.5, "recheck_errors": 0.0}
 MAX_DECISIONS = 2
@@ -141,6 +143,7 @@ def save_state(state, now):
     state["costs"] = dict(sorted(state.get("costs", {}).items())[-31:])
     state["budget_log"] = state.get("budget_log", [])[-60:]
     state["decisions"] = state.get("decisions", [])[-60:]
+    state["posted"] = dict(list(state.get("posted", {}).items())[-300:])
     STATE.write_text(json.dumps(state, indent=1), encoding="utf-8")
 
 
@@ -986,6 +989,9 @@ FACTS:
               description=r["brief"].strip(), action=r["action"].strip(), corrected=f"{now:%B} {now.day}: {note}",
               cves=list(dict.fromkeys(CVE_RE.findall(f"{r['headline']} {r['brief']} {r['action']}"))))
     write_brief(WIRE_DIR / f"{brief['id']}.md", fm)  # same file, so the address never changes
+    import standards_desk
+    standards_desk.record({"verdict": "correct", "title": fm["title"], "note": note, "social": "", "url":
+                           f"/wire/{brief['id'][:10].replace('-', '/')}/{brief['id'][11:]}/"}, f"{now:%B} {now.day}")
     print(f"[wire:standards] CORRECTED {brief['id']}: {note}")
 
 
@@ -1040,7 +1046,8 @@ def results(state, days):
     errors = n("recheck_material_error") + n("recheck_minor_error")
     if not briefs:
         return None
-    return {"days": len(days), "briefs": briefs,
+    views = [r["X_numbers"]["views"] for r in state.get("posted", {}).values() if r["at"][:10] in days and "X_numbers" in r]
+    return {"x_views_per_post": round(sum(views) / len(views), 1) if views else None, "days": len(days), "briefs": briefs,
             "dollars_per_brief": round(sum(state["spend"].get(d, 0) for d in days) / briefs, 3),
             "right_first_time": round(n("published_first_time") / (briefs + n("killed")), 2),
             "corrections_per_brief": round(n("checker_fix") / briefs, 2),
@@ -1137,7 +1144,7 @@ def judge_decisions(team):
         if d["status"] != "open" or team.day < d["due"]:
             continue
         got = results(state, [x for x in state["scores"] if d["day"] < x < team.day])
-        if not got or got["briefs"] < 4:
+        if not got or got["briefs"] < 4 or got[d["measure"]] is None:
             continue  # too little work to say; looked at again tomorrow
         d["result"] = got[d["measure"]]
         d["status"] = "worked" if (d["result"] - d["target"]) * RESULTS[d["measure"]] >= 0 else "missed"
@@ -1151,6 +1158,16 @@ def missed_targets(team):
     busy = {d["measure"] for d in state["decisions"] if d["status"] == "open"}
     return {k: {"now": got[k], "target": goal} for k, goal in TARGETS.items()
             if k not in busy and (got[k] - goal) * RESULTS[k] < 0} if got else {}
+
+
+def social_record(state):
+    """What went out on social and what readers did with it. Counted by wire_social.py."""
+    rows = []
+    for k, r in list(state.get("posted", {}).items())[-60:]:
+        sent = [c for c in r["ids"]]
+        rows.append(f"- {k[16:]}{' (urgent)' if r.get('urgent') else ''} | on {', '.join(sent) or 'nothing yet'} | " + "; ".join(
+            f"{c}: " + ", ".join(f"{n} {w}" for w, n in r[f"{c}_numbers"].items()) for c in ("X", "Bluesky") if f"{c}_numbers" in r))
+    return "\n".join(rows) or "(nothing posted yet)"
 
 
 def must_decide(state, now_at):
@@ -1350,6 +1367,7 @@ In "decisions", give orders. Code carries them out from the next story on, and c
 - when a target is missed you must give an order. Sharper notes are not an answer, and neither is waiting for more data: every order can be reversed, and a wrong one teaches you something
 - at most {MAX_DECISIONS}. Each names one order, a value copied exactly from its list, why, the measure it will move, the number you promise and in how many days (2 to 7)
 - an order that missed its target is yours to fix: change it or reverse it, and say which. One that worked stays
+- "social_posts" sets which briefs go out on X, Bluesky and Mastodon. The publisher started it at every story and wants you to adjust it from what readers do. A handful of views is noise: change it only on at least 20 posts with counts, and not on one good or bad post. Too many posts that nobody opens tire the followers you have
 - for anyone listed under MUST DECIDE, a note is not enough: give an order that changes how their work is done, or say in the summary why not
 
 For each person also give:
@@ -1389,6 +1407,9 @@ THE AUDIT:
 
 NOTES IN FORCE:
 {json.dumps(old, ensure_ascii=False, indent=1)}
+
+SOCIAL POSTS (views and likes so far; new posts have no counts yet):
+{social_record(state)}
 
 {record}
 CANDIDATE SOURCES (sites the researcher has used repeatedly, with a working feed):

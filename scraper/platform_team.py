@@ -32,7 +32,7 @@ from claude_client import generate, make_client
 ROOT = Path(__file__).parent.parent
 NOTES = Path(__file__).parent / "platform_notes.json"
 SITE = "https://itsalreadywhen.com"
-FOLDERS = {"_posts": ("issue", ""), "_field_notes": ("field_note", "/field-notes"), "_rtfm": ("rtfm", "/rtfm")}
+FOLDERS = {"_posts": ("issue", ""), "_field_notes": ("field_note", "/field-notes"), "_rtfm": ("rtfm", "/rtfm"), "_wire": ("wire", "/wire")}
 MAX_NOTES, MAX_WORDS = 6, 45
 NOTICE = re.compile(r"\s*(Correction|Retraction)\b")
 # An experiment is not judged on noise. Code holds this line, not the model.
@@ -69,7 +69,9 @@ def site_posts(since):
                 continue
             _, fm, body = p.read_text(encoding="utf-8").split("---", 2)
             fm = yaml.safe_load(fm)
-            out.append({"kind": kind, "date": d, "title": str(fm.get("title", "")), "summary": str(fm.get("summary", "")),
+            if kind == "wire":  # a brief lives in its front matter
+                body = "\n\n".join(str(fm.get(k) or "") for k in ("corrected", "summary", "action"))
+            out.append({**({"draft": body} if kind == "wire" else {}), "kind": kind, "date": d, "title": str(fm.get("title", "")), "summary": str(fm.get("summary", "")),
                         "path": p, "body": body.strip(), "url": f"{SITE}{prefix}/{d:%Y/%m/%d}/{p.stem[11:]}/"})
     return out
 
@@ -88,7 +90,8 @@ def from_x(days):
     c = tweepy.Client(consumer_key=os.environ["X_API_KEY"], consumer_secret=os.environ["X_API_SECRET"],
                       access_token=os.environ["X_ACCESS_TOKEN"], access_token_secret=os.environ["X_ACCESS_TOKEN_SECRET"])
     me = c.get_me(user_auth=True, user_fields=["public_metrics"]).data
-    r = c.get_users_tweets(me.id, max_results=min(100, max(10, days * 4)), user_auth=True, exclude=["retweets"],
+    busy = any((ROOT / "_wire").glob("*.md"))  # the Wire posts many times a day
+    r = c.get_users_tweets(me.id, max_results=100 if busy else min(100, max(10, days * 4)), user_auth=True, exclude=["retweets"],
                            start_time=(datetime.now(timezone.utc) - timedelta(days=days)).replace(microsecond=0),
                            tweet_fields=["created_at", "public_metrics", "attachments", "entities", "referenced_tweets"],
                            expansions=["attachments.media_keys"], media_fields=["alt_text"])
@@ -113,13 +116,19 @@ def from_bluesky(days):
     api = "https://public.api.bsky.app/xrpc"
     who = requests.get(f"{api}/app.bsky.actor.getProfile", params={"actor": actor}, timeout=30)
     who.raise_for_status()
-    feed = requests.get(f"{api}/app.bsky.feed.getAuthorFeed", timeout=30,
-                        params={"actor": actor, "limit": 60, "filter": "posts_with_replies"})
-    feed.raise_for_status()
+    got, cursor = [], None
+    for _ in range(4):
+        feed = requests.get(f"{api}/app.bsky.feed.getAuthorFeed", timeout=30,
+                            params={"actor": actor, "limit": 60, "filter": "posts_with_replies", **({"cursor": cursor} if cursor else {})})
+        feed.raise_for_status()
+        got += feed.json()["feed"]
+        cursor = feed.json().get("cursor")
+        if not cursor or not got or got[-1]["post"]["record"]["createdAt"] < (datetime.now(timezone.utc) - timedelta(days=days)).isoformat():
+            break
     posts = [{"channel": "Bluesky", "id": p["uri"], "cid": p["cid"], "notice": bool(NOTICE.match(p["record"]["text"])),
               "reply_to": p["record"].get("reply", {}).get("parent", {}).get("uri", ""), "at": datetime.fromisoformat(p["record"]["createdAt"].replace("Z", "+00:00")),
               "text": p["record"]["text"], "views": None, "likes": p.get("likeCount", 0), "reposts": p.get("repostCount", 0),
-              "card": ""} for p in (x["post"] for x in feed.json()["feed"] if "reason" not in x)]
+              "card": ""} for p in (x["post"] for x in got if "reason" not in x)]
     return {"followers": who.json().get("followersCount", 0)}, posts
 
 
@@ -130,15 +139,20 @@ def from_mastodon(days):
     me = requests.get(f"{base}/api/v1/accounts/verify_credentials", headers=h, timeout=30)
     me.raise_for_status()
     me = me.json()
-    r = requests.get(f"{base}/api/v1/accounts/{me['id']}/statuses", timeout=30,
-                     params={"limit": 40, "exclude_reblogs": "true"})
-    r.raise_for_status()
     import html
+    got = []
+    for _ in range(5):
+        r = requests.get(f"{base}/api/v1/accounts/{me['id']}/statuses", timeout=30,
+                         params={"limit": 40, "exclude_reblogs": "true", **({"max_id": got[-1]["id"]} if got else {})})
+        r.raise_for_status()
+        got += r.json()
+        if not r.json() or got[-1]["created_at"] < (datetime.now(timezone.utc) - timedelta(days=days)).isoformat():
+            break
     return {"followers": me["followers_count"]}, [
         {"channel": "Mastodon", "id": s["id"], "reply_to": s.get("in_reply_to_id") or "",
          "notice": bool(NOTICE.match(re.sub(r"<[^>]+>", "", s["content"]))), "at": datetime.fromisoformat(s["created_at"].replace("Z", "+00:00")),
          "text": html.unescape(re.sub(r"<[^>]+>", " ", s["content"])), "views": None, "likes": s["favourites_count"],
-         "reposts": s["reblogs_count"], "card": ""} for s in r.json()]
+         "reposts": s["reblogs_count"], "card": ""} for s in got]
 
 
 def collect(days):
@@ -174,7 +188,7 @@ def collect(days):
         if s["date"] > since.date() and s["date"] < today:
             for c in channels:
                 n = len(s["social"].get(c, []))
-                if n != 1:
+                if n > 1 or (not n and s["kind"] != "wire"):  # how many briefs go out is the boss's call
                     problems.append(f"{c}: {'no post' if not n else f'{n} posts'} for {s['url']}")
     for url in [f"{SITE}/", f"{SITE}/archive/", f"{SITE}/sitemap.xml", f"{SITE}/all-feed.xml"] + [s["url"] for s in site]:
         try:

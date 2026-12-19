@@ -41,6 +41,7 @@ KINDS = {
     "field_note": ("_field_notes", "/field-notes", ["CyberSecurity", "BlueTeam"], "Field Note", "field_note"),
     "rtfm": ("_rtfm", "/rtfm", ["CyberSecurity", "InfoSec"], "RTFM", "rtfm"),
     "issue": ("_posts", "", ["CyberSecurity", "ThreatIntel"], "Weekly Issue", "issue"),
+    "wire": ("_wire", "/wire", ["CyberSecurity"], "The Wire", "wire"),   # posted by wire_social.py
 }
 
 # Same small keyword -> tag map the X posters use.
@@ -161,7 +162,7 @@ def post_bluesky(post, dry):
     r.raise_for_status()
     rkey = r.json()["uri"].rsplit("/", 1)[-1]
     print(f"[bluesky] posted: https://bsky.app/profile/{sess['handle']}/post/{rkey}")
-    return True
+    return {"id": r.json()["uri"], "cid": r.json()["cid"]}
 
 
 # --- Mastodon -----------------------------------------------------------------
@@ -200,7 +201,7 @@ def post_mastodon(post, dry):
         time.sleep(wait)
     r.raise_for_status()
     print(f"[mastodon] posted: {r.json().get('url')}")
-    return True
+    return {"id": str(r.json().get("id"))}
 
 
 def check():

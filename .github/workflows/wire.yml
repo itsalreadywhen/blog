@@ -15,7 +15,7 @@ jobs:
   wire:
     if: vars.WIRE_ENABLED == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     permissions:
       contents: write
     steps:
@@ -61,7 +61,7 @@ jobs:
         run: |
           git config user.name "itsalreadywhen-bot"
           git config user.email "actions@github.com"
-          for p in _wire scraper/wire_notes.json scraper/wire_sources.json; do if [ -e "$p" ]; then git add "$p"; fi; done
+          for p in _wire _data/corrections.yml scraper/wire_notes.json scraper/wire_sources.json; do if [ -e "$p" ]; then git add "$p"; fi; done
           if git diff --staged --quiet; then echo "Nothing to publish."; exit 0; fi
           git commit -q -m "Wire $(date -u +'%Y-%m-%d %H:%M')"
           for attempt in 1 2 3 4 5; do
@@ -69,6 +69,23 @@ jobs:
             sleep $((attempt * 5))
           done
           echo "::error::push to main failed after 5 attempts"; exit 1
+
+      # Which stories go out is the boss's standing order "social_posts".
+      - name: Post the new briefs on X, Bluesky and Mastodon
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          MASTODON_INSTANCE: ${{ secrets.MASTODON_INSTANCE }}
+          MASTODON_ACCESS_TOKEN: ${{ secrets.MASTODON_ACCESS_TOKEN }}
+        run: |
+          sudo apt-get install -y -qq fonts-liberation >/dev/null || true
+          python scraper/wire_social.py
 
       # Last on purpose: if publishing failed, the next pass sees the stories again.
       - name: Save what the Wire has seen
