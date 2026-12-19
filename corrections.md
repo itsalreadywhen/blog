@@ -18,7 +18,7 @@ Found an error? Send a DM on X to [@itsalreadywhen](https://x.com/itsalreadywhen
 ## The record
 
 {% for c in site.data.corrections %}
-**{% if c.kind == "retraction" %}Retraction{% else %}Correction{% endif %}, {{ c.date }}.** [{{ c.title }}]({{ c.url | relative_url }})
-: {{ c.text }}
+**{% if c.kind == "retraction" %}Retraction{% else %}Correction{% endif %}, {{ c.date }}.** [{{ c.title }}]({{ c.url | relative_url }})<br>
+{{ c.text }}
 
 {% endfor %}
