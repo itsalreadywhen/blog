@@ -98,14 +98,13 @@ def main():
     issue_num, summary, post_date, url = parse_post(post_path)
     tweet, reply_tweet = build_tweet(issue_num, summary, url)
 
-    # Build thumbnail
+    # The card: the art director picks its words, x_card.py draws it.
     thumb_path = None
     try:
-        from x_thumbnail import render
-        fm = {"issue": str(issue_num), "summary": summary, "date": post_date}
-        thumb_path = render("when", fm)
+        from art_director import card_for_post
+        thumb_path = card_for_post("issue", post_path)
     except Exception as e:
-        print(f"[x_thumbnail] WARNING: thumbnail generation failed ({e}); posting without image")
+        print(f"[x_card] WARNING: card generation failed ({e}); posting without image")
 
     # Auth
     auth = tweepy.OAuth1UserHandler(api_key, api_secret, access_token, access_token_secret)
@@ -123,7 +122,7 @@ def main():
         try:
             media = v1.media_upload(thumb_path)
             media_ids = [media.media_id]
-            print(f"[x_thumbnail] media_id={media.media_id}")
+            print(f"[x_card] media_id={media.media_id}")
         except Exception as e:
             print(f"[x_post] WARNING: media upload failed ({e}); posting without image")
 

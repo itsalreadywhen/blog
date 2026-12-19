@@ -108,3 +108,14 @@ THE POST: {text[:3000]}"""}], LOOK, "art director look")
     except Exception as e:
         print(f"::warning::The art director could not finish ({type(e).__name__}: {e}); using the plain card")
     return plain()
+
+
+def card_for_post(kind, path):
+    """The card for a published post file."""
+    from datetime import date
+    import yaml
+    path = Path(path)
+    _, fm, body = path.read_text(encoding="utf-8").split("---", 2)
+    fm = yaml.safe_load(fm)
+    d = date.fromisoformat(path.name[:10])
+    return make_card(kind, str(fm["title"]), f"{fm.get('summary', '')}\n{body}", f"{d:%B} {d.day}")

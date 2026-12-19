@@ -88,15 +88,13 @@ def main():
     summary, url = parse_note(note_path)
     tweet, reply_tweet = build_tweet(summary, url)
 
-    # Build thumbnail (same card Priced/Written attach; field notes have no issue
-    # number, so the card renders "ISSUE #?" exactly as those blogs' cards do).
+    # The card: the art director picks its words, x_card.py draws it.
     thumb_path = None
     try:
-        from x_thumbnail import render
-        fm = {"summary": summary, "date": note_path.stem[:10]}
-        thumb_path = render("when", fm)
+        from art_director import card_for_post
+        thumb_path = card_for_post("field_note", note_path)
     except Exception as e:
-        print(f"[x_thumbnail] WARNING: thumbnail generation failed ({e}); posting without image")
+        print(f"[x_card] WARNING: card generation failed ({e}); posting without image")
 
     # Auth: v1 is required for media_upload, v2 Client for create_tweet.
     auth = tweepy.OAuth1UserHandler(api_key, api_secret, access_token, access_token_secret)
@@ -114,7 +112,7 @@ def main():
         try:
             media = v1.media_upload(thumb_path)
             media_ids = [media.media_id]
-            print(f"[x_thumbnail] media_id={media.media_id}")
+            print(f"[x_card] media_id={media.media_id}")
         except Exception as e:
             print(f"[x_post] WARNING: media upload failed ({e}); posting without image")
 
