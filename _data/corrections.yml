@@ -1,0 +1,90 @@
+- date: December 18
+  kind: correction
+  title: Ledger Signing Flaw Can Expose Private Keys in 8 Crypto Apps
+  url: /field-notes/2026/12/13/field-note/
+  text: This note first said updating and moving to new addresses was enough. Ledger recommends a new recovery phrase or a bc1q address, because the next address in the same Taproot account is not safe.
+- date: December 18
+  kind: correction
+  title: Cisco ASA and FTD Flaw CVE-2026-131524 Exploited in Attacks
+  url: /field-notes/2026/12/17/field-note/
+  text: This note first tied both Microsoft flaws to the Justice Department and Trend Micro breaches. Only NemesIIS is linked to them, and the Justice Department link is reported, not confirmed.
+- date: December 18
+  kind: correction
+  title: Barracuda ESG Bug Exploited for Root Access, Third Since November
+  url: /field-notes/2026/12/18/field-note/
+  text: This note first overstated the SonicWall flaw. Exploitation of customer systems is unconfirmed, and taking over the device needs SSH to be reachable.
+- date: December 12
+  kind: correction
+  title: The FBI's National Crime Database Was Reportedly Hacked
+  url: /2026/11/22/issue-022/
+  text: This issue first said CISA had issued an emergency directive on Java4Shell. It was an alert.
+- date: December 12
+  kind: correction
+  title: Chrome Gives P-256 Certificate Authorities Until March 2027
+  url: /2026/12/06/issue-024/
+  text: This issue first gave certificate authorities about fifteen months. It is about three. It also told you to patch Azure API Management, where the job is rotating secrets.
+- date: December 12
+  kind: correction
+  title: ShinyHunters Hacked Clop's Leak Site and Demanded a Ransom
+  url: /2026/09/27/issue-015/
+  text: This issue first said the NetScaler zero-days had no fix. Citrix released fixes the same day.
+- date: December 12
+  kind: correction
+  title: Compromised Claude Code Extension Planted SSH Backdoors
+  url: /field-notes/2026/10/30/field-note/
+  text: This note first said the trojanized Claude Code extension was on Open VSX. It was on Cursor's marketplace.
+- date: December 12
+  kind: correction
+  title: FortiMail Zero-Day CVE-2026-104286 Exploited and Added to KEV
+  url: /field-notes/2026/10/02/field-note/
+  text: This note first told you to install a FortiMail fix. None existed yet for 7.4, 7.6 or 8.0, so it now gives Fortinet's workaround.
+- date: December 12
+  kind: correction
+  title: Ivanti Patches Two More Exploited Connect Secure Zero-Days
+  url: /field-notes/2026/11/02/field-note/
+  text: This note first told you to rely on Ivanti's Integrity Checker Tool. This attacker evaded it.
+- date: December 12
+  kind: correction
+  title: Bricksforge and SonicWall Max-Severity Flaws Exploited Within Days
+  url: /field-notes/2026/10/12/field-note/
+  text: This note first said restricting the management interface would help with the SonicWall flaw. It does not.
+- date: December 12
+  kind: correction
+  title: cPGuard Update Channel Hijacked to Backdoor Linux Servers
+  url: /field-notes/2026/11/04/field-note/
+  text: This note first had the cPGuard versions backwards. 5.88.12 through 5.88.19 carried the backdoor, and 5.88.25 and later are clean.
+- date: December 12
+  kind: correction
+  title: Ivanti Zero-Days Chained for Root on Fully Patched Appliances
+  url: /field-notes/2026/10/14/field-note/
+  text: This note first told you to rely on Ivanti's Integrity Checker Tool. This attack evades it.
+- date: December 12
+  kind: correction
+  title: BlackX UEFI Bootkit Uses Baton Drop to Bypass Secure Boot
+  url: /field-notes/2026/10/25/field-note/
+  text: This note first implied that installing the Secure Boot updates was enough. The revocations have to be triggered by hand.
+- date: December 12
+  kind: correction
+  title: Drupal RCE Lands in KEV With a Three-Day Patch Deadline
+  url: /field-notes/2026/11/25/field-note/
+  text: This note first called Fragnesia a Palo Alto flaw. It is a Linux kernel flaw that attackers chained with PHP2Shell.
+- date: December 12
+  kind: correction
+  title: Microsoft's Agent Framework PyPI Package Poisoned to Steal Cloud Creds
+  url: /field-notes/2026/11/18/field-note/
+  text: This note first said Java4Shell was being exploited and listed in KEV. Neither was true when it ran.
+- date: December 12
+  kind: correction
+  title: Tailscale Patches Wormable Root-Access SSH Flaws
+  url: /field-notes/2026/10/28/field-note/
+  text: This note first gave the wrong CVE for the Adobe Commerce flaw. It is CVE-2026-48356.
+- date: December 12
+  kind: correction
+  title: Microsoft NemesIIS Flaw Draws Exploitation Attempts Within Hours
+  url: /field-notes/2026/12/09/field-note/
+  text: This note first named the wrong Exchange mitigation. The one to confirm is from May.
+- date: December 12
+  kind: correction
+  title: Vulnerability Prioritization Beyond CVSS
+  url: /rtfm/2026/12/09/vulnerability-prioritization-beyond-cvss/
+  text: This piece first described BOD 22-01 as current. CISA replaced it with BOD 26-04 in June 2026, and the tiers below now reflect that.

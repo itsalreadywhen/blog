@@ -58,12 +58,15 @@ def _fm_value(text, key):
 
 
 def latest(kind):
-    folder, prefix, tags, label, campaign = KINDS[kind]
+    folder = KINDS[kind][0]
     files = sorted(glob.glob(str(ROOT / folder / "*.md")), reverse=True)
     files = [f for f in files if "issue-000" not in f]
-    if not files:
-        return None
-    path = Path(files[0])
+    return one(kind, Path(files[0])) if files else None
+
+
+def one(kind, path):
+    """What the posters need to know about one page."""
+    folder, prefix, tags, label, campaign = KINDS[kind]
     text = path.read_text(encoding="utf-8")
     date = path.stem[:10]
     slug = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", path.stem)
