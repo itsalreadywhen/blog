@@ -210,6 +210,12 @@ wire._html=_h; wire._cna_links=lambda c:[]; wire._vendor.clear()
 _n=json.loads(wire.NOTES.read_text()); _n['engineer']=[dict(note='Keep this general engineer note',why='w',since='2026-12-18')]; wire.NOTES.write_text(json.dumps(_n))
 _s,script=script,dict(review=dict(summary='s',missed=[],sources=[],**{r:M([]) for r in wire.COACHED if r!='engineer'})); V['orders']={'daily_huddle':'none'}
 wire.review(wire.Team(None,V,D3),D3); _n=json.loads(wire.NOTES.read_text()); assert _n['engineer'][0]['note'].startswith('Keep this') and _n['desk']==[] and V['reviews'][-1]['team']['engineer']['assessment']=='Not reviewed today.'; script=_s
+# weekdays count from the source's own date; a short CISA alert isn't a second story; no advisory on a tie
+assert 'Sunday is December 6, 2026'[:20] in wire.dated('2026-12-10','back by Wednesday after an attack early Sunday') and 'Wednesday is December 9' in wire.dated('2026-12-10','Wednesday Sunday') and 'unknown' in wire.dated('','Sunday')
+_h=wire._html; wire._html=lambda u:'<meta property="article:published_time" content="2026-12-10T00:59:00+09:00">'; assert wire.page_date('https://a.test/x')=='2026-12-10'; wire._html=lambda u:''; assert wire.page_date('https://a.test/kr/20261210/story')=='2026-12-10' and wire.page_date('https://a.test/none')==''; wire._html=_h
+_S=lambda t,u='':{'articles':[dict(title=t,summary=u,id='x')]}
+_al=_S('CISA Adds Two Known Exploited Vulnerabilities','CVE-2026-1111 A CVE-2026-2222 B'); assert wire.already_covered(_al,['x CVE-2026-1111','y CVE-2026-2222']) and not wire.already_covered(_al,['x CVE-2026-1111']) and not wire.already_covered(_S('Two flaws CVE-2026-1111 CVE-2026-2222'),['CVE-2026-1111 CVE-2026-2222'])
+_v=wire.vendor_page; _got=[]; wire.vendor_page=lambda c:_got.append(c); wire.vendor_pages(_al); assert _got==[]; wire.vendor_pages(_S('Flaw CVE-2026-3333 exploited','CVE-2026-4444')); assert _got==['CVE-2026-3333']; wire.vendor_page=_v
 # a day with many CISA additions is one story that names every product; a quiet day stays one per vendor
 _k=wire._kev; _one=lambda n,v:dict(cveID=f'CVE-{2020+n}-100{n}',vendorProject=v,product='P'+str(n),shortDescription='Flaw.',dateAdded='2026-12-16',dueDate='2026-12-19',knownRansomwareCampaignUse='Unknown')
 wire._kev={x['cveID']:x for x in [_one(n,'V'+str(n)) for n in range(6)]}; _d=datetime(2026,12,16,tzinfo=timezone.utc); _b=wire.kev_articles(_d)
@@ -236,7 +242,7 @@ t2=wire.Team(None,LS,AT(11)); t2.log('checker_fix','Next','Range again.'); wire.
 LEARN={**LEARN,'mine':False,'cause':'The page was cut off.'}; t3=wire.Team(None,LS,AT(13)); t3.log('checker_fix','Next','Gap.'); wire.learn_all(t3); assert len(pb)==1 and LS['log'][-1]['what']=='not_mine'
 for i in range(8):
     LEARN=dict(mine=True,cause='c',rule=f'General check number {i} before handing work on.',repeat_of=0,tell='none',tell_what=''); tx=wire.Team(None,LS,AT(13)+timedelta(days=i)); tx.log('checker_fix','N','x'); wire.learn_all(tx)
-assert len(LS['playbook']['reporter'])==6 and 'number 7' in LS['playbook']['reporter'][-1]['rule']
+assert len(LS['playbook']['reporter'])==wire.MAX_RULES and 'number 7' in LS['playbook']['reporter'][-1]['rule']
 LEARN={**LEARN,'rule':'Use CVE-2026-12345 as the model for https://x.test stories.'}; tx=wire.Team(None,LS,AT(20)); tx.log('sent_back','N','x'); wire.learn_all(tx); assert 'x.test' not in json.dumps(LS['playbook'])
 # first-month goal: no baseline before a week, then a target that falls to 25% less
 GS={'spend':{},'scores':{}}; GT=lambda d:wire.Team(None,GS,datetime(2026,12,20,12,tzinfo=timezone.utc)+timedelta(days=d))

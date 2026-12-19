@@ -457,6 +457,35 @@ def _html(url):
         return ""
 
 
+_dates = {}
+_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+
+
+def page_date(url):
+    """The day a page says it was published (YYYY-MM-DD), or ""."""
+    if url not in _dates:
+        raw = _html(url)
+        found = (re.search(r"""article:published_time["'][^>]*content=["'](\d{4}-\d\d-\d\d)""", raw)
+                 or re.search(r"""content=["'](\d{4}-\d\d-\d\d)[^>]*article:published_time""", raw)
+                 or re.search(r""""datePublished"\s*:\s*"(\d{4}-\d\d-\d\d)""", raw)
+                 or re.search(r"""<time[^>]*datetime=["'](\d{4}-\d\d-\d\d)""", raw)
+                 or re.search(r"/(20\d\d)/?([01]\d)/?([0-3]\d)(?:/|$)", urlparse(url).path))
+        _dates[url] = "-".join(found.groups()) if found else ""
+    return _dates[url]
+
+
+def dated(day, text):
+    """When a page came out, and which dates its "Sunday" and "Wednesday" are, worked out by code."""
+    try:
+        out = datetime.fromisoformat(day[:10])
+    except ValueError:
+        return "publication date unknown, so never turn a weekday in it into a date"
+    named = [d for d in _DAYS if re.search(rf"\b{d}\b", text)]
+    when = lambda d: out - timedelta(days=(out.weekday() - _DAYS.index(d)) % 7)
+    return (f"published {out:%A, %B} {out.day}, {out.year}"
+            + (". Looking back from that day, " + ", ".join(f"{d} is {when(d):%B} {when(d).day}" for d in named) if named else ""))
+
+
 def _cna_links(cve):
     """Links the vendor put in its own CVE record, advisories first."""
     try:
@@ -515,7 +544,9 @@ def vendor_pages(story):
     out = {}
     if any(a.get("id", "").startswith("kev-batch") for a in story["articles"]):
         return []  # no one advisory covers a batch
-    for c in [c for c, _ in _by_count(CVE_RE.findall(text))][:2]:
+    counts, named = _by_count(CVE_RE.findall(text)), list(dict.fromkeys(CVE_RE.findall(story["articles"][0]["title"])))
+    main = named[:2] or [c for c, n in counts[:1] if len(counts) == 1 or n > counts[1][1]]  # a tie means no one flaw leads
+    for c in main:
         v = vendor_page(c)
         if v:
             out[v["url"]] = v
@@ -592,6 +623,15 @@ def same_event(a, b):
     return len(cves[0]) == 1 and cves[0] == cves[1]
 
 
+def already_covered(alert, others):
+    """A short CISA alert whose every flaw already has a story of its own is not another story."""
+    text = lambda s: " ".join(x["title"] + " " + x["summary"] for x in s["articles"])
+    cves = set(CVE_RE.findall(text(alert)))
+    if not re.search(r"\bCISA\b.*\badds\b", alert["articles"][0]["title"], re.I) or len(cves) < 2 or alert["articles"][0].get("id", "").startswith("kev-batch"):
+        return False
+    return cves <= {c for o in others for c in CVE_RE.findall(o)}
+
+
 def join(team, story, into):
     """Newer coverage of a story still waiting: more sources for one brief, not a second brief."""
     have = {a["url"] for a in into["articles"]}
@@ -640,7 +680,7 @@ def gather(story, chars=RESEARCH_CHARS):
         if a["source"] in trial:
             full = False
         solid = solid or full or (a["source"] not in trial and a["category"] == "advisory" and len(a["summary"]) > 200)
-        blocks.append(f"ARTICLE: {a['title']} ({a['source']}, {a['published_at'][:16]}Z)\n{text}")
+        blocks.append(f"ARTICLE: {a['title']} ({a['source']}, {dated(a['published_at'], text)})\n{text}")
         sources.append({"title": a["title"], "url": a["url"], "source": a["source"]})
     first_hand = vendor_pages(story)
     for v in first_hand:
@@ -654,7 +694,7 @@ def gather(story, chars=RESEARCH_CHARS):
             continue
         text = article_text(s["url"])[:chars]
         if len(text) > 400 and s["url"] not in {x["url"] for x in sources}:
-            blocks.append(f"FOUND BY THE RESEARCHER ({s['kind']} source): {s['title']} ({s['source']})\n{text}")
+            blocks.append(f"FOUND BY THE RESEARCHER ({s['kind']} source): {s['title']} ({s['source']}, {dated(page_date(s['url']), text)})\n{text}")
             sources.append({k: s[k] for k in ("title", "url", "source")})
             solid = True
     if not solid:
@@ -744,14 +784,14 @@ Finish with only this JSON object, with URLs copied exactly from the search resu
 # --- reporter and checker -------------------------------------------------------
 RULES = f"""- headline: 40 to 75 characters, title case, a plain statement of what happened, led by the vendor, product, victim or actor. Never more certain than the facts
 - brief: 60 to 95 words in one paragraph, never over 110. Choose what matters instead of squeezing everything in. What happened, who is affected, and how bad it is. Work from the original source where the facts include one. End with the one piece of analysis the facts support that a defender would not get from the headline: a pattern, what it exposes, what is still unconfirmed. Where sources disagree, say so. Include the CVE ID and whether it is exploited, if either applies. Keep "may", "claims", "suspected" and "up to" where the facts have them, and say who is making a claim that isn't confirmed
-- action: one sentence, 35 words at most, with what a defender should do now and the exact fixed version where the facts give up to three of them; with more, point to the vendor's advisory. Use "" when there is nothing useful to do, rather than generic advice
+- action: the one or two steps that matter most, not a runbook. One sentence, 35 words at most, with what a defender should do now and the exact fixed version where the facts give up to three of them; with more, point to the vendor's advisory. Use "" when there is nothing useful to do, rather than generic advice
 - Every name, number, date, version and CVE ID must appear in the facts. Never guess. A CISA alert, an advisory, a KEV listing and an emergency directive are four different things
 - Never say that something does not exist or hasn't happened (no public exploit, no proof of concept, no victims, no fix) because one report says so: it goes out of date within hours and stops readers acting. Leave it out, unless the vendor or CISA says it, and then with their name and the date
 - Lead with what is new in this story's reports, not with an event from days ago. Put older events in the past tense with their date, and give any status ("still down", "unpatched") with the date it was true
 - For a flaw with a fix, the text gives the fixed versions from the facts, or points to the vendor's advisory by its number when there are more than three. Never only "a fix is available". If an affected group has no fix, say so and say what they should do instead
 - Keep each claim exactly as wide as its source made it: one group's behavior is that group's, a firm's inference is its assessment, and a figure only one source gives carries that source's name
 - When CISA adds many flaws in one day, the brief is about the whole batch: how many, the most widely used products by name (as many as fit, newest flaws first, saying which are years old), and the federal deadlines. Being listed means exploited at some point, not necessarily this week. The action is to check the list against what readers run and patch by the earliest deadline
-- Give dates as dates, not "today" or "yesterday"; briefs are read days later
+- Give dates as dates, not "today" or "yesterday"; briefs are read days later. A weekday in a source counts from the day that source was published, never from now: use the dates given beside each source, and leave the date out if there is none
 - Dry and plain, written by someone who has seen it before. No jokes that need explaining, no hype, no vendor PR language
 - No em dashes, no URLs, no markdown, and none of the constructions "not just X", "isn't just", "more than just" or "it's not X, it's Y"
 {HOUSE_STYLE}"""
@@ -787,7 +827,7 @@ def check_prompt(draft, facts, prior, now, talk=""):
 
 Check every claim against the facts: names, numbers, dates, versions, scores, which CVE belongs to which product, who said it and how sure they were, whether it is exploited, patched or in KEV, and which versions are affected and which are fixed. Then check the action would work against this attack as the facts describe it: not a fix that isn't out yet, a check the attacker evades, or half of a two-step fix. Check that no sentence is copied from an article.
 
-Correct what is wrong and leave the rest as it is. In "changes", list only real corrections, each with what the facts say: something the draft got wrong, stated more surely than the facts do, or pinned on the wrong source, or an action that would fail. Combine fixes to the same claim into one. Trims, word counts, smoother wording and points that check out don't belong there. Set verdict to "hold", with a reason, only when the facts contradict each other on the main point or don't support the story at all; otherwise "publish". Return the full headline, brief and action either way, following these rules:
+Correct what is wrong and leave the rest as it is. In "changes", list only real corrections, each with what the facts say: something the draft got wrong, stated more surely than the facts do, or pinned on the wrong source, or an action that would fail. Combine fixes to the same claim into one. A brief is not an advisory, and leaving something out is not an error. Add a missing fact only when a reader would otherwise do harm, or wrongly think they are safe; never to be complete. If the text has grown into a list, cut it back. Trims, word counts, smoother wording and points that check out don't belong there. Set verdict to "hold", with a reason, only when the facts contradict each other on the main point or don't support the story at all; otherwise "publish". Return the full headline, brief and action either way, following these rules:
 {_earlier(prior)}
 {RULES}
 {coaching("checker")}{talk}
@@ -899,7 +939,7 @@ def boss_prompt(b, story, facts, recent, now, final, sources, challenges, prior_
 
 Your standard: a security lead reads it, trusts every word, knows whether it concerns them and knows what to do. Decide {options}
 
-Publish when it is right and worth a busy reader's time. Don't send back a brief that is merely not how you would have put it.
+Publish when it is right and worth a busy reader's time. A short brief that is right and points to the advisory beats a complete one nobody can read: don't send one back to add products, versions, side effects or hunting steps the advisory covers, unless a reader would do harm or wrongly think they are safe without them. Don't send back a brief that is merely not how you would have put it.
 Revise when:
 - the lead misses what matters, or a defender would finish it without knowing whether they are affected
 - a claim is stronger than the facts, or one source's claim reads as settled
@@ -1216,7 +1256,7 @@ FACTS:
 
 
 # --- everyone: learn from your own mistakes, the same hour -----------------------------
-MAX_RULES, NEEDS_HELP = 6, 3
+MAX_RULES, NEEDS_HELP = 4, 3
 LEARN_SCHEMA = _schema(mine={"type": "boolean"}, cause=_STR, rule=_STR, repeat_of={"type": "integer"},
                        tell={"type": "string", "enum": [*COACHED, "none"]}, tell_what=_STR)
 
@@ -1253,7 +1293,7 @@ def learn(team, role, mistakes):
 
 - mine: true if it was yours to get right under your job card. If it wasn't, say false and put whose it was, or what in the process caused it, in "cause"
 - cause: the real reason, in under 30 words: what you did or skipped, not what the story was about
-- rule: one check you will run on your own work before handing it on, under 35 words. General: no company, product, CVE, date or link. It must catch this kind of mistake, and must never loosen accuracy, attribution or length. Pick the one mistake that matters most. Use "" if mine is false, or if it was a one-off no check would catch
+- rule: one check you will run on your own work before handing it on, under 35 words. General: no company, product, CVE, date or link. It must catch something false, misleading or unsafe, never ask for more detail: briefs have a word limit, and a rule that adds content pushes something else out. It must catch this kind of mistake, and must never loosen accuracy, attribution or length. Pick the one mistake that matters most. Use "" if mine is false, or if it was a one-off no check would catch
 - repeat_of: the number of your own rule below that was written for this same kind of mistake, or 0. Use a number only if following that rule would have caught this one. Then write "rule" as a better version that still catches everything the old one did. A different mistake is a new rule with 0
 - tell, tell_what: usually "none" and "". Only when a colleague is likely to make this mistake in their own job, and can act on it there, name one and give a general tip under 30 words. Don't hand your own check to someone else
 
@@ -1926,6 +1966,12 @@ def run(client, state, now, articles=None, pool=None):
             for p in picks:
                 twin = next((w for w in state["pending"] + new if not p["update_of"] and same_event(p, w)), None)
                 join(team, p, twin) if twin else new.append(p)
+            told = [b["title"] + " " + b.get("summary", "") for b in recent]
+            full = lambda p: " ".join(x["title"] + " " + x["summary"] for x in p["articles"])
+            for p in list(new):
+                if already_covered(p, told + [full(o) for o in state["pending"] + new if o is not p]):
+                    new.remove(p)
+                    print(f"[wire:desk] already covered flaw by flaw: {p['articles'][0]['title']}")
             picks = new
             state["skipped"] += [a for a in fresh if a["id"] not in chosen | team.joined]
         state["pending"] = sorted(state["pending"] + picks, key=lambda s: not s["urgent"])
