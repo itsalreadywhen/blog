@@ -372,3 +372,31 @@ mark { background: color-mix(in srgb, var(--accent2) 35%, transparent); color: i
 .topic-name { font-weight: 700; font-size: 1.05rem; }
 .topic-blurb { color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
 .topic-count { margin-top: auto; padding-top: 0.4rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ---------- The Wire (W1) ---------- */
+.badge-urgent { color: var(--accent-ink); background: #c62828; border-color: #c62828; }
+.wire-strip { margin-bottom: 3rem; }
+.wire-lines { list-style: none; }
+.wire-lines li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) auto; gap: 0.2rem 0.9rem; align-items: baseline; padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+.wire-lines li:last-child { border-bottom: none; }
+.wire-lines time { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
+.wire-lines a { color: var(--text); font-weight: 600; line-height: 1.4; }
+.wire-lines a:hover { color: var(--accent); text-decoration: none; }
+.wire-day { font-size: 1.05rem; margin: 2.2rem 0 0.2rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+.wire-item { padding: 1.2rem 0; border-bottom: 1px solid var(--border); }
+.wire-page h1 { font-size: clamp(1.5rem, 3.4vw, 2rem); line-height: 1.2; letter-spacing: -0.02em; margin: 0.6rem 0 0.9rem; }
+.wire-brief { color: var(--text2); font-size: 1rem; line-height: 1.6; }
+.wire-action { margin-top: 0.6rem; font-size: 0.98rem; line-height: 1.55; }
+.wire-action .eyebrow { margin-right: 0.35rem; }
+.wire-fix { margin-top: 0.55rem; font-size: 0.93rem; color: var(--text2); }
+.wire-cm { margin: 1.8rem 0; padding: 1.3rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.wire-cm h2 { font-size: 1.25rem; line-height: 1.3; margin: 0.4rem 0 0.5rem; }
+.wire-cm h3 { font-size: 1rem; margin: 1.1rem 0 0.5rem; }
+.wire-cm ol { padding-left: 1.3rem; margin: 0.8rem 0; }
+.wire-cm li + li { margin-top: 0.45rem; }
+.wire-cm pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; overflow-x: auto; font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.55; margin-bottom: 1rem; }
+.wire-src { margin-top: 0.55rem; font-size: 0.85rem; color: var(--muted); overflow-wrap: anywhere; }
+.wire-src a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.wire-src a:hover { color: var(--accent); }
+.wire-page > p:not(:first-child) { margin-bottom: 0.9rem; }
+@media (max-width: 640px) { .wire-lines li { grid-template-columns: 1fr; } .wire-lines .badge { justify-self: start; } }

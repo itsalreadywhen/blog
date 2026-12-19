@@ -6,7 +6,7 @@ publishes anyway, silently dropping that post's date so its URL moves (this
 took every Issue URL down on 2026-11-30). Run this before the Jekyll build; it
 exits non-zero, failing the deploy, if any post's front matter is broken.
 
-Checks every file in _posts/, _field_notes/ and _rtfm/:
+Checks every file in _posts/, _field_notes/, _rtfm/ and _wire/:
   - starts with a --- front-matter block that is closed by a second ---
   - the block parses as a YAML mapping
   - it has a non-empty title and a date
@@ -21,7 +21,7 @@ from pathlib import Path
 
 import yaml
 
-COLLECTIONS = ("_posts", "_field_notes", "_rtfm")
+COLLECTIONS = ("_posts", "_field_notes", "_rtfm", "_wire")
 
 
 def check_file(path: Path) -> list:

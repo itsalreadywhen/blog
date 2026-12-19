@@ -1,0 +1,24 @@
+---
+layout: default
+---
+<article class="reading wire-page">
+  {% include wire-item.html item=page full=true %}
+  {% if page.countermeasures %}{% assign c = page.countermeasures %}
+  <section class="wire-cm" aria-labelledby="cm">
+    <span class="eyebrow">Countermeasures, for research use</span>
+    <h2 id="cm">{{ c.title | escape }}</h2>
+    <p>{{ c.purpose | escape }}</p>
+    {% if c.steps.size > 0 %}<ol>{% for s in c.steps %}<li>{{ s | escape }}</li>{% endfor %}</ol>{% endif %}
+    {% if c.sigma != "" %}<h3>Sigma rule</h3><pre tabindex="0"><code>{{ c.sigma | escape }}</code></pre>{% endif %}
+    <p><strong>Limits.</strong> {{ c.limits | escape }}</p>
+    <p class="wire-src">Provided for research, as is and without warranty. It has not been tested in your environment. Test and tune it before you rely on it, and only on systems you are authorized to defend.</p>
+  </section>
+  {% endif %}
+  {% if page.update_of %}
+    {%- for w in site.wire -%}{%- if w.path contains page.update_of %}
+  <p class="wire-earlier"><span class="eyebrow">Earlier</span> <a href="{{ w.url | relative_url }}">{{ w.title | escape }}</a></p>
+    {%- endif -%}{%- endfor -%}
+  {% endif %}
+  <p><a href="{{ '/wire/' | relative_url }}">&larr; Back to the Wire</a></p>
+  {% include post-footer.html %}
+</article>

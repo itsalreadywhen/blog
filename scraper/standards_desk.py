@@ -301,7 +301,7 @@ def repost_missing(site, channels, now, live):
     import post_social
     done = []
     for s in site:
-        if not timedelta(0) < now.date() - s["date"] <= timedelta(days=2):
+        if s["kind"] == "wire" or not timedelta(0) < now.date() - s["date"] <= timedelta(days=2):
             continue
         for c, send in (("Bluesky", post_social.post_bluesky), ("Mastodon", post_social.post_mastodon)):
             if c not in channels or s["social"].get(c):
@@ -326,7 +326,7 @@ def work(ask, client, data, site, channels, findings, now, live, pages=None):
     for p in site + (pages or []):
         p["draft"] = _draft_from_post(p["path"].read_text(encoding="utf-8"))[1] if "draft" not in p else p["draft"]
     jobs = [(p, "", True) for p in (pages or site) if pages or (
-        p["kind"] != "rtfm" and p["url"] not in read and RECHECK_DAYS[0] <= (now.date() - p["date"]).days <= RECHECK_DAYS[1])]
+        p["kind"] not in ("rtfm", "wire") and p["url"] not in read and RECHECK_DAYS[0] <= (now.date() - p["date"]).days <= RECHECK_DAYS[1])]
     for p in site:  # posts that contradict a page that is already right
         wrong = [f for f in findings if f["url"] == p["url"] and f["severity"] == "wrong" and f["channel"] in CHANNELS
                  and f["channel"] not in p.get("settled", [])]

@@ -20,22 +20,39 @@ import anthropic
 
 MODEL = "claude-opus-5-5"
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
+EFFORT_BETA = "mid-conversation-output-config-2026-07-01"
 
 
 class RefusedError(RuntimeError):
     """The model (and its fallback) declined the request."""
 
 
-def generate(client, prompt, *, max_tokens, effort="medium", label="claude", tools=None, schema=None, rounds=None):
+def generate(client, prompt, *, max_tokens, effort="medium", label="claude", tools=None, schema=None, rounds=None, shared="", cache=False):
     """Send one user prompt; return (text, response).
 
     text is every text block joined together. The response is returned so a
     caller can inspect stop_reason (e.g. the digest's max_tokens guard). Pass a
     list as rounds to collect every response of a turn that paused.
+
+    shared is text several calls in a row read (a story's sources). It goes first
+    and is cached, so the second reader on pays a twentieth of the price. A new
+    reply format or effort level would throw that cache away, so the effort rides
+    in a message after it and the caller asks for JSON in the prompt instead of
+    passing a schema. cache=True caches the turns of one long search call.
     """
     messages = [{"role": "user", "content": prompt}]
     extra = {"tools": tools} if tools else {}
+    betas = [FALLBACK_BETA]
     config = {"effort": effort}
+    if cache:
+        extra["cache_control"] = {"type": "ephemeral"}
+    if shared:
+        assert not schema and not tools
+        betas.append(EFFORT_BETA)
+        config = {"effort": "medium"}
+        messages = [{"role": "user", "content": [{"type": "text", "text": shared, "cache_control": {"type": "ephemeral"}},
+                                                 {"type": "text", "text": prompt}]},
+                    {"role": "system", "content": [], "output_config": {"effort": effort}}]
     if schema:  # reply is JSON matching this schema
         config["format"] = {"type": "json_schema", "schema": schema}
     text = ""
@@ -44,7 +61,7 @@ def generate(client, prompt, *, max_tokens, effort="medium", label="claude", too
         with client.beta.messages.stream(
             model=MODEL,
             max_tokens=max_tokens,
-            betas=[FALLBACK_BETA],
+            betas=betas,
             fallbacks="default",
             output_config=config,
             messages=messages,
@@ -66,6 +83,8 @@ def generate(client, prompt, *, max_tokens, effort="medium", label="claude", too
     usage = response.usage
     print(f"[{label}] model={response.model} stop={response.stop_reason} "
           f"effort={effort} in={usage.input_tokens} out={usage.output_tokens}"
+          + (f" cached={usage.cache_read_input_tokens} stored={usage.cache_creation_input_tokens}"
+             if getattr(usage, "cache_read_input_tokens", 0) or getattr(usage, "cache_creation_input_tokens", 0) else "")
           + (" (served by fallback)" if fallback_ran else ""))
 
     if response.stop_reason == "refusal":

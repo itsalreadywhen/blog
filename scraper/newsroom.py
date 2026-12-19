@@ -24,7 +24,7 @@ TEAM = {
         not_yours="Checking facts, opening pages or settling wording. You see headlines, the first lines of each article, KEV status added by code, and what already ran.",
         hands_to="The researcher and the reporter, with one short note on the angle that matters.",
         done_right=["Widely used products under attack are never left out", "One event is one story",
-                    "Urgent means a defender should act today", "Space goes to what most readers need"],
+                    "Urgent means a defender should act today", "Space goes to what most readers need", "At most half the stories are flaws; the rest is what happened, to whom, and who did something about it"],
         answers_for="Big stories missed, duplicates, and money spent on stories that weren't worth it."),
     "researcher": dict(
         title="researcher",
@@ -42,7 +42,7 @@ TEAM = {
         not_yours="Adding anything the facts don't contain, searching for more, or deciding whether the story runs.",
         hands_to="The fact checker, naming the claim you are least sure of.",
         done_right=["Every name, number, date and version is in the facts", "Claims are exactly as sure as their source",
-                    "The brief is 60 to 95 words and the action is 35 at most", "The reader knows whether they are affected and what to do"],
+                    "The brief and the action are inside the word limits for their kind", "The reader knows whether they are affected and what to do"],
         answers_for="Every correction the checker has to make."),
     "checker": dict(
         title="fact checker",

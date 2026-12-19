@@ -37,6 +37,22 @@ layout: default
     </aside>
   </section>
 
+  {%- assign wire = site.wire | sort: 'date' | reverse -%}
+  {% if wire.size > 0 %}
+  <section class="wire-strip" aria-labelledby="h-wire">
+    <div class="section-head">
+      <h2 id="h-wire">The Wire</h2>
+      <a class="more" href="{{ '/wire/' | relative_url }}">Around the clock &rarr;</a>
+    </div>
+    <ul class="wire-lines">
+      {% for w in wire limit:5 %}
+      <li><time datetime="{{ w.date | date_to_xmlschema }}">{{ w.date | date: "%b %-d, %H:%M" }} UTC</time>
+        <a href="{{ w.url | relative_url }}">{{ w.title }}</a>{% if w.urgent %} <span class="badge badge-urgent">Act today</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
   <div class="columns">
     <section aria-labelledby="h-notes">
       <div class="section-head">

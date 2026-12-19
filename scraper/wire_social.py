@@ -1,0 +1,200 @@
+"""Posts the Wire's new briefs on X, Bluesky and Mastodon, after their pages are live.
+
+How much goes out is the boss's order "social_posts" (wire.py): every story, urgent
+stories only, or none. The words come straight from the approved brief: its headline
+and as many whole sentences as fit, so nothing new is claimed and nothing is cut off.
+No Claude calls. What was posted is kept in wire_state.json, so a story goes out once
+per network; a network that failed gets another try on the next pass.
+
+    python scraper/wire_social.py          posts (SOCIAL_DRY_RUN=1 prints instead)
+"""
+import os
+import re
+import tempfile
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import requests
+
+import post_social
+import wire
+from x_thread import utm, with_link, x_len
+
+FRESH = timedelta(hours=6)   # older than this is not news on a timeline
+MAX_TRIES = 3
+CHANNELS = ("X", "Bluesky", "Mastodon")
+ABBREVIATION = re.compile(r"(?:\b(?:U\.S|U\.K|Inc|Corp|Co|Ltd|No|vs|St|Dr|Mr|Ms|e\.g|i\.e|approx)|\b[A-Z])\.$")
+
+
+def sentences(text):
+    out = []
+    for part in re.split(r"(?<=[.!?])\s+", text.strip()):
+        if out and ABBREVIATION.search(out[-1]):
+            out[-1] += " " + part
+        else:
+            out.append(part)
+    return out
+
+
+def words(title, brief, room):
+    """The headline, then whole sentences while they fit."""
+    said = title.rstrip(".")
+    body = ""
+    for s in sentences(brief):
+        if x_len(f"{said}\n\n{body} {s}".strip()) > room:
+            break
+        body = f"{body} {s}".strip()
+    return f"{said}\n\n{body}" if body else said
+
+
+def card(path, b):
+    """The plain Wire card, saved where every network's poster looks for it."""
+    import art_director
+    import x_card
+    out = str(Path(tempfile.gettempdir()) / f"iaw-wire-{path.stem}.png")
+    x_card.render("wire", b["title"], f"{b['date']:%B} {b['date'].day}", bold=bool(b.get("urgent")), out_path=out)
+    art_director.said(out, b["title"])
+    return out
+
+
+def post_x(post, text, picture):
+    import tweepy
+    keys = [os.environ[k] for k in ("X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_TOKEN_SECRET")]
+    client = tweepy.Client(consumer_key=keys[0], consumer_secret=keys[1], access_token=keys[2], access_token_secret=keys[3])
+    media = None
+    if picture:
+        try:
+            v1 = tweepy.API(tweepy.OAuth1UserHandler(*keys))
+            media = [v1.media_upload(picture).media_id]
+            v1.create_media_metadata(media[0], post["title"])
+        except Exception as e:
+            print(f"[x] picture problem ({type(e).__name__}); going on")
+    made = str(client.create_tweet(text=text, **({"media_ids": media} if media else {})).data["id"])
+    return {"id": made}
+
+
+def send(channel, post, b, picture, dry):
+    tags = " ".join("#" + t for t in post["tags"])
+    if channel == "X":
+        text = with_link(words(b["title"], b["summary"], 276 - 23 - len("Full brief") - len(tags) - 6), "Full brief", utm(post["url"], "wire"), tags)
+        if dry:
+            print(f"[x] {x_len(text)} chars:\n{text}")
+            return {"id": "test"}
+        return post_x(post, text, picture)
+    room = {"Bluesky": post_social.BSKY_LIMIT - len(tags) - 2, "Mastodon": post_social.MASTO_LIMIT - 23 - len(tags) - 4}[channel]
+    done = {"Bluesky": post_social.post_bluesky, "Mastodon": post_social.post_mastodon}[channel](
+        {**post, "summary": words(b["title"], b["summary"], room)}, dry)
+    return done if isinstance(done, dict) else {"id": "test"} if dry else None  # None: not set up
+
+
+def live(url):
+    try:
+        return requests.get(url, timeout=20).status_code == 200
+    except requests.RequestException:
+        return False
+
+
+def wanted(order, b):
+    return order == "every story" or (order == "urgent stories only" and bool(b.get("urgent")))
+
+
+def post_new(state, briefs, now, dry, wait=240):
+    posted, order = state.setdefault("posted", {}), wire.Team(None, state, now).order("social_posts")
+    down = set()
+    for b in briefs:
+        row = posted.get(b["id"], {})
+        todo = [c for c in CHANNELS if c not in row.get("ids", {}) and row.get("tries", {}).get(c, 0) < MAX_TRIES]
+        if b.get("corrected") or not wanted(order, b) or not timedelta(0) <= now - b["date"] <= FRESH or not todo:
+            continue
+        path = wire.WIRE_DIR / f"{b['id']}.md"
+        post = post_social.one("wire", path)
+        until = time.time() + wait
+        while not dry and not live(post["url"]) and time.time() < until:
+            time.sleep(10)
+        if not dry and not live(post["url"]):
+            print(f"::warning::{b['id']} is not on the site yet; the next pass will post it")
+            wait = 0  # the rest came in the same push
+            continue
+        try:
+            picture = card(path, b)
+        except Exception as e:
+            print(f"::warning::No card for {b['id']}: {type(e).__name__}")
+            picture = None
+        row = posted.setdefault(b["id"], {"at": now.isoformat(), "urgent": bool(b.get("urgent")), "ids": {}, "tries": {}})
+        for c in todo:
+            if c in down:
+                continue
+            row["tries"][c] = row["tries"].get(c, 0) + 1
+            try:
+                got = send(c, post, b, picture, dry)
+                if got:
+                    row["ids"][c] = got
+            except Exception as e:
+                down.add(c)  # a network that is down or over its limit rests until the next pass
+                print(f"::warning::{c} did not take {b['id']}: {type(e).__name__}: {str(e)[:120]}")
+
+
+def correct(state, briefs, dry):
+    """A corrected brief's posts get a reply that says so."""
+    from standards_desk import REPLY
+    for b in briefs:
+        row = state["posted"].get(b["id"])
+        if not row or not b.get("corrected"):
+            continue
+        told = row.setdefault("corrected", {})
+        text = post_social._trim("Correction: " + b["corrected"].split(": ", 1)[-1], 278)
+        for c, p in row["ids"].items():
+            if c in told:
+                continue
+            try:
+                told[c] = "test" if dry else REPLY[c](p, text)
+                print(f"[{c}] {text}")
+            except Exception as e:
+                print(f"::warning::The correction to {b['id']} did not reach {c}: {type(e).__name__}")
+
+
+def numbers(state, now):
+    """What readers did with each post, once a day, for the boss's review."""
+    if state.get("social_counted") == f"{now:%Y-%m-%d}":
+        return
+    rows = [r for r in state["posted"].values() if now - datetime.fromisoformat(r["at"]) < timedelta(days=8)]
+    ids = {r["ids"]["X"]["id"]: r for r in rows if "X" in r["ids"]}
+    try:
+        if ids:
+            import tweepy
+            c = tweepy.Client(consumer_key=os.environ["X_API_KEY"], consumer_secret=os.environ["X_API_SECRET"],
+                              access_token=os.environ["X_ACCESS_TOKEN"], access_token_secret=os.environ["X_ACCESS_TOKEN_SECRET"])
+            for t in c.get_tweets(list(ids)[-100:], tweet_fields=["public_metrics"], user_auth=True).data or []:
+                m = t.public_metrics
+                ids[str(t.id)]["X_numbers"] = {"views": m["impression_count"], "likes": m["like_count"],
+                                               "reposts": m["retweet_count"] + m["quote_count"], "replies": max(0, m["reply_count"] - 1)}
+    except Exception as e:
+        print(f"::warning::X numbers could not be read: {type(e).__name__}")
+    try:
+        uris = {r["ids"]["Bluesky"]["id"]: r for r in rows if "Bluesky" in r["ids"]}
+        for n in range(0, len(uris), 25):
+            got = requests.get("https://public.api.bsky.app/xrpc/app.bsky.feed.getPosts", timeout=30,
+                               params=[("uris", u) for u in list(uris)[n:n + 25]])
+            got.raise_for_status()
+            for p in got.json()["posts"]:
+                uris[p["uri"]]["Bluesky_numbers"] = {"likes": p.get("likeCount", 0), "reposts": p.get("repostCount", 0)}
+    except Exception as e:
+        print(f"::warning::Bluesky numbers could not be read: {type(e).__name__}")
+    state["social_counted"] = f"{now:%Y-%m-%d}"
+
+
+def main():
+    now, dry = datetime.now(timezone.utc), os.environ.get("SOCIAL_DRY_RUN") == "1"
+    state, briefs = wire.load_state(), wire.published()
+    try:
+        post_new(state, briefs, now, dry)
+        correct(state, briefs, dry)
+        if not dry:
+            numbers(state, now)
+    finally:
+        wire.save_state(state, now)
+
+
+if __name__ == "__main__":
+    main()
