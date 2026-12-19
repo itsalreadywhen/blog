@@ -5,6 +5,7 @@ Path("cards").mkdir(exist_ok=True)
 n = [0]
 class API:
     def __init__(self, *a): pass
+    def create_media_metadata(self, i, a): print("ALT", a)
     def media_upload(self, p):
         n[0] += 1; shutil.copy(p, f"cards/post{n[0]}.png"); return types.SimpleNamespace(media_id=n[0])
 class Client:

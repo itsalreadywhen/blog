@@ -6,14 +6,16 @@ summary: "Barracuda ESG's third exploited bug since November gives attackers roo
 description: "Barracuda ESG's third exploited bug since November gives attackers root access, a Drupal JSON:API flaw is under attack, and SonicWall SMA 1000 faces suspected exploitation attempts."
 ---
 
+*Correction, December 18: This note first overstated the SonicWall flaw. Exploitation of customer systems is unconfirmed, and taking over the device needs SSH to be reachable.*
+
 ## Today's Field Note
-Barracuda's Email Security Gateway has its third exploited vulnerability since November. Attackers used CVE-2026-151754, an OS command injection, to get root, delete logs and plant persistent files. CISA added it to [KEV](/rtfm/2026/12/09/vulnerability-prioritization-beyond-cvss/) alongside Drupal Core CVE-2026-154269, an unauthenticated read of restricted data through the JSON:API module, and Ping Identity PingAM CVE-2026-133146. The Drupal bug is the second Anthropic-found Drupal flaw to come under attack. SonicWall also patched CVE-2026-152654 (CVSS 9.8) on Thursday. It is an authentication bypass in the SMA 1000 management REST API that lets unauthenticated attackers read the appliance configuration and take over the OS, and SonicWall suspects exploitation attempts are already underway.
+Barracuda's Email Security Gateway has its third exploited vulnerability since November. Attackers used CVE-2026-151754, an OS command injection, to get root, delete logs and plant persistent files. CISA added it to [KEV](/rtfm/2026/12/09/vulnerability-prioritization-beyond-cvss/) alongside Drupal Core CVE-2026-154269, an unauthenticated read of restricted data through the JSON:API module, and Ping Identity PingAM CVE-2026-133146. The Drupal bug is the second Anthropic-found Drupal flaw to come under attack. SonicWall also patched CVE-2026-152654 (CVSS 9.8) on Thursday. It is an authentication bypass in the SMA 1000 management REST API that lets unauthenticated attackers read the appliance configuration and, where SSH is reachable, possibly take over the OS. SonicWall reports suspected exploitation attempts, none confirmed on customer systems.
 
 ## Today's Action
-- **Barracuda ESG:** Confirm your appliances carry the fix for CVE-2026-151754 per Barracuda's advisory. Then hunt for persistence. Attackers wiped local logs, so check off-box syslog and mail flow records rather than trusting the box.
-- **Drupal:** Update core using the fixed release in the Drupal security advisory for CVE-2026-154269. If you can't patch today and don't use JSON:API, disable the module.
-- **SonicWall SMA 1000:** Apply the fix for CVE-2026-152654 using the build listed in SonicWall's advisory. Restrict the management console REST API to admin networks only.
-- **Assume SMA 1000 configs were read:** If your management API was internet-reachable, rotate the credentials, keys and secrets stored in the appliance configuration.
+- **Barracuda ESG:** Confirm 9.4.0.033 or later. Auto-patching misses appliances without it enabled; 9.1.x or older must upgrade first. Can't patch? Restrict the web interface to trusted networks. Patching won't undo attacker changes: hunt for unexpected files, scheduled tasks and log gaps via off-box syslog and mail flow records, and call Barracuda Support if compromised.
+- **Drupal:** Update core: 10.6.24 for Drupal 10, otherwise the fix in Drupal's CVE-2026-154269 advisory. Drupal Steward blocks only some vectors. Can't patch and don't use JSON:API? Disable the module.
+- **SonicWall SMA 1000:** Upgrade to 12.4.3-04052 (platform-hotfix) or later; 12.5.x is unaffected. Limit management (TCP 8443) and SSH (TCP 22) to admin addresses only.
+- **Exposed SMA 1000 management?** Check for unfamiliar API requests, config exports, unknown SSH authorized keys, new accounts or tasks, then rotate credentials and secrets stored in the config.
 - **PingAM:** Check Ping Identity's advisory for CVE-2026-133146 and patch. KEV listing means it has been exploited.
 
 ## Resources

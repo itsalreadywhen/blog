@@ -112,6 +112,11 @@ def main():
         try:
             media = v1.media_upload(thumb_path)
             media_ids = [media.media_id]
+            try:
+                from art_director import alt_text
+                v1.create_media_metadata(media.media_id, alt_text(thumb_path))
+            except Exception as e:
+                print(f"[x_card] WARNING: no alt text ({e})")
             print(f"[x_card] media_id={media.media_id}")
         except Exception as e:
             print(f"[x_post] WARNING: media upload failed ({e}); posting without image")
