@@ -32,7 +32,7 @@ jobs:
           cache-dependency-path: scraper/requirements.txt
 
       - name: Install dependencies
-        run: pip install --quiet -r scraper/requirements.txt pysigma==2.5.0
+        run: pip install --quiet -r scraper/requirements.txt && pip install --quiet pysigma==2.5.0
 
       - name: Restore what the Wire has already seen
         uses: actions/cache/restore@v5
