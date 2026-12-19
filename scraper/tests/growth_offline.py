@@ -36,4 +36,9 @@ d2 = P.load(); over["boss"]["follower_goal"] = dict(total=3, weeks=4, why="w"); 
 P.weekly(None, d2, [], {}, [], [], NOW); assert d2["goal"] is None
 for who in ("growth director", "art director"): assert card(who).startswith("YOUR JOB CARD")
 assert "director of follower and exposure growth" in card("boss") and "revenue" not in card("boss")
+# finished corrections are shown as finished, with the channels that carry them
+P.ROOT = Path(__file__).resolve().parent / "growth_tmp"; (P.ROOT / "_data").mkdir(parents=True, exist_ok=True)
+(P.ROOT / "_data" / "corrections.yml").write_text("- {date: December 18, url: /field-notes/x/, text: It was wrong.}\n", encoding="utf-8")
+assert P.corrected([dict(url=P.SITE + "/field-notes/x/", settled=["X", "Bluesky"])]) == "- December 18, /field-notes/x/: It was wrong. Correction posted on: X, Bluesky."
+import shutil; shutil.rmtree(P.ROOT)
 print("GROWTH OK")

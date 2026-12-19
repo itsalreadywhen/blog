@@ -268,6 +268,17 @@ def enough(exp, site):
     return len(got), views, len(got) >= MIN_POSTS and views >= MIN_VIEWS
 
 
+def corrected(site):
+    """What has already been corrected in public, so nobody orders it twice."""
+    try:
+        rows = yaml.safe_load((ROOT / "_data" / "corrections.yml").read_text(encoding="utf-8")) or []
+    except OSError:
+        rows = []
+    where = {s["url"].removeprefix(SITE): s["settled"] for s in site}
+    return "\n".join(f"- {r['date']}, {r['url']}: {r['text']} Correction posted on: {', '.join(where.get(r['url'], [])) or 'the site'}."
+                     for r in rows[:10]) or "(none)"
+
+
 def judge_goal(data, channels, now):
     """Code decides whether the follower goal was met. A channel that can't be read today can't fail it."""
     g, total = data["goal"], sum(v["followers"] for v in channels.values())
@@ -295,7 +306,14 @@ def weekly(client, data, site, channels, problems, findings, now):
     history = [{"day": v["day"], **v["followers"]} for v in data["reviews"][-12:]]
     record = f"""FOLLOWERS NOW: {json.dumps({c: v['followers'] for c, v in channels.items()})}, {total} in all. EARLIER WEEKS: {json.dumps(history)}
 THE FOLLOWER GOAL: {json.dumps(data['goal']) if data['goal'] else 'None is running.'} PAST GOALS: {json.dumps(data['goals'][-4:], ensure_ascii=False)}
-NOT MEASURED: site visits, newsletter subscribers, where a follower came from
+Code records followers at every weekly review, so nobody needs to count or report them.
+NOT SEEN BY THE TEAM: site visits and newsletter sign-ups (Google Analytics on the site counts both, and only the publisher can open it), total subscribers (the publisher sees them in the newsletter tool), where a follower came from
+
+TRUE ABOUT US: free, no sponsors, anonymous by choice. Newsletter: {SITE}/subscribe/ RSS: {SITE}/all-feed.xml
+WHAT RUNS: an Issue on Sundays, an RTFM explainer on Wednesdays, a Field Note most days
+
+ALREADY CORRECTED IN PUBLIC. These are finished; don't order them again:
+{corrected(site)}
 
 THE LAST 14 DAYS (X counts views; Bluesky and Mastodon don't):
 {numbers or '(nothing)'}
@@ -332,7 +350,7 @@ You also can't have anyone message strangers, reply under other people's posts, 
 - learned: what the follower and view numbers really support, in two or three sentences
 - blind_spots: the one number you most need and don't have, and the cheapest private way to get it
 - experiment: one change to the words on the cards aimed at reach: idea, an instruction under {MAX_WORDS} words, and how you'd measure it. The art director has proposed one too (below) and only one runs at a time, so leave all three "" if theirs or the current one is the better use of the slot
-- moves: up to 3 things the publisher could do in under ten minutes each, the most valuable first: a profile, a pinned post, a directory or list that takes submissions, a page. "reader" is who it reaches. "ready_to_paste" is the finished text, in the publication's dry, plain voice with no em dash, or "" if none is needed. Nothing that reveals who runs it or how it is made. Don't repeat an open move below
+- moves: up to 3 things the publisher could do in under ten minutes each, the most valuable first: a profile, a pinned post, a directory or list that takes submissions, a page. "reader" is who it reaches. "ready_to_paste" is the finished text, in the publication's dry, plain voice with no em dash, or "" if none is needed, with real links from the record and no blanks to fill in. Nothing that reveals who runs it or how it is made. Don't repeat an open move below
 - goal_view: the follower total you would commit to, by when, and why that is a stretch but possible
 - challenge: if the boss's last review or a colleague is holding growth back, say so with evidence; otherwise ""
 
