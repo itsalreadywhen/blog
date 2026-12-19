@@ -78,9 +78,9 @@
   {
    "since": "2026-12-19",
    "by": "boss",
-   "repeats": 2,
-   "note": "Write the action last, from the mitigation or exposure condition any cited source states. Keep it no broader or stronger than their wording. Name any required downgrade or prerequisite update first. Never leave it empty when the facts give one.",
-   "why": "I left the action empty because my rule allowed only vendor or CISA steps, though the facts gave a defence. I also overstated figures and scope and dropped The Register's attribution.",
+   "repeats": 3,
+   "note": "Write the action last, only from guidance a cited source states. Point to a fix or advisory only if the facts show one, keep every required step, and name prerequisites first.",
+   "why": "I wrote actions from habit, not the source. I pointed readers to an advisory and fixes that were absent from the facts, and dropped half of a required action.",
    "last": "2026-12-19"
   }
  ],
