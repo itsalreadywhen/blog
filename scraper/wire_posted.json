@@ -1,0 +1,419 @@
+{
+ "2026-12-19-0747-acronis-backup-cpanel-plugin-flaws-exploited-added-to-cisa-k": {
+  "at": "2026-12-19T08:23:22.610665+00:00",
+  "urgent": true,
+  "ids": {
+   "X": {
+    "id": "2134202926281228775"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n4z3femv6r2f",
+    "cid": "bafyreihmuz44wyugis33zwh7fdo6wx3h5nsraofnie4ugy4eqzvkoyos2u"
+   },
+   "Mastodon": {
+    "id": "117812009804451587"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-19"
+ },
+ "2026-12-19-0747-state-department-pulls-some-systems-offline-after-possible-i": {
+  "at": "2026-12-19T08:23:22.610665+00:00",
+  "urgent": true,
+  "ids": {
+   "X": {
+    "id": "2134202945323311110"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n4z3fj23a42r",
+    "cid": "bafyreictepcczaoc2lst4og6jds5p3ostp2hnl2cvnnksdtljpz4y3csgm"
+   },
+   "Mastodon": {
+    "id": "117812010081683196"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-19"
+ },
+ "2026-12-19-0747-1password-extension-can-leak-vault-emails-to-websites-resear": {
+  "at": "2026-12-19T08:23:22.610665+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2134202960728977642"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n4z3fmez4u2e",
+    "cid": "bafyreibovzkqdc3kx2vvdtfxhlybrezbkjbw5rafysxyrizokv5m5qf2sa"
+   },
+   "Mastodon": {
+    "id": "117812010317484822"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-19"
+ },
+ "2026-12-19-0747-orlen-and-tauron-cyberattacks-disrupt-fuel-sales-may-expose": {
+  "at": "2026-12-19T08:43:25.395661+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2134207971701956797"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n4z4j7s7532v",
+    "cid": "bafyreic77jc77oywx5qzouxbbwzmdyi3n2l4prmpmkx2lc3qel4qiiizcu"
+   },
+   "Mastodon": {
+    "id": "117812088626064972"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-19"
+ },
+ "2026-12-19-0800-apache-druid-flaw-gives-users-with-read-access-code-executio": {
+  "at": "2026-12-19T08:43:25.395661+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2134207988944744717"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n4z4jdkfb62o",
+    "cid": "bafyreieohrpgc6dsvj2boseelqmveklzrcpgaat2q6uwtezbxpjqcgxsv4"
+   },
+   "Mastodon": {
+    "id": "117812088884902219"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-19"
+ },
+ "2026-12-19-0800-freshbooks-isolates-systems-after-security-threat-halting-cu": {
+  "at": "2026-12-19T08:43:25.395661+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2134208005633880564"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n4z4jhnuib2b",
+    "cid": "bafyreiglqw7p4hxy3tg7s4lhpwdlo2wfs3sscqpwohvli5sh26fvpjeca4"
+   },
+   "Mastodon": {
+    "id": "117812089166852417"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-19"
+ },
+ "2026-12-19-0800-quest-diagnostics-says-lab-portal-breach-affected-about-2-45": {
+  "at": "2026-12-19T09:15:43.281291+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2134216097716953369"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n4z6cx33gq2c",
+    "cid": "bafyreiemh5wyj3cna45w6aahan6gxpvjd2fhvjqduqhqf367wnytynekee"
+   },
+   "Mastodon": {
+    "id": "117812215562739423"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "corrected": {
+   "X": "2134371491336663174",
+   "Bluesky": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n52at2yyhk2q",
+   "Mastodon": "117814643526015406"
+  },
+  "corrected_note": "December 19: This brief first left Social Security numbers out of the list of data that may have been exposed. Quest's filing names them.",
+  "x_link": "2026-12-19"
+ },
+ "2026-12-19-0813-gl-inet-wi-fi-fix-still-allows-password-free-wpa2-logins-res": {
+  "at": "2026-12-19T09:15:43.281291+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2134216111025451352"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n4z6d27le72y",
+    "cid": "bafyreick4cryfw7kqgj6ubradaiuzick2o4egurvk4ntlurmmw4zm6if6a"
+   },
+   "Mastodon": {
+    "id": "117812215844605937"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-19"
+ },
+ "2026-12-19-0813-linux-kernel-tcp-flaw-reached-over-plain-tcp-in-project-zero": {
+  "at": "2026-12-19T09:15:43.281291+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2134216131875328151"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n4z6d6o6o723",
+    "cid": "bafyreigzku6oyvr2qpbelb3mftukbsaa7pmckmv7hpqsl2q2vvoala3tg4"
+   },
+   "Mastodon": {
+    "id": "117812216072742135"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  }
+ },
+ "2026-12-19-1104-dragos-names-turntag-ics-malware-used-against-us-water-utili": {
+  "at": "2026-12-19T11:07:11.346566+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2134244445092450424"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n4zemeyel223",
+    "cid": "bafyreihuonrtd2ognrlhyy2mrljh2ponsbf72accmkld3wy5xchi2hgtoi"
+   },
+   "Mastodon": {
+    "id": "117812658529438574"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  }
+ },
+ "2026-12-19-1342-russian-tied-to-sector16-ics-hacks-sentenced-to-over-eight-y": {
+  "at": "2026-12-19T13:43:44.992404+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2134283806743929258"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n4zne2lwd42i",
+    "cid": "bafyreifkxkum2hfashwnihe6isiwlwiyrfzaaula2bwpdimm2i4d7gqlh4"
+   },
+   "Mastodon": {
+    "id": "117813273596439651"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  }
+ },
+ "2026-12-19-1410-deloitte-says-september-hack-exposed-payroll-data-of-389-450": {
+  "at": "2026-12-19T14:11:47.800783+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2134290818269679865"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n4zovuj2oi2v",
+    "cid": "bafyreiheuw5kghaqaag4zxweuwrlfsd6lm53mqk6wsrvicsjdcckb44gym"
+   },
+   "Mastodon": {
+    "id": "117813383068022331"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  }
+ },
+ "2026-12-19-1438-elastic-details-rust-backdoor-suomirat-spread-via-clickfix-l": {
+  "at": "2026-12-19T14:39:21.218549+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2134297753651966414"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n4zqh5mali2i",
+    "cid": "bafyreih4oewbydfkrhinmvgu4dqyfzgdhawju7glswdpr6dwvxwyh2xqke"
+   },
+   "Mastodon": {
+    "id": "117813491544468628"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  }
+ },
+ "2026-12-19-1536-konami-style-breach-may-have-exposed-up-to-2-24-million-cust": {
+  "at": "2026-12-19T15:38:08.786046+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2134312637961994415"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n4ztqvvuc52q",
+    "cid": "bafyreif5mccu44cbwogrm7voea3f2esm37ucryjdfumzhpzzrenzbzdvkq"
+   },
+   "Mastodon": {
+    "id": "117813724037716620"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  }
+ },
+ "2026-12-19-1606-attackers-reply-to-github-bug-reports-with-malware-laden-fak": {
+  "at": "2026-12-19T16:06:58.312068+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2134319891822113218"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n4zveh6xv32c",
+    "cid": "bafyreihf5tiowxlxmnnxyquy35jewvne2a5x55l3lkk2we7qjdzi2rn4ne"
+   },
+   "Mastodon": {
+    "id": "117813837366125509"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  }
+ },
+ "2026-12-19-1927-barracuda-esg-command-injection-flaw-exploited-for-root-acce": {
+  "at": "2026-12-19T19:32:12.313572+00:00",
+  "urgent": true,
+  "ids": {
+   "X": {
+    "id": "2134371452421914817"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n52assooza2b",
+    "cid": "bafyreiao23glhzauhs5ryhpcz46xyw7v55oakvpyhcehosu3xw2geexmbe"
+   },
+   "Mastodon": {
+    "id": "117814642990435802"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-19"
+ },
+ "2026-12-19-1927-drupal-core-json-api-flaw-can-expose-restricted-data-without": {
+  "at": "2026-12-19T19:32:12.313572+00:00",
+  "urgent": true,
+  "ids": {
+   "X": {
+    "id": "2134371465776579008"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n52asvugzv2r",
+    "cid": "bafyreicn73geinp3udtq5du3seej6uown6ig4hynoxpem75bxm4ikilzwe"
+   },
+   "Mastodon": {
+    "id": "117814643207281867"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-19"
+ },
+ "2026-12-19-1927-mitel-micollab-and-mivoice-flaws-exploited-in-attacks-cisa-s": {
+  "at": "2026-12-19T19:32:12.313572+00:00",
+  "urgent": true,
+  "ids": {
+   "X": {
+    "id": "2134371480485941544"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n52asz4ax32o",
+    "cid": "bafyreicds7swtm3zua2t4skzgrpyeoocktetoiha6zt2xq7xwf5q5jcnam"
+   },
+   "Mastodon": {
+    "id": "117814643422641649"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-19"
+ },
+ "2026-12-19-1927-ping-identity-pingam-registration-flaw-exploited-for-elevate": {
+  "at": "2026-12-19T20:02:53.738488+00:00",
+  "urgent": true,
+  "ids": {
+   "X": {
+    "id": "2134378965502501147"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n52ci7gph42f",
+    "cid": "bafyreifqkq5dzgpi2cztumigulfpcf6jnsidhmok733cxemddq5dvo4dsy"
+   },
+   "Mastodon": {
+    "id": "117814760414908513"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-19"
+ }
+}
