@@ -1,29 +1,29 @@
 {
  "desk": [
   {
-   "note": "Mark urgent only when a defender must act today on systems they run. A critical fix without reported exploitation, or a breach or outage readers cannot act on, is not urgent.",
-   "why": "Merged from the practice rounds.",
    "since": "2026-12-19",
    "by": "boss",
-   "repeats": 0
+   "repeats": 0,
+   "note": "Mark urgent only when a defender must act today on systems they run. A breach or outage is urgent when coverage names an exploited flaw or spreading threat in widely run software; a critical fix without reported exploitation is not.",
+   "why": "The old wording led to an urgency call I had to overrule. Rewritten from the desk's own huddle proposal, credited to the desk."
   },
   {
    "note": "File a different vendor's flaw as its own brief. An update slot carries only new facts about the earlier story's own subject.",
-   "why": "Merged from the practice rounds.",
+   "why": "No duplicates today; it is working, so it stays word for word.",
    "since": "2026-12-19",
    "by": "boss",
    "repeats": 0
   },
   {
    "note": "Before closing the slate, look once more for a breach, outage, arrest or agency action you passed over, then for a critical fix or public exploit in something most companies run.",
-   "why": "Merged from the practice rounds.",
+   "why": "Kept word for word. Two needed items were still left out, so apply it on every slate.",
    "since": "2026-12-19",
    "by": "boss",
    "repeats": 0
   },
   {
    "note": "Assign by naming the subject and what the reader needs to know. You cannot see whether the facts hold versions or dates, so never ask for them.",
-   "why": "Merged from the practice rounds.",
+   "why": "No problem today; kept word for word.",
    "since": "2026-12-19",
    "by": "boss",
    "repeats": 0
@@ -31,15 +31,15 @@
  ],
  "researcher": [
   {
-   "note": "Spend the first search on the vendor's advisory or the company's own statement when it isn't already open, and list it first. Never point the reporter to a page you did not list.",
-   "why": "Merged from the practice rounds.",
    "since": "2026-12-19",
    "by": "boss",
-   "repeats": 0
+   "repeats": 0,
+   "note": "Spend the first search on the vendor's advisory or the company's own statement when it isn't open, and list it first. If none turns up, name in the handoff the searches you ran. Never point the reporter to a page you did not list.",
+   "why": "Sharpened from the researcher's own huddle proposal, credited to them, after a handoff reported no statement found when no search had been run."
   },
   {
    "note": "Challenge only on a page you list, so code opens it and everyone can read it. Leave headline wording and exploitation framing to others.",
-   "why": "Merged from the practice rounds.",
+   "why": "No issue today; kept word for word.",
    "since": "2026-12-19",
    "by": "boss",
    "repeats": 0
@@ -48,65 +48,66 @@
  "reporter": [
   {
    "note": "Copy every version character for character. Name affected branches or cite the advisory's list, merge no spans and add no unstated bound or 'and older'.",
-   "why": "Merged from the practice rounds.",
+   "why": "No version errors today; the reporter's own rule is kept word for word.",
    "since": "2026-12-19",
    "by": "reporter",
    "repeats": 0
   },
   {
    "note": "Write every sentence fresh. Never reuse or closely paraphrase a source's headline, subhead, advisory or record text.",
-   "why": "Merged from the practice rounds.",
+   "why": "No issue today; kept word for word.",
    "since": "2026-12-19",
    "by": "reporter",
    "repeats": 0
   },
   {
-   "note": "Attribute each finding to whoever carries it to us: 'X, citing Y' when one outlet reports another's work. If unsure, attribute it and query it.",
-   "why": "Merged from the practice rounds.",
    "since": "2026-12-19",
-   "by": "reporter",
-   "repeats": 0
+   "by": "boss",
+   "repeats": 0,
+   "note": "Attribute each finding to whoever carries it to us: 'X, citing Y' when one outlet reports another's work. If unsure, attribute it and query it. Name who gives any figure only one outlet reports.",
+   "why": "A one-outlet figure ran unattributed in the draft. Sharpened from the reporter's own huddle proposal, credited to them."
   },
   {
-   "note": "Keep each source's hedge, scope and exposure condition: 'first saw', 'may have', a configured feature, a required privilege. Never widen who is exposed or when attacks began.",
-   "why": "Merged from the practice rounds.",
    "since": "2026-12-19",
-   "by": "reporter",
-   "repeats": 0
+   "by": "boss",
+   "repeats": 0,
+   "note": "Keep each source's hedge, scope and exposure condition: 'first saw', 'may have', 'so far', a configured feature, a required privilege. Never widen who is exposed or when attacks began, and date an updated report by its update.",
+   "why": "Two fixes today: an official's 'so far' stated as settled, and an update date used as a report date. Sharpened from the reporter's own proposal."
   },
   {
-   "note": "Write the action last, from the steps the vendor or CISA gives. If the update alone is not enough, say so before anything else.",
-   "why": "Merged from the practice rounds.",
    "since": "2026-12-19",
-   "by": "reporter",
-   "repeats": 0
+   "by": "boss",
+   "repeats": 1,
+   "note": "Write the action last, only from vendor or CISA steps, no broader or stronger than their wording. Name any required downgrade or prerequisite update, with their stated versions, before anything else.",
+   "why": "I wrote the action from my own reading, not the vendor's words. I dropped the downgrade step, gave no versions, and pushed Tauron's advice further than Tauron did.",
+   "last": "2026-12-19"
   }
  ],
  "checker": [
   {
    "note": "When correcting a version range, use only bounds the source states, and name an excluded branch outright. Then reread the brief and action together.",
-   "why": "Merged from the practice rounds.",
+   "why": "No version errors today; the checker's own rule is kept word for word.",
    "since": "2026-12-19",
    "by": "checker",
    "repeats": 0
   },
   {
-   "note": "Before approving a revised brief, tick off every item in the send-back. Cut attack detail first when it runs long, never an ordered addition.",
-   "why": "Merged from the practice rounds.",
    "since": "2026-12-19",
-   "by": "checker",
-   "repeats": 0
+   "by": "boss",
+   "repeats": 0,
+   "note": "Before approving a revised brief, tick off every item in the send-back. Never cut a sentence the facts support or an ordered addition; if length forces a cut, flag it to the editor and leave the choice to them.",
+   "why": "Two supported sentences were cut without a reason, both challenges upheld. Rewritten from the checker's own proposal, credited to them; it replaces the old cut-first wording."
   },
   {
-   "note": "If an order or rule looks wrong, file a challenge citing it and the fact before acting. Never bring ordered-out text back in new words.",
-   "why": "Merged from the practice rounds.",
    "since": "2026-12-19",
-   "by": "checker",
-   "repeats": 0
+   "by": "boss",
+   "repeats": 0,
+   "note": "If an order, rule or ordered wording looks wrong, file a challenge citing it and the fact before changing it. Never bring ordered-out text back in new words.",
+   "why": "An ordered wording was changed through a fix today. The checker's own rule is sharpened to name ordered wording, as they proposed."
   },
   {
    "note": "Quote in each fix the fact that supports every sentence you add or change. Flag to the editor a warning the facts only suggest.",
-   "why": "Merged from the practice rounds.",
+   "why": "Every fix today quoted its fact; it is working, so it stays word for word.",
    "since": "2026-12-19",
    "by": "checker",
    "repeats": 0
@@ -115,28 +116,28 @@
  "engineer": [
   {
    "note": "Never let evidence collection delay patching an exploited flaw. Take quick captures before the upgrade starts and run longer collection alongside.",
-   "why": "Merged from the practice rounds.",
+   "why": "No output today to test it; kept word for word.",
    "since": "2026-12-19",
    "by": "engineer",
    "repeats": 0
   },
   {
    "note": "Use no IPs, hashes, paths or versions unless the facts hold them character for character. Never put placeholder text in a rule field; say in the limits what the reader must supply.",
-   "why": "Merged from the practice rounds.",
+   "why": "No output today; kept word for word.",
    "since": "2026-12-19",
    "by": "engineer",
    "repeats": 0
   },
   {
    "note": "Bound a hunt by the earliest possible exposure, never by when a vendor learned of exploitation.",
-   "why": "Merged from the practice rounds.",
+   "why": "No output today; kept word for word.",
    "since": "2026-12-19",
    "by": "engineer",
    "repeats": 0
   },
   {
    "note": "Map every flaw the purpose names to a step or a limit. State uncovered gaps bluntly and warn readers to inventory legitimate use before restricting.",
-   "why": "Merged from the practice rounds.",
+   "why": "No output today; kept word for word.",
    "since": "2026-12-19",
    "by": "engineer",
    "repeats": 0
