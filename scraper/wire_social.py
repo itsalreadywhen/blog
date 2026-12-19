@@ -19,7 +19,7 @@ import requests
 
 import post_social
 import wire
-from x_thread import unlinked, utm, x_len
+from x_thread import utm, with_link, x_len
 
 FRESH = timedelta(hours=6)   # older than this is not news on a timeline
 MAX_TRIES = 3
@@ -71,17 +71,13 @@ def post_x(post, text, picture):
         except Exception as e:
             print(f"[x] picture problem ({type(e).__name__}); going on")
     made = str(client.create_tweet(text=text, **({"media_ids": media} if media else {})).data["id"])
-    try:  # X shows posts with links to fewer people, so the link is a reply
-        client.create_tweet(text=f"Full brief: {utm(post['url'], 'wire')}", in_reply_to_tweet_id=made)
-    except Exception as e:
-        print(f"::warning::X post {made} went out without its link: {type(e).__name__}")
     return {"id": made}
 
 
 def send(channel, post, b, picture, dry):
     tags = " ".join("#" + t for t in post["tags"])
     if channel == "X":
-        text = f"{unlinked(words(b['title'], b['summary'], 276 - len(tags)))}\n\n{tags}"
+        text = with_link(words(b["title"], b["summary"], 276 - 23 - len("Full brief") - len(tags) - 6), "Full brief", utm(post["url"], "wire"), tags)
         if dry:
             print(f"[x] {x_len(text)} chars:\n{text}")
             return {"id": "test"}

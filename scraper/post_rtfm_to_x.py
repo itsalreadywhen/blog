@@ -10,7 +10,7 @@ import re
 import tweepy
 from pathlib import Path
 
-from x_thread import trim, unlinked, utm
+from x_thread import unlinked, utm, with_link
 
 RTFM_DIR = Path(__file__).parent.parent / "_rtfm"
 BLOG_URL = "https://itsalreadywhen.com"
@@ -62,18 +62,14 @@ def extract_topic_tag(text):
 
 
 def build_tweet(title, summary, url):
-    """Two-part post: a link-free hook tweet (X's ranking suppresses reach on
-    posts with outbound links) plus a reply carrying the link. RTFM titles are
-    already descriptive hooks on their own, so this leads with title+summary
-    directly instead of a brand+'RTFM:' prefix eating the preview text."""
+    """One post: the hook, the link, the tags. The link used to sit in a reply because
+    X was thought to hide posts with links; X says it doesn't, and a reply is easy to miss."""
     topic_tag = extract_topic_tag(f"{title} {summary}")
     tags = "#CyberSecurity #CISO" + (f" {topic_tag}" if topic_tag else "")
-    title, summary = unlinked(title), unlinked(summary)
-    main = f"{title}\n\n{summary}\n\n{tags}"
-    if len(main) > 280:
-        main = f"{trim(summary, 278 - len(tags))}\n\n{tags}"  # the card carries the headline
-    reply = f"Full RTFM: {utm(url, 'rtfm')}"
-    return main, reply
+    link = utm(url, "rtfm")
+    whole = f"{title}\n\n{summary}"
+    room = 276 - 23 - len("Full RTFM") - len(tags) - 6
+    return with_link(whole if len(unlinked(whole)) <= room else summary, "Full RTFM", link, tags)  # the card carries the headline
 
 
 def main():
@@ -88,7 +84,7 @@ def main():
         return
 
     title, summary, url = parse_article(article_path)
-    tweet, reply_tweet = build_tweet(title, summary, url)
+    tweet = build_tweet(title, summary, url)
 
     # The card: the art director picks its words, x_card.py draws it.
     thumb_path = None
@@ -130,10 +126,6 @@ def main():
     response = client.create_tweet(**kwargs)
     tweet_id = response.data["id"]
     print(f"Tweet posted: https://x.com/itsalreadywhen/status/{tweet_id}")
-
-    print(f"Posting link reply:\n{reply_tweet}\n")
-    reply_response = client.create_tweet(text=reply_tweet, in_reply_to_tweet_id=tweet_id)
-    print(f"Reply posted: https://x.com/itsalreadywhen/status/{reply_response.data['id']}")
 
 
 if __name__ == "__main__":

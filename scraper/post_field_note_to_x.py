@@ -10,7 +10,7 @@ import re
 import tweepy
 from pathlib import Path
 
-from x_thread import trim, unlinked, utm
+from x_thread import utm, with_link
 
 NOTES_DIR = Path(__file__).parent.parent / "_field_notes"
 BLOG_URL = "https://itsalreadywhen.com"
@@ -60,17 +60,11 @@ def extract_topic_tag(text):
 
 
 def build_tweet(summary, url):
-    """Two-part post: a link-free hook tweet (X's ranking suppresses reach on
-    posts with outbound links) plus a reply carrying the link. Leads with the
-    hook directly instead of a brand+type prefix eating the preview text."""
+    """One post: the hook, the link, the tags. The link used to sit in a reply because
+    X was thought to hide posts with links; X says it doesn't, and a reply is easy to miss."""
     topic_tag = extract_topic_tag(summary)
     tags = "#CyberSecurity #BlueTeam" + (f" {topic_tag}" if topic_tag else "")
-    summary = unlinked(summary)
-    main = f"{summary}\n\n{tags}"
-    if len(main) > 280:
-        main = f"{trim(summary, 278 - len(tags))}\n\n{tags}"
-    reply = f"Full field note: {utm(url, 'field_note')}"
-    return main, reply
+    return with_link(summary, "Full note", utm(url, "field_note"), tags)
 
 
 def main():
@@ -85,7 +79,7 @@ def main():
         return
 
     summary, url = parse_note(note_path)
-    tweet, reply_tweet = build_tweet(summary, url)
+    tweet = build_tweet(summary, url)
 
     # The card: the art director picks its words, x_card.py draws it.
     thumb_path = None
@@ -127,10 +121,6 @@ def main():
     response = client.create_tweet(**kwargs)
     tweet_id = response.data["id"]
     print(f"Tweet posted: https://x.com/itsalreadywhen/status/{tweet_id}")
-
-    print(f"Posting link reply:\n{reply_tweet}\n")
-    reply_response = client.create_tweet(text=reply_tweet, in_reply_to_tweet_id=tweet_id)
-    print(f"Reply posted: https://x.com/itsalreadywhen/status/{reply_response.data['id']}")
 
 
 if __name__ == "__main__":

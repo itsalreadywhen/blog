@@ -10,7 +10,7 @@ import re
 import tweepy
 from pathlib import Path
 
-from x_thread import patch_now_thread, trim, unlinked, utm
+from x_thread import patch_now_thread, utm, with_link
 
 POSTS_DIR = Path(__file__).parent.parent / "_posts"
 BLOG_URL = "https://itsalreadywhen.com"
@@ -67,20 +67,11 @@ def extract_topic_tag(text):
 
 
 def build_tweet(issue_num, summary, url):
-    """Two-part post: a link-free hook tweet (X's ranking suppresses reach on
-    posts with outbound links, and this account's tiny follower count means
-    nearly all views come from algorithmic distribution, not the timeline) plus
-    a reply carrying the link. Leads with the actual hook instead of a brand+
-    issue-number prefix, which used to burn the pre-"Show more" preview text
-    on branding rather than the scroll-stopping content."""
+    """One post: the hook, the link, the tags. The link used to sit in a reply because
+    X was thought to hide posts with links; X says it doesn't, and a reply is easy to miss."""
     topic_tag = extract_topic_tag(summary)
     tags = "#CyberSecurity #ThreatIntel" + (f" {topic_tag}" if topic_tag else "")
-    summary = unlinked(summary)
-    main = f"{summary}\n\n{tags}"
-    if len(main) > 280:
-        main = f"{trim(summary, 278 - len(tags))}\n\n{tags}"
-    reply = f"Full breakdown (Issue #{issue_num:03d}): {utm(url, 'issue')}"
-    return main, reply
+    return with_link(summary, "Full Issue", utm(url, "issue"), tags)
 
 
 def main():
@@ -95,7 +86,7 @@ def main():
         return
 
     issue_num, summary, post_date, url = parse_post(post_path)
-    tweet, reply_tweet = build_tweet(issue_num, summary, url)
+    tweet = build_tweet(issue_num, summary, url)
 
     # The card: the art director picks its words, x_card.py draws it.
     thumb_path = None
@@ -139,8 +130,8 @@ def main():
     print(f"Tweet posted: https://x.com/itsalreadywhen/status/{tweet_id}")
 
     # Patch. Now. as a native thread under the hook (PLAN.md G3). Each part
-    # replies to the previous one; a failure stops the thread but never
-    # blocks the link reply, which goes last so the thread reads top to bottom.
+    # replies to the previous one; a failure stops the thread;
+    # the post already carries the link.
     parent_id = tweet_id
     try:
         thread = patch_now_thread(post_path.read_text(encoding="utf-8"))
@@ -153,12 +144,8 @@ def main():
             r = client.create_tweet(text=part, in_reply_to_tweet_id=parent_id)
             parent_id = r.data["id"]
         except Exception as e:
-            print(f"[x_thread] WARNING: thread part failed ({e}); continuing with the link reply")
+            print(f"[x_thread] WARNING: thread part failed ({e}); stopping the thread")
             break
-
-    print(f"Posting link reply:\n{reply_tweet}\n")
-    reply_response = client.create_tweet(text=reply_tweet, in_reply_to_tweet_id=parent_id)
-    print(f"Reply posted: https://x.com/itsalreadywhen/status/{reply_response.data['id']}")
 
     # Clean up temp file
     if thumb_path:
