@@ -6,6 +6,7 @@ on:
       at: {description: "slots", required: true, default: "6"}
 permissions:
   contents: read
+  actions: read
 jobs:
   replay:
     runs-on: ubuntu-latest
@@ -13,17 +14,19 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with: {python-version: '3.12', cache: 'pip', cache-dependency-path: scraper/requirements.txt}
-      - run: pip install --quiet -r scraper/requirements.txt
+      - run: pip install --quiet -r scraper/requirements.txt pysigma==2.5.0
       - name: Replay
         env:
+          GH_TOKEN: ${{ github.token }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python scraper/wire.py --replay ${{ inputs.posts }} --slots ${{ inputs.at }} && python scraper/check_front_matter.py
+        run: gh run download 50412484923 -R ${{ github.repository }} -n wire -D _wire && python scraper/cm_trial.py && python scraper/check_front_matter.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: wire
           path: |
             _wire
+            cm_trial.json
             scraper/wire_team.json
             scraper/wire_notes.json
             scraper/wire_sources.json
