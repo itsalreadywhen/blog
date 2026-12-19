@@ -9,12 +9,11 @@ import os
 import smtplib
 from datetime import datetime, timedelta, timezone
 from email.mime.text import MIMEText
-from zoneinfo import ZoneInfo
 
 import wire
 from post_social import one
 
-HOME, HOUR = ZoneInfo("America/Denver"), 7
+HOME, HOUR = wire.HOME, 7
 NAMES = {"desk": "News desk", "researcher": "Researcher", "reporter": "Reporter", "checker": "Fact checker",
          "engineer": "Countermeasures engineer", "boss": "Editor in chief", "standards": "Standards editor"}
 
@@ -33,18 +32,24 @@ def summary(state, briefs, now):
     review = next((r for r in reversed(state.get("reviews", [])) if datetime.fromisoformat(r["at"]) > since), None)
     changed = [b for b in briefs if b.get("corrected") and any(e["title"] == b["title"] for e in of("recheck_material_error", "recheck_minor_error"))]
     missed, put_back = of("missed_urgent", "missed_big_story"), of("desk_missed")
-    learned = [f"{NAMES.get(e['title'], e['title'])}: {e['detail']}" for e in of("learned")][:8]
-    orders = [f"{d['order'].replace('_', ' ')}: {d['value']} ({d['status']}). {d['why']}" for d in state.get("decisions", [])
-              if d["status"] == "open" or d["day"] >= f"{since:%Y-%m-%d}"]
+    rules = wire.load_notes()  # only what is still on somebody's checklist
+    learned = [f"{NAMES.get(e['title'], e['title'])}{' (sharpened an earlier rule)' if e['what'] == 'repeated' else ''}: {e['detail']}"
+               for e in of("learned", "repeated") if any(e["detail"].startswith(n["note"] + " Because:") for n in rules.get(e["title"], []))][:8]
+    orders = [f"{d['order'].replace('_', ' ')}: {d['value']}, until {d['due']}. {d['why']}" for d in state.get("decisions", []) if d["status"] == "open"]
     first, total = len(of("published_first_time")), len(of("published_first_time", "published_after_revision"))
-    needs = [review["audit"]["for_publisher"]] if review and review["audit"].get("for_publisher") else []
+    ask = (review or {}).get("ask_publisher", "").strip()
+    needs = [ask] if "?" in ask else []  # a question to answer, not a remark
+    reviewed = f" (review at {datetime.fromisoformat(review['at']).astimezone(HOME):%H:%M} Mountain)" if review else ""
     if not new:
         needs.insert(0, "No stories ran in this stretch. If that was not a quiet news day, something is stuck.")
     social = "on" if os.environ.get("WIRE_SOCIAL") == "true" else "off, the site goes first"
-    body = f"""STORIES: {len(new)}, of which {len(new) - flaws} are not about software flaws
+    body = f"""NEEDS YOU
+{lines(needs, 'Nothing today.')}
+
+STORIES: {len(new)}, of which {len(new) - flaws} are not about software flaws
 {lines([b['title'] + (' [Act today]' if b.get('urgent') else '') + chr(10) + '  ' + one('wire', wire.WIRE_DIR / (b['id'] + '.md'))['url'] for b in new], 'None.')}
 
-FROM THE EDITOR IN CHIEF
+FROM THE EDITOR IN CHIEF{reviewed}
 {review['summary'] if review else 'No review since the last summary.'}
 {('Own mistakes: ' + review['own_mistakes']) if review else ''}
 
@@ -67,9 +72,6 @@ MONEY (days run on UTC, ending at 5pm Mountain in winter)
 {lines([f"{d}: ${state['spend'][d]:.2f} of ${wire.MAX_DOLLARS_PER_DAY:.0f}" for d in days], 'Nothing spent.')}
 
 SOCIAL POSTS: {social}
-
-NEEDS YOU
-{lines(needs, 'Nothing.')}
 """
     return f"The Wire, {now.astimezone(HOME):%A %B} {now.astimezone(HOME).day}: {len(new)} stories", body
 

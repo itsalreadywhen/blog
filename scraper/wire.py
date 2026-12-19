@@ -52,6 +52,7 @@ from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urljoin, urlparse
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import anthropic
 import feedparser
@@ -84,7 +85,7 @@ MEMORY_HOURS = 96        # how far back the desk checks for repeats
 MAX_TRIES = 2
 RECHECKS_PER_RUN = 3
 RECHECK_AFTER_HOURS = 20
-REVIEW_HOUR = 6          # UTC; the boss reviews the team on the first pass after this
+HOME, REVIEW_HOUR = ZoneInfo("America/Denver"), 6  # the boss reviews the team on the first pass after this, so the 7am summary covers the night
 COACHED = ("desk", "researcher", "reporter", "checker", "engineer")
 OWNERS = (*COACHED, "boss", "standards")  # everyone with a checklist
 MAX_NOTES, MAX_NOTE_WORDS = 5, 45  # one checklist per person; a full one takes a new rule only in place of an old one
@@ -1591,7 +1592,7 @@ HUDDLE_SCHEMA = _schema(says=_STR, proposal=_STR, proposal_for={"type": "string"
 _NOTE_LIST = {"type": "array", "items": _schema(note=_STR, why=_STR)}
 _MEMBER = _schema(role={"type": "string", "enum": [*COACHED]}, rating={"type": "string", "enum": ["excellent", "good", "needs work", "poor"]},
                   assessment=_STR, credit=_STR, goal={"type": "number"}, notes=_NOTE_LIST)
-REVIEW_SCHEMA = _schema(summary=_STR, own_mistakes=_STR, team={"type": "array", "items": _MEMBER},
+REVIEW_SCHEMA = _schema(summary=_STR, ask_publisher=_STR, own_mistakes=_STR, team={"type": "array", "items": _MEMBER},
                         sources={"type": "array", "items": _schema(
                             name=_STR, decision={"type": "string", "enum": ["add", "promote", "drop"]}, why=_STR)},
                         missed={"type": "array", "items": {"type": "integer"}},
@@ -1671,6 +1672,13 @@ AUDIT_SCHEMA = _schema(summary=_STR, waste={"type": "array", "items": _schema(wh
     to={"type": "number"}, why=_STR, for_publisher=_STR)
 
 
+def books_note(team):
+    """So nobody reads a day that is still running as a whole one."""
+    return (f"THE BOOKS run by UTC day. {team.day} is still running: its numbers cover only the hours to {team.now:%H:%M} UTC, so don't judge its "
+            f"story count or spending as a full day. Code releases the money through the day. {len(team.state['pending'])} stories are waiting now; "
+            "few waiting means little news came in, not that the team was idle.")
+
+
 def audit(team):
     """Where the money went, and at most one change to propose to the boss."""
     state = team.state
@@ -1691,6 +1699,8 @@ DIALS (least, most, now):
 
 TRIAL RUNNING: {json.dumps(state.get("trial")) if state.get("trial") else "none"}
 EARLIER CHANGES: {json.dumps(state["budget_log"][-8:]) if state["budget_log"] else "none"}
+
+{books_note(team)}
 
 LEDGER, by day and role, as [calls, dollars]:
 {json.dumps({d: state["costs"].get(d, {}) for d in days}, indent=1)}
@@ -2005,6 +2015,8 @@ You also decide what the team reads. In "sources", "add" at most one candidate (
 
 In "summary", report on the day to the publisher in three to five plain sentences: how the team did, what you corrected and what you changed.
 
+"ask_publisher" goes to the top of the publisher's morning email. Use it only for something you cannot do or order yourself and the publisher can: more money, access, or a change to how the newsroom's code works. Write one question they can answer yes or no, with the reason, in under 50 words. Remarks on spending, coverage or the records belong in "summary". Most days there is nothing to ask: use "".
+
 JOB CARDS (what each person decides, can't do, and answers for):
 {json.dumps(grading(COACHED), indent=1)}
 
@@ -2022,6 +2034,8 @@ ORDERS YOU CAN GIVE (value now in force; choices):
 
 YOUR DECISIONS SO FAR:
 {json.dumps(state["decisions"][-10:], ensure_ascii=False, indent=1) if state["decisions"] else "none yet"}
+
+{books_note(team)}
 
 RESULTS BY DAY:
 {json.dumps({d: results(state, [d]) for d in sorted(state["scores"])[-7:]}, indent=1)}
@@ -2097,7 +2111,7 @@ You already wrote the review. You gave no order, and the newsroom is missing {",
     orders = give_orders(team, r["decisions"])
     texts = lambda notes: {n["note"] for n in notes}
     state["reviews"].append({
-        "day": team.day, "at": now.isoformat(), "summary": r["summary"], "own_mistakes": r["own_mistakes"],
+        "day": team.day, "at": now.isoformat(), "summary": r["summary"], "own_mistakes": r["own_mistakes"], "ask_publisher": r["ask_publisher"],
         "returned": returned, "sources": source_changes, "day_limit": state["day_limit"],
         "orders": orders, "undecided": [*misses, *stuck] if not orders else [], "misses": misses,
         "audit": {**books, "outcome": outcome, "boss": r["budget"]["why"]},
@@ -2170,6 +2184,12 @@ def publish(b, story, now):
 
 
 # --- one pass -------------------------------------------------------------------
+def review_due(state, now):
+    """Once per UTC day, the books' day, from 6am Mountain on."""
+    starts = REVIEW_HOUR - now.astimezone(HOME).utcoffset().total_seconds() / 3600
+    return now.hour >= starts and state.get("reviewed") != now.strftime("%Y-%m-%d")
+
+
 def boss_rounds(team, briefs, pool, now):
     """Recheck day-old briefs, then the daily review. Neither can stop the feed."""
     state = team.state
@@ -2181,7 +2201,7 @@ def boss_rounds(team, briefs, pool, now):
             recheck(team, b, pool, now)
         except Exception as e:
             print(f"::warning::The boss could not recheck {b['id']}: {type(e).__name__}: {e}")
-    if state["log"] and now.hour >= REVIEW_HOUR and state.get("reviewed") != team.day:
+    if state["log"] and review_due(state, now):
         try:
             review(team, now)
         except Exception as e:
