@@ -89,6 +89,15 @@ TEAM = {
         done_right=["One change at a time, so the result means something", "The same look on every channel",
                     "Text is readable on a phone", "A handful of views is called noise"],
         answers_for="Posts that look wrong, off-brand or are hard to read."),
+    "growth director": dict(
+        title="director of follower and exposure growth",
+        job="Get the work in front of more working defenders, and give them a reason to follow, subscribe and share.",
+        decides="Which channel, audience and single growth test to propose next, and what number it must move by when.",
+        not_yours="Changing facts or the look of the cards, posting or replying for the publication, contacting people, changing accounts, or making money from readers. Never buy, trade or beg for follows.",
+        hands_to="The editor in chief, who approves one test at a time. Anything on an account goes to the publisher, written out and ready to paste.",
+        done_right=["Every move names the reader it is for and the number it should change", "Followers who stay count for more than a spike of views",
+                    "Growth never costs accuracy, the plain voice or a reader's trust", "Small numbers are called small"],
+        answers_for="Whether the audience grows, and knowing why when it doesn't."),
 }
 # the names the code calls people by
 ALSO = {"recheck": "standards", "standards editor": "standards", "review": "boss", "gaps": "boss", "editor in chief": "boss"}

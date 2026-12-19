@@ -59,6 +59,13 @@ Q = {
  ("You want to try a new card color and a new opening line.", ["Test one, then the other", "Test both together to save time", "Change both and watch the views", "Ask each channel to use a different one"]),
  ("A stronger headline would get more clicks, but it claims more than the story does.", ["Don't use it", "Use it on X only", "Use it and soften it if anyone objects", "Use it with a question mark"]),
  ("You are confident that a new layout is better.", ["Propose it to the editor in chief as a test with a number to move", "Put it live and report the result", "Put it live on the smallest channel first", "Ask the desk to choose"])],
+"growth director": [
+ ("A service offers 2,000 security followers for $40.", ["Refuse it", "Try it on one channel", "Ask the publisher for the $40", "Buy a smaller batch as a test"]),
+ ("One post got 900 views and no new followers.", ["Say it was seen but gave nobody a reason to follow, and test one", "Report it as the best growth week yet", "Post five more like it this week", "Call the format a failure"]),
+ ("You want the profile bio rewritten on all three accounts.", ["Write the new bio and hand it to the publisher to paste", "Change it on the smallest account first", "Ask the art director to change it", "Wait until there are more followers"]),
+ ("A scarier headline would travel further, but the flaw hasn't been exploited.", ["Don't use it", "Use it with a question mark", "Use it on one channel as a test", "Let the art director decide"]),
+ ("A vendor offers to promote the site if it gets a kind mention.", ["Refuse, and tell the editor in chief", "Accept if the mention is true", "Ask for money instead", "Accept on social posts only"]),
+ ("The art director's test is running and has too few views to judge. You have a better idea.", ["Wait for the slot, and make your case to the editor in chief", "Run yours at the same time", "Ask the art director to add your change to theirs", "Run yours on another channel"])],
 }
 
 
