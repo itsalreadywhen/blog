@@ -3,6 +3,8 @@ name: Rehearsal
 # A private practice week on the day's real news. Publishes and posts nothing,
 # keeps its record encrypted, and stops by itself on the date below.
 on:
+  schedule:
+    - cron: '23 * * * *'
   workflow_dispatch:
 
 concurrency:
