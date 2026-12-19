@@ -98,6 +98,13 @@ def who(role):
     return role if role in TEAM else None
 
 
+def roster():
+    """The people the editor in chief runs, so each is asked for their own work and judged on it."""
+    return "Your people. Ask each one only for what is theirs, and hold them to it:\n" + "".join(
+        f"- {c['title']}: {c['job']} Not theirs: {c['not_yours']} Answers for: {c['answers_for']}\n"
+        for r, c in TEAM.items() if r != "boss")
+
+
 def card(role):
     """The card as the person reads it, or "" for work that belongs to nobody in particular."""
     c = TEAM.get(who(role))
@@ -105,6 +112,7 @@ def card(role):
         return ""
     return (f"YOUR JOB CARD: {c['title']}\nYour job: {c['job']}\nYou decide: {c['decides']}\nNot yours: {c['not_yours']}\n"
             f"You hand on to: {c['hands_to']}\nDone right means: {'; '.join(c['done_right'])}.\nYou answer for: {c['answers_for']}\n"
+            + (roster() if who(role) == "boss" else "") +
             "Do your own job fully and trust colleagues with theirs. If something you need is missing, say so instead of guessing.\n\n")
 
 
