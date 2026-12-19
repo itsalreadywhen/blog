@@ -24,6 +24,7 @@ PLANTS = json.loads(Path("scraper/desk_plants.json").read_text(encoding="utf-8")
 jobs = {f"real {p['url'][-35:]}": p for p in real if p["date"] < now.date() or True}
 for name, x in PLANTS.items():
     jobs[name] = plant(by[x["day"]], x["swaps"])
+jobs = {k: v for k, v in jobs.items() if "issue" in k or "version" in k or "false" in k}
 def one(kv):
     data = {}
     c = D.work(P.ask, client, data, [], {}, [], now, False, pages=[kv[1]])
@@ -37,8 +38,8 @@ def review():
     wire.review(wire.Team(client, s, t), t)
     return {"review": s["reviews"][-1], "notes": wire.load_notes(), "messages": s["messages"], "decisions": s["decisions"], "orders": s["orders"]}
 with ThreadPoolExecutor(5) as ex:
-    rv = ex.submit(review); desk = dict(ex.map(one, jobs.items()))
+    desk = dict(ex.map(one, jobs.items()))
 live = [f for f in P.audit(client, site)]
-out = {"desk": desk, "boss": rv.result(), "problems": problems, "audit": [{k: f[k] for k in ("url", "channel", "severity", "problem")} for f in live],
+out = {"desk": desk, "problems": problems, "audit": [{k: f[k] for k in ("url", "channel", "severity", "problem")} for f in live],
        "settled": {p["url"]: p["settled"] for p in site}, "reposts": D.repost_missing(site, channels, now, False)}
 Path("review_trial.json").write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str), encoding="utf-8")

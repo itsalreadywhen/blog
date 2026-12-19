@@ -42,6 +42,9 @@ A={**base,'social':'we first tied both flaws to the breach. Only one is.','evide
 c,t,_=go(A,ruling={**ok,'note':'','social':A['social']},findings=F,whole=False,data=data); assert c['status']=='done' and [s[0] for s in sent]==['Bluesky'] and t==raw.replace('\r\n','\n'),c
 c,_,_=go(A,findings=F,whole=False,settled=['Bluesky'],data={'reread':[page()['url']]}); assert c is None and not sent
 c,_,_=go({**base,'verdict':'right'}); assert c['status']=='right' and asked==['standards editor']
+c,t,_=go(base,ruling={**ok,'note':'This note first said 9.1 was fixed. The fix is 9.1.6.','social':'Correction: we first said 9.1.5 fixes it. It is 9.1.6.'}); assert c['status']=='done' and 'post: we first' in sent[0][2],c
+c,t,_=go(base,ruling={**ok,'note':''}); assert c['status']=='done' and c['note']==base['note']
+c,t,_=go(base,ruling={**ok,'note':'See https://x.test'}); assert c['status']=='held' and asked.count('boss')==2
 def boom(p,t): raise RuntimeError
 D.REPLY['X']=boom; c,t,_=go(base); assert c['replies']=={'X':'failed: RuntimeError','Mastodon':'id'}
 print('DESK OK')

@@ -187,7 +187,7 @@ def collect(days):
 
 
 # --- standards editor -----------------------------------------------------------
-AUDIT = obj(findings=arr(obj(post={"type": "integer"}, channel=_S, severity={"type": "string", "enum": ["wrong", "minor"]},
+AUDIT = obj(findings=arr(obj(post={"type": "integer"}, channel={"type": "string", "enum": ["X", "Bluesky", "Mastodon", "site"]}, severity={"type": "string", "enum": ["wrong", "minor"]},
                              problem=_S, page_says=_S, fix=_S)))
 
 
