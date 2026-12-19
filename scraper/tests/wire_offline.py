@@ -20,13 +20,16 @@ class X: url='https://vendor.test/adv'; title='Vendor advisory'
 class Bl: type='web_search_tool_result'; content=[X]
 class RR(R): content=[Bl]
 RES={"pages":[{"url":"https://vendor.test/adv","kind":"original"},{"url":"https://made-up.test/x","kind":"independent"}],"to_reporter":"Fixed build confirmed.","to_desk":""}
-learned=[]; LEARN=dict(mine=True,cause='I guessed.',rule='',repeat_of=0,tell='none',tell_what='')
+shared=[]; learned=[]; LEARN=dict(mine=True,cause='I guessed.',rule='',repeat_of=0,tell='none',tell_what='')
 SECOND=['fixed']
 def AGREE(p):
     one=p.split('VERSION ONE:')[1].split('VERSION TWO:')[0]; ran=any(json.dumps(b['summary'],ensure_ascii=False) in one for b in wire.published())
     return (not ran) if SECOND[0]=='fixed' else ran
 def gen(c,p,label,schema,rounds=None,**k):
     role=label.split(':')[1]
+    if k.get('shared'):
+        assert schema is None and not k.get('rounds'); schema=json.loads(p.split('fields of this schema:')[1]); p=p+k['shared']; shared.append(role)
+        assert 'FACTS: at the top' in p
     if role=='researcher':
         assert k['tools']; rounds.append(RR); rr.append(p)
         if isinstance(RES,Exception): raise RES
@@ -259,3 +262,19 @@ for i in range(7): k=GT(i).day; GS['scores'][k]={'published_first_time':5}; GS['
 assert wire.targets(GT(6))['dollars_per_brief']==1.0 and 'cost_goal' not in GS
 assert wire.targets(GT(7))['dollars_per_brief']==1.0 and GS['cost_goal']['target']==.75 and wire.targets(GT(22))['dollars_per_brief']==.88 and wire.targets(GT(60))['dollars_per_brief']==.75
 print('ALL OK')
+
+# one reading of the sources, shared by the team
+assert {'reporter','checker','boss','engineer'}<=set(shared) and not {'desk','review','learning','recheck'}&set(shared),set(shared)
+SC=wire._schema(a=wire._STR,v={'type':'string','enum':['x','y']},n={'type':'array','items':{'type':'integer'}},b={'type':'boolean'})
+assert wire.fits(dict(a='',v='x',n=[1],b=True),SC) and not any(wire.fits(x,SC) for x in (dict(a='',v='z',n=[],b=True),dict(a='',v='x',n=['1'],b=True),dict(a='',v='x',n=[]),dict(a=None,v='x',n=[],b=True),dict(a='',v='x',n=[],b='true'),[]))
+class CU: input_tokens=1000; output_tokens=0; cache_creation_input_tokens=10000; cache_read_input_tokens=100000
+class CR(R): usage=CU
+seen2=[]
+def g2(c,p,label,schema,**k): seen2.append((bool(k['shared']),schema is None,p)); return ('not json' if k['shared'] else '{"dispute":"d"}'),CR
+keep=wire.generate; wire.generate=g2; tc=wire.Team(None,{'spend':{}},AT(9))
+assert tc.ask('reporter','Job.\nFACTS:\n\nAcme.\n',wire.DISPUTE_SCHEMA,'low',facts='Acme.')=={'dispute':'d'} and [s[:2] for s in seen2]==[(True,True),(False,False)] and 'Acme.' in seen2[1][2] and 'Acme.' not in seen2[0][2]
+assert abs(tc.spent-2*(.004+.05+.02))<1e-6,tc.spent; wire.generate=keep
+PV=wire.to_prove(dict(brief='Emails carry no link. Cisco disclosed it on December 17, 2026. Nodes crash.',action='Patch.')); assert 'no: Emails' in PV and 'December 17: Cisco' in PV and 'Nodes crash' not in PV and wire.to_prove(dict(brief='Nodes crash.',action=''))==''
+for html,day in (('<b>First Published:</b><span>2026 December 16 16:00 GMT</span> Last Updated: 2026 December 17','2026-12-16'),('<meta property="article:published_time" content="2026-12-15T03:59-08:00"><script>"datePublished": "2026-12-16T16:00Z"</script>','2026-12-16'),('<meta property="article:published_time" content="2026-12-15T03:59">','2026-12-15')):
+    wire._html=lambda u,h=html:h; wire._dates.clear(); assert wire.page_date('https://q.test/')==day,(day,wire.page_date('https://q.test/'))
+print('SHARED OK')

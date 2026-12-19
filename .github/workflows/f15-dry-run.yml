@@ -27,7 +27,7 @@ jobs:
           BLUESKY_HANDLE: ${{ inputs.at == 'growth' && secrets.BLUESKY_HANDLE || '' }}
           MASTODON_INSTANCE: ${{ inputs.at == 'growth' && secrets.MASTODON_INSTANCE || '' }}
           MASTODON_ACCESS_TOKEN: ${{ inputs.at == 'growth' && secrets.MASTODON_ACCESS_TOKEN || '' }}
-        run: if [ "${{ inputs.at }}" = onboarding ]; then python scraper/tests/onboarding.py; elif [ "${{ inputs.at }}" = learn ]; then python scraper/learn_trial.py; elif [ "${{ inputs.at }}" = growth ]; then python scraper/growth_trial.py; else python scraper/day_trial.py ${{ inputs.posts }} && python scraper/check_front_matter.py; fi
+        run: if [ "${{ inputs.at }}" = onboarding ]; then python scraper/tests/onboarding.py; elif [ "${{ inputs.at }}" = learn ]; then python scraper/learn_trial.py; elif [ "${{ inputs.at }}" = cache ]; then python scraper/cache_trial.py; elif [ "${{ inputs.at }}" = growth ]; then python scraper/growth_trial.py; else python scraper/day_trial.py ${{ inputs.posts }} && python scraper/check_front_matter.py; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
