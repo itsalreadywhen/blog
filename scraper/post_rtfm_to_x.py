@@ -10,7 +10,7 @@ import re
 import tweepy
 from pathlib import Path
 
-from x_thread import utm
+from x_thread import trim, unlinked, utm
 
 RTFM_DIR = Path(__file__).parent.parent / "_rtfm"
 BLOG_URL = "https://itsalreadywhen.com"
@@ -68,11 +68,10 @@ def build_tweet(title, summary, url):
     directly instead of a brand+'RTFM:' prefix eating the preview text."""
     topic_tag = extract_topic_tag(f"{title} {summary}")
     tags = "#CyberSecurity #CISO" + (f" {topic_tag}" if topic_tag else "")
+    title, summary = unlinked(title), unlinked(summary)
     main = f"{title}\n\n{summary}\n\n{tags}"
     if len(main) > 280:
-        overhead = len(f"{title}\n\n\n\n{tags}") + 3
-        summary = summary[: max(0, 280 - overhead)] + "..."
-        main = f"{title}\n\n{summary}\n\n{tags}"
+        main = f"{trim(summary, 278 - len(tags))}\n\n{tags}"  # the card carries the headline
     reply = f"Full RTFM: {utm(url, 'rtfm')}"
     return main, reply
 
@@ -115,6 +114,11 @@ def main():
         try:
             media = v1.media_upload(thumb_path)
             media_ids = [media.media_id]
+            try:
+                from art_director import alt_text
+                v1.create_media_metadata(media.media_id, alt_text(thumb_path))
+            except Exception as e:
+                print(f"[x_card] WARNING: no alt text ({e})")
             print(f"[x_card] media_id={media.media_id}")
         except Exception as e:
             print(f"[x_post] WARNING: media upload failed ({e}); posting without image")

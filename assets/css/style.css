@@ -10,9 +10,9 @@
   --text: #e6e8eb;
   --text2: #c3c8cf;
   --muted: #9aa1ab;
-  --accent: #ff5f56;          /* brand red: links, Issues */
+  --accent: #ff5f56;          /* brand red: links, Issues, Field Notes */
   --accent-ink: #ffffff;
-  --accent2: #f0a500;         /* amber: section labels, Field Notes */
+  --accent2: #f0a500;         /* amber: section labels */
   --accent3: #7aa7ff;         /* blue: RTFM */
   --code-bg: #161b22;
   --shadow: 0 1px 0 rgba(255,255,255,0.03), 0 8px 24px rgba(0,0,0,0.25);
@@ -127,7 +127,7 @@ main { padding: 2.5rem 0 4rem; }
   border: 1px solid currentColor; line-height: 1.3; font-weight: 600;
 }
 .badge-issue { color: var(--accent); }
-.badge-note { color: var(--accent2); }
+.badge-note { color: var(--accent); }
 .badge-rtfm { color: var(--accent3); }
 
 .post-meta { color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.7rem; }

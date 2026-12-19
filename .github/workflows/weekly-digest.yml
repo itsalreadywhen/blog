@@ -141,15 +141,25 @@ jobs:
           echo "Page did not go live after 20 minutes — aborting"
           exit 1
 
+      - name: Get the art director's notes
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: scraper/platform_notes.json
+          key: platform-none
+          restore-keys: platform-
       - name: Post to Bluesky and Mastodon
         if: steps.push.outputs.published == 'true'
         continue-on-error: true
         env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
           BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
           MASTODON_INSTANCE: ${{ secrets.MASTODON_INSTANCE }}
           MASTODON_ACCESS_TOKEN: ${{ secrets.MASTODON_ACCESS_TOKEN }}
-        run: python scraper/post_social.py issue
+        run: |
+          sudo apt-get install -y -qq fonts-liberation >/dev/null || true
+          python scraper/post_social.py issue
 
       - name: Post to X
         if: steps.push.outputs.published == 'true'

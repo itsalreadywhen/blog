@@ -73,12 +73,13 @@ def latest(kind):
     extra = next((t for kw, t in _TOPIC_TAGS if kw in low), None)
     if extra and extra not in tags:
         tags = tags + [extra]
-    return {"path": path, "date": date, "url": url, "title": title,
+    return {"kind": kind, "path": path, "date": date, "url": url, "title": title,
             "summary": summary, "tags": tags, "label": label, "campaign": campaign}
 
 
 def _trim(text, limit):
-    return text if len(text) <= limit else text[: limit - 3].rstrip() + "..."
+    from x_thread import trim
+    return trim(text, limit)
 
 
 # --- Bluesky ------------------------------------------------------------------
@@ -108,8 +109,8 @@ def _thumb_bytes(post):
     try:
         import io
         from PIL import Image
-        from x_thumbnail import render
-        png = render("when", {"summary": post["summary"], "date": post["date"]})
+        from art_director import card_for_post
+        png = card_for_post(post["kind"], post["path"])
         buf = io.BytesIO()
         Image.open(png).convert("RGB").save(buf, "JPEG", quality=85, optimize=True)
         data = buf.getvalue()

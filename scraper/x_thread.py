@@ -91,3 +91,21 @@ def patch_now_thread(post_text):
             tweets[-1] += more
     n = len(tweets)
     return [f"Patch. Now. ({i}/{n})\n\n{t}" for i, t in enumerate(tweets, 1)]
+
+
+def trim(text, limit):
+    """Shorten to whole sentences when enough survives, otherwise to whole words."""
+    text = text.strip()
+    if len(text) <= limit:
+        return text
+    cut = text[:limit + 1]
+    end = max(cut.rfind(x) for x in (". ", "! ", "? "))
+    if end >= limit * 0.5:
+        return cut[:end + 1]
+    cut = text[: limit - 2].rsplit(" ", 1)[0].rstrip(" ,;:(")
+    return cut + "..."
+
+
+def unlinked(text):
+    """X turns ASP.NET into a link to a website; an invisible joiner stops that."""
+    return text.replace("ASP.NET", "ASP.\u2060NET")

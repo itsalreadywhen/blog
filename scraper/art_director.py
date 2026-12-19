@@ -9,11 +9,12 @@ import base64
 import json
 import os
 import re
+import tempfile
 from pathlib import Path
 
 import x_card
 
-NOTES = Path(__file__).parent / "wire_notes.json"
+NOTES = Path(__file__).parent / "platform_notes.json"
 _S = {"type": "string"}
 CARD = {"type": "object", "additionalProperties": False, "required": ["headline", "stat", "stat_label"],
         "properties": {"headline": _S, "stat": _S, "stat_label": _S}}
@@ -23,8 +24,10 @@ LOOK = {"type": "object", "additionalProperties": False, "required": ["ok", "fix
 
 def notes():
     try:
-        return json.loads(NOTES.read_text(encoding="utf-8")).get("art_director", [])
-    except (OSError, ValueError, AttributeError):
+        d = json.loads(NOTES.read_text(encoding="utf-8"))
+        tries = [f"This week's experiment, unless it doesn't fit this story: {d['experiment']['instruction']}"] if d.get("experiment") else []
+        return [n["note"] for n in d.get("art_director", [])] + tries
+    except (OSError, ValueError, AttributeError, KeyError, TypeError):
         return []
 
 
@@ -57,9 +60,26 @@ def ask(client, prompt, schema, label):
     return json.loads(text)
 
 
+def said(path, words):
+    """The card's words beside the picture: alt text for readers who can't see it,
+    and the record the platform team learns from."""
+    Path(path + ".txt").write_text(words, encoding="utf-8")
+
+
+def alt_text(path):
+    try:
+        return Path(path + ".txt").read_text(encoding="utf-8")[:900]
+    except OSError:
+        return ""
+
+
 def make_card(kind, title, text, date_text, client=None, bold=False, out_path=None):
     """Path of a finished card. Never raises for anything but a missing font or Pillow."""
-    plain = lambda: x_card.render(kind, title, date_text, bold=bold, out_path=out_path)
+    def plain():
+        path = x_card.render(kind, title, date_text, bold=bold, out_path=out_path)
+        said(path, title)
+        return path
+
     try:
         if client is None:
             if not os.environ.get("ANTHROPIC_API_KEY"):
@@ -99,6 +119,7 @@ THE POST'S TITLE: {title}
 THE POST: {text[:3000]}"""}], LOOK, "art director look")
                 if v["ok"]:
                     print(f"[art] {c['headline']} | {c['stat']} {c['stat_label']}")
+                    said(path, f"{c['headline'].strip()}. {c['stat']} {c['stat_label']}".strip())
                     return path
                 wrong = [v["fix"] or "the finished card did not read well"]
                 if out_path is None:
@@ -115,7 +136,10 @@ def card_for_post(kind, path):
     from datetime import date
     import yaml
     path = Path(path)
+    done = Path(tempfile.gettempdir()) / f"iaw-{kind}-{path.stem}.png"
+    if done.exists():  # every channel shows the same card
+        return str(done)
     _, fm, body = path.read_text(encoding="utf-8").split("---", 2)
     fm = yaml.safe_load(fm)
     d = date.fromisoformat(path.name[:10])
-    return make_card(kind, str(fm["title"]), f"{fm.get('summary', '')}\n{body}", f"{d:%B} {d.day}")
+    return make_card(kind, str(fm["title"]), f"{fm.get('summary', '')}\n{body}", f"{d:%B} {d.day}", out_path=str(done))
