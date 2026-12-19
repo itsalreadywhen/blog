@@ -46,8 +46,35 @@ sent.clear(); S.live=lambda u:False; S.post_new({'seen':{}},B,now,False,wait=0);
 S.PER_PASS=PP; many=[{**fresh[0],'id':fresh[0]['id'],'urgent':False}]; sent.clear(); z={'seen':{}}; S.post_new(z,B,now,False); assert len({i for _,i in sent})==min(3,n); urg=[b['id'] for b in fresh if b.get('urgent')]; assert not urg or sent[0][1]==urg[0]
 for _ in range(20): S.post_new(z,B,now,False)
 assert len(sent)==3*n and len(set(sent))==3*n
-S.PER_PASS=99; S.X_LINKS_A_DAY=1; links.clear(); S.post_new({'seen':{}},B,now,False); xl=[(i,l) for c,i,l in links if c=='X']; assert all(l for i,l in xl if i in urg) and sum(l for i,l in xl if i not in urg)<=1 and any(not l for i,l in xl),xl
-S.X_LINKS_A_DAY=8
+S.PER_PASS=99
+# links on X: 2 from 5pm to 7am Mountain, 6 from 7am to 5pm, half of each held for important stories until 3pm
+H=lambda d,h,m=0:datetime(2026,12,d,h,m,tzinfo=wire.HOME).astimezone(timezone.utc)
+assert [S.share(H(*x))[0] for x in ((21,6,59),(21,7),(21,16,59),(21,17),(22,3))]==['2026-12-21 night','2026-12-21 day','2026-12-21 day','2026-12-22 night','2026-12-22 night']
+def day_of(hour,stories,order=None,st=None):  # stories: 'u' urgent, else importance; returns who got a link
+    st=st or {'posted':{},'ranks':{},'orders':{'x_links':order} if order else {}}; got=''
+    for k,x in enumerate(stories):
+        i=f's{hour}-{k}'; st['ranks'][i]=5 if x=='u' else int(x); yes=S.gets_link(st,{'id':i,'urgent':x=='u'},H(21,hour)); st['posted'][i]={'at':H(21,hour).isoformat(),'ids':{'X':{'id':i}}}; got+='y' if yes else '-'
+        if yes: st['posted'][i]['x_link']=S.share(H(21,hour))[0]
+    return got
+assert day_of(8,'33333')=='yyy--' and day_of(8,'3333444')=='yyy-yyy' and day_of(8,'44444444')=='yyyyyy--' and day_of(16,'33333333')=='yyyyyy--'
+assert day_of(2,'3334')=='y--y' and day_of(2,'uu4u')=='yy-y' and day_of(8,'uuuu33')=='yyyy--',day_of(2,'uu4u')
+assert day_of(8,'344u','urgent stories only')=='---y' and day_of(8,'33444','4 a day')=='yyy--' or print(day_of(8,'33444','4 a day')) is None
+z={'posted':{},'ranks':{}}; day_of(2,'44',st=z); assert day_of(8,'4',st=z)=='y'   # the night never spends the day's share
+assert S.links_left({'posted':{'old':{'at':H(21,12).isoformat(),'x_link':'2026-12-21','ids':{}}}},H(21,13))==5   # a link from before this plan still counts
+# 3pm: one unused link goes under the day's strongest story without one, once
+fr=fresh[:3]; base_now=H(21,15,10)
+def lateday(**k): return {'posted':{b['id']:{'at':b['date'].isoformat(),'ids':{'X':{'id':'x'+str(n)}}} for n,b in enumerate(fr)},'ranks':{fr[1]['id']:5},**k}
+keep_dates=[b['date'] for b in fr]
+for n,b in enumerate(fr): b['date']=H(21,9+n)
+gone=[]; old_reply=dict(D.REPLY); D.REPLY['X']=lambda p,t:gone.append((p['id'],t)) or 'r'
+v=lateday(); S.late_link(v,fr,H(21,14,59),False); assert not gone; saved=[]; S.late_link(v,fr,base_now,False,lambda:saved.append(v.get('late_link'))); S.late_link(v,fr,H(21,16),False)
+assert len(gone)==1 and gone[0][0]=='x1' and gone[0][1].startswith('Full brief: https://itsalreadywhen.com/') and v['posted'][fr[1]['id']]['x_link']=='2026-12-21 day' and saved[0]=='2026-12-21 day' and S.links_left(v,H(21,16))==5,gone
+gone.clear(); S.late_link(lateday(),fr,H(21,17,5),False); S.late_link(lateday(orders={'x_links':'urgent stories only'}),fr,base_now,False); S.late_link(lateday(),fr,H(22,15,5),False); assert not gone
+D.REPLY['X']=lambda p,t:1/0; v=lateday(); S.late_link(v,fr,base_now,False); assert not v['posted'][fr[1]['id']].get('x_link') and v['late_link']; D.REPLY.clear(); D.REPLY.update(old_reply)
+for b,d in zip(fr,keep_dates): b['date']=d
+# words: whole sentences first, the checked one-liner when not even the first fits, the headline alone only as a last resort
+long='A very long opening sentence that '+'goes on and on '*9+'until it ends. Short one.'; L='Attackers may already be using it on mail servers.'
+assert S.words('T','Short. Next.',60,L)=='T\n\nShort. Next.' and S.words('T',long,100,L)=='T\n\n'+L and S.words('T',long,100)=='T' and S.words('T',long,30,L)=='T' and S.words('T',long,300,L).startswith('T\n\nA very')
 # a network that keeps failing is given up after three tries
 down.add('X'); q={'seen':{}}; [S.post_new(q,fresh[:1],now,False) for _ in range(5)]; assert list(q['posted'].values())[0]['tries']['X']==3; down.clear()
 # a corrected brief: one reply per network, once

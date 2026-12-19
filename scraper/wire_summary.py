@@ -108,7 +108,7 @@ ORDERS IN FORCE
 MONEY (days run on UTC, ending at 5pm Mountain in winter)
 {lines([f"{d}: ${state['spend'][d]:.2f} of ${wire.MAX_DOLLARS_PER_DAY:.0f}" for d in days], 'Nothing spent.')}
 
-SOCIAL POSTS: {social}
+SOCIAL POSTS: {social}{f"{chr(10)}X links, trial to {wire.LINK_TRIAL['until']}: {list(state['x_followers'].values())[-1]} followers, goal {wire.LINK_TRIAL['goal']}" if state.get("x_followers") else ""}
 """
     return f"The Wire, {now.astimezone(HOME):%A %B} {now.astimezone(HOME).day}: {len(new)} stories", body
 

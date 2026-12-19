@@ -256,6 +256,9 @@ BOSS = obj(summary=_S, own_mistakes=_S,
            priorities=arr(obj(what=_S, channel=_S, owner=_S, why=_S)), ruling=_S)
 
 
+from wire import LINK_TRIAL as LINKS  # noqa: E402
+
+
 def load():
     try:
         d = json.loads(NOTES.read_text(encoding="utf-8"))
@@ -324,6 +327,8 @@ WHAT RUNS: an Issue on Sundays, an RTFM explainer on Wednesdays, a Field Note mo
 
 ALREADY CORRECTED IN PUBLIC. These are finished; don't order them again:
 {corrected(site)}
+
+LINKS ON X, the growth director's own plan, running from {LINKS['from']} to {LINKS['until']}: 2 a day overnight and 6 from 7am to 5pm Mountain, most important stories first. Goal: from {LINKS['followers']} X followers to {LINKS['goal']}. The Wire's boss reads what the growth director says in "learned" and rules when it ends, so say there what the numbers show so far. If followers don't move, paid links on X are not what brings readers.
 
 THE LAST 14 DAYS (X counts views; Bluesky and Mastodon don't):
 {numbers or '(nothing)'}

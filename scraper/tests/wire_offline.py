@@ -16,7 +16,7 @@ class U: input_tokens=5000; output_tokens=1000
 class R: stop_reason='end_turn'; usage=U
 good=dict(headline='Acme Fixes Exploited Gateway Flaw in Version 4.5.6',brief='Acme fixed CVE-2026-12345 in version 4.5.6 after attackers reached 1,200 hosts. '+'It affects gateways. '*12,action='Upgrade to 4.5.6.')
 kevb=dict(headline='Cisco ASA Overflow Is Being Exploited, CISA Says',brief='CISA added CVE-2026-777 to KEV. '+'It affects gateways. '*13,action='Patch by the deadline.')
-FILL=dict(platform='',drop_sources=[],objection='',dispute='',rulings=[],to_checker='Unsure about the host count.',to_reporter='',to_desk='',unconfirmed='',summary='Fine.',waste=[],dial='none',to=0,why='',for_publisher='',ask_publisher='',budget=dict(approve=False,why='No proposal.'),decisions=[],own_mistakes='None found.',says='I was slow.',proposal='Lead with the affected product every time.',proposal_for='reporter')
+FILL=dict(post_line='',platform='',drop_sources=[],objection='',dispute='',rulings=[],to_checker='Unsure about the host count.',to_reporter='',to_desk='',unconfirmed='',summary='Fine.',waste=[],dial='none',to=0,why='',for_publisher='',ask_publisher='',budget=dict(approve=False,why='No proposal.'),decisions=[],own_mistakes='None found.',says='I was slow.',proposal='Lead with the affected product every time.',proposal_for='reporter')
 class X: url='https://vendor.test/adv'; title='Vendor advisory'
 class Bl: type='web_search_tool_result'; content=[X]
 class RR(R): content=[Bl]

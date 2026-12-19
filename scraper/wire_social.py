@@ -2,7 +2,8 @@
 
 How much goes out is the boss's order "social_posts" (wire.py): every story, urgent
 stories only, or none. The words come straight from the approved brief: its headline
-and as many whole sentences as fit, so nothing new is claimed and nothing is cut off.
+and as many whole sentences as fit, or its checked one-line version when none does, so
+nothing new is claimed and nothing is cut off.
 No Claude calls. What was posted is kept in wire_state.json, so a story goes out once
 per network; a network that failed gets another try on the next pass.
 
@@ -25,7 +26,10 @@ from x_thread import unlinked, utm, with_link, x_len
 FRESH = timedelta(hours=6)   # older than this is not news on a timeline
 MAX_TRIES = 3
 PER_PASS = 3                 # a burst reads like a bot; the rest go out on the next pass
-X_LINKS_A_DAY = 8            # X charges about 20 cents for a post with a link and 1.5 cents without one
+# X charges about 20 cents for a post with a link and 1.5 cents without one, so links are shared out (wire.LINK_TRIAL)
+X_LINKS = {"8 a day": {"day": 6, "night": 2}, "4 a day": {"day": 3, "night": 1}, "urgent stories only": {"day": 0, "night": 0}}
+DAY_STARTS, HOLD_ENDS, DAY_ENDS = 7, 15, 17  # Mountain; from 3pm nothing is held back any more
+BIG = 4                      # the desk's importance, 1 to 5: half of each share waits for stories from here up
 CHANNELS = ("X", "Bluesky", "Mastodon")
 ABBREVIATION = re.compile(r"(?:\b(?:U\.S|U\.K|Inc|Corp|Co|Ltd|No|vs|St|Dr|Mr|Ms|e\.g|i\.e|approx)|\b[A-Z])\.$")
 
@@ -40,14 +44,16 @@ def sentences(text):
     return out
 
 
-def words(title, brief, room):
-    """The headline, then whole sentences while they fit."""
+def words(title, brief, room, line=""):
+    """The headline, then whole sentences while they fit, or the checked one-liner when not even the first does."""
     said = title.rstrip(".")
     body = ""
     for s in sentences(brief):
         if x_len(f"{said}\n\n{body} {s}".strip()) > room:
             break
         body = f"{body} {s}".strip()
+    if not body and line and x_len(f"{said}\n\n{line}") <= room:
+        body = line
     return f"{said}\n\n{body}" if body else said
 
 
@@ -77,18 +83,70 @@ def post_x(post, text, picture):
     return {"id": made}
 
 
+def share(now):
+    """Which share of X links a moment draws from: its day, or the night before it, with the hour in Mountain time."""
+    home = now.astimezone(wire.HOME)
+    if DAY_STARTS <= home.hour < DAY_ENDS:
+        return f"{home:%Y-%m-%d} day", home.hour
+    return f"{home + timedelta(days=home.hour >= DAY_ENDS):%Y-%m-%d} night", home.hour
+
+
+def links_left(state, now):
+    name = share(now)[0]
+    mine = lambda v, at: v if " " in v else share(datetime.fromisoformat(at))[0]  # before December 20 only the date was kept
+    used = sum(mine(r["x_link"], r["at"]) == name for r in state.get("posted", {}).values() if r.get("x_link"))
+    return X_LINKS[wire.Team(None, state, now).order("x_links")][name.split()[1]] - used
+
+
+def gets_link(state, b, now):
+    """An urgent story always has a link. An important one has one while any are left, and half of each share
+    is held for those until 3pm."""
+    left, (name, hour) = links_left(state, now), share(now)
+    if b.get("urgent"):
+        return True
+    cap = X_LINKS[wire.Team(None, state, now).order("x_links")][name.split()[1]]
+    held = 0 if state.get("ranks", {}).get(b["id"], 3) >= BIG or HOLD_ENDS <= hour < DAY_ENDS else cap // 2
+    return left > held
+
+
+def late_link(state, briefs, now, dry, save=lambda: None):
+    """From 3pm, a link nobody used goes under the day's strongest story that went out without one. One a day."""
+    name, hour = share(now)
+    if not name.endswith("day") or hour < HOLD_ENDS or state.get("late_link") == name or links_left(state, now) <= 0:
+        return
+    day = name.split()[0]
+    posted = state.get("posted", {})
+    todays = [b for b in briefs if b["id"] in posted and share(b["date"])[0].startswith(day) and "X" in posted[b["id"]]["ids"]
+              and not posted[b["id"]].get("x_link") and not b.get("corrected")]
+    if not todays:
+        return
+    from standards_desk import REPLY
+    b = max(todays, key=lambda b: (state.get("ranks", {}).get(b["id"], 3), b["date"]))
+    row, text = posted[b["id"]], "Full brief: " + utm(post_social.one("wire", wire.WIRE_DIR / f"{b['id']}.md")["url"], "wire")
+    state["late_link"] = name  # before it goes out: a run cut off here must not send it twice
+    save()
+    try:
+        if not dry:
+            REPLY["X"](row["ids"]["X"], text)
+        row["x_link"] = name
+        print(f"[X] a link nobody used went under {b['id']}")
+    except Exception as e:
+        print(f"::warning::X did not take the late link: {type(e).__name__}")
+    save()
+
+
 def send(channel, post, b, picture, dry, linked=True):
     tags = " ".join("#" + t for t in post["tags"])
     if channel == "X":
-        text = with_link(words(b["title"], b["summary"], 276 - 23 - len("Full brief") - len(tags) - 6), "Full brief", utm(post["url"], "wire"), tags) if linked else \
-            unlinked(words(b["title"], b["summary"], 276 - len(tags) - 4)) + "\n\n" + tags
+        text = with_link(words(b["title"], b["summary"], 276 - 23 - len("Full brief") - len(tags) - 6, b.get("post_line", "")), "Full brief", utm(post["url"], "wire"), tags) if linked else \
+            unlinked(words(b["title"], b["summary"], 276 - len(tags) - 4, b.get("post_line", ""))) + "\n\n" + tags
         if dry:
             print(f"[x] {x_len(text)} chars:\n{text}")
             return {"id": "test"}
         return post_x(post, text, picture)
     room = {"Bluesky": post_social.BSKY_LIMIT - len(tags) - 2, "Mastodon": post_social.MASTO_LIMIT - 23 - len(tags) - 4}[channel]
     done = {"Bluesky": post_social.post_bluesky, "Mastodon": post_social.post_mastodon}[channel](
-        {**post, "summary": words(b["title"], b["summary"], room)}, dry)
+        {**post, "summary": words(b["title"], b["summary"], room, b.get("post_line", ""))}, dry)
     return done if isinstance(done, dict) else {"id": "test"} if dry else None  # None: not set up
 
 
@@ -144,7 +202,7 @@ def post_new(state, briefs, now, dry, wait=240, save=lambda: None):
     posted, order = state.setdefault("posted", {}), wire.Team(None, state, now).order("social_posts")
     down = set()
     out = 0
-    for b in sorted(briefs, key=lambda b: not b.get("urgent")):  # urgent first, then oldest first
+    for b in sorted(briefs, key=lambda b: (not b.get("urgent"), -state.get("ranks", {}).get(b["id"], 3))):  # urgent first, then the most important
         row = posted.get(b["id"], {})
         todo = [c for c in CHANNELS if c not in row.get("ids", {}) and row.get("tries", {}).get(c, 0) < MAX_TRIES]
         if b.get("corrected") or not wanted(order, b) or not timedelta(0) <= now - b["date"] <= FRESH or not todo:
@@ -172,8 +230,7 @@ def post_new(state, briefs, now, dry, wait=240, save=lambda: None):
             print(f"::warning::No card for {b['id']}: {type(e).__name__}")
             picture = None
         row = posted.setdefault(b["id"], new())
-        links = sum(r.get("x_link", "") == f"{now:%Y-%m-%d}" for r in posted.values())
-        linked = bool(b.get("urgent")) or links < X_LINKS_A_DAY
+        linked = gets_link(state, b, now)
         out += 1
         for c in todo:
             if c in down:
@@ -200,7 +257,7 @@ def post_new(state, briefs, now, dry, wait=240, save=lambda: None):
                 if got:
                     row["ids"][c] = got
                     if c == "X" and linked:
-                        row["x_link"] = f"{now:%Y-%m-%d}"
+                        row.update({"x_over": True} if links_left(state, now) <= 0 else {}, x_link=share(now)[0])
                     save()
             except Exception as e:
                 down.add(c)  # a network that is down or over its limit rests until the next pass
@@ -246,6 +303,13 @@ def numbers(state, now):
     rows = [r for r in state["posted"].values() if now - datetime.fromisoformat(r["at"]) < timedelta(days=8)]
     ids = {r["ids"]["X"]["id"]: r for r in rows if "X" in r["ids"]}
     try:
+        import tweepy
+        me = tweepy.Client(consumer_key=os.environ["X_API_KEY"], consumer_secret=os.environ["X_API_SECRET"], access_token=os.environ["X_ACCESS_TOKEN"],
+                           access_token_secret=os.environ["X_ACCESS_TOKEN_SECRET"]).get_me(user_auth=True, user_fields=["public_metrics"]).data
+        state["x_followers"] = {**dict(list(state.get("x_followers", {}).items())[-40:]), f"{now:%Y-%m-%d}": me.public_metrics["followers_count"]}
+    except Exception as e:
+        print(f"::warning::X followers could not be read: {type(e).__name__}")
+    try:
         if ids:
             import tweepy
             c = tweepy.Client(consumer_key=os.environ["X_API_KEY"], consumer_secret=os.environ["X_API_SECRET"],
@@ -275,6 +339,7 @@ def main():
     save = (lambda: None) if dry else lambda: wire.save_state(state, now)
     try:
         post_new(state, briefs, now, dry, save=save)
+        late_link(state, briefs, now, dry, save)
         correct(state, briefs, dry, now, save)
         if not dry:
             numbers(state, now)

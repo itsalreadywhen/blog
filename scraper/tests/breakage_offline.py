@@ -107,4 +107,13 @@ st['money_out']=now.isoformat(); st['posted']={'p':dict(at=now.isoformat(),ids={
 for x in ('failed in 1 run.','$8 ran out at 19:00','review failed twice','Old story. too long','"Quest" could not be posted on X','X refused 1 post after'): assert x in m.split('STORIES:')[0],(x,m)
 assert 'Big one' in m.split('BIG NEWS WE MISSED')[1].split('SITE AND')[0]; print(m.split('STORIES:')[0])
 c=dict(id='q',title='New headline',date=now-timedelta(hours=30),corrected='December 18: x'); t.log('recheck_material_error','Old headline','w',brief='q'); ws.one=lambda *a:{'url':'u'}; assert 'New headline: December 18: x' in ws.summary(st,[c],now+timedelta(hours=1))[1]
+# the X link trial: held until it ends, then the boss must rule; the email shows the count
+lk=lambda d:dict(d,order='x_links'); held,s9=give(days(9),lk(O('x','4 a day')),posted=posts(30)); assert not held and any('trial' in e['detail'] for e in s9['log'])
+assert 'still running' in wire.link_trial({},now) and 'IT HAS ENDED' in wire.link_trial({'x_followers':{'a':7}},datetime(2027,1,17,15,tzinfo=timezone.utc))
+import zoneinfo; pp=lambda h,v,l:dict(at=datetime(2026,12,21,h,tzinfo=wire.HOME).isoformat(),ids={},X_numbers=dict(views=v),**({'x_link':'2026-12-21 day'} if l else {}))
+assert '4 (of 3 posts) with a link, 2 (of 1 posts) without' in wire.link_trial({'posted':dict(a=pp(9,3,1),b=pp(10,4,1),c=pp(11,9,1),d=pp(12,2,0),e=pp(20,99,0))},now)
+st=new(); st['x_followers']={'d':6}; assert '6 followers, goal 15' in mail(st)
+# the post line is checked like the rest and reaches the page
+st=new(); P='Attackers have hit 1,200 hosts since Monday, and no logins were needed.'; script={**base(),'checker':{**ok,'post_line':P}}; w=wire.run(None,st,now,[art(1)]); assert len(w)==1 and wire.published()[0]['post_line']==P and st['ranks'][w[0].stem]; w[0].unlink()
+assert wire.problems({**ok,'post_line':'It hit 98,765 hosts.'},'x')[0]
 print('BREAKAGE OK')
