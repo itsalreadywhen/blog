@@ -77,9 +77,9 @@
   {
    "since": "2026-12-19",
    "by": "boss",
-   "repeats": 1,
-   "note": "Write the action last, only from vendor or CISA steps, no broader or stronger than their wording. Name any required downgrade or prerequisite update, with their stated versions, before anything else.",
-   "why": "I wrote the action from my own reading, not the vendor's words. I dropped the downgrade step, gave no versions, and pushed Tauron's advice further than Tauron did.",
+   "repeats": 2,
+   "note": "Write the action last, from the mitigation or exposure condition any cited source states. Keep it no broader or stronger than their wording. Name any required downgrade or prerequisite update first. Never leave it empty when the facts give one.",
+   "why": "I left the action empty because my rule allowed only vendor or CISA steps, though the facts gave a defence. I also overstated figures and scope and dropped The Register's attribution.",
    "last": "2026-12-19"
   }
  ],
