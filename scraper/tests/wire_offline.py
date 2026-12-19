@@ -143,6 +143,15 @@ rr.clear(); calls.clear(); script={**base(),'boss':boss('publish',c=True)}; st['
 w=wire.run(None,st,D3,[art(9100,at=D3)]); assert not rr and 'engineer' not in calls and len(w)==1,(calls,len(w)); w[0].unlink()
 for rule,cat,n_ in (('never','advisory',0),('only from an official source','news',0),('only from an official source','advisory',1)):
     st['orders']={'research':'none','single_source_stories':rule}; st['pending']=[]; script=base(); w=wire.run(None,st,D3,[art(9200+len(rule)*2+n_,cat=cat,at=D3)]); assert len(w)==n_,(rule,cat,len(w)); [x.unlink() for x in w]
+# a missed target needs an order: asked again once, then on the boss's record
+for second,want in ((O('daily_huddle','none'),[]),(None,['dollars_per_brief'])):
+    V=dict(scores={'2026-12-19':{'published_first_time':4}},spend={'2026-12-19':4.0},seen={},pending=[]); calls.clear(); n0={'i':0}
+    class Seq(list):
+        def pop(s,i=0): n0['i']+=1; return {**script0,'decisions':[]} if n0['i']==1 else dict(decisions=[second] if second else [])
+    script0={k:v for k,v in dict(summary='s',missed=[],sources=[],**{r:M([]) for r in wire.COACHED}).items()}; script={'review':Seq([1])}
+    TV=wire.Team(None,V,D3); wire.review(TV,D3); e=V['reviews'][-1]; assert calls.count('review')==2 and e['undecided']==want and len(e['orders'])==(1 if second else 0),(calls,e)
+    assert second is None or TV.order('daily_huddle')=='none'
+calls.clear(); V['orders']={'daily_huddle':'none'}; V['spend']['2026-12-19']=.4; n0['i']=0; wire.review(TV,D3); assert 'huddle' not in calls and calls.count('review')==1,calls
 # a pass never starts more than the money left can cover
 for spent,done,want in ((0,True,10),(0,False,8),(4.2,True,1),(4.2,False,0),(5.5,True,0)):
     Z=wire.Team(None,{'spend':{now.strftime('%Y-%m-%d'):spent},'scores':{},'reviewed':now.strftime('%Y-%m-%d') if done else ''},now); assert wire.affordable(Z)==want,(spent,done,wire.affordable(Z))

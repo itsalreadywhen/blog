@@ -294,7 +294,7 @@ def work(ask, client, data, site, channels, findings, now, live, pages=None):
     old = data.setdefault("cases", [])
     read = data.setdefault("reread", [])
     done = sum(c["status"] == "done" and c["at"][:10] == f"{now:%Y-%m-%d}" for c in old)
-    for p in site:
+    for p in site + (pages or []):
         p["draft"] = _draft_from_post(p["path"].read_text(encoding="utf-8"))[1] if "draft" not in p else p["draft"]
     jobs = [(p, "", True) for p in (pages or site) if pages or (
         p["kind"] != "rtfm" and p["url"] not in read and RECHECK_DAYS[0] <= (now.date() - p["date"]).days <= RECHECK_DAYS[1])]
