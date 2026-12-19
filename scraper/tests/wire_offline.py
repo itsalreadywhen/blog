@@ -32,6 +32,7 @@ def gen(c,p,label,schema,rounds=None,**k):
         learned.append(p); return json.dumps(LEARN(p) if callable(LEARN) else LEARN),R
     calls.append(role); prompts.append((role,p)); r=script.get(role,{}); r=r.pop(0) if isinstance(r,list) else r
     if isinstance(r,Exception): raise r
+    if 'team' in schema['required'] and 'team' not in r: r={**{k:v for k,v in r.items() if k not in wire.COACHED},'team':[dict(role=k,**r[k]) for k in wire.COACHED if k in r]}
     r={**{k:v for k,v in FILL.items() if k in schema['required']},**r}
     assert set(r)==set(schema['required']),(role,set(r)^set(schema['required']))
     return json.dumps(r),R
@@ -205,6 +206,16 @@ st={'articles':[dict(title='Acme CVE-2026-77777',summary='s',url='https://n.test
 _kc=wire.kev_catalog; wire.kev_catalog=lambda:{}; f,src=wire.gather(st); wire.kev_catalog=_kc; assert f.count("VENDOR'S OWN ADVISORY")==1 and '7.1 | 7.1.9' in f and 'FOUND BY THE RESEARCHER' not in f and [x['url'] for x in src].count('https://acme.test/adv')==1
 L=['intro line '+str(n)+' x'*30 for n in range(200)]+['CVE-2026-77777 | 9.9.9']; e=wire.excerpt(L,{'CVE-2026-77777'},2000); assert len(e)<=2000 and '9.9.9' in e and 'intro line 0 ' in e
 wire._html=_h; wire._cna_links=lambda c:[]; wire._vendor.clear()
+# someone the boss leaves out of a review keeps the notes they have
+_n=json.loads(wire.NOTES.read_text()); _n['engineer']=[dict(note='Keep this general engineer note',why='w',since='2026-12-18')]; wire.NOTES.write_text(json.dumps(_n))
+_s,script=script,dict(review=dict(summary='s',missed=[],sources=[],**{r:M([]) for r in wire.COACHED if r!='engineer'})); V['orders']={'daily_huddle':'none'}
+wire.review(wire.Team(None,V,D3),D3); _n=json.loads(wire.NOTES.read_text()); assert _n['engineer'][0]['note'].startswith('Keep this') and _n['desk']==[] and V['reviews'][-1]['team']['engineer']['assessment']=='Not reviewed today.'; script=_s
+# the review form: one list of people; anyone left out keeps their notes
+import json as _j
+assert wire.REVIEW_SCHEMA['properties']['team']['type']=='array' and len(_j.dumps(wire.REVIEW_SCHEMA))<4000,len(_j.dumps(wire.REVIEW_SCHEMA))
+assert wire.same_subject('Compare every sentence with its source line and keep attribution','Compare each sentence with its source line; keep scope and attribution')
+assert not wire.same_subject('Compare every sentence with its source line and keep hedges','List every affected version group and say plainly when no fix exists')
+assert wire.INDEX_PAGE.search('/category/vulnerabilities-threat-research') and not wire.INDEX_PAGE.search('/blog/2026/12/11/topical-story')
 # people teach themselves: the right person learns, repeats sharpen the rule, excuses go to the boss
 LS={'spend':{},'pending':[]}; lt=wire.Team(None,LS,AT(9)); learned.clear()
 lt.log('checker_fix','Acme story','The draft said all versions.'); lt.log('recheck_material_error','Old story','Wrong fix version.')

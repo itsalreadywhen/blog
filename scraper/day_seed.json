@@ -207,5 +207,64 @@
    "title": "State Department Takes Some Systems Offline Over Potential Incident",
    "lesson": true
   }
- ]
+ ],
+ "playbook": {
+  "reporter": [
+   {
+    "rule": "Before handing on, check each affected version group in the action names its exact fixed release from the facts, or says plainly no fix exists, and that exploitation status comes from the official catalog, not a dated third-party remark.",
+    "cause": "I gave a researcher's dated 'no known attacks' claim as current status, and wrote an action without concrete fixed release numbers for each version group even though facts had them.",
+    "since": "2026-12-16",
+    "last": "2026-12-16",
+    "repeats": 5
+   },
+   {
+    "rule": "Before handing on, for each claim in headline, brief and action, name its source and check that my wording keeps that source's certainty, attribution, scope and any disagreement, without upgrading reports or assessments into fact.",
+    "cause": "I stated claims more firmly than their sources: firms' assessments and one outlet's report became confirmed fact, and source-specific statements lost their attribution, scope or caveats.",
+    "since": "2026-12-16",
+    "last": "2026-12-16",
+    "repeats": 0
+   }
+  ],
+  "engineer": [
+   {
+    "rule": "Before handing on, check every step that says 'proof', 'confirms' or 'compromised' names only indicators from the facts; downgrade anything broader to 'investigate' with stated false positives.",
+    "cause": "I labelled a vague condition ('unfamiliar directory accounts') as proof of compromise, claiming more than the sourced indicator supported.",
+    "since": "2026-12-16",
+    "last": "2026-12-16",
+    "repeats": 0
+   },
+   {
+    "rule": "Before handing on, check every hardening or response step against the facts; drop any action that bypasses normal review or could disrupt production systems unless the sources explicitly call for it.",
+    "cause": "I added operational advice the facts didn't support: live VM snapshot of a running database and patching without change review, instead of the sources' patch-and-verify steps.",
+    "since": "2026-12-16",
+    "last": "2026-12-16",
+    "repeats": 0
+   }
+  ],
+  "checker": [
+   {
+    "rule": "Before handing on, check that the action covers every affected version group named in the facts. If some groups get no patch, the brief must say so and give them a real step.",
+    "cause": "I passed an action that claimed to fix the flaw for everyone, but the facts showed most exposed systems run unsupported releases that have no patch.",
+    "since": "2026-12-16",
+    "last": "2026-12-16",
+    "repeats": 0
+   },
+   {
+    "rule": "Before handing on, check every mitigation step against the facts for side effects on systems that depend on it. If the facts show a dependency, the brief must warn readers and say what to check first.",
+    "cause": "I passed a mitigation step without checking its side effects against the facts. The facts said bonding pulls in tls, so unloading bonding unconditionally could cut networking on bonded hosts.",
+    "since": "2026-12-16",
+    "last": "2026-12-16",
+    "repeats": 0
+   }
+  ],
+  "desk": [
+   {
+    "rule": "Before rejecting a story, check: is the product widely deployed and is exploitation public or active? If both, pick it, even if access is local-only or KEV is absent.",
+    "cause": "I passed on a Linux kernel local root flaw with a public exploit, underweighting local-only privilege escalation despite the product's huge install base and working exploit.",
+    "since": "2026-12-16",
+    "last": "2026-12-16",
+    "repeats": 0
+   }
+  ]
+ }
 }

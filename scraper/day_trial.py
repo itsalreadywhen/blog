@@ -16,6 +16,9 @@ kev = dict(wire.kev_catalog())
 wire.REHEARSAL = ("This is a rehearsal on news from the last few days. Pages may have been updated since the time shown below. "
                   "Use the newest version of every fact, and never discuss, or object to, anything because it is later than that time.\n\n")
 wire.REVIEW_HOUR = 25  # the review comes at each day's end; its cost stays set aside
+# every form must be one the API accepts; find out now, not at the end of a day
+for name in [n for n in vars(wire) if n.endswith("_SCHEMA")]:
+    wire.generate(client, "Fill this form with the shortest valid test values.", max_tokens=4000, effort="low", label=f"form {name}", schema=getattr(wire, name))
 for day in days:
     begin = day
     wire._kev = {c: v for c, v in kev.items() if v["dateAdded"] <= f"{day:%Y-%m-%d}"}  # no peeking at tomorrow
