@@ -58,7 +58,7 @@ import requests
 from claude_client import generate, make_client
 from feeds import FEEDS
 from fix_facts import CVE_RE, UA, VERSION_RE, _figures, article_text, nvd_facts
-from newsroom import TEAM as CARDS, card, grading, who
+from newsroom import TEAM as CARDS, card, grading, roster, who
 from note_quality import HOUSE_STYLE, habits, headline_case
 from scraper import fetch_feed
 from wire_feeds import WIRE_FEEDS
@@ -1095,9 +1095,10 @@ def learn(team, role, mistakes):
 - mine: true if it was yours to get right under your job card. If it wasn't, say false and put whose it was, or what in the process caused it, in "cause"
 - cause: the real reason, in under 30 words: what you did or skipped, not what the story was about
 - rule: one check you will run on your own work before handing it on, under 35 words. General: no company, product, CVE, date or link. It must catch this kind of mistake, and must never loosen accuracy, attribution or length. Pick the one mistake that matters most. Use "" if mine is false, or if it was a one-off no check would catch
-- repeat_of: the number of your own rule below that should have caught this, or 0. If there is one, it didn't work: write "rule" as a better version of it, not the same words again
-- tell, tell_what: if a colleague would make the same mistake, name one and say it to them as a general tip under 30 words; otherwise "none" and ""
+- repeat_of: the number of your own rule below that was written for this same kind of mistake, or 0. Use a number only if following that rule would have caught this one. Then write "rule" as a better version that still catches everything the old one did. A different mistake is a new rule with 0
+- tell, tell_what: usually "none" and "". Only when a colleague is likely to make this mistake in their own job, and can act on it there, name one and give a general tip under 30 words. Don't hand your own check to someone else
 
+{roster()}
 YOUR RULES SO FAR:
 {chr(10).join(f"{n}. {x['rule']}" for n, x in enumerate(own, 1)) or "(none yet)"}
 

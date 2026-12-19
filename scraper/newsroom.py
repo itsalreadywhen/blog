@@ -100,8 +100,8 @@ def who(role):
 
 
 def roster():
-    """The people the editor in chief runs, so each is asked for their own work and judged on it."""
-    return "Your people. Ask each one only for what is theirs, and hold them to it:\n" + "".join(
+    """Who does what, so each person is asked only for their own work and judged on it."""
+    return "The team. Ask each one only for what is theirs, and hold them to it:\n" + "".join(
         f"- {c['title']}: {c['job']} Not theirs: {c['not_yours']} Answers for: {c['answers_for']}\n"
         for r, c in TEAM.items() if r != "boss")
 
