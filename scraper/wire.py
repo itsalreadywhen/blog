@@ -86,7 +86,8 @@ MAX_NOTES, MAX_NOTE_WORDS = 6, 45
 INBOX = 5                # colleagues' latest lessons a role reads before a job
 PRICE_IN, PRICE_OUT = 4 / 1e6, 20 / 1e6  # claude-opus-5-5, dollars per token
 PRICE_SEARCH = 0.01
-SEARCHES_PER_STORY = 3
+SEARCHES_PER_STORY = 2
+SAVE_FOR_URGENT = 0.7  # past this share of the day's money, only urgent stories run
 RESEARCH_CHARS = 6000    # of each page the researcher found
 MAX_TEAM_SOURCES = 15
 # Not sources: social posts, our own site, and pages anyone can write.
@@ -458,7 +459,7 @@ THE STORY:
 {listing}
 
 Finish with only this JSON object, with URLs copied exactly from the search results:
-{{"pages": [{{"url": "...", "kind": "original" or "independent"}}], "to_reporter": "under 50 words: what matters most, where sources disagree, and what nobody has confirmed", "to_desk": "one general lesson under 30 words if this story was a poor pick, naming no company, product, CVE or link; otherwise an empty string", "objection": "your case, or an empty string"}}
+{{"pages": [{{"url": "...", "kind": "original" or "independent"}}], "to_reporter": "under 40 words: which page to trust for what, and what is still unconfirmed. You have seen search extracts, not whole pages, so give no dates, deadlines, version numbers or exploitation status, and don't say that something is missing or that sources conflict; the reporter reads the full text", "to_desk": "one general lesson under 30 words if this story was a poor pick, naming no company, product, CVE or link; otherwise an empty string", "objection": "your case, or an empty string"}}
 """, None, "low", tools=[{"type": "web_search_20260318", "name": "web_search", "max_uses": SEARCHES_PER_STORY,
                           "blocked_domains": NOT_SOURCES}], rounds=rounds)
     found = {}
@@ -621,13 +622,13 @@ def checked(team, draft, facts, prior, now):
 
 # --- boss: final say on every brief -----------------------------------------------
 BOSS_SCHEMA = _schema(verdict={"type": "string", "enum": ["publish", "revise", "kill"]}, reason=_STR,
-                      notes=_STR, urgent={"type": "boolean"}, countermeasures={"type": "boolean"},
+                      notes=_STR, urgent={"type": "boolean"}, countermeasures={"type": "boolean"}, standalone={"type": "boolean"},
                       rulings={"type": "array", "items": _schema(
                           challenge={"type": "integer"}, ruling={"type": "string", "enum": ["upheld", "overruled"]},
                           changes_brief={"type": "boolean"}, why=_STR)})
 
 
-def boss_prompt(b, story, facts, recent, now, final, sources, challenges):
+def boss_prompt(b, story, facts, recent, now, final, sources, challenges, prior_title=""):
     ran = "\n".join(f"- {r['title']} | {r.get('summary', '')}" for r in recent) or "- (nothing yet)"
     options = ('"publish" or "kill". It has already been sent back once.' if final else
                '"publish", "revise" (send it back once; say exactly what to change in "notes") or "kill".')
@@ -647,7 +648,7 @@ Kill when:
 - it blames a country, group or named person and no named official, victim or research team in the facts does
 - it says an organization was breached and neither the organization, a regulator, a court nor solid evidence in the facts supports it
 
-Set urgent to true only if a defender running the product should act today: exploited now, or about to be, with something they can do. If everything is urgent, nothing is. Set countermeasures to true only if the facts describe attacker behavior, artifacts or weak settings in enough detail for an engineer to build a detection, a hunt or hardening steps from them; a breach notice or an outage is false. Give your reason in one sentence.
+Set urgent to true only if a defender running the product should act today: exploited now, or about to be, with something they can do. If everything is urgent, nothing is. Set countermeasures to true only if the facts describe attacker behavior, artifacts or weak settings in enough detail for an engineer to build a detection, a hunt or hardening steps from them; a breach notice or an outage is false. {"Set standalone to true if this is not really an update to the earlier brief it is attached to: " + prior_title if prior_title else "Set standalone to false."}. Give your reason in one sentence.
 
 You also settle the team's conflicts. Rule on every challenge below by its number, on the evidence in the facts and not on who raised it or how firmly. "upheld" or "overruled", with a "why" in one or two plain sentences that the person who lost can learn from. Set changes_brief to true if upholding it means the text must change, and then choose "revise" (or "kill"){" since the brief can still be changed once" if not final else "; it can no longer be changed, so kill it if it can't run as it is"}.
 
@@ -698,7 +699,7 @@ def report(team, story, prior, recent, gathered, now):
             answer = team.ask("reporter", dispute_prompt(draft, b, facts), DISPUTE_SCHEMA, "low")["dispute"].strip()
             if answer:
                 challenges.append({"from": "reporter", "against": "checker", "text": answer})
-        d = team.ask("boss", boss_prompt(b, story, facts, recent, now, final, sources, challenges), BOSS_SCHEMA, "medium")
+        d = team.ask("boss", boss_prompt(b, story, facts, recent, now, final, sources, challenges, prior["title"] if prior else ""), BOSS_SCHEMA, "medium")
         team.rule(b["headline"], challenges, d["rulings"])
         fixes = [r["why"] for r in d["rulings"] if r["ruling"] == "upheld" and r["changes_brief"]
                  and 1 <= r["challenge"] <= len(challenges)]
@@ -710,6 +711,9 @@ def report(team, story, prior, recent, gathered, now):
             if d["urgent"] != story["urgent"]:
                 team.log("urgent_changed", b["headline"], f"desk said {story['urgent']}, boss said {d['urgent']}")
             story["urgent"] = d["urgent"]
+            if d["standalone"] and story["update_of"]:
+                team.log("update_link_removed", b["headline"], "the boss ruled it a story of its own")
+                story["update_of"] = ""
             team.log("one_source" if len({s["source"] for s in sources}) == 1 else "two_or_more_sources", b["headline"],
                      ", ".join(s["source"] for s in sources))
             extra = {}
@@ -1199,7 +1203,11 @@ def run(client, state, now, articles=None, pool=None):
     room = min(MAX_PER_RUN, state.get("day_limit", MAX_PER_DAY) - today)
     if team.spent >= MAX_DOLLARS_PER_DAY:
         room = 0
-    batch, keep = queue[:max(room, 0)], queue[max(room, 0):]
+    held_back = []
+    if team.spent >= MAX_DOLLARS_PER_DAY * SAVE_FOR_URGENT:
+        held_back = [s for s in queue if not s["urgent"]]
+        queue = [s for s in queue if s["urgent"]]
+    batch, keep = queue[:max(room, 0)], queue[max(room, 0):] + held_back
 
     def look_up(story):
         if "research" not in story:  # a second try keeps what was found

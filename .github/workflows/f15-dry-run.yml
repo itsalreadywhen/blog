@@ -11,30 +11,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with: {ref: main}
+      - uses: actions/checkout@v5
+        with: {ref: wire-test, path: trial}
       - uses: actions/setup-python@v6
         with: {python-version: '3.12', cache: 'pip', cache-dependency-path: scraper/requirements.txt}
       - run: pip install --quiet -r scraper/requirements.txt && pip install --quiet pysigma==2.5.0
       - name: Replay
         env:
-          X_API_KEY: ${{ secrets.X_API_KEY }}
-          X_API_SECRET: ${{ secrets.X_API_SECRET }}
-          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
-          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
-          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
-          MASTODON_INSTANCE: ${{ secrets.MASTODON_INSTANCE }}
-          MASTODON_ACCESS_TOKEN: ${{ secrets.MASTODON_ACCESS_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           sudo apt-get install -y -qq fonts-liberation >/dev/null || true
-          python scraper/platform_team.py & python scraper/post_trial.py; wait
-          python -c "import json;d=json.load(open('scraper/platform_notes.json'));print(d['problems'],[(f['channel'],f['severity'],f['problem']) for f in d['findings']])"
+          cp trial/scraper/post_trial.py scraper/ && python scraper/post_trial.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: wire
           path: |
             cards
-            scraper/platform_notes.json
             scraper/wire_team.json
             scraper/wire_notes.json
             scraper/wire_sources.json
