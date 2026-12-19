@@ -26,14 +26,18 @@ class RefusedError(RuntimeError):
     """The model (and its fallback) declined the request."""
 
 
-def generate(client, prompt, *, max_tokens, effort="medium", label="claude", tools=None):
+def generate(client, prompt, *, max_tokens, effort="medium", label="claude", tools=None, schema=None, rounds=None):
     """Send one user prompt; return (text, response).
 
     text is every text block joined together. The response is returned so a
-    caller can inspect stop_reason (e.g. the digest's max_tokens guard).
+    caller can inspect stop_reason (e.g. the digest's max_tokens guard). Pass a
+    list as rounds to collect every response of a turn that paused.
     """
     messages = [{"role": "user", "content": prompt}]
     extra = {"tools": tools} if tools else {}
+    config = {"effort": effort}
+    if schema:  # reply is JSON matching this schema
+        config["format"] = {"type": "json_schema", "schema": schema}
     text = ""
     for _ in range(6):
         # Streamed because long requests (the fact check) outlast a plain HTTP call.
@@ -42,11 +46,13 @@ def generate(client, prompt, *, max_tokens, effort="medium", label="claude", too
             max_tokens=max_tokens,
             betas=[FALLBACK_BETA],
             fallbacks="default",
-            output_config={"effort": effort},
+            output_config=config,
             messages=messages,
             **extra,
         ) as stream:
             response = stream.get_final_message()
+        if rounds is not None:
+            rounds.append(response)
         text += "".join(b.text for b in response.content if b.type == "text")
         # A long server-side tool turn (web search) can pause; resend to go on.
         if response.stop_reason != "pause_turn":
