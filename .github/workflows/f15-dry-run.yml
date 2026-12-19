@@ -16,16 +16,18 @@ jobs:
       - run: pip install --quiet -r scraper/requirements.txt && pip install --quiet pysigma==2.5.0
       - name: Replay
         env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: |
-          sudo apt-get install -y -qq fonts-liberation >/dev/null || true
-          python scraper/post_trial.py
+        run: python scraper/x_probe.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: wire
           path: |
-            cards
+            _wire
             scraper/wire_team.json
             scraper/wire_notes.json
             scraper/wire_sources.json
