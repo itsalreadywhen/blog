@@ -9,7 +9,7 @@ permalink: /about/
 **It's Already When.** is cybersecurity intelligence for people who don't need the hype explained, just the signal. It comes in three formats:
 
 - **[Issues]({{ '/issues/' | relative_url }})**, every Sunday. The week's breaches, the vulnerabilities worth patching, the threat actors worth watching, and a short "Patch. Now." list you can hand to your team on Monday.
-- **[Field Notes]({{ '/field-notes/' | relative_url }})**, most days. A short, tactical note on what landed in the last 24 hours and what to do about it. If nothing clears the bar, there's no note that day.
+- **[Field Notes]({{ '/field-notes/' | relative_url }})**, most mornings. A short action list for the day: what to patch, check or block first, and why. If there's nothing to do, there's no note.
 - **[RTFM]({{ '/rtfm/' | relative_url }})**, every Wednesday. Long-form, evergreen pieces grounded in NIST, CIS and OWASP. The things you already know you should be doing, and why programs still skip them.
 
 No vendor fluff. No sponsored content. No fear-mongering. Just what happened and why it matters.

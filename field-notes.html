@@ -2,14 +2,14 @@
 layout: default
 title: "Field Notes"
 permalink: /field-notes/
-description: "Short, tactical cybersecurity notes on what landed in the last 24 hours and what to do about it."
+description: "The morning action list for defenders: what to patch, check or block today, and why it comes first."
 ---
 {%- assign notes = site.field_notes | sort: 'date' | reverse -%}
 <div class="reading">
   <div class="page-head">
-    <span class="eyebrow">Most weekdays</span>
+    <span class="eyebrow">Most mornings</span>
     <h1>Field Notes</h1>
-    <p>Short and tactical. What landed in the last 24 hours and what to do about it. The Sunday Issue is the verdict; these are the notes in between.</p>
+    <p>The morning action list. What to patch, check or block today, drawn from the last day on the <a href="{{ '/wire/' | relative_url }}">Wire</a>. The Sunday Issue is the verdict; these are the notes in between.</p>
     <p><a class="feed-link" href="{{ '/field-notes-feed.xml' | relative_url }}">RSS feed &rarr;</a></p>
   </div>
   <ul class="post-list">

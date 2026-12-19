@@ -1,13 +1,6 @@
 {
  "desk": [
   {
-   "since": "2026-12-19",
-   "by": "boss",
-   "repeats": 0,
-   "note": "Mark urgent only when a defender must act today on systems they run. A breach or outage is urgent when coverage names an exploited flaw or spreading threat in widely run software; a critical fix without reported exploitation is not.",
-   "why": "The old wording led to an urgency call I had to overrule. Rewritten from the desk's own huddle proposal, credited to the desk."
-  },
-  {
    "note": "File a different vendor's flaw as its own brief. An update slot carries only new facts about the earlier story's own subject.",
    "why": "No duplicates today; it is working, so it stays word for word.",
    "since": "2026-12-19",
@@ -64,8 +57,8 @@
    "since": "2026-12-19",
    "by": "boss",
    "repeats": 1,
-   "note": "Attribute each finding, figure and date to the document that states it: 'X, citing Y' when one outlet reports another's work. Split any sentence mixing sources. If unsure, attribute and query.",
-   "why": "I merged details from two documents into one sentence and credited the date to the filing that only gave counts, without checking which document stated each detail.",
+   "note": "When you name a source, name the document that states that fact: 'X, citing Y' when one outlet reports another's work. Never merge details from two sources into one credited sentence.",
+   "why": "Sharpened to match the team's one rule on naming sources, which says when to name them.",
    "last": "2026-12-19"
   },
   {

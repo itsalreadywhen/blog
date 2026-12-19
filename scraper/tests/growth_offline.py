@@ -41,4 +41,9 @@ P.ROOT = Path(__file__).resolve().parent / "growth_tmp"; (P.ROOT / "_data").mkdi
 (P.ROOT / "_data" / "corrections.yml").write_text("- {date: December 18, url: /field-notes/x/, text: It was wrong.}\n", encoding="utf-8")
 assert P.corrected([dict(url=P.SITE + "/field-notes/x/", settled=["X", "Bluesky"])]) == "- December 18, /field-notes/x/: It was wrong. Correction posted on: X, Bluesky."
 import shutil; shutil.rmtree(P.ROOT)
+# a post that is little more than its headline still finds its page, and a stranger's doesn't
+import platform_team as _pt
+_pg=dict(title="Konami Style Breach May Have Exposed Up to 2.24 Million Customer Records",summary="Konami says attackers may have taken customer records from its online shop. "*5)
+assert _pt.likeness("Konami Style Breach May Have Exposed Up to 2.24 Million Customer Records\n\n#CyberSecurity",_pg)>.9
+assert _pt.likeness("Drupal Core JSON:API Flaw Can Expose Restricted Data Without Login\n\n#CyberSecurity",_pg)<.45
 print("GROWTH OK")

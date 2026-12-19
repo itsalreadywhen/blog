@@ -15,7 +15,7 @@ class U: input_tokens=5000; output_tokens=1000
 class R: stop_reason='end_turn'; usage=U
 good=dict(headline='Acme Fixes Exploited Gateway Flaw in Version 4.5.6',brief='Acme fixed CVE-2026-12345 in version 4.5.6 after attackers reached 1,200 hosts. '+'It affects gateways. '*12,action='Upgrade to 4.5.6.')
 kevb=dict(headline='Cisco ASA Overflow Is Being Exploited, CISA Says',brief='CISA added CVE-2026-777 to KEV. '+'It affects gateways. '*13,action='Patch by the deadline.')
-FILL=dict(objection='',dispute='',rulings=[],to_checker='Unsure about the host count.',to_reporter='',to_desk='',unconfirmed='',summary='Fine.',waste=[],dial='none',to=0,why='',for_publisher='',ask_publisher='',budget=dict(approve=False,why='No proposal.'),decisions=[],own_mistakes='None found.',says='I was slow.',proposal='Lead with the affected product every time.',proposal_for='reporter')
+FILL=dict(platform='',drop_sources=[],objection='',dispute='',rulings=[],to_checker='Unsure about the host count.',to_reporter='',to_desk='',unconfirmed='',summary='Fine.',waste=[],dial='none',to=0,why='',for_publisher='',ask_publisher='',budget=dict(approve=False,why='No proposal.'),decisions=[],own_mistakes='None found.',says='I was slow.',proposal='Lead with the affected product every time.',proposal_for='reporter')
 class X: url='https://vendor.test/adv'; title='Vendor advisory'
 class Bl: type='web_search_tool_result'; content=[X]
 class RR(R): content=[Bl]
@@ -53,7 +53,7 @@ def all_full(*a):
 wire.choose=all_full  # the tests down to 'money lasts the day' are about full reports
 pick=lambda a,u='',k='new',urg=False,imp=3:dict(articles=a,kind=k,update_of=u,urgent=urg,importance=imp,beat='flaw',why='w',to_reporter='Watch the version.')
 ok={**good,'changes':[],'verdict':'publish','hold_reason':''}
-boss=lambda v,n='',u=False,c=False,s=False:dict(standalone=s,countermeasures=c,verdict=v,reason='r',notes=n,urgent=u)
+boss=lambda v,n='',u=False,c=False,s=False:dict(drop_sources=[],standalone=s,countermeasures=c,verdict=v,reason='r',notes=n,urgent=u)
 base=lambda:{'desk':{'stories':[pick([1])]},'reporter':good,'checker':ok,'boss':boss('publish')}
 REL=wire.released; wire.released=lambda t,u:99  # pacing has its own tests at the end
 st={"seen":{"z":"x"},"pending":[],"spend":{}}
@@ -330,3 +330,37 @@ for seen in ({}, {'x': now.isoformat()}):
     got=[a['id'] for a in wire.scout(st,[],now,[old,kev])]; assert got==['kev-added-x'],got
     assert wire.scout(st,[],now,[old,kev])==[]
 print('EXPLOITED LIST OK')
+# --- what was missing, and the makers' own pages
+K=lambda c,**k:dict(dict(cveID=c,vendorProject='Mitel',product='MiCollab',shortDescription='x',dateAdded='2026-12-18',dueDate='2026-12-21',knownRansomwareCampaignUse='Unknown',notes='https://mitel.test/adv ; BOD: https://www.cisa.gov/news-events/x ; https://nvd.nist.gov/vuln/detail/'+c),**k)
+EIGHT=[f'CVE-2026-1468{n}' for n in range(50,58)]; wire._kev={c:K(c) for c in EIGHT}; wire._vendor.clear(); wire._cna_links=lambda c:[]
+wire._html=lambda u:'<title>Mitel Advisory</title><p>'+'Mitel has fixed these flaws in its product line. '*12+'</p><p>Update to 10.3.0.105. '+' '.join(EIGHT)+'</p>' if u=='https://mitel.test/adv' else ''
+assert wire._kev_links(EIGHT[0])==['https://mitel.test/adv']
+D8=datetime(2026,12,18,9,tzinfo=timezone.utc); ka=wire.kev_articles(D8); assert len(ka)==1 and len(wire.CVE_RE.findall(ka[0]['summary']))==8
+KS=dict(articles=ka,urgent=True,importance=4,beat='flaw',update_of='',why='w',to_reporter=''); f,src=wire.gather(KS); assert '10.3.0.105' in f and [s['url'] for s in src]==[ka[0]['url'],'https://mitel.test/adv'] and not wire.bare(KS)
+kb=dict(headline='Mitel MiCollab Flaws Are Being Exploited, CISA Says',brief='Attackers are exploiting eight flaws in MiCollab. Three need no login. '+'It affects servers. '*13,action='Update MiCollab to 10.3.0.105 or later, then check for compromise.',cves=EIGHT[:2])
+assert wire.problems(kb,f)[0]==[],wire.problems(kb,f)
+pp=wire.publish({**kb,'sources':src},KS,D8); fm=yaml.safe_load(pp.read_text(encoding='utf-8').split('---')[1]); pp.unlink()
+assert fm['cves']==EIGHT and fm['status'].endswith('December 21.') and fm['advisory']['url']=='https://mitel.test/adv',fm
+# nobody can open the maker's page: the story gets one search, whatever kind it is
+wire._html=lambda u:''; wire._vendor.clear(); assert wire.bare(KS) and not wire.bare({**KS,'articles':[art(1)]})
+# the boss can keep a bad link away from readers, but never all of them
+wire.choose=all_full
+for drop,left in (([2],1),([1,2,3,4,5,6,7,8],2),([],2)):
+    Q9={'seen':{'z':'x'},'pending':[],'spend':{},'orders':{}}; wire._kev={}; AA=[art(9900+len(drop),at=D8),dict(art(9950+len(drop),at=D8),url='https://firmware.test/get')]
+    script={**base(),'desk':{'stories':[pick([1,2])]},'boss':{**boss('publish'),'drop_sources':drop}}; RES={"pages":[],"to_reporter":"","to_desk":""}
+    w=wire.run(None,Q9,D8,AA); got=yaml.safe_load(w[0].read_text(encoding='utf-8').split('---')[1])['sources']; w[0].unlink(); assert len(got)==left and all(s['url'] for s in got),(drop,got)
+wire.choose=CHOOSE
+# one rule, everywhere it is used
+P_=dict(prompts); wire.kev_catalog=lambda:{}; DP=wire.desk_prompt([art(1)],[],D8); BP=wire.boss_prompt(kb,KS,f,[],D8,False,src,[]); CP=wire.check_prompt(kb,f,None,D8); RP=wire.draft_prompt(f,None,D8,quick=True)
+assert wire.URGENT in DP and wire.URGENT in BP and all(wire.MUST_SAY in x for x in (BP,CP,RP,wire.FULL_RULES)) and all(wire.NAMING in x for x in (BP,CP,RP,wire.FULL_RULES)) and wire.VERSIONS in RP and wire.VERSIONS in wire.FULL_RULES
+assert 'four at most' not in RP and 'twelve' in BP and 'leaving something out is not an error' not in CP and '2. mitel.test' in BP
+# the platform check reaches the review, and an old one doesn't
+wire.PLATFORM_FILE=T/'platform.json'; assert wire.platform_report(D8)=={}
+wire.PLATFORM_FILE.write_text(json.dumps(dict(checked=D8.isoformat(),problems=['X: no post for https://a.test'],findings=[dict(channel='X',severity='wrong',problem='Says 5',url='u',fix='f')])))
+assert wire.platform_report(D8)['problems'] and wire.platform_report(D8+timedelta(hours=31))=={}
+V9=dict(scores={'2026-12-18':{'published_first_time':4}},spend={},seen={},pending=[],orders={'daily_huddle':'none'}); prompts.clear()
+script={'review':{**script0,'decisions':[],'platform':'One post is missing. The next pass sends it.'}}; wire.review(wire.Team(None,V9,D8),D8); assert 'no post for https://a.test' in dict(prompts)['review'] and V9['reviews'][-1]['platform'].startswith('One post')
+L=['intro '+str(n)+' x'*40 for n in range(200)]+['Box | 10.3 and earlier | Upgrade to 10.3.0.105 or later']; assert '10.3.0.105' in wire.excerpt(L,{'CVE-2026-1'},2000) and len(wire.excerpt(L,{'CVE-2026-1'},2000))<=2000
+OR=lambda **k:wire.one_report({**dict(articles=[art(1)],beat='attack',importance=4),**k}); assert OR() and not OR(beat='flaw') and not OR(importance=3) and not OR(articles=[art(1),dict(art(2),url='https://y.test/1')])
+wire.kev_catalog=lambda:{c:K(c) for c in EIGHT}; assert wire.kev_status([*EIGHT,'CVE-2026-9999']).startswith('8 of these flaws'); wire._html=lambda u:'<p>hi</p>'; assert wire.listed_page(KS)[0]['url']=='https://mitel.test/adv'; wire._html=lambda u:''; assert wire.listed_page(KS)==[]
+print('PART TWO OK')

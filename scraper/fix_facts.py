@@ -25,13 +25,15 @@ from note_quality import habits
 CVE_RE = re.compile(r"CVE-\d{4}-\d{4,7}")
 # Version or build numbers: 2026.1.7, 1.9.3.1031, 7.5 (CVSS) and the like.
 VERSION_RE = re.compile(r"\b\d+(?:\.\d+){1,3}\b")
+# A line that tells readers which version fixes something.
+FIX_LINE = re.compile(r"upgrade to|update to|updated? to|fixed (?:in|version|release)|corrected in|resolved in|patched in|or later|workaround", re.I)
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/150.0 Safari/537.36")
 NVD = "https://services.nvd.nist.gov/rest/json/cves/2.0"
 MAX_ARTICLE_CHARS = 10000
 # kind -> limits. An Issue is a week of stories in up to 1,200 words.
 KINDS = {
-    "note": dict(name='daily "Field Note"', words=300, soft_words=330, hard_words=420, articles=8, cves=6, tokens=24000, separately=0),
+    "note": dict(name='daily "Field Note"', words=350, soft_words=380, hard_words=460, articles=8, cves=6, tokens=24000, separately=0),
     "issue": dict(name="weekly Issue", words=1200, soft_words=1400, hard_words=1650, articles=22, cves=15, tokens=60000, separately=1),
 }
 
@@ -91,24 +93,44 @@ class _Paragraphs(HTMLParser):
     def _flush(self):
         if self._in:
             text = " ".join("".join(self._buf).split())
-            if len(text) > 40:
+            # a short bullet under "may include:" is a fact ("Social Security numbers"), not page furniture
+            listed = self._in == "li" and self._list and len(text) > 2
+            if len(text) > 40 or listed:
                 self.parts.append(text)
+            if self._in == "p" and text:
+                self._list = text.endswith(":")
         self._buf, self._in = [], False
 
+    _list = False  # inside a list that a line ending in a colon introduced
+    _row = None  # fixed versions often live only in a table
+
     def handle_starttag(self, tag, attrs):
+        if tag == "tr" and not self._skip:
+            self._row = [""]
+        elif tag in ("td", "th") and self._row is not None:
+            self._row.append("")
         if tag in ("script", "style", "noscript"):
             self._skip += 1
         elif tag in self._BLOCKS:
             self._flush()
-            self._in = tag in ("p", "li")
+            self._in = tag if tag in ("p", "li") else False
+            if tag in ("h1", "h2", "h3", "h4", "h5", "h6", "footer", "nav"):
+                self._list = False
 
     def handle_endtag(self, tag):
+        if tag == "tr" and self._row is not None:
+            row, self._row = [c for c in (" ".join(x.split()) for x in self._row) if c], None
+            line = " | ".join(row)
+            if len(row) > 1 and len(line) < 600 and any(ch.isdigit() for ch in line):
+                self.parts.append(line)
         if tag in ("script", "style", "noscript"):
             self._skip = max(0, self._skip - 1)
         elif tag in self._BLOCKS:
             self._flush()
 
     def handle_data(self, data):
+        if self._row is not None and not self._skip:
+            self._row[-1] += data
         if self._in and not self._skip:
             self._buf.append(data)
 
@@ -117,12 +139,20 @@ class _Paragraphs(HTMLParser):
         self._flush()
 
 
+def fetch(url, session=None):
+    """A page, asked for as a browser; a site that turns that away (403, 406) is asked once more as the script we are."""
+    s = session or requests
+    r = s.get(url, headers={"User-Agent": UA}, timeout=20)
+    if getattr(r, "status_code", 200) in (403, 406):
+        r = s.get(url, timeout=20)
+    r.raise_for_status()
+    return r
+
+
 def article_text(url, session=None):
     """Main paragraph text of a news article, or "" if it can't be fetched."""
-    s = session or requests
     try:
-        r = s.get(url, headers={"User-Agent": UA}, timeout=20)
-        r.raise_for_status()
+        r = fetch(url, session)
         if not r.encoding or r.encoding.lower() == "iso-8859-1":
             r.encoding = "utf-8"  # undeclared charset: news sites serve UTF-8
     except Exception as e:
@@ -134,16 +164,23 @@ def article_text(url, session=None):
         p.close()
     except Exception:
         return ""
-    return html.unescape("\n".join(p.parts))[:MAX_ARTICLE_CHARS]
+    parts = [html.unescape(x) for x in p.parts]
+    text = "\n".join(parts)
+    if len(text) <= MAX_ARTICLE_CHARS:
+        return text
+    # a long advisory keeps its fixed versions near the end, so those lines are never the part cut off
+    head = text[:MAX_ARTICLE_CHARS * 3 // 4]
+    fixes = [x for x in dict.fromkeys(parts) if len(x) < 700 and x not in head and FIX_LINE.search(x) and VERSION_RE.search(x)]
+    return (head + "\n[...]\n" + "\n".join(fixes))[:MAX_ARTICLE_CHARS] if fixes else text[:MAX_ARTICLE_CHARS]
 
 
-def gather_facts(content, cited_articles, session=None, max_cves=5):
+def gather_facts(content, cited_articles, session=None, max_cves=5, extra=()):
     """Facts block for the check: NVD records for the draft's CVEs, then each
     article's text. cited_articles are DB rows (title, url, source, category,
     summary, published_at) or just (title, url, source). A site that won't
     serve the article still contributes the feed summary."""
     cves = list(dict.fromkeys(CVE_RE.findall(content)))
-    blocks = nvd_facts(cves, session=session, limit=max_cves)
+    blocks = [*extra, *nvd_facts(cves, session=session, limit=max_cves)]
     full = 0
     for row in cited_articles:
         title, url, source = row[:3]
@@ -204,7 +241,7 @@ While you are there, fix these if present:
 - any mention of the source material itself ("the articles don't say", "coverage gives no version")
 - an opening that counts ("Two things today", "Three live fires"), "Separately," as a join, or "two threads"
 
-Keep the same ## headings, the same stories, the same voice, the italic closing line as the last line. Corrections must fit: the body stays under {max(k['words'], len(content.split()))} words, so write each fix as tightly as the line it replaces and add only details a defender will act on. Never drop a correct point just to add another.{' Keep ## Today' + chr(39) + 's Action to five items at most.' if kind == 'note' else ''} The headline must be 40 to 70 characters and must not claim more than the facts do; keep it unless it is wrong. No URLs, no em dashes, and none of the constructions "not just X", "isn't just", "more than just" or "it's not X, it's Y". Don't add a CVE ID, version or number that isn't in the draft or the facts. Don't write that anything was corrected; readers never saw the draft.
+Keep the same ## headings, the same stories, the same voice, the italic closing line as the last line. Corrections must fit: the body stays under {max(k['words'], len(content.split()))} words, so write each fix as tightly as the line it replaces and add only details a defender will act on. Never drop a correct point just to add another.{' Keep ## Today' + chr(39) + 's Action to six items at most, and keep the story number in square brackets at the end of each item; code turns it into a link. Every product an item names keeps its own step; if space is short, cut the least urgent item whole.' if kind == 'note' else ''} The headline must be 40 to 70 characters and must not claim more than the facts do; keep it unless it is wrong. No URLs, no em dashes, and none of the constructions "not just X", "isn't just", "more than just" or "it's not X, it's Y". Don't add a CVE ID, version or number that isn't in the draft or the facts. Don't write that anything was corrected; readers never saw the draft.
 
 {_REPLY_FORMAT.format(meta='''HEADLINE: the headline
 SUMMARY: the one-sentence summary
@@ -236,7 +273,8 @@ def parse_check(raw):
 
     def field(name):
         f = re.search(rf"^{name}:[ \t]*(.+)$", top, re.M)
-        return f.group(1).strip().strip('"') if f else ""
+        text = f.group(1).strip() if f else ""
+        return text[1:-1].strip() if len(text) > 1 and text[0] == text[-1] == '"' else text  # a quote that belongs to the sentence stays
     changes = [l.strip()[2:].strip() for l in top.splitlines() if l.strip().startswith("- ")]
     changes = [c for c in changes if c.strip(' ."').lower() != "none"]
     return changes, field("HEADLINE"), field("SUMMARY"), body
@@ -333,7 +371,7 @@ def _revise(client, generate, prompt, judge, *, label, **kwargs):
 
 
 def fact_check(client, generate, kind, headline, summary, content, cited_articles,
-               quality_problems=None, today=None):
+               quality_problems=None, today=None, extra=()):
     """Return (headline, summary, content), corrected against the full facts,
     or the originals if the check can't be done safely."""
     from datetime import datetime
@@ -341,7 +379,7 @@ def fact_check(client, generate, kind, headline, summary, content, cited_article
     original = (headline, summary, content)
     try:
         facts = gather_facts(f"{headline}\n{summary}\n{content}", cited_articles[:k["articles"]],
-                             max_cves=k["cves"])
+                             max_cves=k["cves"], extra=extra)
     except Exception as e:
         print(f"[fact_check] fact gathering failed: {e}")
         facts = ""

@@ -22,6 +22,17 @@ def lines(rows, none):
     return "\n".join(f"- {r}" for r in rows) or none
 
 
+def platform_lines(state, review, now):
+    """What the daily check of the site and the social accounts found, and what the editor in chief says about it."""
+    found = wire.platform_report(now)
+    if not found:
+        return "The check did not run in the last day."
+    rows = found["problems"] + found["posts_at_odds_with_their_page"]
+    said = (review or {}).get("platform", "").strip()
+    more = [f"and {len(rows) - 5} more"] if len(rows) > 5 else []
+    return lines(rows[:5] + more, "Everything matches.") + (f"\n{said}" if rows and said else "")
+
+
 def summary(state, briefs, now):
     since = datetime.fromisoformat(state["summary_sent"]) if state.get("summary_sent") else now - timedelta(days=1)
     new = [b for b in briefs if since < b["date"] <= now]
@@ -61,6 +72,9 @@ Corrected after running: {len(changed)}
 BIG NEWS WE MISSED
 {lines([e['title'] for e in missed], 'None the team knows of.')}
 {"Passed over by the desk, then put back by the editor in chief:" + chr(10) + lines([e['title'] for e in put_back], '') if put_back else ''}
+
+SITE AND SOCIAL CHECK
+{platform_lines(state, review, now)}
 
 WHAT THE TEAM LEARNED
 {lines(learned, 'No new rules.')}

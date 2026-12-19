@@ -27,4 +27,9 @@ need=lambda q:ws.summary({**st,'reviews':[{**st['reviews'][0],'ask_publisher':q}
 assert 'Nothing today.' in need('') and 'Nothing today.' in need('Spending was low.') and 'May I have Slack?' in need('May I have Slack?')
 assert 'something is stuck' in b.split('STORIES:')[0] and 'No review since' in ws.summary({**st,'reviews':[]},[b1],now)[1]
 T=wire.Team(None,{'spend':{},'scores':{},'pending':[1,2]},now); assert 'to 14:10 UTC' in wire.books_note(T) and '2 stories are waiting' in wire.books_note(T)
-wire.NOTES.unlink(); print('SUMMARY OK')
+import json; wire.PLATFORM_FILE=Path('../wtest_platform.json')
+assert 'did not run' in b
+wire.PLATFORM_FILE.write_text(json.dumps(dict(checked=at,problems=[],findings=[]))); assert 'Everything matches.' in ws.summary(st,[],now)[1]
+wire.PLATFORM_FILE.write_text(json.dumps(dict(checked=at,problems=[f'problem {n}' for n in range(7)],findings=[])))
+pb=ws.summary({**st,'reviews':[{**st['reviews'][0],'platform':'Readers are not affected.'}]},[],now)[1]; assert 'problem 4' in pb and 'problem 5' not in pb and 'and 2 more' in pb and 'not affected' in pb
+wire.PLATFORM_FILE.unlink(); wire.NOTES.unlink(); print('SUMMARY OK')

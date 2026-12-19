@@ -159,6 +159,14 @@ def from_mastodon(days):
          "reposts": s["reblogs_count"], "card": ""} for s in got]
 
 
+def likeness(text, s):
+    """How much a post reads like a page's summary. A post can be the headline and little else, so that counts too."""
+    plain = lambda x: " ".join(x.replace("\u2060", "").replace("\u2019", "'").lower().split())
+    text, title = plain(text), plain(s["title"])
+    like = lambda a, b: difflib.SequenceMatcher(None, a, b).ratio()
+    return max(like(text, plain(s["summary"])), like(text, f"{title} {plain(s['summary'])}"), like(text[:len(title)], title) if len(title) > 20 else 0)
+
+
 def collect(days):
     since = datetime.now(timezone.utc) - timedelta(days=days)
     site, channels, posts, problems = site_posts(since.date()), {}, [], []
@@ -175,8 +183,7 @@ def collect(days):
     intro = "It's Already When. Free, anonymous security news"  # the pinned post belongs to no page (pin_post.py)
     for p in [p for p in posts if not p.get("notice") and not p.get("reply_to") and not p["text"].replace("\u2019", "'").lstrip().startswith(intro)]:
         near = [s for s in site if abs((p["at"].date() - s["date"]).days) <= 1]
-        score = lambda s: max(difflib.SequenceMatcher(None, p["text"].lower(), x.lower()).ratio()
-                              for x in (s["summary"], f"{s['title']} {s['summary']}"))
+        score = lambda s: likeness(p["text"], s)
         best = max(near, key=score, default=None)
         if best and score(best) > 0.45:
             best["social"].setdefault(p["channel"], []).append(p)

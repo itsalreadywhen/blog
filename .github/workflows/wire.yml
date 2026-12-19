@@ -41,6 +41,16 @@ jobs:
           key: wire-state-${{ github.run_id }}
           restore-keys: wire-state-
 
+      # The daily platform check keeps its findings in this cache; the boss reads a copy at the review.
+      - name: Get the platform check's findings
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: scraper/platform_notes.json
+          key: platform-none
+          restore-keys: platform-
+      - run: if [ -f scraper/platform_notes.json ]; then mv scraper/platform_notes.json scraper/platform_check.json; fi
+
       - name: Run the desk
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
