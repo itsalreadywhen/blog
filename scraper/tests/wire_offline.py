@@ -153,6 +153,6 @@ for second,want in ((O('daily_huddle','none'),[]),(None,['dollars_per_brief'])):
     assert second is None or TV.order('daily_huddle')=='none'
 calls.clear(); V['orders']={'daily_huddle':'none'}; V['spend']['2026-12-19']=.4; n0['i']=0; wire.review(TV,D3); assert 'huddle' not in calls and calls.count('review')==1,calls
 # a pass never starts more than the money left can cover
-for spent,done,want in ((0,True,10),(0,False,8),(4.2,True,1),(4.2,False,0),(5.5,True,0)):
+for spent,done,want in ((0,True,12),(0,False,10),(4.2,True,3),(4.2,False,1),(5.5,True,1),(5.8,True,0),(6.1,True,0)):
     Z=wire.Team(None,{'spend':{now.strftime('%Y-%m-%d'):spent},'scores':{},'reviewed':now.strftime('%Y-%m-%d') if done else ''},now); assert wire.affordable(Z)==want,(spent,done,wire.affordable(Z))
 print('ALL OK')
