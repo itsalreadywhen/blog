@@ -16,13 +16,14 @@ Nothing is changed or posted unless live is True. platform_team.py runs this dai
 import json
 import os
 import re
+import time
 from datetime import timedelta
 from pathlib import Path
 
 import requests
 import yaml
 
-from fix_facts import _draft_from_post, _figures, CVE_RE, VERSION_RE, gather_facts
+from fix_facts import _draft_from_post, _figures, CVE_RE, VERSION_RE, gather_facts, nvd_facts
 
 ROOT = Path(__file__).parent.parent
 LEDGER = ROOT / "_data" / "corrections.yml"
@@ -52,7 +53,8 @@ STANDARD = """What each verdict means:
 - "minor": wording, a typo, or a rounding that misleads nobody. No public notice
 - "correct": a fact is false or misleading, or advice would fail or leave a defender exposed, but the piece as a whole stands
 - "retract": the main claim itself is false, so that fixing sentences would leave nothing true to say. Very rare. A wrong detail in a true story is never a retraction
-News that came out after publication is not an error, unless the piece now tells a defender to do something harmful. Something the facts don't mention is not an error. An opinion, a joke or a prediction is not an error."""
+News that came out after publication is not an error, unless the piece now tells a defender to do something harmful. Something the facts don't mention is not an error. An opinion, a joke or a prediction is not an error.
+When sources disagree, the vendor's own advisory and the official CVE record outrank any news article. If either of them supports what we published, we were not wrong, whatever the article says."""
 
 
 def words(kind):
@@ -146,19 +148,43 @@ def flat(t):
     return re.sub(r"\s+", " ", t).strip().lower()
 
 
+def official(case, page):
+    """The official record for every CVE the correction touches, fetched fresh."""
+    near = [l for l in page["draft"].splitlines() for e in case["edits"] if e["find"][:60] in l]
+    cves = list(dict.fromkeys(CVE_RE.findall(" ".join(
+        [case["what_was_wrong"], case["evidence"], case["note"], case["social"]] + [e["find"] + " " + e["replace"] for e in case["edits"]] + near))))
+    got = nvd_facts(cves[:5], limit=5) if cves else []
+    missing = [c for c in cves[:5] if not any(c in g for g in got)]
+    if missing:  # usually the rate limit
+        time.sleep(35)
+        got += nvd_facts(missing, limit=5)
+    case["cves"], case["unread"] = cves[:5], [c for c in cves[:5] if not any(c in g for g in got)]
+    return "\n\n".join(got)
+
+
+def numbers(t):
+    return set(re.findall(r"\d+(?:\.\d+)+", t))
+
+
 def gate(case, page, facts, today_done):
     """Reasons this can't go out, whoever approved it. Empty means it can."""
     bad = []
     quote = flat(case["evidence"])
     if len(quote.split()) < 6 or quote not in flat(facts):
         bad.append("the evidence isn't in the facts word for word")
+    if case.get("unread"):
+        bad.append(f"the official record could not be read for {', '.join(case['unread'])}")
+    for e in case["edits"]:  # we don't "correct" a number the official record gives
+        dropped = (numbers(e["find"]) - numbers(e["replace"])) & numbers(case.get("official", ""))
+        if dropped:
+            bad.append(f"the official record supports what we published: {sorted(dropped)}")
     if case["verdict"] == "retract" and (case.get("second") or {}).get("holds") != "no":
         bad.append("the second reader did not find the main claim false")
     if today_done >= MAX_A_DAY:
         bad.append(f"already {MAX_A_DAY} corrections today")
     said = " ".join([case["note"], case["social"]] + [e["replace"] for e in case["edits"]])
     known = f"{page['title']} {page['summary']} {page['draft']} {facts}"
-    for name, new in (("CVE IDs", set(CVE_RE.findall(said)) - set(CVE_RE.findall(known))),
+    for name, new in (("CVE IDs", set(CVE_RE.findall(said)) - set(CVE_RE.findall(known.replace(case.get("official") or "\0", "")))),
                       ("versions", set(VERSION_RE.findall(said)) - set(VERSION_RE.findall(known))),
                       ("figures", _figures(said) - _figures(known))):
         new = {x for x in new if not re.search(rf"(?<![\d.]){re.escape(x)}\.\d", known)}  # "9.1" when the facts say 9.1.2
@@ -325,6 +351,9 @@ def work(ask, client, data, site, channels, findings, now, live, pages=None):
                 continue
             case = {**r, "at": now.isoformat(), "date": page["date"], "url": page["url"], "title": page["title"],
                     "page_wrong": whole, "replies": {}, "second": None, "problems": [], "boss": "", "lesson": ""}
+            case["official"] = official(case, page) if whole else ""
+            if case["official"]:
+                facts = f"OFFICIAL CVE RECORDS (these outrank any article below):\n{case['official']}\n\n---\n\n{facts}"
             if r["verdict"] == "retract":
                 case["channels"] = [c for c in CHANNELS if page["social"].get(c)]
                 case["second"] = second_read(ask, client, page, facts)
@@ -344,6 +373,7 @@ def work(ask, client, data, site, channels, findings, now, live, pages=None):
             if case["status"] == "done":
                 carry_out(case, page, day)
             case["date"] = str(case["date"])
+            case.pop("official")
             cases.append(case)
         except Exception as e:
             print(f"::warning::The standards desk could not finish one page: {type(e).__name__}")

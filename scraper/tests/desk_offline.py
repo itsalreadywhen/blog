@@ -16,6 +16,7 @@ base=dict(verdict='correct',what_was_wrong='x',evidence=Q,edits=[dict(find=w,rep
 ok=dict(approve=True,why='y',note=base['note'],social=base['social'],lesson='')
 sent=[]; D.REPLY={c:(lambda c:lambda p,t:(sent.append((c,p['id'],t)),'id')[1])(c) for c in D.CHANNELS}
 D.repost_missing=lambda *a:[]
+NVD={}; DOWN=[]; D.time.sleep=lambda s:None; D.nvd_facts=lambda c,**k:[] if DOWN else [f'{x}: {NVD.get(x,"a flaw")}' for x in c]
 def go(case,ruling=ok,second='no',live=True,settled=(),data=None,findings=(),whole=True):
     sent.clear(); asked.clear(); D.LEDGER.unlink(missing_ok=True); pg=page(settled); data={} if data is None else data
     def ask(c,role,prompt,schema,**k):
@@ -45,6 +46,11 @@ c,_,_=go({**base,'verdict':'right'}); assert c['status']=='right' and asked==['s
 c,t,_=go(base,ruling={**ok,'note':'This note first said 9.1 was fixed. The fix is 9.1.6.','social':'Correction: we first said 9.1.5 fixes it. It is 9.1.6.'}); assert c['status']=='done' and 'post: we first' in sent[0][2],c
 c,t,_=go(base,ruling={**ok,'note':''}); assert c['status']=='done' and c['note']==base['note']
 c,t,_=go(base,ruling={**ok,'note':'See https://x.test'}); assert c['status']=='held' and asked.count('boss')==2
+# the official record beats an article: a right number is never 'corrected'
+sc=dict(edits=[dict(find='CVE-2026-152654 (CVSS 9.8)',replace='CVE-2026-152654 (CVSS 9.6)')],note='This note first said 9.8. The score is 9.6.',evidence=Q); RN={**ok,'note':sc['note'],'social':''}; FACTS+=' It scored 9.6.'
+NVD['CVE-2026-152654']='CVSS 9.8 (psirt)'; c,t,_=go({**base,**sc,'channels':[]},ruling=RN); assert c['status']=='held' and 'official record supports' in ' '.join(c['problems']),c
+NVD['CVE-2026-152654']='CVSS 9.6 (psirt)'; c,t,_=go({**base,**sc,'channels':[]},ruling=RN); assert c['status']=='done' and 'CVSS 9.6' in t,c
+NVD.clear(); DOWN.append(1); c,t,_=go({**base,**sc,'channels':[]},ruling=RN); assert c['status']=='held' and 'could not be read' in ' '.join(c['problems']); DOWN.clear()
 def boom(p,t): raise RuntimeError
 D.REPLY['X']=boom; c,t,_=go(base); assert c['replies']=={'X':'failed: RuntimeError','Mastodon':'id'}
 print('DESK OK')
