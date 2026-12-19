@@ -37,6 +37,7 @@ pick=lambda a,u='',k='new',urg=False:dict(articles=a,kind=k,update_of=u,urgent=u
 ok={**good,'changes':[],'verdict':'publish','hold_reason':''}
 boss=lambda v,n='',u=False,c=False,s=False:dict(standalone=s,countermeasures=c,verdict=v,reason='r',notes=n,urgent=u)
 base=lambda:{'desk':{'stories':[pick([1])]},'reporter':good,'checker':ok,'boss':boss('publish')}
+REL=wire.released; wire.released=lambda t,u:99  # pacing has its own tests at the end
 st={"seen":{"z":"x"},"pending":[],"spend":{}}
 step=lambda n:now+timedelta(minutes=30*n)
 # publish + boss overrides urgent
@@ -63,10 +64,12 @@ old=wire.published()
 st['pending'].append(dict(articles=[art(610)],urgent=False,tries=0,update_of=old[0]['id'],why='x',since=now.isoformat()))
 script={**base(),'boss':[boss('publish',s=True)]}; w=wire.run(None,st,now+timedelta(minutes=4),[]); assert len(w)==1 and 'update_of' not in w[0].read_text(encoding='utf-8'); w[0].unlink()
 keep=dict(st['spend']); D=(now+timedelta(minutes=4)).strftime('%Y-%m-%d'); st['spend'][D]=wire.MAX_DOLLARS_PER_DAY*.71
+_r=wire.released; wire.released=lambda t,u:99 if u else wire.MAX_DOLLARS_PER_DAY*.7
 for u,n_ in ((False,0),(True,1)):
     st['pending']=[dict(articles=[art(611)],urgent=u,tries=0,update_of='',why='x',since=now.isoformat())]
     script=base(); w=wire.run(None,st,now+timedelta(minutes=4),[]); assert len(w)==n_,(u,len(w)); [x.unlink() for x in w]
     assert len(st['pending'])==1-n_
+wire.released=_r
 st['pending']=[]; st['spend']={}; st['scores']['2026-12-18']={'published_first_time':1}
 # countermeasures: an invalid rule is retried, a made-up indicator blocks it, the boss can leave it out
 SG="logsource: {category: process_creation, product: windows}\ndetection:\n  sel: {Image|endswith: w3wp.exe}\n  condition: sel\n"
@@ -108,11 +111,16 @@ assert 'goal is 1.5' in P['reporter'] and 'Caught a wrong date.' in P['desk']
 assert 'Group a KEV' in P['desk'] and 'Name the affected' in P['reporter'] and 'useful note' in P['checker'] and 'Standing notes' not in P['boss'] and 'affected versions early' in P['reporter'] and 'From your colleagues' not in P['desk']
 # recheck next day: wrong gets corrected in place, 2 material errors halve the limit
 d2=datetime(2026,12,19,7,0,tzinfo=timezone.utc); before=len(wire.published())
-wrong=dict(verdict='wrong',severity='material',what_was_wrong='x',correction_note='This brief first said 4.5.5. The fix is 4.5.6.',**good)
-script['recheck']=[wrong,wrong,dict(verdict='right',severity='none',what_was_wrong='',correction_note='',**good)]
+EV=' '.join(wire.article_text('https://x.test/1').split()[:8])
+wrong=dict(verdict='wrong',severity='material',what_was_wrong='x',evidence=EV,correction_note='This brief first said 4.5.5. The fix is 4.5.6.',**good)
+script['recheck']=[wrong,wrong,dict(verdict='right',severity='none',what_was_wrong='',evidence='',correction_note='',**good)]
 script['review']={**script['review'],'missed':[]}
 wire.run(None,st,d2,[]); b=wire.published(); assert len(b)==before; c=[x for x in b if x.get('corrected')]; assert len(c)==2 and c[0]['corrected'].startswith('December 19: This brief') and c[0]['date']<d2
 assert st['day_limit']==12
+# "I can't find it" is not proof: no contradicting sentence, no correction and no error on the record
+E0=dict(st['scores']); u=[b for b in wire.published() if not b.get('corrected') and not any(s['source']=='CISA KEV' for s in b['sources'])][0]
+for ev in ('','The author is not named in these facts at all'):
+    script['recheck']={**wrong,'evidence':ev}; TT=wire.Team(None,st,d2); wire.recheck(TT,u,[],d2); assert st['log'][-1]['what']=='recheck_unproven',(ev,st['log'][-1],u['id'],u['sources'],wire.gather({'articles':[{**s,'summary':'','category':'news','published_at':'2026-12-18T00:00'} for s in u['sources']]})[0][:200]); assert not [b for b in wire.published() if b['id']==u['id']][0].get('corrected')
 # bad correction is refused
 script['recheck']={**wrong,'brief':good['brief']+' 9,999 more.'}; wire.run(None,st,d2+timedelta(minutes=30),[]); assert len([x for x in wire.published() if x.get('corrected')])==2
 wire.save_state(st,d2); json.loads(wire.STATE.read_text()); wire.TEAM_FILE=T/'team.json'; wire.export_team(st,d2); X=json.loads(wire.TEAM_FILE.read_text(encoding='utf-8')); assert len(X['reviews'])==2 and X['reviews'][0]['team']['desk']['added'] and [m['from'] for m in X['messages'] if m['to']=='team'][:5]==['desk','researcher','reporter','checker','engineer'] and any(s['trial'] for s in X['sources']); 
@@ -155,4 +163,23 @@ calls.clear(); V['orders']={'daily_huddle':'none'}; V['spend']['2026-12-19']=.4;
 # a pass never starts more than the money left can cover
 for spent,done,want in ((0,True,12),(0,False,10),(4.2,True,3),(4.2,False,1),(5.5,True,1),(5.8,True,0),(6.1,True,0)):
     Z=wire.Team(None,{'spend':{now.strftime('%Y-%m-%d'):spent},'scores':{},'reviewed':now.strftime('%Y-%m-%d') if done else ''},now); assert wire.affordable(Z)==want,(spent,done,wire.affordable(Z))
+# money lasts the day: replay the real picks of December 18 at 74 cents a story
+wire.released=REL
+AT=lambda h:datetime(2026,12,18,min(h,23),59 if h==24 else 0,tzinfo=timezone.utc)
+T0=lambda h,sp=0:wire.Team(None,{'spend':{'2026-12-18':sp},'scores':{}},AT(h))
+assert [round(wire.released(T0(h),True),2) for h in (0,12,24)]==[1.78,3.44,5.1],[round(wire.released(T0(h),True),2) for h in (0,12,24)]
+assert wire.affordable(T0(0),False)==1 and wire.affordable(T0(24,5.0))==0 and wire.affordable(T0(24,5.4),False)==0
+ND={2:'nn',6:'UUn',8:'Unn',10:'Unn',12:'UUUUnnnn',14:'Unnn',16:'nnnn',18:'Unn',20:'Un',22:'nn',24:'nnn'}; spent,q,ran=0,[],[]
+for h in range(2,25,2):
+    q+=[(c,h) for c in ND.get(h,'')]; q=[x for x in q if h-x[1]<24]
+    tt=T0(h,spent); most,plain=min(4,wire.affordable(tt)),wire.affordable(tt,False); done=[]
+    for x in sorted(q,key=lambda x:x[0]!='U'):
+        if len(done)<most and (x[0]=='U' or len(done)<plain): done.append(x)
+    for x in done: q.remove(x); spent+=.74; ran.append((h,x[0]))
+print('day',ran,round(spent,2)); assert spent<=6.3 and ran[-1][0]>=18 and sum(x=='U' for _,x in ran)>=4
+# one event, one brief
+S1=lambda i,ti,**k:dict(articles=[dict(id=i,title=ti,summary='',url='https://n.test/'+i)],urgent=False,tries=0,update_of='',why='w',to_reporter='',since='x',**k)
+assert wire.same_event(S1('a','Barracuda CVE-2026-151754 exploited'),S1('b','Root access (CVE-2026-151754)')) and not wire.same_event(S1('a','CISA adds CVE-2026-1111 and CVE-2026-2222'),S1('b','CVE-2026-1111')) and not wire.same_event(S1('a','No number'),S1('b','None here'))
+wt=S1('a','Barracuda zero-day'); tj=wire.Team(None,{'spend':{},'pending':[wt]},AT(9)); script={'desk':{'stories':[dict(articles=[1],kind='update',update_of='waiting-1',urgent=True,why='w',to_reporter='')]}}
+assert wire.desk(tj,[art(700)],[],AT(9))==[] and len(wt['articles'])==2 and wt['urgent']
 print('ALL OK')
