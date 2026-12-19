@@ -11,6 +11,7 @@
 {% if w.status and w.status != "" %}<p class="wire-fix">{{ w.status | escape }}</p>{% endif %}
 {% if w.advisory %}<p class="wire-fix">Versions and full steps: <a href="{{ w.advisory.url | escape }}">{{ w.advisory.source | escape }} advisory</a></p>{% endif %}
 {% if w.corrected %}<p class="wire-fix"><em>Correction, {{ w.corrected | escape }}</em></p>{% endif %}
+{% if w.updated %}<p class="wire-fix"><em>Updated {{ w.updated | escape }}</em></p>{% endif %}
 {% if w.countermeasures and include.full != true %}<p class="wire-fix"><a href="{{ w.url | relative_url }}#cm">Countermeasures: {{ w.countermeasures.title | escape }}</a></p>{% endif %}
 <p class="wire-src">
   {%- for s in w.sources %}<a href="{{ s.url | escape }}" title="{{ s.title | escape }}">{{ s.source | escape }}</a>{% unless forloop.last %} &middot; {% endunless %}{% endfor -%}

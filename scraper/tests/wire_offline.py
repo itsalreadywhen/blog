@@ -324,3 +324,9 @@ PV=wire.to_prove(dict(brief='Emails carry no link. Cisco disclosed it on Decembe
 for html,day in (('<b>First Published:</b><span>2026 December 16 16:00 GMT</span> Last Updated: 2026 December 17','2026-12-16'),('<meta property="article:published_time" content="2026-12-15T03:59-08:00"><script>"datePublished": "2026-12-16T16:00Z"</script>','2026-12-16'),('<meta property="article:published_time" content="2026-12-15T03:59">','2026-12-15')):
     wire._html=lambda u,h=html:h; wire._dates.clear(); assert wire.page_date('https://q.test/')==day,(day,wire.page_date('https://q.test/'))
 print('SHARED OK')
+# a day-old item on CISA's exploited list is offered on the first pass after a restart; old news is not
+for seen in ({}, {'x': now.isoformat()}):
+    st={'seen':dict(seen)}; old=art(900,h=40); kev={**art(901,h=44),'id':'kev-added-x','category':'kev'}
+    got=[a['id'] for a in wire.scout(st,[],now,[old,kev])]; assert got==['kev-added-x'],got
+    assert wire.scout(st,[],now,[old,kev])==[]
+print('EXPLOITED LIST OK')

@@ -477,7 +477,7 @@ def kev_articles(now):
     for (day, vendor), vs in groups.items():
         vs.sort(key=lambda v: v["cveID"])
         products = ", ".join(dict.fromkeys(v["product"] for v in vs))
-        out.append({"id": "kev-" + "-".join([day] + [v["cveID"] for v in vs]), "category": "kev",
+        out.append({"id": "kev-added-" + "-".join([day] + [v["cveID"] for v in vs]), "category": "kev",
                     "title": f"CISA adds {vendor} {products} to its exploited list ({len(vs)} CVE{'s' * (len(vs) > 1)})",
                     "url": KEV_PAGE + vs[0]["cveID"], "source": "CISA KEV",
                     "summary": " ".join(_kev_line(v) for v in vs), "published_at": f"{day}T00:00:00+00:00"})
@@ -652,13 +652,14 @@ def vendor_pages(story):
 
 # --- scout ------------------------------------------------------------------
 def scout(state, briefs, now, articles):
-    """Unseen stories, newest first. Marks them seen."""
+    """Unseen stories, newest first. Marks them seen. CISA's exploited list carries a day and no hour, and
+    kev_articles already stops at two days, so its items are never too old: an exploited flaw is not skipped."""
     cutoff = now - timedelta(hours=MAX_AGE_HOURS if state["seen"] else COLD_START_HOURS)
     used = {s["url"] for b in briefs for s in b.get("sources") or []}
     fresh = {}
     for a in articles:
         when = datetime.fromisoformat(a["published_at"])
-        if a["id"] not in state["seen"] and (a["category"] == "kev" or a["url"] not in used) and cutoff <= when <= now + timedelta(hours=1):
+        if a["id"] not in state["seen"] and (a["category"] == "kev" or cutoff <= when and a["url"] not in used) and when <= now + timedelta(hours=1):
             fresh[a["id"]] = a
     for a in articles:
         state["seen"].setdefault(a["id"], now.isoformat())
