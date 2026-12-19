@@ -161,25 +161,31 @@ for second,want in ((O('daily_huddle','none'),[]),(None,['dollars_per_brief'])):
     assert second is None or TV.order('daily_huddle')=='none'
 calls.clear(); V['orders']={'daily_huddle':'none'}; V['spend']['2026-12-19']=.4; n0['i']=0; wire.review(TV,D3); assert 'huddle' not in calls and calls.count('review')==1,calls
 # a pass never starts more than the money left can cover
-for spent,done,want in ((0,True,12),(0,False,10),(4.2,True,3),(4.2,False,1),(5.5,True,1),(5.8,True,0),(6.1,True,0)):
+for spent,done,want in ((0,True,10),(0,False,9),(4.2,True,4),(4.2,False,4),(7.1,True,1),(7.1,False,0),(7.3,True,0),(8.1,True,0)):
     Z=wire.Team(None,{'spend':{now.strftime('%Y-%m-%d'):spent},'scores':{},'reviewed':now.strftime('%Y-%m-%d') if done else ''},now); assert wire.affordable(Z)==want,(spent,done,wire.affordable(Z))
 # money lasts the day: replay the real picks of December 18 at 74 cents a story
 wire.released=REL
 AT=lambda h:datetime(2026,12,18,min(h,23),59 if h==24 else 0,tzinfo=timezone.utc)
 T0=lambda h,sp=0:wire.Team(None,{'spend':{'2026-12-18':sp},'scores':{}},AT(h))
-assert [round(wire.released(T0(h),True),2) for h in (0,12,24)]==[1.78,3.44,5.1],[round(wire.released(T0(h),True),2) for h in (0,12,24)]
-assert wire.affordable(T0(0),False)==1 and wire.affordable(T0(24,5.0))==0 and wire.affordable(T0(24,5.4),False)==0
+assert [round(wire.released(T0(h),True),2) for h in (0,12,24)]==[2.59,5.0,7.4],[round(wire.released(T0(h),True),2) for h in (0,12,24)]
+assert wire.affordable(T0(0),False)==0 and wire.affordable(T0(3),False)==1 and wire.affordable(T0(24,5.0),False)==2 and wire.affordable(T0(24,6.7))==0
 ND={2:'nn',6:'UUn',8:'Unn',10:'Unn',12:'UUUUnnnn',14:'Unnn',16:'nnnn',18:'Unn',20:'Un',22:'nn',24:'nnn'}; spent,q,ran=0,[],[]
 for h in range(2,25,2):
     q+=[(c,h) for c in ND.get(h,'')]; q=[x for x in q if h-x[1]<24]
     tt=T0(h,spent); most,plain=min(4,wire.affordable(tt)),wire.affordable(tt,False); done=[]
     for x in sorted(q,key=lambda x:x[0]!='U'):
         if len(done)<most and (x[0]=='U' or len(done)<plain): done.append(x)
-    for x in done: q.remove(x); spent+=.74; ran.append((h,x[0]))
-print('day',ran,round(spent,2)); assert spent<=6.3 and ran[-1][0]>=18 and sum(x=='U' for _,x in ran)>=4
+    for x in done: q.remove(x); spent+=.85; ran.append((h,x[0]))
+print('day',ran,round(spent,2)); assert spent<=8 and len(ran)>=8 and ran[-1][0]>=18 and sum(x=='U' for _,x in ran)>=4
 # one event, one brief
 S1=lambda i,ti,**k:dict(articles=[dict(id=i,title=ti,summary='',url='https://n.test/'+i)],urgent=False,tries=0,update_of='',why='w',to_reporter='',since='x',**k)
 assert wire.same_event(S1('a','Barracuda CVE-2026-151754 exploited'),S1('b','Root access (CVE-2026-151754)')) and not wire.same_event(S1('a','CISA adds CVE-2026-1111 and CVE-2026-2222'),S1('b','CVE-2026-1111')) and not wire.same_event(S1('a','No number'),S1('b','None here'))
 wt=S1('a','Barracuda zero-day'); tj=wire.Team(None,{'spend':{},'pending':[wt]},AT(9)); script={'desk':{'stories':[dict(articles=[1],kind='update',update_of='waiting-1',urgent=True,importance=5,why='w',to_reporter='')]}}
 assert wire.desk(tj,[art(700)],[],AT(9))==[] and len(wt['articles'])==2 and wt['urgent']
+assert tj.joined=={art(700)['id']}
+# first-month goal: no baseline before a week, then a target that falls to 25% less
+GS={'spend':{},'scores':{}}; GT=lambda d:wire.Team(None,GS,datetime(2026,12,20,12,tzinfo=timezone.utc)+timedelta(days=d))
+for i in range(7): k=GT(i).day; GS['scores'][k]={'published_first_time':5}; GS['spend'][k]=5.0
+assert wire.targets(GT(6))['dollars_per_brief']==1.0 and 'cost_goal' not in GS
+assert wire.targets(GT(7))['dollars_per_brief']==1.0 and GS['cost_goal']['target']==.75 and wire.targets(GT(22))['dollars_per_brief']==.88 and wire.targets(GT(60))['dollars_per_brief']==.75
 print('ALL OK')

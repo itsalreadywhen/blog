@@ -71,9 +71,10 @@ TEAM_FILE = Path(__file__).parent / "wire_team.json"
 KEV_URL = "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json"
 KEV_PAGE = "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve="
 
+REHEARSAL = ""  # a replay of past news tells everyone so; empty when live
 MAX_PER_RUN = 4          # a burst waits for the next pass
 MAX_PER_DAY = 24
-MAX_DOLLARS_PER_DAY = float(os.environ.get("WIRE_MAX_DOLLARS_PER_DAY", "6"))
+MAX_DOLLARS_PER_DAY = float(os.environ.get("WIRE_MAX_DOLLARS_PER_DAY", "8"))
 MAX_AGE_HOURS = 36       # feeds re-surface old posts; those are not news
 COLD_START_HOURS = 12    # with no saved state, don't replay a day and a half
 MEMORY_HOURS = 96        # how far back the desk checks for repeats
@@ -95,7 +96,7 @@ DIALS = {"searches_per_story": (1, 3, SEARCHES_PER_STORY),
          "characters_read_per_found_page": (2500, 8000, RESEARCH_CHARS),
          "percent_of_budget_before_only_urgent_stories": (50, 90, round(SAVE_FOR_URGENT * 100)),
          "stories_a_day": (8, MAX_PER_DAY, MAX_PER_DAY)}
-DOLLARS_PER_BRIEF, REVIEW_DOLLARS = 0.5, 0.9  # what a pass must be able to pay for before it starts
+DOLLARS_PER_BRIEF, REVIEW_DOLLARS = 0.8, 0.6  # what a pass must be able to pay for before it starts
 # What the boss can order. Code carries it out from the next story on. The first choice is normal.
 # Nothing here can skip the fact checker, the boss's own approval or the daily dollar limit.
 ORDERS = {"stories_a_day": ("24", "12", "8", "6", "4"),
@@ -111,7 +112,9 @@ ORDERS = {"stories_a_day": ("24", "12", "8", "6", "4"),
 RESULTS = {"dollars_per_brief": -1, "right_first_time": 1, "corrections_per_brief": -1, "recheck_errors": -1,
            "x_views_per_post": 1}
 # What the newsroom must hit. A miss is the boss's to fix, with an order and not another note.
-TARGETS = {"dollars_per_brief": 0.5, "right_first_time": 0.8, "corrections_per_brief": 2.5, "recheck_errors": 0.0}
+TARGETS = {"dollars_per_brief": 1.0, "right_first_time": 0.8, "corrections_per_brief": 2.5, "recheck_errors": 0.0}
+# The publisher's first-month goal for the cost controller and the boss: better work, less money.
+GOAL_DAYS, GOAL_BRIEFS, GOAL_SAVING, GOAL_LENGTH = 7, 20, 0.25, 30
 MAX_DECISIONS = 2
 TRIAL_DAYS, TRIAL_BRIEFS = 3, 8  # how much evidence a budget change needs
 MAX_TEAM_SOURCES = 15
@@ -154,7 +157,7 @@ class Team:
 
     def __init__(self, client, state, now):
         self.client, self.state, self.day = client, state, now.strftime("%Y-%m-%d")
-        self.now, self.lock = now, threading.Lock()
+        self.now, self.lock, self.joined = now, threading.Lock(), set()
         for key, empty in (("log", []), ("skipped", []), ("rechecked", []), ("scores", {}),
                            ("messages", []), ("reviews", []), ("conflicts", []), ("costs", {}), ("dials", {}), ("budget_log", []), ("orders", {}), ("decisions", [])):
             state.setdefault(key, empty)
@@ -165,7 +168,7 @@ class Team:
 
     def ask(self, role, prompt, schema, effort, max_tokens=16000, tools=None, rounds=None):
         rounds = [] if rounds is None else rounds
-        text, r = generate(self.client, prompt, max_tokens=max_tokens, effort=effort,
+        text, r = generate(self.client, REHEARSAL + prompt, max_tokens=max_tokens, effort=effort,
                            label=f"wire:{role}", schema=schema, tools=tools, rounds=rounds)
         cost = sum(x.usage.input_tokens * PRICE_IN + x.usage.output_tokens * PRICE_OUT + PRICE_SEARCH * (getattr(
             getattr(x.usage, "server_tool_use", None), "web_search_requests", 0) or 0) for x in rounds or [r])
@@ -439,6 +442,7 @@ def same_event(a, b):
 def join(team, story, into):
     """Newer coverage of a story still waiting: more sources for one brief, not a second brief."""
     have = {a["url"] for a in into["articles"]}
+    team.joined.update(a["id"] for a in story["articles"])
     into["articles"] = (into["articles"] + [a for a in story["articles"] if a["url"] not in have])[:5]
     into["urgent"] = into["urgent"] or story["urgent"]
     into["importance"] = max(into.get("importance", 3), story.get("importance", 3))
@@ -540,7 +544,7 @@ THE STORY:
 Finish with only this JSON object, with URLs copied exactly from the search results:
 {{"pages": [{{"url": "...", "kind": "original" or "independent"}}], "to_reporter": "under 40 words: which page to trust for what, and what is still unconfirmed. You have seen search extracts, not whole pages, so give no dates, deadlines, version numbers or exploitation status, and don't say that something is missing or that sources conflict; the reporter reads the full text", "to_desk": "one general lesson under 30 words if this story was a poor pick, naming no company, product, CVE or link; otherwise an empty string", "objection": "your case, or an empty string"}}
 """, None, team.order("researcher_effort"), tools=[{"type": "web_search_20260318", "name": "web_search", "max_uses": team.dial("searches_per_story"),
-                          "blocked_domains": NOT_SOURCES}], rounds=rounds)
+                          "blocked_domains": NOT_SOURCES + sorted(d for d, n in team.state.get("unreadable", {}).items() if n >= 2)[:40]}], rounds=rounds)
     found = {}
     for resp in rounds:
         for block in resp.content:
@@ -552,6 +556,15 @@ Finish with only this JSON object, with URLs copied exactly from the search resu
               "source": names.get(domain(g["url"]), domain(g["url"]))}
              for g in r.get("pages", []) if g.get("url") in found and g["url"].startswith("https://")
              and g["url"].split("?")[0].rstrip("/") not in have][:3]
+    shut = team.state.setdefault("unreadable", {})
+    for g in list(pages):  # a page we can't open is no use to the reporter; stop searching sites that never open
+        site = domain(g["url"])
+        if len(article_text(g["url"])) > 400:
+            shut.pop(site, None)
+        else:
+            pages.remove(g)
+            with team.lock:
+                shut[site] = shut.get(site, 0) + 1
     for g in pages:
         print(f"[wire:researcher] {g['kind']}: {g['title']} ({g['source']})")
     team.log("researched" if pages else "nothing_found", story["articles"][0]["title"],
@@ -1133,6 +1146,8 @@ Report honestly, including when the data is too thin to say. In "waste", list up
 
 You may propose one change, in "dial" and "to", only if no trial is running. It runs as a trial: code compares cost and quality before and after, and reverses it if quality falls or nothing is saved. Propose one only with evidence that the money isn't buying quality. Otherwise use "none" and 0. You may not propose less checking, fewer approvals or fewer rechecks: an error that reaches readers costs more than any call. Put ideas beyond the dials, or a case for a different daily limit, in "for_publisher", or use "". In "summary", tell the publisher in two to four plain sentences what a brief costs, where the money goes and whether it is on budget.
 
+THE PUBLISHER'S GOAL FOR YOU AND THE EDITOR IN CHIEF: the limit was raised to ${MAX_DOLLARS_PER_DAY:.2f} for the first month to give the newsroom room to learn. Recover that money through better training and less rework: {int(GOAL_SAVING * 100)}% less per story within {GOAL_LENGTH} days of the first full week, with accuracy and coverage no worse. Say in "summary" whether the team is on course. {("Where it stands: " + json.dumps({**team.state["cost_goal"], "cost target today": targets(team)["dollars_per_brief"]})) if cost_goal(team) else "The first full week isn't on the books yet, so there is no baseline; use these days to find the waste."}
+
 DIALS (least, most, now):
 {json.dumps({k: [lo, hi, team.dial(k)] for k, (lo, hi, _) in DIALS.items()}, indent=1)}
 
@@ -1187,12 +1202,34 @@ def judge_decisions(team):
         print(f"[wire:boss] decision {d['status']}: {d['order']} = {d['value']}, {d['measure']} {d['result']} against {d['target']}")
 
 
+def cost_goal(team):
+    """Set once a full week is on the books: 25% less per story within 30 days, quality held."""
+    state = team.state
+    days = [d for d in sorted(state["scores"]) if d < team.day]
+    if "cost_goal" not in state and len(days) >= GOAL_DAYS:
+        base = results(state, days[-GOAL_DAYS:])
+        if base and base["briefs"] >= GOAL_BRIEFS:
+            state["cost_goal"] = {"since": team.day, "due": (team.now + timedelta(days=GOAL_LENGTH)).strftime("%Y-%m-%d"),
+                                  "baseline": base, "target": round(base["dollars_per_brief"] * (1 - GOAL_SAVING), 2)}
+    return state.get("cost_goal")
+
+
+def targets(team):
+    """Newsroom targets today. The cost target falls a little every day toward the publisher's goal."""
+    goal = cost_goal(team)
+    if not goal:
+        return TARGETS
+    gone = (team.now.date() - datetime.fromisoformat(goal["since"]).date()).days
+    start = goal["baseline"]["dollars_per_brief"]
+    return {**TARGETS, "dollars_per_brief": round(start - (start - goal["target"]) * min(1, gone / GOAL_LENGTH), 2)}
+
+
 def missed_targets(team):
     """Newsroom targets missed over the last week, unless an order is already working on them."""
     state = team.state
     got = results(state, sorted(state["scores"])[-7:])
     busy = {d["measure"] for d in state["decisions"] if d["status"] == "open"}
-    return {k: {"now": got[k], "target": goal} for k, goal in TARGETS.items()
+    return {k: {"now": got[k], "target": goal} for k, goal in targets(team).items()
             if k not in busy and (got[k] - goal) * RESULTS[k] < 0} if got else {}
 
 
@@ -1570,14 +1607,16 @@ def released(team, urgent):
     whole = MAX_DOLLARS_PER_DAY - REVIEW_DOLLARS
     if urgent:  # a head start, because attacks don't wait
         return whole * (0.35 + 0.65 * gone)
-    return whole * team.dial("percent_of_budget_before_only_urgent_stories") / 100 * (0.15 + 0.85 * gone)
+    share = team.dial("percent_of_budget_before_only_urgent_stories") / 100
+    share += (1 - share) * max(0, (gone - 0.75) / 0.25)  # what urgent news didn't need goes to the rest by midnight
+    return whole * share * (0.15 + 0.85 * gone)
 
 
 def affordable(team, urgent=True):
     """Briefs the money released so far still covers, with the boss's daily review set aside."""
     recent = results(team.state, [d for d in sorted(team.state["scores"])[-8:] if d < team.day])
     # what a brief really cost lately; a few odd ones can't push it out of range
-    each = max(DOLLARS_PER_BRIEF, min(1.0, recent["dollars_per_brief"])) if recent and recent["briefs"] >= TRIAL_BRIEFS else DOLLARS_PER_BRIEF
+    each = max(DOLLARS_PER_BRIEF, min(1.5, recent["dollars_per_brief"])) if recent and recent["briefs"] >= TRIAL_BRIEFS else DOLLARS_PER_BRIEF
     spent = team.spent - sum(team.state["costs"].get(team.day, {}).get(r, [0, 0])[1] for r in ("review", "auditor", "huddle"))
     left = min(released(team, urgent) - spent, MAX_DOLLARS_PER_DAY - team.spent
                - (0 if team.state.get("reviewed") == team.day else REVIEW_DOLLARS))
@@ -1611,12 +1650,12 @@ def run(client, state, now, articles=None, pool=None):
                   f"{p['articles'][0]['title']} ({p['why']})")
         if desk_ok:
             chosen = {a["id"] for p in picks for a in p["articles"]}
-            state["skipped"] += [a for a in fresh if a["id"] not in chosen]
             new = []
             for p in picks:
                 twin = next((w for w in state["pending"] + new if not p["update_of"] and same_event(p, w)), None)
                 join(team, p, twin) if twin else new.append(p)
             picks = new
+            state["skipped"] += [a for a in fresh if a["id"] not in chosen | team.joined]
         state["pending"] = sorted(state["pending"] + picks, key=lambda s: not s["urgent"])
 
     stale = (now - timedelta(hours=24)).isoformat()
@@ -1687,7 +1726,7 @@ def export_team(state, now, mode="live"):
             for f in FEEDS + WIRE_FEEDS + team_sources()] + [{"name": "CISA KEV", "kind": "advisory", "trial": False, "team": False}],
         "used": source_counts(Team(None, state, now)), "scores": state["scores"],
         "spend": state["spend"], "costs": state.get("costs", {}), "trial": state.get("trial"), "budget_log": state.get("budget_log", []),
-        "targets": TARGETS, "decisions": state.get("decisions", []), "orders": {k: state.get("orders", {}).get(k, v[0]) for k, v in ORDERS.items()},
+        "targets": targets(Team(None, state, now)), "cost_goal": state.get("cost_goal"), "decisions": state.get("decisions", []), "orders": {k: state.get("orders", {}).get(k, v[0]) for k, v in ORDERS.items()},
         "measures": {k: v[0] for k, v in MEASURES.items()}, "dials": {k: state.get("dials", {}).get(k, v[2]) for k, v in DIALS.items()}, "limits": {"stories": state.get("day_limit", MAX_PER_DAY), "dollars": MAX_DOLLARS_PER_DAY},
         "conflicts": state["conflicts"][-60:], "messages": state["messages"][-120:], "log": state["log"][-150:],
         "waiting": [s["articles"][0]["title"] for s in state["pending"]],

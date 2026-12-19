@@ -44,7 +44,7 @@ jobs:
       - name: Run the desk
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          WIRE_MAX_DOLLARS_PER_DAY: ${{ vars.WIRE_MAX_DOLLARS_PER_DAY || '6' }}
+          WIRE_MAX_DOLLARS_PER_DAY: ${{ vars.WIRE_MAX_DOLLARS_PER_DAY || '8' }}
         run: python scraper/wire.py
 
       - name: Keep the team's record

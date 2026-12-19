@@ -13,6 +13,8 @@ state["seen"] = {"replay": days[0].isoformat()}
 articles = wire.fetch_all(datetime.now(timezone.utc))
 at = lambda a: datetime.fromisoformat(a["published_at"])
 kev = dict(wire.kev_catalog())
+wire.REHEARSAL = ("This is a rehearsal on news from the last few days. Pages may have been updated since the time shown below. "
+                  "Use the newest version of every fact, and never discuss, or object to, anything because it is later than that time.\n\n")
 wire.REVIEW_HOUR = 25  # the review comes at each day's end; its cost stays set aside
 for day in days:
     begin = day
