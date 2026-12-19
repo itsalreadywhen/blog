@@ -100,7 +100,7 @@ DIALS = {"searches_per_story": (1, 3, SEARCHES_PER_STORY),
          "characters_read_per_found_page": (2500, 8000, RESEARCH_CHARS),
          "percent_of_budget_before_only_urgent_stories": (50, 90, round(SAVE_FOR_URGENT * 100)),
          "stories_a_day": (8, MAX_PER_DAY, MAX_PER_DAY)}
-DOLLARS_PER_BRIEF, REVIEW_DOLLARS = 0.8, 0.6  # what a pass must be able to pay for before it starts
+DOLLARS_PER_BRIEF, REVIEW_DOLLARS = 0.65, 0.6  # what a pass must be able to pay for before it starts
 # What the boss can order. Code carries it out from the next story on. The first choice is normal.
 # Nothing here can skip the fact checker, the boss's own approval or the daily dollar limit.
 ORDERS = {"stories_a_day": ("24", "12", "8", "6", "4"),

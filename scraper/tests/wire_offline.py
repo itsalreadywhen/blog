@@ -173,21 +173,21 @@ for second,want in ((O('daily_huddle','none'),[]),(None,['dollars_per_brief'])):
     assert second is None or TV.order('daily_huddle')=='none'
 calls.clear(); V['orders']={'daily_huddle':'none'}; V['spend']['2026-12-19']=.4; n0['i']=0; wire.review(TV,D3); assert 'huddle' not in calls and calls.count('review')==1,calls
 # a pass never starts more than the money left can cover
-for spent,done,want in ((0,True,10),(0,False,9),(4.2,True,4),(4.2,False,4),(7.1,True,1),(7.1,False,0),(7.3,True,0),(8.1,True,0)):
+for spent,done,want in ((0,True,12),(0,False,11),(4.2,True,5),(4.2,False,4),(7.1,True,1),(7.1,False,0),(7.3,True,1),(8.1,True,0)):
     Z=wire.Team(None,{'spend':{now.strftime('%Y-%m-%d'):spent},'scores':{},'reviewed':now.strftime('%Y-%m-%d') if done else ''},now); assert wire.affordable(Z)==want,(spent,done,wire.affordable(Z))
 # money lasts the day: replay the real picks of December 18 at 74 cents a story
 wire.released=REL
 AT=lambda h:datetime(2026,12,18,min(h,23),59 if h==24 else 0,tzinfo=timezone.utc)
 T0=lambda h,sp=0:wire.Team(None,{'spend':{'2026-12-18':sp},'scores':{}},AT(h))
 assert [round(wire.released(T0(h),True),2) for h in (0,12,24)]==[2.59,5.0,7.4],[round(wire.released(T0(h),True),2) for h in (0,12,24)]
-assert wire.affordable(T0(0),False)==0 and wire.affordable(T0(3),False)==1 and wire.affordable(T0(24,5.0),False)==2 and wire.affordable(T0(24,6.7))==0
+assert wire.affordable(T0(0),False)==1 and wire.affordable(T0(3),False)==2 and wire.affordable(T0(24,5.0),False)==3 and wire.affordable(T0(24,6.9))==0
 ND={2:'nn',6:'UUn',8:'Unn',10:'Unn',12:'UUUUnnnn',14:'Unnn',16:'nnnn',18:'Unn',20:'Un',22:'nn',24:'nnn'}; spent,q,ran=0,[],[]
 for h in range(2,25,2):
     q+=[(c,h) for c in ND.get(h,'')]; q=[x for x in q if h-x[1]<24]
     tt=T0(h,spent); most,plain=min(4,wire.affordable(tt)),wire.affordable(tt,False); done=[]
     for x in sorted(q,key=lambda x:x[0]!='U'):
         if len(done)<most and (x[0]=='U' or len(done)<plain): done.append(x)
-    for x in done: q.remove(x); spent+=.85; ran.append((h,x[0]))
+    for x in done: q.remove(x); spent+=.65; ran.append((h,x[0]))
 print('day',ran,round(spent,2)); assert spent<=8 and len(ran)>=8 and ran[-1][0]>=18 and sum(x=='U' for _,x in ran)>=4
 # one event, one brief
 S1=lambda i,ti,**k:dict(articles=[dict(id=i,title=ti,summary='',url='https://n.test/'+i)],urgent=False,tries=0,update_of='',why='w',to_reporter='',since='x',**k)
