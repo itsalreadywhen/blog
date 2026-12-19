@@ -8,7 +8,7 @@ wire.WIRE_DIR=T/'_wire'; wire.NOTES=T/'notes.json'; wire.STATE=T/'state.json'; w
 now=datetime(2026,12,18,2,0,tzinfo=timezone.utc)
 def art(i,h=1,cat='news',at=None): return dict(id=f'a{i}',title=f'Story {i}',url=f'https://x.test/{i}',source='Src',category=cat,summary='s'*50,published_at=((at or now)-timedelta(hours=h)).isoformat())
 wire.article_text=lambda u:'Acme fixed CVE-2026-12345 in 4.5.6 after 1,200 hosts. '*20 if 'bad' not in u else ''
-wire.nvd_facts=lambda c,**k:[f'{x} (NVD)' for x in c]; wire._nvd_last[0]=-99
+REAL_LINKS=wire._cna_links; wire._cna_links=lambda c:[]; wire.nvd_facts=lambda c,**k:[f'{x} (NVD)' for x in c]; wire._nvd_last[0]=-99
 wire._kev={'CVE-2026-777':dict(cveID='CVE-2026-777',vendorProject='Cisco',product='ASA',shortDescription='Overflow.',dateAdded='2026-12-17',dueDate='2026-12-20',knownRansomwareCampaignUse='Unknown')}
 DISPUTE=''; rr=[]; script={}; calls=[]; prompts=[]
 class U: input_tokens=5000; output_tokens=1000
@@ -196,6 +196,15 @@ assert wire.measure('desk',[{'what':'published_first_time'}],CQ(False))==0 and w
 # planning uses what a story costs to make, not the day's overhead
 PK={'spend':{'2026-12-17':9.0},'scores':{'2026-12-17':{'published_first_time':8}},'costs':{'2026-12-17':{'reporter':[8,7.2],'review':[1,1.8]}}}
 assert wire.affordable(wire.Team(None,PK,AT(24)))==8
+# the vendor's advisory is opened by code, tables and all, once, and only if it names the flaw
+PG='<title>Acme Advisory</title><nav>CVE-2026-77777 menu menu menu menu menu</nav><p>'+'Acme has fixed a flaw in its gateway product. '*12+'</p><table><tr><th>Release</th><th>Fixed</th></tr><tr><td>7.1</td><td><b>7.1.9</b></td></tr></table><p>This advisory covers CVE-2026-77777 and nothing else at all.</p>'
+hits=[]; _h=wire._html; wire._html=lambda u:hits.append(u) or PG; wire._cna_links=lambda c:['https://acme.test/adv']
+v=wire.vendor_page('CVE-2026-77777'); assert v['title']=='Acme Advisory' and '7.1 | 7.1.9' in v['lines'] and not any('menu' in x for x in v['lines'])
+wire.vendor_page('CVE-2026-77777'); assert len(hits)==1; assert wire.vendor_page('CVE-2026-88888') is None
+st={'articles':[dict(title='Acme CVE-2026-77777',summary='s',url='https://n.test/1',source='N',category='news',published_at='2026-12-17T00:00:00+00:00')],'research':[dict(title='d',url='https://acme.test/adv',source='acme.test',kind='original')]}
+_kc=wire.kev_catalog; wire.kev_catalog=lambda:{}; f,src=wire.gather(st); wire.kev_catalog=_kc; assert f.count("VENDOR'S OWN ADVISORY")==1 and '7.1 | 7.1.9' in f and 'FOUND BY THE RESEARCHER' not in f and [x['url'] for x in src].count('https://acme.test/adv')==1
+L=['intro line '+str(n)+' x'*30 for n in range(200)]+['CVE-2026-77777 | 9.9.9']; e=wire.excerpt(L,{'CVE-2026-77777'},2000); assert len(e)<=2000 and '9.9.9' in e and 'intro line 0 ' in e
+wire._html=_h; wire._cna_links=lambda c:[]; wire._vendor.clear()
 # people teach themselves: the right person learns, repeats sharpen the rule, excuses go to the boss
 LS={'spend':{},'pending':[]}; lt=wire.Team(None,LS,AT(9)); learned.clear()
 lt.log('checker_fix','Acme story','The draft said all versions.'); lt.log('recheck_material_error','Old story','Wrong fix version.')

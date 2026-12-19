@@ -1,1 +1,211 @@
-{"notes": {"desk": [{"note": "Mark a story urgent whenever exploitation is confirmed and a federal remediation deadline falls within seven days. Judge all other stories on their merits.", "why": "Broken once on Dec 18 but held on Dec 19, with zero urgency changes. Kept word for word, backed by the new checklist note below.", "since": "2026-12-18"}, {"note": "File a different vendor's flaw as its own brief. An update slot carries only new facts about the earlier story's own subject; the checker's placement call stands unless the desk cites such a fact.", "why": "The checker's placement challenge was upheld, and the desk proposed the same fix in the huddle. Credit to both.", "since": "2026-12-19"}, {"note": "Before closing the slate, check every critical-rated fix and every published proof of concept in widely deployed software against it, and assign any that is missing.", "why": "Three desk misses in two days. Two of them were critical-rated with a public proof of concept or maximum CVSS scores, and later work had to cover them.", "since": "2026-12-19"}], "researcher": [{"note": "Report a conflict between sources only after confirming both refer to the same CVE and event. Never treat when a vendor learned of exploitation, or shipped a fix, as when exploitation began.", "why": "A false date conflict came from mixing two CVEs. A vendor's awareness date was read as the start of exploitation, and that error also misled the engineer's hunt window.", "since": "2026-12-19"}], "reporter": [{"note": "Before filing, check each version range against the advisory's branch list. Merge no spans, add no lower bound the source doesn't state, and write no 'and older' that swallows a patched branch.", "why": "Broken twice on Dec 18, with no range errors on Dec 19. Working; kept word for word.", "since": "2026-12-18"}, {"note": "Write every sentence fresh from the facts. Never reuse or closely paraphrase a source's headline, subhead or advisory text, and attribute each technical claim to the source that makes it.", "why": "Two copying fixes on Dec 18, none on Dec 19. Working; kept word for word.", "since": "2026-12-18"}, {"note": "Before filing, count words and compare every version range, date and quoted phrase against the primary record. List anything you could not verify in the checker query instead of writing it as fact.", "why": "Adopted from the reporter's huddle proposal, credited to the reporter. At least six briefs ran over the word limit, and trims were the most common checker fix.", "since": "2026-12-19"}, {"note": "For each stopgap, say which flaws it blocks and which it leaves open. Before filing the action, check whether patching leaves stolen secrets valid or unsupported versions exposed.", "why": "The checker had to rescope one stopgap that left other flaws open, and complete an action that left stolen keys valid and unsupported servers exposed.", "since": "2026-12-19"}], "checker": [{"note": "When correcting a version range, use only bounds the source states. Express exceptions by naming the excluded branch ('X and below, except branch Y, which is patched'). Then re-read the brief and action together before approving.", "why": "Broken once on Dec 18 by an invented lower bound, then reversed. No repeat on Dec 19. Working; kept word for word.", "since": "2026-12-18"}, {"note": "Before approving a revised brief, tick off every item in the send-back instructions. Never trim an ordered addition or a true reader-exposure fact to meet length; cut attack-chain detail first.", "why": "Adopted from the checker's huddle proposal, credited to the checker. The checker cut true exposure facts once and ordered additions once, on the same brief; the reporter's challenge on it was upheld.", "since": "2026-12-19"}, {"note": "If an instruction conflicts with a standing rule, file a challenge citing the rule before acting; the editor decides. Do not drop or override the instruction silently.", "why": "The checker departed from an editor instruction without raising it as a challenge, after I gave conflicting instructions. A challenge would have settled the conflict openly.", "since": "2026-12-19"}], "engineer": [{"note": "Never make evidence collection a precondition for patching an exploited flaw; run them in parallel. Add no condition to a step that the sources don't state.", "why": "Broken once on Dec 18, with no repeat on Dec 19. Working; kept word for word.", "since": "2026-12-18"}, {"note": "Use no example IPs, hashes, paths or versions unless they appear in the facts; describe placeholders in words.", "why": "Broken once on Dec 18, with no repeat on Dec 19. Working; kept word for word.", "since": "2026-12-18"}, {"note": "Before filing, check every date, deadline, version and mechanism in each step against the facts. Bound a hunt by the earliest possible exposure, never by when a vendor learned of exploitation.", "why": "Adopted from the engineer's huddle proposal, credited to the engineer. Three of four rejections came from a wrong hunt window, a deadline called passed and a misread mechanism.", "since": "2026-12-19"}]}, "orders": {"daily_huddle": "Mondays only"}, "decisions": [{"order": "reporter_effort", "value": "high", "why": "Corrections ran 3.83 per brief against 2.5. Most were fixable before filing (word overruns, ranges, timing, stopgap scope), and the audit names reporter drafts as the main waste.", "measure": "corrections_per_brief", "target": 2.5, "days": 5, "day": "2026-12-19", "from": "medium", "due": "2026-12-25", "status": "missed", "result": 3.86}, {"order": "daily_huddle", "value": "Mondays only", "why": "Cost ran $0.74 per brief against $0.50. Huddle and review overhead took 29% of Dec 19 spend, and the huddle's proposals restated lessons the record already showed.", "measure": "dollars_per_brief", "target": 0.62, "days": 7, "day": "2026-12-19", "from": "every day", "due": "2026-12-27", "status": "open", "result": null}], "messages": [{"at": "2026-12-18T14:55:11.264182+00:00", "from": "checker", "to": "reporter", "text": "When writing 'and older' or 'and below', check that the range doesn't take in a branch the advisory treats as an exception.", "title": "Drupal Core JSON:API Flaw Exploited to Read Restricted Data", "lesson": true}, {"at": "2026-12-18T14:55:11.264182+00:00", "from": "checker", "to": "reporter", "text": "When a source's update stamp is later than our timestamp, don't point readers to that material; give them something that exists now.", "title": "Barracuda Confirms ESG Flaw Exploited, Attackers Removed Log Entries", "lesson": true}, {"at": "2026-12-18T14:55:11.264182+00:00", "from": "checker", "to": "reporter", "text": "When a source lists affected versions as separate ranges per branch, don't merge them into one span; quote the stated upper bound or point readers to the advisory.", "title": "Ping Identity PingAM Flaw Exploited via Self-Service Registration", "lesson": true}, {"at": "2026-12-18T19:35:11.264182+00:00", "from": "checker", "to": "reporter", "text": "When sources give two events on the same day without saying which came first, report them separately instead of inferring the order.", "title": "1Password Says Fake Job Interview Led to Theft of US Customer Records", "lesson": true}, {"at": "2026-12-18T19:35:11.264182+00:00", "from": "checker", "to": "reporter", "text": "When offering a stopgap, check which flaws it actually blocks, and say so if it leaves others in the same release open.", "title": "Apache Traffic Server Fixes 39 Flaws, Two Scored CVSS 10.0", "lesson": true}, {"at": "2026-12-18T19:35:11.264182+00:00", "from": "checker", "to": "desk", "text": "File an unrelated incident as its own brief; an update slot should carry new facts about the earlier story, not a different vendor's flaw.", "title": "Cisco ASA and FTD VPN Flaw Exploited, CISA Sets December 19 Deadline", "lesson": true}, {"at": "2026-12-18T19:35:11.264182+00:00", "from": "checker", "to": "reporter", "text": "When fixes span more than three versions, point readers to the vendor advisory for their branch instead of listing every release in the action.", "title": "LiteLLM Discloses Five Proxy Flaws Exposing Master and Provider Keys", "lesson": true}, {"at": "2026-12-19T00:15:11.264182+00:00", "from": "checker", "to": "reporter", "text": "Count words before filing. When writing the action, check whether patching leaves stolen secrets valid or unsupported versions exposed.", "title": "State Department Takes Some Systems Offline Over Potential Incident", "lesson": true}]}
+{
+ "notes": {
+  "desk": [
+   {
+    "note": "Mark urgent only when a defender must act today on systems they run: confirmed exploitation with a federal deadline within seven days qualifies. A critical fix without reported exploitation, or a provider's outage or breach readers cannot act on, is not urgent.",
+    "why": "Urgency was corrected on both days under the old note, this time for a provider outage with no reader action. Rewritten and sharpened.",
+    "since": "2026-12-18"
+   },
+   {
+    "note": "File a different vendor's flaw as its own brief. An update slot carries only new facts about the earlier story's own subject; the checker's placement call stands unless the desk cites such a fact.",
+    "why": "There were no placement disputes. Working; kept word for word.",
+    "since": "2026-12-19"
+   },
+   {
+    "note": "Before closing the slate, check every critical-rated fix and every published proof of concept in widely deployed software against it, and assign any that is missing.",
+    "why": "No widely used exploited product was left out. Working; kept word for word.",
+    "since": "2026-12-19"
+   },
+   {
+    "note": "Pass exploitation claims on as the outlet's words, never as an order to assert or deny exploitation. Group an advisory into a story only when it names the same CVE; the researcher's check of that settles any dispute.",
+    "why": "Three challenges were upheld against the desk today: a headline exploitation claim, a single-outlet 'not exploited' instruction, and an advisory for different flaws listed as the source.",
+    "since": "2026-12-18"
+   }
+  ],
+  "researcher": [
+   {
+    "note": "Report a conflict between sources only after confirming both refer to the same CVE and event. Never treat when a vendor learned of exploitation, or shipped a fix, as when exploitation began.",
+    "why": "The one conflict reported was real and on the same CVE. Working; kept word for word.",
+    "since": "2026-12-19"
+   },
+   {
+    "note": "When the vendor's own advisory isn't already open, spend your first search on it or on the company's statement, and list it first. Never point the reporter to a page you did not list.",
+    "why": "The vendor page was missing in six of nine stories, and twice the handoff cited a vendor advisory that was never listed, leaving the reporter and checker unable to verify ports and dates.",
+    "since": "2026-12-18"
+   }
+  ],
+  "reporter": [
+   {
+    "note": "Check each version range against the advisory's branch list before filing. Name the affected branches, or send readers to the advisory's list when they don't fit, and say which still await a fix. Merge no spans, add no unstated lower bound, write no 'and older' that swallows a patched branch, and copy version numbers exactly.",
+    "why": "An affected branch still awaiting its fix was left out of a range. Rewritten to name that case.",
+    "since": "2026-12-18"
+   },
+   {
+    "note": "Write every sentence fresh from the facts. Never reuse or closely paraphrase a source's headline, subhead or advisory text, and attribute each technical claim to the source that makes it.",
+    "why": "No copying fixes. Working; kept word for word.",
+    "since": "2026-12-18"
+   },
+   {
+    "note": "Before filing, count words and compare every version range, date and quoted phrase against the primary record. List anything you could not verify in the checker query instead of writing it as fact.",
+    "why": "Queries flagged every shaky port, date and range today and there were no length fixes. Working; kept word for word.",
+    "since": "2026-12-19"
+   },
+   {
+    "note": "Before filing the action, check what patching leaves behind: planted accounts, stolen secrets, unfixed branches, unreleased builds, prerequisites, exact downgrade targets. Say only what the sources say about each; where silent, give their compromise checks instead. Name which flaws each stopgap blocks.",
+    "why": "Five action fixes today covered these cases. The old note also led to an unsupported claim about what a patch removes, which the checker struck.",
+    "since": "2026-12-18"
+   },
+   {
+    "note": "Attribute every finding to whoever carries it to us: write 'X, citing Y' when one outlet or vendor reports another's work, and never present a cited figure as the outlet's own. If unsure, write it attributed and query it.",
+    "why": "No attribution fixes today. Working; kept word for word.",
+    "since": "2026-12-17"
+   },
+   {
+    "note": "Carry each source's hedge and every exposure condition into the brief, such as 'investigation indicates', 'suspected', a configured feature or a required privilege. Never widen who is exposed, or what an attacker needs, beyond the source's words.",
+    "why": "Three fixes today: exposure stated without its configured-feature condition, an unstated account type, and a dropped 'investigation indicates' hedge.",
+    "since": "2026-12-18"
+   }
+  ],
+  "checker": [
+   {
+    "note": "When correcting a version range, use only bounds the source states. Express exceptions by naming the excluded branch ('X and below, except branch Y, which is patched'). Then re-read the brief and action together before approving.",
+    "why": "The range fixes were right and nothing was overcorrected. Working; kept word for word.",
+    "since": "2026-12-18"
+   },
+   {
+    "note": "Before approving a revised brief, tick off every item in the send-back instructions. Never trim an ordered addition or a true reader-exposure fact to meet length; cut attack-chain detail first.",
+    "why": "No revision lost an ordered fact. Working; kept word for word.",
+    "since": "2026-12-19"
+   },
+   {
+    "note": "If an instruction conflicts with a standing rule, file a challenge citing the rule and the fact before acting, and hold the story until the editor rules. Never substitute your own fix for an ordered change.",
+    "why": "Followed exactly today on a length conflict, after two lapses earlier. Working; kept word for word.",
+    "since": "2026-12-17"
+   }
+  ],
+  "engineer": [
+   {
+    "note": "Never let evidence collection delay patching an exploited flaw. Take quick captures, such as a VM snapshot, before the upgrade starts, never during it, and run longer collection alongside. Add no condition to a step that the sources don't state.",
+    "why": "The old wording ('run them in parallel') produced a snapshot during an upgrade that can destroy the evidence. Rewritten to fix the cause.",
+    "since": "2026-12-18"
+   },
+   {
+    "note": "Use no IPs, hashes, paths or versions unless they appear in the facts character for character; describe placeholders in words. Before filing, compare every indicator against the facts.",
+    "why": "No indicator errors today. Working; kept word for word.",
+    "since": "2026-12-17"
+   },
+   {
+    "note": "Before filing, check every date, deadline, version and mechanism in each step against the facts. Bound a hunt by the earliest possible exposure, never by when a vendor learned of exploitation.",
+    "why": "Hunt windows were set correctly, including from unknown exploitation start. Working; kept word for word.",
+    "since": "2026-12-19"
+   },
+   {
+    "note": "Keep the title and purpose to what the steps cover. Before filing, map every flaw the purpose names to a step or a limit, and recount any list you cite. State uncovered gaps bluntly and warn readers to inventory legitimate use before restricting.",
+    "why": "Again a purpose claimed a flaw no step or limit covered and a count was wrong, after two such rejections earlier. Rewritten with the mapping check.",
+    "since": "2026-12-18"
+   },
+   {
+    "note": "Build from the facts you are given. When a detection needs log fields or artifacts the facts lack, say so in the limits rather than asking the researcher for extra pages.",
+    "why": "Eight requests went to the researcher for guides and write-ups beyond the three pages the researcher's job allows.",
+    "since": "2026-12-18"
+   }
+  ]
+ },
+ "orders": {
+  "daily_huddle": "Mondays only"
+ },
+ "decisions": [
+  {
+   "order": "reporter_effort",
+   "value": "high",
+   "why": "Corrections ran 3.83 per brief against 2.5. Most were fixable before filing (word overruns, ranges, timing, stopgap scope), and the audit names reporter drafts as the main waste.",
+   "measure": "corrections_per_brief",
+   "target": 2.5,
+   "days": 5,
+   "day": "2026-12-19",
+   "from": "medium",
+   "due": "2026-12-25",
+   "status": "missed",
+   "result": 3.86
+  },
+  {
+   "order": "daily_huddle",
+   "value": "Mondays only",
+   "why": "Cost ran $0.74 per brief against $0.50. Huddle and review overhead took 29% of Dec 19 spend, and the huddle's proposals restated lessons the record already showed.",
+   "measure": "dollars_per_brief",
+   "target": 0.62,
+   "days": 7,
+   "day": "2026-12-19",
+   "from": "every day",
+   "due": "2026-12-27",
+   "status": "open",
+   "result": null
+  }
+ ],
+ "messages": [
+  {
+   "at": "2026-12-18T14:55:11.264182+00:00",
+   "from": "checker",
+   "to": "reporter",
+   "text": "When writing 'and older' or 'and below', check that the range doesn't take in a branch the advisory treats as an exception.",
+   "title": "Drupal Core JSON:API Flaw Exploited to Read Restricted Data",
+   "lesson": true
+  },
+  {
+   "at": "2026-12-18T14:55:11.264182+00:00",
+   "from": "checker",
+   "to": "reporter",
+   "text": "When a source's update stamp is later than our timestamp, don't point readers to that material; give them something that exists now.",
+   "title": "Barracuda Confirms ESG Flaw Exploited, Attackers Removed Log Entries",
+   "lesson": true
+  },
+  {
+   "at": "2026-12-18T14:55:11.264182+00:00",
+   "from": "checker",
+   "to": "reporter",
+   "text": "When a source lists affected versions as separate ranges per branch, don't merge them into one span; quote the stated upper bound or point readers to the advisory.",
+   "title": "Ping Identity PingAM Flaw Exploited via Self-Service Registration",
+   "lesson": true
+  },
+  {
+   "at": "2026-12-18T19:35:11.264182+00:00",
+   "from": "checker",
+   "to": "reporter",
+   "text": "When sources give two events on the same day without saying which came first, report them separately instead of inferring the order.",
+   "title": "1Password Says Fake Job Interview Led to Theft of US Customer Records",
+   "lesson": true
+  },
+  {
+   "at": "2026-12-18T19:35:11.264182+00:00",
+   "from": "checker",
+   "to": "reporter",
+   "text": "When offering a stopgap, check which flaws it actually blocks, and say so if it leaves others in the same release open.",
+   "title": "Apache Traffic Server Fixes 39 Flaws, Two Scored CVSS 10.0",
+   "lesson": true
+  },
+  {
+   "at": "2026-12-18T19:35:11.264182+00:00",
+   "from": "checker",
+   "to": "desk",
+   "text": "File an unrelated incident as its own brief; an update slot should carry new facts about the earlier story, not a different vendor's flaw.",
+   "title": "Cisco ASA and FTD VPN Flaw Exploited, CISA Sets December 19 Deadline",
+   "lesson": true
+  },
+  {
+   "at": "2026-12-18T19:35:11.264182+00:00",
+   "from": "checker",
+   "to": "reporter",
+   "text": "When fixes span more than three versions, point readers to the vendor advisory for their branch instead of listing every release in the action.",
+   "title": "LiteLLM Discloses Five Proxy Flaws Exposing Master and Provider Keys",
+   "lesson": true
+  },
+  {
+   "at": "2026-12-19T00:15:11.264182+00:00",
+   "from": "checker",
+   "to": "reporter",
+   "text": "Count words before filing. When writing the action, check whether patching leaves stolen secrets valid or unsupported versions exposed.",
+   "title": "State Department Takes Some Systems Offline Over Potential Incident",
+   "lesson": true
+  }
+ ]
+}
