@@ -190,6 +190,9 @@ import newsroom; assert set(wire.COACHED)<=set(newsroom.TEAM) and newsroom.card(
 assert all(p.startswith('YOUR JOB CARD') for r,p in prompts if r!='huddle'),[r for r,p in prompts if not p.startswith('YOUR JOB')]
 CQ=lambda ch:[{'from':'reporter','against':'desk and researcher','ruling':'upheld','changed':ch}]
 assert wire.measure('desk',[{'what':'published_first_time'}],CQ(False))==0 and wire.measure('desk',[{'what':'published_first_time'}],CQ(True))==1
+# planning uses what a story costs to make, not the day's overhead
+PK={'spend':{'2026-12-17':9.0},'scores':{'2026-12-17':{'published_first_time':8}},'costs':{'2026-12-17':{'reporter':[8,7.2],'review':[1,1.8]}}}
+assert wire.affordable(wire.Team(None,PK,AT(24)))==8
 # first-month goal: no baseline before a week, then a target that falls to 25% less
 GS={'spend':{},'scores':{}}; GT=lambda d:wire.Team(None,GS,datetime(2026,12,20,12,tzinfo=timezone.utc)+timedelta(days=d))
 for i in range(7): k=GT(i).day; GS['scores'][k]={'published_first_time':5}; GS['spend'][k]=5.0
