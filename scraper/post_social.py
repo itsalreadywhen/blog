@@ -24,6 +24,7 @@ import glob
 import os
 import re
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -184,10 +185,16 @@ def post_mastodon(post, dry):
     print(f"[mastodon] text:\n{text}")
     if dry:
         return True
-    r = requests.post(f"{instance}/api/v1/statuses", timeout=TIMEOUT,
-                      headers={"Authorization": f"Bearer {token.strip()}",
-                               "Idempotency-Key": f"iaw-{post['path'].stem}"},
-                      data={"status": text, "visibility": "public", "language": "en"})
+    for wait in (20, 60, 180, 0):
+        # the key makes a repeat safe: the server posts it once
+        r = requests.post(f"{instance}/api/v1/statuses", timeout=TIMEOUT,
+                          headers={"Authorization": f"Bearer {token.strip()}",
+                                   "Idempotency-Key": f"iaw-{post['path'].stem}"},
+                          data={"status": text, "visibility": "public", "language": "en"})
+        if r.status_code not in (429, 500, 502, 503, 504) or not wait:
+            break
+        print(f"[mastodon] server said {r.status_code}; trying again in {wait}s")
+        time.sleep(wait)
     r.raise_for_status()
     print(f"[mastodon] posted: {r.json().get('url')}")
     return True

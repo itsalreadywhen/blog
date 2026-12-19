@@ -13,6 +13,8 @@ WIRE_FEEDS = [
     {"name": "Fortinet PSIRT", "url": "https://filestore.fortinet.com/fortiguard/rss/ir.xml", "category": "advisory"},
     {"name": "Palo Alto Networks PSIRT", "url": "https://security.paloaltonetworks.com/rss.xml", "category": "advisory"},
     {"name": "Ivanti", "url": "https://www.ivanti.com/blog/topics/security-advisory/rss", "category": "advisory"},
+    # an open mailing list, so it is news: a story needs its full text or another source
+    {"name": "oss-security", "url": "https://seclists.org/rss/oss-sec.rss", "category": "news"},
     {"name": "The Record", "url": "https://therecord.media/feed", "category": "news"},
     {"name": "CyberScoop", "url": "https://cyberscoop.com/feed/", "category": "news"},
     {"name": "The Register", "url": "https://www.theregister.com/security/headlines.atom", "category": "news"},
