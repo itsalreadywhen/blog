@@ -17,7 +17,7 @@ jobs:
       - name: Replay
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python scraper/day_trial.py ${{ inputs.posts }} && python scraper/check_front_matter.py
+        run: if [ "${{ inputs.at }}" = onboarding ]; then python scraper/tests/onboarding.py; else python scraper/day_trial.py ${{ inputs.posts }} && python scraper/check_front_matter.py; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

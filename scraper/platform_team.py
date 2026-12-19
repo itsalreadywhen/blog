@@ -28,6 +28,7 @@ import requests
 import yaml
 
 from claude_client import generate, make_client
+from newsroom import card
 
 ROOT = Path(__file__).parent.parent
 NOTES = Path(__file__).parent / "platform_notes.json"
@@ -50,7 +51,7 @@ def arr(x):
 
 
 def ask(client, role, prompt, schema, effort="medium", max_tokens=20000):
-    text, r = generate(client, prompt, max_tokens=max_tokens, effort=effort, label=f"platform:{role}", schema=schema)
+    text, r = generate(client, card(role) + prompt, max_tokens=max_tokens, effort=effort, label=f"platform:{role}", schema=schema)
     if r.stop_reason == "max_tokens":
         raise ValueError(f"{role} reply was cut off")
     return json.loads(text)
