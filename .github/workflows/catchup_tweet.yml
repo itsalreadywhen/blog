@@ -41,8 +41,11 @@ jobs:
         if: inputs.where == 'all' || inputs.where == 'x'
         working-directory: scraper
         env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           X_API_KEY: ${{ secrets.X_API_KEY }}
           X_API_SECRET: ${{ secrets.X_API_SECRET }}
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
           X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
-        run: python post_field_note_to_x.py
+        run: |
+          sudo apt-get install -y -qq fonts-liberation >/dev/null || true
+          python post_field_note_to_x.py
