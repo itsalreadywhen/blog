@@ -136,6 +136,13 @@
    "since": "2026-12-19",
    "by": "engineer",
    "repeats": 0
+  },
+  {
+   "note": "For any step that clears a reader as not exposed, compare its scope with the source's exposure condition term by term; any named default, implicit or built-in object it omits makes the step wrong.",
+   "why": "I wrote an exposure-check step that left out the default tunnel groups the advisory explicitly names, so a defender could wrongly conclude they were clear.",
+   "since": "2026-12-20",
+   "by": "engineer",
+   "repeats": 0
   }
  ],
  "boss": [
