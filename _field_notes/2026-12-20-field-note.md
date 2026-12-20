@@ -4,7 +4,10 @@ title: "PingAM Remediation Published; ServiceNow Sandbox Escape Exploited"
 date: 2026-12-20
 summary: "Apply Ping Identity's PingAM remediation and finish Barracuda ESG and Drupal patching by today's federal deadline, and patch self-hosted ServiceNow against an exploited sandbox escape."
 description: "Apply Ping Identity's PingAM remediation and finish Barracuda ESG and Drupal patching by today's federal deadline, and patch self-hosted ServiceNow against an exploited sandbox escape."
+last_modified_at: 2026-12-20 18:16:44 +00:00
 ---
+
+*Correction, December 20: This note first said that blocking untrusted HTTPS access to Oracle XML Database would hold off CVE-2026-127507 until patching. Attackers can reach XML DB through the ordinary database listener, so until you patch, allow only trusted clients to reach the database host on any port, which is only a partial stopgap.*
 
 ## Today's Field Note
 Ping Identity has published remediation guidance for PingAM CVE-2026-133146, which attackers are using to register accounts that mimic reserved identities and gain temporary elevated access. Yesterday's note had no confirmed fix. Its federal deadline is today, as are those for the Barracuda ESG and Drupal JSON:API flaws, so close those out first. ServiceNow also confirms limited exploitation of a no-login sandbox escape in its AI Platform. Hosted instances are already updated; self-hosted customers must apply it.
@@ -14,7 +17,7 @@ Ping Identity has published remediation guidance for PingAM CVE-2026-133146, whi
 - **Barracuda ESG:** Confirm patch BNSF-40690 is on 9.4.x, 9.3.x and 9.2.x; apply it manually if missing. Appliances on 9.1.x or earlier get no patch and must move to 9.4.0.033, possibly in several updates. Restrict the web interface to trusted networks. Export off-appliance logs before any firmware upgrade starts, and search them for Barracuda's six advisory IPs across your full retention. Patching won't remove attacker files; check for compromise. ([full story](/wire/2026/12/19/1927-barracuda-esg-command-injection-flaw-exploited-for-root-acce/))
 - **Drupal:** Fixed releases are now 12.0.1, 11.5.1, 11.4.15 and 10.6.24. Sites on 11.3.x and below, 8 or 9 must upgrade to a supported branch. Until then, uninstall JSON:API. ([full story](/wire/2026/12/19/1927-drupal-core-json-api-flaw-can-expose-restricted-data-without/))
 - **ServiceNow (self-hosted and partners):** Apply the fixed build listed in ServiceNow's December 2026 advisory. The update fixes three no-login flaws, including the exploited sandbox escape. ([full story](/wire/2026/12/20/0422-servicenow-says-ai-platform-sandbox-escape-was-exploited-bef/))
-- **Oracle Database:** Patch CVE-2026-127507 (affects 19.3-19.32, 21.3-21.24, 23.4.0-23.26.3) per Oracle's December 2026 advisory. Until patched, block untrusted HTTPS access to XML Database, which Oracle warns may break some applications. ([full story](/wire/2026/12/20/1037-oracle-patches-database-xml-db-flaw-allowing-code-execution/))
+- **Oracle Database:** Patch CVE-2026-127507 (affects 19.3-19.32, 21.3-21.24, 23.4.0-23.26.3) per Oracle's December 2026 advisory. Until patched, allow only trusted clients to reach the database host on any port, a partial stopgap Oracle warns may break some applications. ([full story](/wire/2026/12/20/1037-oracle-patches-database-xml-db-flaw-allowing-code-execution/))
 - **Developers:** Warn them about GitHub bug-report replies, including on Codex and Claude Code, that offer "fixes" requiring a pasted PowerShell command. Treat any machine that ran one as compromised and rotate its credentials and tokens from a clean device. ([full story](/wire/2026/12/19/1606-attackers-reply-to-github-bug-reports-with-malware-laden-fak/))
 
 ## CISA Deadlines

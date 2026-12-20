@@ -1,1 +1,11 @@
-[]
+[
+ {
+  "at": "2026-12-20T18:06:46+00:00",
+  "kind": "note",
+  "title": "PingAM Remediation Published; ServiceNow Sandbox Escape Exploited",
+  "decision": "correct",
+  "why": "We said blocking untrusted HTTPS access to XML Database would hold off CVE-2026-127507 until patching. Attackers can reach XML DB through the ordinary database listener, so only letting trusted clients reach the database host on every port reduces the risk, and even that is a partial stopgap.",
+  "changes": [],
+  "lesson": "Before advising a stopgap that blocks one protocol or port, confirm the vulnerable component cannot be reached another way, and label any workaround as partial when the sources do."
+ }
+]

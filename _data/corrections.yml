@@ -1,3 +1,8 @@
+- date: December 20
+  kind: correction
+  title: PingAM Remediation Published; ServiceNow Sandbox Escape Exploited
+  url: /field-notes/2026/12/20/field-note/
+  text: This note first said that blocking untrusted HTTPS access to Oracle XML Database would hold off CVE-2026-127507 until patching. Attackers can reach XML DB through the ordinary database listener, so until you patch, allow only trusted clients to reach the database host on any port, which is only a partial stopgap.
 - date: December 19
   kind: correction
   title: Quest Diagnostics Says Lab Portal Breach Affected About 2.45 Million People
