@@ -64,9 +64,9 @@
   {
    "since": "2026-12-19",
    "by": "boss",
-   "repeats": 1,
-   "note": "Keep each source's hedge, scope, exact key noun and exposure condition, and never widen exposure or start date. Tie every status to its dated source in past tense. Replace relative dates with explicit ones.",
-   "why": "I restated a dated vendor advisory as a current, undated claim and swapped its key noun for a near synonym. I also used a relative date ('same day') that pointed to the wrong anchor.",
+   "repeats": 2,
+   "note": "For every date and status, find the source sentence that gives it; confirm it names that exact event or stage, and that each status carries its update's date in past tense.",
+   "why": "I attached the first-access date to a later stage of the intrusion and stated a status without the date of the update that reported it.",
    "last": "2026-12-20"
   },
   {

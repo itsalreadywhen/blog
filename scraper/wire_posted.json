@@ -481,5 +481,27 @@
    "Mastodon": 1
   },
   "x_link": "2026-12-20 night"
+ },
+ "2026-12-20-0422-cisco-discloses-exploited-cvss-10-flaw-in-asa-and-ftd-vpn-we": {
+  "at": "2026-12-20T04:27:27.425513+00:00",
+  "urgent": true,
+  "ids": {
+   "X": {
+    "id": "2134506152931234011"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n536pwc6xk2b",
+    "cid": "bafyreia6dzcjbfy5f3gpqi3rt42rivtdwgqwz3idxaqeabsyf6rcrnepeu"
+   },
+   "Mastodon": {
+    "id": "117816747705169548"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-20 night"
  }
 }
