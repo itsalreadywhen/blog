@@ -9,8 +9,7 @@ post_line: "The WebLogic flaw needed no login, and HMRC says it will not notify 
 urgent: false
 cves: ["CVE-2017-10271", "CVE-2020-2555"]
 quick: true
-status: "On CISA's exploited list: CVE-2017-10271, deadline August 10; CVE-2020-2555, deadline May 3."
-advisory: {"title": "Oracle WebLogic < 10.3.6 - 'wls-wsat' Component Deserialization Remote Command Execution - Multiple remote Exploit", "url": "https://www.exploit-db.com/exploits/43458/", "source": "exploit-db.com"}
+status: "On CISA's exploited list: CVE-2017-10271, deadline August 10, 2022; CVE-2020-2555, deadline May 3, 2022."
 beat: "attack"
 sources:
   - {"title": "British tax agency was hacked and never told 8.5 million people their data was stolen", "url": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims", "source": "The Record"}
