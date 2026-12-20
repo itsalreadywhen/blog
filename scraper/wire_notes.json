@@ -64,9 +64,10 @@
   {
    "since": "2026-12-19",
    "by": "boss",
-   "repeats": 0,
-   "note": "Keep each source's hedge, scope and exposure condition: 'first saw', 'may have', 'so far', a configured feature, a required privilege. Never widen who is exposed or when attacks began, and date an updated report by its update.",
-   "why": "Two fixes today: an official's 'so far' stated as settled, and an update date used as a report date. Sharpened from the reporter's own proposal."
+   "repeats": 1,
+   "note": "Keep each source's hedge, scope, exact key noun and exposure condition, and never widen exposure or start date. Tie every status to its dated source in past tense. Replace relative dates with explicit ones.",
+   "why": "I restated a dated vendor advisory as a current, undated claim and swapped its key noun for a near synonym. I also used a relative date ('same day') that pointed to the wrong anchor.",
+   "last": "2026-12-20"
   },
   {
    "since": "2026-12-19",
