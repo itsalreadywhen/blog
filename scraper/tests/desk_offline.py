@@ -17,7 +17,7 @@ w=page()['summary'].split()[0]
 base=dict(verdict='correct',what_was_wrong='x',evidence=Q,edits=[dict(find=w,replace='Vendor 9.1.6')],note='This note first said 9.1.5. The fix is 9.1.6.',social='we first said 9.1.5 fixes it. The fix is 9.1.6.',channels=['X','Mastodon'])
 ok=dict(approve=True,why='y',note=base['note'],social=base['social'],lesson='')
 sent=[]; D.REPLY={c:(lambda c:lambda p,t:(sent.append((c,p['id'],t)),'id')[1])(c) for c in D.CHANNELS}
-D.repost_missing=lambda *a:[]
+D.repost_missing=lambda *a:[]; D.unsigned=lambda *a:False  # the boss reading unsigned pages: sign_off_offline.py
 NVD={}; DOWN=[]; D.time.sleep=lambda s:None; D.nvd_facts=lambda c,**k:[] if DOWN else [f'{x}: {NVD.get(x,"a flaw")}' for x in c]
 def go(case,ruling=ok,second='no',live=True,settled=(),data=None,findings=(),whole=True):
     sent.clear(); asked.clear(); D.LEDGER.unlink(missing_ok=True); pg=page(settled); data={} if data is None else data

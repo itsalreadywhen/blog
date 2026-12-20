@@ -75,8 +75,20 @@ except S.Held: assert not list((T/'_posts').glob('*.md'))
 page = dict(kind='issue', date=now.date(), url='u', title='t', summary='s', draft='Mailbox CVE-2026-1111', path=T/'p.md', social={}); (T/'p.md').write_text('---\ntitle: "t"\n---\nMailbox CVE-2026-1111', encoding='utf-8')
 assert {b['title'] for b in D.on_the_wire(page)} == {'Mailbox', 'Retailer'} and D.RECHECK_DAYS[0] == 0
 got = []; D.gather_facts = lambda text, cited, **k: got.append((cited, k)) or 'facts'; D.repost_missing = lambda *a: []
+D.boss_reads, keep = lambda *a: [], D.boss_reads
 D.work(lambda c, r, p, s, **k: dict(verdict='right', what_was_wrong='', evidence='', edits=[], note='', social='', channels=[]), None, {}, [page], {}, [], now, False)
 assert 'https://mailbox.test/adv' in [c[1] for c in got[0][0]] and 'https://news.test/Reta' not in [c[1] for c in got[0][0]] and 'ABCD-40690' in got[0][1]['extra'][0], got
+D.boss_reads = keep
+# a page that ran without the boss is read by the boss, once, even after the desk passed it; what the boss found goes to the desk
+page['title'] = 'Unsigned'; S.FILE.write_text('[]', encoding='utf-8'); jobs, calls = [], []
+import claude_client
+def live(c, p, label='', **k): calls.append(label); return rule('send_back', [CH]), R
+claude_client.generate = live; data = {'reread': ['u']}
+desk = lambda c, r, p, s, **k: jobs.append(p) or dict(verdict='right', what_was_wrong='', evidence='', edits=[], note='', social='', channels=[])
+for _ in range(2): D.work(desk, None, data, [page], {}, [], now, False)
+assert calls == ['sign_off'] and len(jobs) == 1 and 'WANTS THESE PUT RIGHT' in jobs[0] and 'The patch is missing' in jobs[0] and data['boss_read'] == ['u'], (calls, len(jobs))
+S.remember('issue', 'Unsigned', 'run', 'fine', at=now); assert not D.unsigned(page, {}, now)
+S.FILE.write_text('[]', encoding='utf-8'); claude_client.generate = lambda *a, **k: ('no json', R); data = {}; D.work(desk, None, data, [page], {}, [], now, False); assert not data.get('boss_read') and data['reread'] == ['u']  # no answer: asked again
 # the rest of a thread is read with its first post
 site = [dict(kind='issue', date=now.date(), title='Mailbox Gateways Were Open All Week Long', summary='A dry line about mail.', url='https://itsalreadywhen.com/x/', path=None, body='')]
 post = lambda i, text, to='', **k: dict(channel='X', id=i, at=now - timedelta(minutes=30 - int(i)), text=text, reply_to=to, notice=False, views=1, **k)
