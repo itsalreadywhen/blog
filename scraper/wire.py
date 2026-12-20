@@ -362,6 +362,26 @@ def overrule(state):
             state["orders"].pop(d["order"], None)
 
 
+def assigned(team, briefs):
+    """Stories the publisher asked for, from wire_publisher.json: {"assign": [{"on": day, "beat", "importance", "why",
+    "title", "url", "source", "summary", "published_at"}]}. Each joins the waiting list once; the newsroom does the rest."""
+    try:
+        asks = json.loads((NOTES.parent / "wire_publisher.json").read_text(encoding="utf-8")).get("assign", [])
+    except (OSError, ValueError):
+        return
+    state, used = team.state, {s["url"] for b in briefs for s in b.get("sources") or []}
+    used |= {a["url"] for s in state["pending"] for a in s["articles"]}
+    for a in asks:
+        key = "assigned-" + a["url"]
+        if key in state["seen"] or a["url"] in used or a["on"] < (team.now - timedelta(days=2)).strftime("%Y-%m-%d"):
+            continue
+        state["seen"][key] = team.now.isoformat()
+        state["pending"].append({"articles": [{"id": key, "category": "news", **{k: a[k] for k in ("title", "url", "source", "summary", "published_at")}}],
+                                 "urgent": False, "importance": a["importance"], "beat": a["beat"], "tries": 0, "update_of": "",
+                                 "why": a["why"], "since": team.now.isoformat()})
+        print(f"[wire:publisher] assigned: {a['title']}")
+
+
 def coaching(role):
     notes = load_notes()[role]
     return ("\nYOUR CHECKLIST. Before you hand work on, check it against every line and fix what fails. It sharpens the rules above and never loosens them:\n"
@@ -2472,6 +2492,7 @@ def run(client, state, now, articles=None, pool=None):
         note_silence(state, now)
     articles = scrub(articles)
     fresh = scout(state, briefs, now, articles)
+    assigned(team, briefs)
     print(f"[wire:scout] {now:%Y-%m-%d %H:%M} UTC: {len(fresh)} new stories, {len(state['pending'])} waiting")
     today = sum(b["date"].strftime("%Y-%m-%d") == team.day for b in briefs)
     recent = [b for b in briefs if b["date"] > now - timedelta(hours=MEMORY_HOURS)]

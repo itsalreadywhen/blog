@@ -8,5 +8,18 @@
    "high",
    "2026-12-19"
   ]
- }
+ },
+ "assign": [
+  {
+   "on": "2026-12-20",
+   "beat": "attack",
+   "importance": 4,
+   "why": "The publisher asked for this one. It came out hours before the Wire's first pass, so the desk never saw it.",
+   "title": "British tax agency was hacked and never told 8.5 million people their data was stolen",
+   "url": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims",
+   "source": "The Record",
+   "summary": "The Information Commission, Britain's data protection watchdog, reprimanded HMRC on Friday over its failure to patch CVE-2017-10271, an easily exploitable vulnerability in Oracle's WebLogic server first disclosed in 2017.",
+   "published_at": "2026-12-18T15:22:00+00:00"
+  }
+ ]
 }
