@@ -2386,7 +2386,7 @@ LOOK_SCHEMA = _schema(stories={"type": "array", "items": _schema(
 
 
 def look_due(state, now):
-    last = state.get("looked")
+    last = state.get("looked_at")
     return not last or now - datetime.fromisoformat(last) >= timedelta(hours=LOOK_HOURS) or (
         review_due(state, now) and now - datetime.fromisoformat(last) >= timedelta(hours=2))
 
@@ -2396,12 +2396,13 @@ def look_past_the_desk(team, briefs, articles, now):
     down or never saw it, and sends what readers need to the team. Each item is shown once."""
     state, since = team.state, (now - timedelta(days=3)).isoformat()
     ran = [b for b in briefs if b["date"] > now - timedelta(hours=MEMORY_HOURS)]
-    had = set(state.setdefault("boss_saw", [])) | set(team.joined)
+    had = set(state.setdefault("boss_read", [])) | set(team.joined)
     used = {s["url"] for b in briefs for s in b.get("sources") or []} | {a["url"] for s in state["pending"] for a in s["articles"]}
     passed, showed = {a["id"] for a in state["skipped"]}, set(state.get("desk_saw", []))
     left = {a["id"]: a for a in [*state["skipped"], *articles] if a["published_at"] > since and a["published_at"] <= (now + timedelta(hours=1)).isoformat()
             and a["id"] not in had and a["url"] not in used and (a["id"] in passed or a["id"] not in showed)}
     left = sorted(left.values(), key=lambda a: a["published_at"], reverse=True)[:LOOK_AT_MOST]
+    full, taken, sent = False, set(), 0
     if left:
         listing = "\n".join(f"[{n}] {a['published_at'][:16]}Z | {a['source']} | {'the desk passed on it' if a['id'] in passed else 'the desk has not seen it'} | "
                             f"{a['title']}\n    {a['summary'][:200]}" for n, a in enumerate(left, 1))
@@ -2423,7 +2424,6 @@ WHAT THE WIRE HAS:
 NOT COVERED:
 {listing}
 """, LOOK_SCHEMA, "medium")["stories"]
-        taken = set()
         for s in [s for s in picks if s["importance"] >= 3][:LOOK_PICKS]:
             nums = [n for n in dict.fromkeys(s["articles"]) if 1 <= n <= len(left) and n not in taken][:5]
             if not nums:
@@ -2435,12 +2435,18 @@ NOT COVERED:
             if any(same_event(story, w) for w in state["pending"]):
                 continue
             state["pending"].append(story)
+            sent += 1
             # the desk answers for what it turned down, and not for what never reached it
             team.log("desk_missed" if any(a["id"] in passed for a in arts) else "slipped_past", arts[0]["title"], s["why"])
             print(f"[wire:boss] sent to the team: {arts[0]['title']} ({s['why']})")
         state["pending"].sort(key=lambda s: not s["urgent"])
-    state["boss_saw"] = (state["boss_saw"] + [a["id"] for a in left])[-3000:]
-    state["looked"] = now.isoformat()
+        # three picks is the limit and not the end of the list: the rest is read again on the next pass, four looks a day at most this way
+        full = sent >= LOOK_PICKS and state["costs"].get(team.day, {}).get("lookback", [0])[0] < 4
+    state["boss_read"] = (state["boss_read"] + [a["id"] for n, a in enumerate(left, 1) if not full or n in taken])[-3000:]
+    if full:
+        state.pop("looked_at", None)
+    else:
+        state["looked_at"] = now.isoformat()
     print(f"[wire:boss] looked past the desk: {len(left)} stories nobody covered")
 
 
@@ -2474,7 +2480,7 @@ def boss_rounds(team, briefs, pool, now):
         except Exception as e:
             print(f"::warning::The boss could not look past the desk: {type(e).__name__}: {e}")
             if not our_side(e) or team.spent > before:  # paid for, so it waits for its next turn
-                state["looked"] = now.isoformat()
+                state["looked_at"] = now.isoformat()
     day, n = state.get("review_tries", ["", 0])
     n = n if day == team.day else 0
     if state["log"] and review_due(state, now) and n < MAX_TRIES:

@@ -35,8 +35,14 @@ s2 = new(skipped=[pool[1]], desk_saw=["a2"]); W.look_past_the_desk(team(s2, [([1
 assert [e["what"] for e in s2["log"]] == ["desk_missed"] and "desk" in W.own_mistakes(s2["log"])
 assert not W.look_due(st, now + timedelta(hours=7)) and W.look_due(st, now + timedelta(hours=8)) and W.look_due(new(), now)
 six = datetime(2026, 12, 20, 13, 13, tzinfo=timezone.utc)
-assert W.look_due(new(looked=(six - timedelta(hours=3)).isoformat()), six)  # before the review, whatever the hour
-many = [art(1000 + i, 1) for i in range(400)]; s3 = new(); W.look_past_the_desk(team(s3, []), [], many, now); assert len(s3["boss_saw"]) == W.LOOK_AT_MOST
+assert W.look_due(new(looked_at=(six - timedelta(hours=3)).isoformat()), six)  # before the review, whatever the hour
+many = [art(1000 + i, 1) for i in range(400)]; s3 = new(); W.look_past_the_desk(team(s3, []), [], many, now); assert len(s3["boss_read"]) == W.LOOK_AT_MOST
+
+# three picks is a full hand, not the end of the list: the rest is shown again next pass, and it stops after four looks
+pool = [art(n, 2) for n in range(20, 30)]; s4 = new(); W.look_past_the_desk(team(s4, [([1], 4), ([2], 4), ([3], 4)]), [], pool, now)
+assert len(s4["boss_read"]) == 3 and len(s4["pending"]) == 3 and W.look_due(s4, now)
+W.look_past_the_desk(team(s4, [([1], 4)]), [], pool, now); assert "Story 23\n" in asked[-1] and "| Story 20\n" not in asked[-1] and len(s4["boss_read"]) == 10 and not W.look_due(s4, now)
+s5 = new(costs={f"{now:%Y-%m-%d}": {"lookback": [4, 0.5]}}); W.look_past_the_desk(team(s5, [([1], 4), ([2], 4), ([3], 4)]), [], pool, now); assert not W.look_due(s5, now)
 
 # links
 W.vendor_pages = lambda s: PAGES
