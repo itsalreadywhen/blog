@@ -1,5 +1,15 @@
 - date: December 20
   kind: correction
+  title: Mitel Confirms Eight MiCollab and MiVoice Flaws Exploited in Attacks
+  url: /field-notes/2026/12/19/field-note/
+  text: 'This note first said no fix was publicly confirmed for the exploited PingAM flaw and gave no patch step. Ping''s advisory SECADV202609 (login required) lists fixed versions for PingAM 8.1.1 and earlier: apply them, and review accounts whose usernames match or imitate reserved identities. The note also said Mitel''s CVE-2026-146888 needs no login without saying an attacker must know an active conference call identifier.'
+- date: December 20
+  kind: correction
+  title: Cisco ASA's Perfect-10 VPN Bug Is Already Being Exploited
+  url: /2026/12/20/issue-026/
+  text: This issue first left the exploited NemesIIS flaws out of Patch. Now., said PingAM had no confirmed fix, told Barracuda ESG owners to confirm build 9.4.0.033 without mentioning patch BNSF-40690, pointed Cisco ASA/FTD owners to fixes that miss four SSL VPN flaws, called Oracle24Shell not yet exploited, and left the compromise check out of the Mitel step. Microsoft's December .NET Framework and IIS updates fix NemesIIS, Ping's advisory SECADV202609 has fixes, BNSF-40690 fixes ESG 9.2 to 9.4, Cisco's SSL VPN advisory lists the full fixed releases, scanning with a public Oracle24Shell exploit is reported, and Mitel owners should check for compromise after upgrading.
+- date: December 20
+  kind: correction
   title: PingAM Remediation Published; ServiceNow Sandbox Escape Exploited
   url: /field-notes/2026/12/20/field-note/
   text: This note first said that blocking untrusted HTTPS access to Oracle XML Database would hold off CVE-2026-127507 until patching. Attackers can reach XML DB through the ordinary database listener, so until you patch, allow only trusted clients to reach the database host on any port, which is only a partial stopgap.

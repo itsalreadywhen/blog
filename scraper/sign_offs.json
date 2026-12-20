@@ -7,5 +7,23 @@
   "why": "We said blocking untrusted HTTPS access to XML Database would hold off CVE-2026-127507 until patching. Attackers can reach XML DB through the ordinary database listener, so only letting trusted clients reach the database host on every port reduces the risk, and even that is a partial stopgap.",
   "changes": [],
   "lesson": "Before advising a stopgap that blocks one protocol or port, confirm the vulnerable component cannot be reached another way, and label any workaround as partial when the sources do."
+ },
+ {
+  "at": "2026-12-20T18:19:01+00:00",
+  "kind": "issue",
+  "title": "Cisco ASA's Perfect-10 VPN Bug Is Already Being Exploited",
+  "decision": "correct",
+  "why": "Patch. Now. left out the exploited NemesIIS flaws, wrongly said PingAM had no confirmed fix, and gave incomplete steps for Barracuda ESG (no BNSF-40690), Cisco ASA/FTD (builds that miss four SSL VPN flaws), Oracle24Shell and Mitel. We also called Oracle24Shell not yet exploited when scanning with a public exploit is reported.",
+  "changes": [],
+  "lesson": "Before an action list runs, confirm every exploited flaw named in the piece has a step, and match each step to the vendor's full fixed-release table and its required patch and compromise checks."
+ },
+ {
+  "at": "2026-12-20T18:19:01+00:00",
+  "kind": "note",
+  "title": "Mitel Confirms Eight MiCollab and MiVoice Flaws Exploited in Attacks",
+  "decision": "correct",
+  "why": "We said no PingAM fix was publicly confirmed and gave no patch step, but Ping's advisory SECADV202609 (login required) lists fixed versions for PingAM 8.1.1 and earlier. We also said Mitel's CVE-2026-146888 needs no login without saying the attacker must know an active conference call identifier.",
+  "changes": [],
+  "lesson": "When a vendor advisory is behind a login, never tell readers no fix exists; direct them to apply the vendor's fixes, name affected versions, and keep every condition the official record gives for exploitation."
  }
 ]
