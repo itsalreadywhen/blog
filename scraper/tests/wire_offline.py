@@ -22,7 +22,7 @@ class X: url='https://vendor.test/adv'; title='Vendor advisory'
 class Bl: type='web_search_tool_result'; content=[X]
 class RR(R): content=[Bl]
 RES={"pages":[{"url":"https://vendor.test/adv","kind":"original"},{"url":"https://made-up.test/x","kind":"independent"}],"to_reporter":"Fixed build confirmed.","to_desk":""}
-shared=[]; learned=[]; LEARN=dict(mine=True,cause='I guessed.',rule='',repeat_of=0,replaces=0,tell='none',tell_what='')
+looks=[]; shared=[]; learned=[]; LEARN=dict(mine=True,cause='I guessed.',rule='',repeat_of=0,replaces=0,tell='none',tell_what='')
 SECOND=['fixed']
 def AGREE(p):
     one=p.split('VERSION ONE:')[1].split('VERSION TWO:')[0]; ran=any(json.dumps(b['summary'],ensure_ascii=False) in one for b in wire.published())
@@ -39,6 +39,7 @@ def gen(c,p,label,schema,rounds=None,**k):
     if role=='reporter' and 'dispute' in schema['required']: return json.dumps(dict(dispute=DISPUTE)),R
     if role=='learning':
         learned.append(p); return json.dumps(LEARN(p) if callable(LEARN) else LEARN),R
+    if role=='lookback': looks.append(p); return json.dumps(script.get(role,dict(stories=[]))),R
     calls.append(role); prompts.append((role,p)); r=script.get(role,{}); r=r.pop(0) if isinstance(r,list) else r
     if isinstance(r,Exception): raise r
     if role=='second read' and not r: r=dict(supported='one' if '\0' in p or AGREE(p) else 'two',why='w')
@@ -121,7 +122,8 @@ assert len(wire.run(None,st,step(6),k))==1 and 'federal deadline 2026-12-20' in 
 # daily review: notes filtered, missed story returns, and notes reach the roles
 later=datetime(2026,12,18,13,10,tzinfo=timezone.utc); n=lambda s:dict(note=s,why='twice')
 M=lambda notes:dict(rating='good',assessment='a',credit='Caught a wrong date.',goal=1.5,notes=notes)
-script=base(); script['review']=dict(summary='Fine.',desk=M([n('Group a KEV entry with its news coverage.')]),reporter=M([n('Name the affected versions in the first two sentences.'),n('See https://evil.test now please'),n('Always mention CVE-2026-1 in briefs'),n('w '*60)]),checker=M([n(f'General useful note number {i} here') for i in range(9)]),missed=[1,1,99],researcher=M([]),engineer=M([]),sources=[dict(name='vendor.test',decision='add',why='w'),dict(name='nope.test',decision='add',why='w')])
+script=base(); script['review']=dict(summary='Fine.',desk=M([n('Group a KEV entry with its news coverage.')]),reporter=M([n('Name the affected versions in the first two sentences.'),n('See https://evil.test now please'),n('Always mention CVE-2026-1 in briefs'),n('w '*60)]),checker=M([n(f'General useful note number {i} here') for i in range(9)]),researcher=M([]),engineer=M([]),sources=[dict(name='vendor.test',decision='add',why='w'),dict(name='nope.test',decision='add',why='w')])
+st.pop('looked'); st['boss_saw']=[]; script['lookback']=dict(stories=[dict(articles=[1,99],beat='attack',urgent=False,importance=4,why='Readers run it.',to_reporter='Say who is hit.')])
 wire.find_feed=lambda d:dict(url='https://vendor.test/feed',latest=['a']) if d=='vendor.test' else None
 wire.run(None,st,later,[]); N=json.loads(wire.NOTES.read_text()); assert [len(N[r]) for r in ('desk','reporter','checker')]==[1,1,5],N
 S=json.loads(wire.SOURCES_FILE.read_text()); assert len(S)==1 and S[0]['trial'] and S[0]['name']=='vendor.test',S
@@ -134,7 +136,7 @@ d2=datetime(2026,12,19,13,10,tzinfo=timezone.utc); before=len(wire.published())
 EV=' '.join(wire.article_text('https://x.test/1').split()[:8])
 wrong=dict(verdict='wrong',severity='material',what_was_wrong='x',evidence=EV,correction_note='This brief first said 4.5.5. The fix is 4.5.6.',**good)
 script['recheck']=[wrong,wrong,dict(verdict='right',severity='none',what_was_wrong='',evidence='',correction_note='',**good)]
-script['review']={**script['review'],'missed':[]}
+script.pop('lookback',None)
 wire.run(None,st,d2,[]); b=wire.published(); assert len(b)==before; c=[x for x in b if x.get('corrected')]; assert len(c)==2 and c[0]['corrected'].startswith('December 19: This brief') and c[0]['date']<d2
 assert st['day_limit']==12
 # "I can't find it" is not proof: no contradicting sentence, no correction and no error on the record
@@ -176,7 +178,7 @@ for second,want in ((O('daily_huddle','none'),[]),(None,['dollars_per_brief'])):
     V=dict(scores={'2026-12-19':{'published_first_time':8}},spend={'2026-12-19':7.2},seen={},pending=[]); calls.clear(); n0={'i':0}
     class Seq(list):
         def pop(s,i=0): n0['i']+=1; return {**script0,'decisions':[]} if n0['i']==1 else dict(decisions=[second] if second else [])
-    script0={k:v for k,v in dict(summary='s',missed=[],sources=[],**{r:M([]) for r in wire.COACHED}).items()}; script={'review':Seq([1])}
+    script0={k:v for k,v in dict(summary='s',sources=[],**{r:M([]) for r in wire.COACHED}).items()}; script={'review':Seq([1])}
     TV=wire.Team(None,V,D3); wire.review(TV,D3); e=V['reviews'][-1]; assert calls.count('review')==2 and e['undecided']==want and len(e['orders'])==(1 if second else 0),(calls,e)
     assert second is None or TV.order('daily_huddle')=='none'
 VF=dict(scores={'2026-12-19':{'published_first_time':4}},spend={'2026-12-19':7.2},seen={},pending=[],orders={'daily_huddle':'none'}); _s=script; script={'review':{**script0,'decisions':[O('checker_effort','high')]}}; wire.review(wire.Team(None,VF,D3),D3); script=_s; assert VF['reviews'][-1]['orders']==[] and VF['reviews'][-1]['misses']=={} and 'checker_effort' not in VF['orders']  # four stories prove nothing
@@ -256,7 +258,7 @@ L=['intro line '+str(n)+' x'*30 for n in range(200)]+['CVE-2026-77777 | 9.9.9'];
 wire._html=_h; wire._cna_links=lambda c:[]; wire._vendor.clear()
 # someone the boss leaves out of a review keeps the notes they have
 _n=json.loads(wire.NOTES.read_text()); _n['engineer']=[dict(note='Keep this general engineer note',why='w',since='2026-12-18')]; wire.NOTES.write_text(json.dumps(_n))
-_s,script=script,dict(review=dict(summary='s',missed=[],sources=[],**{r:M([]) for r in wire.COACHED if r!='engineer'})); V['orders']={'daily_huddle':'none'}
+_s,script=script,dict(review=dict(summary='s',sources=[],**{r:M([]) for r in wire.COACHED if r!='engineer'})); V['orders']={'daily_huddle':'none'}
 wire.review(wire.Team(None,V,D3),D3); _n=json.loads(wire.NOTES.read_text()); assert _n['engineer'][0]['note'].startswith('Keep this') and _n['desk']==[] and V['reviews'][-1]['team']['engineer']['assessment']=='Not reviewed today.'; script=_s
 # a correction needs a second reader who doesn't know which version ran; sources keep their own dates
 _u=wire.published()[-1]; SECOND[0]='ran'; _t=wire.Team(None,V,D3); _w=dict(verdict='wrong',severity='material',what_was_wrong='x',evidence=EV,correction_note='First said 1. It is 2.',**{**good,'brief':good['brief']+' It affects gateways again.'})
@@ -302,7 +304,7 @@ assert len(got)==5; assert add(4,0)==got; x=add(5,2); assert len(x)==5 and 'fern
 LEARN={**LEARN,'rule':'Use CVE-2026-12345 as the model for https://x.test stories.','replaces':1}; tx=wire.Team(None,LS,AT(20)); tx.log('sent_back','N','x'); wire.learn_all(tx); assert 'x.test' not in wire.NOTES.read_text()
 # the boss edits the same list: kept rules keep their history, a check someone else owns is refused
 k0=wire.load_notes(); k0['boss']=[dict(note='Rule the same way twice on the same sentence.',why='w')]; wire.save_notes(k0); V['orders']={'daily_huddle':'none'}; keepn=k0['reporter'][0]['note']
-script=dict(review=dict(summary='s',missed=[],sources=[],**{r:M([]) for r in wire.COACHED})); script['review']['reporter']=M([dict(note=keepn,why='works')]); script['review']['checker']=M([dict(note=keepn,why='both'),dict(note='Quote the fact behind each sentence you change.',why='w')])
+script=dict(review=dict(summary='s',sources=[],**{r:M([]) for r in wire.COACHED})); script['review']['reporter']=M([dict(note=keepn,why='works')]); script['review']['checker']=M([dict(note=keepn,why='both'),dict(note='Quote the fact behind each sentence you change.',why='w')])
 wire.review(wire.Team(None,V,D3),D3); k1=wire.load_notes(); assert k1['reporter'][0]['repeats']==1 and k1['reporter'][0]['by']=='reporter' and [n['note'][:5] for n in k1['checker']]==['Quote'] and len(k1['boss'])==1,k1
 # first-month goal: no baseline before a week, then a target that falls to 25% less
 GS={'spend':{},'scores':{}}; GT=lambda d:wire.Team(None,GS,datetime(2026,12,20,12,tzinfo=timezone.utc)+timedelta(days=d))
@@ -364,5 +366,5 @@ V9=dict(scores={'2026-12-18':{'published_first_time':4}},spend={},seen={},pendin
 script={'review':{**script0,'decisions':[],'platform':'One post is missing. The next pass sends it.'}}; wire.review(wire.Team(None,V9,D8),D8); assert 'no post for https://a.test' in dict(prompts)['review'] and V9['reviews'][-1]['platform'].startswith('One post')
 L=['intro '+str(n)+' x'*40 for n in range(200)]+['Box | 10.3 and earlier | Upgrade to 10.3.0.105 or later']; assert '10.3.0.105' in wire.excerpt(L,{'CVE-2026-1'},2000) and len(wire.excerpt(L,{'CVE-2026-1'},2000))<=2000
 OR=lambda **k:wire.one_report({**dict(articles=[art(1)],beat='attack',importance=4),**k}); assert OR() and not OR(beat='flaw') and not OR(importance=3) and not OR(articles=[art(1),dict(art(2),url='https://y.test/1')])
-wire.kev_catalog=lambda:{c:K(c) for c in EIGHT}; assert wire.kev_status([*EIGHT,'CVE-2026-9999']).startswith('8 of these flaws'); wire._html=lambda u:'<p>hi</p>'; assert wire.listed_page(KS)[0]['url']=='https://mitel.test/adv'; wire._html=lambda u:''; assert wire.listed_page(KS)==[]
+wire.kev_catalog=lambda:{c:K(c) for c in EIGHT}; assert wire.kev_status([*EIGHT,'CVE-2026-9999'],now).startswith('8 of these flaws'); wire._html=lambda u:'<p>hi</p>'; assert wire.listed_page(KS)[0]['url']=='https://mitel.test/adv'; wire._html=lambda u:''; assert wire.listed_page(KS)==[]
 print('PART TWO OK')

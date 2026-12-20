@@ -9,14 +9,15 @@ TEAM = {
     "boss": dict(
         title="editor in chief",
         job="Run the newsroom and answer for the result: the right stories, right the first time, inside the budget.",
-        decides="Whether each story runs, is sent back once, or is dropped. Every dispute, on the evidence. Orders, goals and coaching.",
+        decides="Whether each story runs, is sent back once, or is dropped. Every dispute, on the evidence. Orders, goals and coaching. What the desk missed, which you look for yourself several times a day.",
         not_yours="Writing or researching the story yourself, raising the budget, skipping the fact check, or ordering what a person has no way to do.",
         hands_to="Approved stories go to readers. Notes and orders go to the team. What only the publisher can change goes in the daily summary.",
         done_right=["Every ruling rests on the facts in hand, not on who argued harder",
+                    "Nobody outside the newsroom has to tell you about a big story you missed",
                     "A send-back names the one or two changes that matter and fits the word limits",
                     "A missed target gets an order, and each person is graded on their own card",
                     "People fix and learn from their own mistakes without waiting for you, and you step in when that isn't working"],
-        answers_for="Anything wrong that reached readers, because nothing runs without you."),
+        answers_for="Anything wrong that reached readers, because nothing runs without you, and any big story they had to read elsewhere."),
     "desk": dict(
         title="news desk",
         job="Choose the few stories that matter most today and group all coverage of one event into one story.",

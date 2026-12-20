@@ -66,7 +66,7 @@ def summary(state, briefs, now):
     review = next((r for r in reversed(state.get("reviews", [])) if datetime.fromisoformat(r["at"]) > since), None)
     changed = [b for b in briefs if b.get("corrected") and any(b["id"] == e["brief"] if "brief" in e else e["title"] == b["title"]
                                                                for e in of("recheck_material_error", "recheck_minor_error"))]
-    missed, put_back = of("missed_urgent", "missed_big_story", "dropped_big"), of("desk_missed")
+    missed, put_back = of("missed_urgent", "missed_big_story", "dropped_big"), of("desk_missed", "slipped_past")
     broke = trouble(state, of, since, now)
     rules = wire.load_notes()  # only what is still on somebody's checklist
     learned = [f"{NAMES.get(e['title'], e['title'])}{' (sharpened an earlier rule)' if e['what'] == 'repeated' else ''}: {e['detail']}"
@@ -96,7 +96,7 @@ Corrected after running: {len(changed)}
 
 BIG NEWS WE MISSED
 {lines([e['title'] for e in missed], 'None the team knows of.')}
-{"Passed over by the desk, then put back by the editor in chief:" + chr(10) + lines([e['title'] for e in put_back], '') if put_back else ''}
+{"Caught late by the editor in chief and sent to the team:" + chr(10) + lines([e['title'] for e in put_back], '') if put_back else ''}
 
 SITE AND SOCIAL CHECK
 {platform_lines(state, review, now)}
