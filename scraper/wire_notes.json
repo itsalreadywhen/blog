@@ -20,6 +20,13 @@
    "since": "2026-12-19",
    "by": "boss",
    "repeats": 0
+  },
+  {
+   "note": "Before marking any flaw not urgent, ask: does it need no login, sit in software most companies run, and have a fix available now? If all three are true, mark it urgent.",
+   "why": "I marked a no-login code execution flaw in a widely run database, with a vendor fix out, as not urgent. Its pre-auth reach went unweighed.",
+   "since": "2026-12-20",
+   "by": "desk",
+   "repeats": 0
   }
  ],
  "researcher": [
@@ -72,9 +79,9 @@
   {
    "since": "2026-12-19",
    "by": "boss",
-   "repeats": 4,
-   "note": "Write the action last, only from cited guidance; cite fixes only if shown; keep every step, prerequisites first; make it work for every affected version, unsupported included; call workarounds partial unless stated complete.",
-   "why": "I wrote the action for supported branches only and presented a workaround as complete. I didn't check it against every affected version or against the sources' stated limits.",
+   "repeats": 5,
+   "note": "Write the action last, from cited guidance only; keep every step, prerequisites first; cover all affected versions; call workarounds partial unless stated complete; check each named fix build against the vendor's full affected list.",
+   "why": "I named one flaw's fixed-in builds as the target of the whole update without checking the vendor's affected list, which still listed those builds as vulnerable to other flaws.",
    "last": "2026-12-20"
   }
  ],

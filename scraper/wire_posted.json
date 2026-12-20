@@ -588,5 +588,39 @@
    }
   },
   "tries": {}
+ },
+ "2026-12-20-0654-php-closes-two-mod-php-memory-bugs-that-may-let-attackers-ru": {
+  "at": "2026-12-20T08:47:22.759365+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2134543720754131241"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n53h2u2rfx2v",
+    "cid": "bafyreidievkb3ld4zprtdxgvaiwzh7fvaywicpxsimpdnah45v23gmjwm4"
+   },
+   "Mastodon": {
+    "id": "117817334704869672"
+   }
+  },
+  "tries": {}
+ },
+ "2026-12-20-0845-node-js-26-json-parse-flaw-enables-no-login-crashes-and-code": {
+  "at": "2026-12-20T09:38:46.802664+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2134571578864161061"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n53nasemgq24",
+    "cid": "bafyreihdgafantux76nfqskuzvhum3jv2gafwuytwvzs7pd54ahtzxodcu"
+   },
+   "Mastodon": {
+    "id": "117817769978017350"
+   }
+  },
+  "tries": {}
  }
 }
