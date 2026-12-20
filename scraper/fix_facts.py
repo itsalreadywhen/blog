@@ -241,7 +241,7 @@ While you are there, fix these if present:
 - any mention of the source material itself ("the articles don't say", "coverage gives no version")
 - an opening that counts ("Two things today", "Three live fires"), "Separately," as a join, or "two threads"
 
-Keep the same ## headings, the same stories, the same voice, the italic closing line as the last line. Corrections must fit: the body stays under {max(k['words'], len(content.split()))} words, so write each fix as tightly as the line it replaces and add only details a defender will act on. Never drop a correct point just to add another.{' Keep ## Today' + chr(39) + 's Action to six items at most, and keep the story number in square brackets at the end of each item; code turns it into a link. Every product an item names keeps its own step; if space is short, cut the least urgent item whole.' if kind == 'note' else ''} The headline must be 40 to 70 characters and must not claim more than the facts do; keep it unless it is wrong. No URLs, no em dashes, and none of the constructions "not just X", "isn't just", "more than just" or "it's not X, it's Y". Don't add a CVE ID, version or number that isn't in the draft or the facts. Don't write that anything was corrected; readers never saw the draft.
+Keep the same ## headings, the same stories, the same voice, the italic closing line as the last line. Corrections must fit: the body stays under {max(k['words'], len(content.split()))} words, so write each fix as tightly as the line it replaces and add only details a defender will act on. Never drop a correct point just to add another.{' Keep ## Today' + chr(39) + 's Action to six items at most. Every product an item names keeps its own step; if space is short, cut the least urgent item whole.' if kind == 'note' else ''} Where an action ends with a story number in square brackets, keep it; code turns it into a link. The headline must be 40 to 70 characters and must not claim more than the facts do; keep it unless it is wrong. No URLs, no em dashes, and none of the constructions "not just X", "isn't just", "more than just" or "it's not X, it's Y". Don't add a CVE ID, version or number that isn't in the draft or the facts. Don't write that anything was corrected; readers never saw the draft.
 
 {_REPLY_FORMAT.format(meta='''HEADLINE: the headline
 SUMMARY: the one-sentence summary
@@ -335,7 +335,7 @@ def check_revision(draft, revised, facts, max_words=330):
     return problems
 
 
-def _revise(client, generate, prompt, judge, *, label, **kwargs):
+def _revise(client, generate, prompt, judge, *, label, on_failure="the draft goes on unchecked. Read it against its sources.", **kwargs):
     """Ask, judge, and ask once more with the problems listed. judge(parsed)
     returns (blocking, minor) problem lists. Returns the parsed reply to
     publish, or None to keep the draft."""
@@ -362,8 +362,7 @@ def _revise(client, generate, prompt, judge, *, label, **kwargs):
         ask = (prompt + "\n\nYour previous reply had these problems: " + "; ".join(blocking + minor)
                + ". Fix them and reply again in full, in the same form. Your previous reply:\n\n" + raw)
     if best is None:
-        print(f"::warning::{label}: the check could not produce a usable revision, so the draft "
-              "was published unchecked. Read it against its sources.")
+        print(f"::warning::{label}: no usable revision came back, so {on_failure}")
         return None
     for c in best[0]:
         print(f"[{label}]   {c}")
@@ -371,9 +370,10 @@ def _revise(client, generate, prompt, judge, *, label, **kwargs):
 
 
 def fact_check(client, generate, kind, headline, summary, content, cited_articles,
-               quality_problems=None, today=None, extra=()):
+               quality_problems=None, today=None, extra=(), keep=None):
     """Return (headline, summary, content), corrected against the full facts,
-    or the originals if the check can't be done safely."""
+    or the originals if the check can't be done safely. The facts go into the
+    list passed as keep, for the editor in chief."""
     from datetime import datetime
     k = KINDS[kind]
     original = (headline, summary, content)
@@ -383,6 +383,8 @@ def fact_check(client, generate, kind, headline, summary, content, cited_article
     except Exception as e:
         print(f"[fact_check] fact gathering failed: {e}")
         facts = ""
+    if keep is not None:
+        keep.append(facts)
     if not facts:
         print("::warning::fact_check: no source facts could be fetched, so the draft was published unchecked.")
         return original

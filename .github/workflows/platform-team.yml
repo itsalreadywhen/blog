@@ -48,7 +48,7 @@ jobs:
         run: |
           git config user.name "itsalreadywhen-bot"
           git config user.email "actions@github.com"
-          git add _field_notes _posts _rtfm _data/corrections.yml
+          git add _field_notes _posts _rtfm _data/corrections.yml scraper/sign_offs.json
           git diff --staged --quiet && exit 0
           python scraper/check_front_matter.py
           git commit -m "Correction $(TZ='America/Denver' date +'%Y-%m-%d')"

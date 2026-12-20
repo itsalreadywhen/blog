@@ -94,6 +94,9 @@ ACCURACY
 Corrected after running: {len(changed)}
 {lines([b['title'] + ': ' + b['corrected'] for b in changed], '')}
 
+THE ISSUE, FIELD NOTE AND RTFM (the editor in chief reads each one before it runs)
+{chr(10).join(wire.longer_pieces(since.isoformat())) or 'None ran in this stretch.'}
+
 BIG NEWS WE MISSED
 {lines([e['title'] for e in missed], 'None the team knows of.')}
 {"Caught late by the editor in chief and sent to the team:" + chr(10) + lines([e['title'] for e in put_back], '') if put_back else ''}

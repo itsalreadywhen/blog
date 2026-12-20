@@ -110,10 +110,10 @@ def from_x(days):
     posts = []
     for t in found:
         keys = (t.attachments or {}).get("media_keys", [])
-        if not keys:  # thread parts and link replies; corrections are kept
-            if NOTICE.match(t.text):
-                parent = next((r.id for r in t.referenced_tweets or [] if r.type == "replied_to"), "")
-                posts.append({"channel": "X", "at": t.created_at, "text": seen(t), "id": str(t.id), "notice": True, "reply_to": str(parent)})
+        if not keys:  # corrections, and the later parts of our own threads
+            parent = next((r.id for r in t.referenced_tweets or [] if r.type == "replied_to"), "")
+            if NOTICE.match(t.text) or parent:
+                posts.append({"channel": "X", "at": t.created_at, "text": seen(t, own=False), "id": str(t.id), "notice": bool(NOTICE.match(t.text)), "reply_to": str(parent)})
             continue
         m = t.public_metrics
         posts.append({"channel": "X", "id": str(t.id), "at": t.created_at, "text": seen(t, own=False), "views": m["impression_count"],
@@ -196,6 +196,13 @@ def collect(days):
             best["social"].setdefault(p["channel"], []).append(p)
         else:
             problems.append(f"{p['channel']}, {p['at']:%B %d}: this post matches no page on the site: {p['text'][:90]!r}")
+    whole = {(p["channel"], p["id"]): p for s in site for ps in s["social"].values() for p in ps}
+    for p in sorted((p for p in posts if p.get("reply_to") and not p.get("notice")), key=lambda p: p["at"]):
+        first = whole.get((p["channel"], p["reply_to"]))  # the rest of a thread says things too, so it is read with its first post
+        if first and len(p["text"]) > 60:
+            first["text"] += f"\n(next in the thread) {p['text']}"
+        if first:
+            whole[p["channel"], p["id"]] = first
     for s in site:  # a post we already corrected in public is settled
         dated = f"our {s['date']:%B} {s['date'].day} post"
         for n in notices:

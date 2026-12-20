@@ -51,7 +51,7 @@ jobs:
         run: |
           git config user.name "itsalreadywhen-bot"
           git config user.email "actions@github.com"
-          git add _rtfm/ scraper/rtfm_topics.yml
+          git add _rtfm/ scraper/rtfm_topics.yml scraper/sign_offs.json
           if git diff --staged --quiet; then
             echo "published=false" >> "$GITHUB_OUTPUT"
           else

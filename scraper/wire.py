@@ -2103,6 +2103,16 @@ SAID SO FAR:
     return "\n".join(said)
 
 
+def longer_pieces(since):
+    """The boss's rulings on the Issue, the Field Note and the RTFM (sign_off.py), and corrections to them."""
+    try:
+        rows = json.loads((NOTES.parent / "sign_offs.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    return [f"- {r['kind']}, {r['decision']}: {r['title']}. {r['why']}" + (f" Asked for: {'; '.join(r['changes'])}" if r["changes"] else "")
+            for r in rows if r["at"] > since]
+
+
 def platform_report(now):
     """What yesterday's check of the site, X, Bluesky and Mastodon found (platform_team.py). {} if it didn't run."""
     try:
@@ -2126,6 +2136,9 @@ def review(team, now):
 
 THE DAY'S RECORD:
 {text([f"- {e['what']} | {e['title']} | {e['detail']}" for e in log])}
+
+THE LONGER PIECES (the Issue, the Field Note, the RTFM) YOU RULED ON, AND ANY CORRECTED SINCE. You answer for these too:
+{text(longer_pieces(since))}
 
 MESSAGES BETWEEN COLLEAGUES:
 {text([f"- {m['from']} to {m['to']}: {m['text']}" for m in state["messages"] if m["at"] > since and m["to"] != "team"][-40:])}

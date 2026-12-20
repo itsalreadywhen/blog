@@ -20,6 +20,7 @@ import anthropic
 from claude_client import generate
 from note_quality import HOUSE_STYLE
 from fix_facts import check_standards
+import sign_off
 from resources import build_related_section
 
 TOPICS_PATH = Path(__file__).parent / "rtfm_topics.yml"
@@ -67,7 +68,7 @@ Rules:
 - Do not use em dashes (—) anywhere in the text. Use periods, commas, or parentheses instead
 - Avoid the stock constructions "not just X", "isn't just", "more than just" and "it's not X, it's Y"; say the thing directly
 {HOUSE_STYLE}
-- Cite standards by name and describe what they say; never cite section, page or paragraph numbers, and never quote wording you are not certain appears in the document
+{sign_off.coaching()}- Cite standards by name and describe what they say; never cite section, page or paragraph numbers, and never quote wording you are not certain appears in the document
 - End with a single italicized sign-off line that fits the brand voice
 
 Also provide, on the very first line before the article content, a one-sentence summary (for the blog index) prefixed with "SUMMARY:" — this will be stripped from the post.
@@ -151,6 +152,8 @@ def main():
 
     # F16: the December 9 piece called a revoked CISA directive current.
     summary, content = check_standards(client, generate, topic, summary, content)
+    # Nothing runs without the editor in chief.
+    _, summary, content = sign_off.sign_off(client, generate, "rtfm", topic["topic"], summary, content, max_words=1800)
 
     filepath = write_post(topic, summary, content)
 

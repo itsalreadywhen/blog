@@ -18,6 +18,7 @@ from zoneinfo import ZoneInfo
 from pathlib import Path
 import re
 import anthropic
+import sign_off
 import wire
 from claude_client import generate
 from note_quality import HOUSE_STYLE, headline_case
@@ -68,23 +69,19 @@ def get_todays_articles(conn, now=None):
     return rows
 
 
-def from_the_wire(now=None, briefs=None):
+def from_the_wire(now=None, briefs=None, hours=25):
     """(items, briefs behind them). An item is a row like the database's: title, url, source, category,
-    summary, published_at. Today's stories first, then exploited flaws the Wire has not covered."""
+    summary, published_at. Urgent stories first, then exploited flaws the Wire has not covered."""
     now = now or datetime.now(timezone.utc)
     briefs = wire.published() if briefs is None else briefs
-    new = [b for b in briefs if now - timedelta(hours=25) <= b["date"] <= now]
+    new = [b for b in briefs if now - timedelta(hours=hours) <= b["date"] <= now]
     if not new:
         return [], []
     new.sort(key=lambda b: (not b.get("urgent"), b["date"]))
     rows = []
     for b in new:
-        cm = b.get("countermeasures") or {}
         rows.append((b["title"], f"/wire/{b['date']:%Y/%m/%d}/{b['id'][11:]}/", "the Wire", "act today" if b.get("urgent") else b.get("beat", "news"),
-                     " ".join(x for x in (b["summary"], f"Advised: {b['action']}" if b.get("action") else "", b.get("status", ""),
-                                          f"Flaws: {', '.join(b['cves'])}." if b.get("cves") else "",
-                                          f"Hunting steps: {' '.join(cm['steps'])}" if cm.get("steps") else "",
-                                          f"Corrected, {b['corrected']}" if b.get("corrected") else "") if x), f"{b['date']:%Y-%m-%d %H:%M} UTC"))
+                     sign_off.told(b), f"{b['date']:%Y-%m-%d %H:%M} UTC"))
     told = " ".join(" ".join([b["title"], b["summary"], *b.get("cves", []), *(s["title"] + s["url"] for s in b["sources"])]) for b in briefs)
     told += " ".join(earlier_notes(3))
     for a in wire.kev_articles(now):
@@ -205,7 +202,7 @@ Rules:
 - Do not use em dashes (—) anywhere in the text. Use periods, commas, or parentheses instead
 - Avoid the stock constructions "not just X", "isn't just", "more than just" and "it's not X, it's Y"; say the thing directly
 {HOUSE_STYLE}
-- End with a single italicized one-line sign-off that fits the brand voice
+{sign_off.coaching()}- End with a single italicized one-line sign-off that fits the brand voice
 
 Also provide, on the very first line before the content, a one-sentence summary (for the blog index and the social posts) prefixed with "SUMMARY:". Say what to act on this morning, in under 35 words. This line will be stripped from the post.
 
@@ -356,10 +353,14 @@ def main():
     # F15/F16: check the headline, summary and body against the official records
     # and the full cited articles, not just the teasers the draft came from.
     used = [i for i in dict.fromkeys(src_idx + [int(n) for m in _MARK.findall(content) for n in re.findall(r"\d+", m)]) if 1 <= i <= len(articles)]
+    facts = []
     cited = original_sources([briefs[i - 1] for i in used]) if briefs else [articles[i - 1] for i in used][:8]
     headline, summary, content = fact_check(client, generate, "note", headline, summary,
                                             content, cited, _quality_problems,
-                                            extra=official_records([briefs[i - 1] for i in used]) if briefs else ())
+                                            extra=official_records([briefs[i - 1] for i in used]) if briefs else (), keep=facts)
+    # Nothing runs without the editor in chief. A held note fails the run, and the next hour's run starts over.
+    headline, summary, content = sign_off.sign_off(client, generate, "note", headline, summary, content, facts[0],
+                                                   sign_off.lately(2), max_words=460, quality=_quality_problems)
 
     content = link_items(content, articles)
     records = build_resources_section(content, heading="## Resources")  # for the flaws the note is about, not the whole deadline list

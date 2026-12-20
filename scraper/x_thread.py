@@ -31,6 +31,7 @@ BARE_SITE = re.compile(r"(?<![\w@./:\u2060-])(?:[a-z0-9-]+\.)+(?:com|net|org|io|
 
 
 def _plain(line):
+    line = re.sub(r"\s*\((?:\[full story\]|full stories:)[^\n]*?\)\)", "", line)  # links to the Wire mean nothing in a post
     line = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", line)     # links -> text
     line = re.sub(r"[*_`]+", "", line)                          # bold/italic/code
     return re.sub(r"\s+", " ", line).strip()

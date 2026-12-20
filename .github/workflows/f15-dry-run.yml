@@ -13,6 +13,10 @@ on:
         description: "Commit to read the posts from (e.g. one before a correction)"
         required: true
         default: "main"
+      boss:
+        description: "Ask the editor in chief to rule on it instead (scraper/sign_off.py)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -40,11 +44,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           POSTS: ${{ inputs.posts }}
           AT: ${{ inputs.at }}
+          BOSS: ${{ inputs.boss }}
         run: |
           gh release download db-backup -p articles.db -D /tmp
           git fetch --quiet --depth 1 origin "$AT"
           for post in $POSTS; do
             git show "FETCH_HEAD:$post" > "/tmp/$(basename "$post")"
+            if [ "$BOSS" = "true" ]; then python scraper/sign_off.py "/tmp/$(basename "$post")" || echo "::warning::$post failed"; continue; fi
             python scraper/fix_facts.py "/tmp/$(basename "$post")" /tmp/articles.db || echo "::warning::$post failed"
             echo
           done

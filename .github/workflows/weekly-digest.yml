@@ -98,7 +98,7 @@ jobs:
         run: |
           git config user.name "itsalreadywhen-bot"
           git config user.email "actions@github.com"
-          git add _posts/
+          git add _posts/ scraper/sign_offs.json
           if git diff --staged --quiet; then
             echo "published=false" >> "$GITHUB_OUTPUT"
           else

@@ -23,12 +23,14 @@ from pathlib import Path
 import requests
 import yaml
 
+import sign_off
+from field_note import original_sources
 from fix_facts import _draft_from_post, _figures, CVE_RE, VERSION_RE, gather_facts, nvd_facts
 
 ROOT = Path(__file__).parent.parent
 LEDGER = ROOT / "_data" / "corrections.yml"
 MAX_A_DAY = 2            # more than this at once means something bigger is wrong: stop and tell the publisher
-RECHECK_DAYS = (1, 4)    # old enough for the facts to settle, young enough to matter
+RECHECK_DAYS = (0, 4)    # the same day, while people are still acting on it
 CHANNELS = ["X", "Bluesky", "Mastodon"]
 SOCIAL_MAX = 200
 _S = {"type": "string"}
@@ -51,8 +53,9 @@ RULING = obj(approve={"type": "boolean"}, why=_S, note=_S, social=_S, lesson=_S)
 STANDARD = """What each verdict means:
 - "right": nothing a reader would need corrected. This is the usual answer
 - "minor": wording, a typo, or a rounding that misleads nobody. No public notice
-- "correct": a fact is false or misleading, or advice would fail or leave a defender exposed, but the piece as a whole stands
+- "correct": a fact is false or misleading, or advice would fail or leave a defender exposed, but the piece as a whole stands. An action that leaves out a step the maker requires, or names only some of the affected versions as if they were all, is this kind of error: a reader who followed it would think they were safe
 - "retract": the main claim itself is false, so that fixing sentences would leave nothing true to say. Very rare. A wrong detail in a true story is never a retraction
+THE WIRE'S RECORD, when there is one, is our own checked reporting on the same stories. Where it and the page disagree, one is wrong: settle it from the maker's page or the official record, and quote that as evidence, never the Wire.
 News that came out after publication is not an error, unless the piece now tells a defender to do something harmful. Something the facts don't mention is not an error. An opinion, a joke or a prediction is not an error.
 When sources disagree, the vendor's own advisory and the official CVE record outrank any news article. If either of them supports what we published, we were not wrong, whatever the article says."""
 
@@ -347,6 +350,12 @@ def repost_missing(site, channels, now, live):
 
 
 # --- the day's work ---------------------------------------------------------------------
+def on_the_wire(page):
+    """What the newsroom itself reported around the time of this page."""
+    end = datetime.combine(page["date"], datetime.min.time(), timezone.utc) + timedelta(days=2)
+    return sign_off.lately({"issue": 9}.get(page["kind"], 4), end)
+
+
 def work(ask, client, data, site, channels, findings, now, live, pages=None):
     """Every case from start to finish. Returns the cases, and keeps them in data."""
     day, cases = f"{now:%B} {now.day}", []
@@ -370,9 +379,12 @@ def work(ask, client, data, site, channels, findings, now, live, pages=None):
                 facts = f"{page['title']}\n{page['summary']}\n{page['draft']}"
             else:
                 cited = _draft_from_post(page["path"].read_text(encoding="utf-8"))[2]
-                facts = page.get("facts") or gather_facts(f"{page['title']}\n{page['summary']}\n{page['draft']}", cited[:12], max_cves=8)
+                ours = on_the_wire(page)
+                more = [s for s in original_sources([b for b in ours if set(b.get("cves") or []) & set(CVE_RE.findall(page["draft"]))], 12) if s[1] not in {c[1] for c in cited}]
+                facts = page.get("facts") or gather_facts(f"{page['title']}\n{page['summary']}\n{page['draft']}", cited[:12] + more, max_cves=15,
+                                                          extra=["THE WIRE'S RECORD:\n" + sign_off.record_of(ours)] if ours else ())
             if not facts:
-                print(f"::warning::The standards desk could not read the sources of one page")
+                print("::warning::The standards desk could not read the sources of one page")
                 continue
             r = examine(ask, client, page, facts, now, mismatch)
             if whole and page["url"] not in read:
@@ -404,6 +416,8 @@ def work(ask, client, data, site, channels, findings, now, live, pages=None):
                 done += 1
             if case["status"] == "done":
                 carry_out(case, page, day)
+                if case["lesson"]:  # whoever writes the next one reads this first
+                    sign_off.remember({"field_note": "note"}.get(page["kind"], page["kind"]), page["title"], case["verdict"], case["what_was_wrong"], lesson=case["lesson"], at=now)
             case["date"] = str(case["date"])
             case.pop("official")
             cases.append(case)

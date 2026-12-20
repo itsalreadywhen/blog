@@ -2,9 +2,9 @@
 import sys, json, shutil; sys.path.insert(0, 'scraper')
 from datetime import datetime, timezone, timedelta, date
 from pathlib import Path
-import wire, field_note as fn, fix_facts
+import wire, field_note as fn, fix_facts, sign_off
 T = Path('../ftest'); shutil.rmtree(T, ignore_errors=True); (T/'_wire').mkdir(parents=True); (T/'_field_notes').mkdir()
-wire.WIRE_DIR = T/'_wire'; fn.NOTES_DIR = T/'_field_notes'
+sign_off.FILE = T/'sign_offs.json'; wire.WIRE_DIR = T/'_wire'; fn.NOTES_DIR = T/'_field_notes'
 now = datetime.now(timezone.utc).replace(microsecond=0); today = datetime.now(fn.MT).date()
 def brief(h, title, **k):
     d = now - timedelta(hours=h)
@@ -42,6 +42,7 @@ SOURCES: 1, 3
 def generate(c, p, label='', **k):
     asked.append((label, p))
     class R: stop_reason = 'end_turn'
+    if label == 'sign_off': return json.dumps(dict(decision='run', why='fine', changes=[], lesson='')), R
     if label == 'fact_check':
         assert '[1]' in p and 'square brackets' in p
         return 'CHANGES:\n- none\nHEADLINE: Acme Gateways Need Version 4.5.6 This Morning\nSUMMARY: Patch Acme gateways first, then check for Brook boxes.\nBODY:\n' + NOTE.split('\n\n', 1)[1], R
@@ -66,4 +67,5 @@ class RQ:
 class SS:
     def get(self, *a, **k): return RQ()
 x = _at('https://a.test', SS()); assert len(x) <= fix_facts.MAX_ARTICLE_CHARS and '10.3.0.105' in x and 'Paragraph 0 ' in x
+assert [a for a, _ in asked] == ['field_note', 'fact_check', 'sign_off'] and sign_off.load()[-1]['kind'] == 'note'
 print('FIELD NOTE OK')

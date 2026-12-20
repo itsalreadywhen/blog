@@ -4,7 +4,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent)); FIX=Path(__file__).resolve().parent/'fixtures'
 from datetime import datetime,timezone,date
 import yaml, standards_desk as D, platform_team as P
-T=Path('dtest'); shutil.rmtree(T,ignore_errors=True); T.mkdir(); D.LEDGER=T/'_data/corrections.yml'
+T=Path('dtest'); shutil.rmtree(T,ignore_errors=True); T.mkdir(); D.LEDGER=T/'_data/corrections.yml'; D.sign_off.FILE=T/'sign_offs.json'
 src=FIX/'2026-12-18-field-note.md'; raw=src.read_text(encoding='utf-8')
 now=datetime(2026,12,19,17,30,tzinfo=timezone.utc)
 FACTS='The vendor says the flaw affects version 9.1.5 and earlier, and that version 9.1.6 fixes the problem for all customers. Attackers used it.'
