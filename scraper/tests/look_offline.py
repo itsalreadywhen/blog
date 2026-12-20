@@ -50,6 +50,11 @@ s6 = new(pending=[row(7), row(8), row(7, "b")]); W.drop_told(s6, briefs); assert
 # what this pass just ran is on the list the boss checks against
 import inspect; assert "boss_rounds(team, published()," in inspect.getsource(W.run)
 
+# a repeat never goes out on social; an update does
+import wire_social as S
+one, two = {"date": now, "sources": [{"url": "https://n.test/1"}]}, {"date": now + timedelta(minutes=7), "sources": [{"url": "https://n.test/1"}]}
+assert S.repeats(two, [one, two]) and not S.repeats(one, [one, two]) and not S.repeats({**two, "update_of": "x"}, [one, two]) and not S.repeats({"date": now}, [one, {"date": now - timedelta(1)}])
+
 # links
 W.vendor_pages = lambda s: PAGES
 W.listed_page = lambda s: []

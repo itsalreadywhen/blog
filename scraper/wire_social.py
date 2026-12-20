@@ -194,6 +194,12 @@ def wanted(order, b):
     return order == "every story" or (order == "urgent stories only" and bool(b.get("urgent")))
 
 
+def repeats(b, briefs):
+    """A brief resting on the same lead article as an earlier one, and not an update: readers have had it."""
+    lead = lambda x: (x.get("sources") or [{}])[0].get("url")
+    return not b.get("update_of") and bool(lead(b)) and any(o["date"] < b["date"] and lead(o) == lead(b) for o in briefs)
+
+
 def post_new(state, briefs, now, dry, wait=240, save=lambda: None):
     """A try is written down before it is made and its result right after, so a run that is cut off leaves a
     trace. Where the record can't say whether a post went out, we look on the network before posting."""
@@ -205,7 +211,7 @@ def post_new(state, briefs, now, dry, wait=240, save=lambda: None):
     for b in sorted(briefs, key=lambda b: (not b.get("urgent"), -state.get("ranks", {}).get(b["id"], 3))):  # urgent first, then the most important
         row = posted.get(b["id"], {})
         todo = [c for c in CHANNELS if c not in row.get("ids", {}) and row.get("tries", {}).get(c, 0) < MAX_TRIES]
-        if b.get("corrected") or not wanted(order, b) or not timedelta(0) <= now - b["date"] <= FRESH or not todo:
+        if b.get("corrected") or repeats(b, briefs) or not wanted(order, b) or not timedelta(0) <= now - b["date"] <= FRESH or not todo:
             continue
         new = lambda: {"at": now.isoformat(), "urgent": bool(b.get("urgent")), "ids": {}, "tries": {}}
         known = b["id"] in fresh_ids or b["id"] in posted and not posted[b["id"]].get("unsure")
