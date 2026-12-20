@@ -1,28 +1,4 @@
 {
- "boss": [
-  {
-   "note": "Rule the same way twice on the same sentence, unless the facts changed. If you change your mind, say which fact changed it.",
-   "why": "Merged from the practice rounds.",
-   "since": "2026-12-19",
-   "by": "boss",
-   "repeats": 0
-  },
-  {
-   "note": "Change one thing at a time and let an order run to its date. Reverse it early only when errors reach readers.",
-   "why": "Merged from the practice rounds.",
-   "since": "2026-12-19",
-   "by": "boss",
-   "repeats": 0
-  },
-  {
-   "note": "When too few stories run, look at what is waiting and what money is unspent before blaming a slow news day.",
-   "why": "Merged from the practice rounds.",
-   "since": "2026-12-19",
-   "by": "boss",
-   "repeats": 0
-  }
- ],
- "standards": [],
  "desk": [
   {
    "note": "File a different vendor's flaw as its own brief. An update slot carries only new facts about the earlier story's own subject.",
@@ -102,9 +78,10 @@
   {
    "since": "2026-12-20",
    "by": "boss",
-   "repeats": 0,
-   "note": "For every date and status, find the source sentence that gives it; confirm it names that exact event or stage, and that each status carries its update's date in past tense. Write explicit dates, never relative ones like 'the same day'.",
-   "why": "Sharpened with the reporter's own fix after 'same day' pointed to the wrong date twice and a first-access date was stretched to a later stage."
+   "repeats": 1,
+   "note": "For every date, quote the source clause and confirm the date attaches to the same verb and event in my sentence; if the source's grammar is ambiguous, tie it to the event the source names first.",
+   "why": "I attached the source's date to the wrong event, treating the investigation start date as when the errors occurred, without rereading which verb the date modified.",
+   "last": "2026-12-20"
   },
   {
    "since": "2026-12-20",
@@ -180,5 +157,29 @@
    "by": "engineer",
    "repeats": 0
   }
- ]
+ ],
+ "boss": [
+  {
+   "note": "Rule the same way twice on the same sentence, unless the facts changed. If you change your mind, say which fact changed it.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "boss",
+   "repeats": 0
+  },
+  {
+   "note": "Change one thing at a time and let an order run to its date. Reverse it early only when errors reach readers.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "boss",
+   "repeats": 0
+  },
+  {
+   "note": "When too few stories run, look at what is waiting and what money is unspent before blaming a slow news day.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "boss",
+   "repeats": 0
+  }
+ ],
+ "standards": []
 }
