@@ -2385,6 +2385,14 @@ LOOK_SCHEMA = _schema(stories={"type": "array", "items": _schema(
     urgent={"type": "boolean"}, importance={"type": "integer", "enum": [1, 2, 3, 4, 5]}, why=_STR, to_reporter=_STR)})
 
 
+def drop_told(state, briefs):
+    """A waiting story whose lead article a brief already rests on has been told. An update says which brief it updates."""
+    told = {s["url"] for b in briefs for s in b.get("sources") or []}
+    for s in [s for s in state["pending"] if not s["update_of"] and s["articles"][0]["url"] in told]:
+        state["pending"].remove(s)
+        print(f"[wire:desk] already told, off the list: {s['articles'][0]['title']}")
+
+
 def look_due(state, now):
     last = state.get("looked_at")
     return not last or now - datetime.fromisoformat(last) >= timedelta(hours=LOOK_HOURS) or (
@@ -2599,6 +2607,7 @@ def run(client, state, now, articles=None, pool=None):
             state["skipped"] += [a for a in fresh if a["id"] not in chosen | team.joined]
         state["pending"] = sorted(state["pending"] + picks, key=lambda s: not s["urgent"])
 
+    drop_told(state, briefs)
     stale, stale_urgent = [(now - timedelta(hours=h)).isoformat() for h in (24, 36)]
     queue, wrote = [s for s in state["pending"] if s["since"] > (stale_urgent if s["urgent"] or s.get("importance", 3) >= 4 else stale)], []
     for s in state["pending"]:
@@ -2675,7 +2684,7 @@ def run(client, state, now, articles=None, pool=None):
         print(f"::warning::The Wire reached its ${MAX_DOLLARS_PER_DAY:.2f} limit for {team.day}; "
               f"{len(keep)} stories wait for tomorrow.")
     else:
-        boss_rounds(team, briefs, pool or articles, now)
+        boss_rounds(team, published(), pool or articles, now)  # read again: what this pass just ran counts as covered
         learn_all(team)
     print(f"[wire] published {len(wrote)}, waiting {len(keep)}, this pass ${team.spent - start:.2f}, "
           f"today ${team.spent:.2f}")

@@ -44,6 +44,12 @@ assert len(s4["boss_read"]) == 3 and len(s4["pending"]) == 3 and W.look_due(s4, 
 W.look_past_the_desk(team(s4, [([1], 4)]), [], pool, now); assert "Story 23\n" in asked[-1] and "| Story 20\n" not in asked[-1] and len(s4["boss_read"]) == 10 and not W.look_due(s4, now)
 s5 = new(costs={f"{now:%Y-%m-%d}": {"lookback": [4, 0.5]}}); W.look_past_the_desk(team(s5, [([1], 4), ([2], 4), ([3], 4)]), [], pool, now); assert not W.look_due(s5, now)
 
+# a story that has run is off the list, unless it is an update
+row = lambda n, u="": {"articles": [art(n, 1)], "update_of": u}
+s6 = new(pending=[row(7), row(8), row(7, "b")]); W.drop_told(s6, briefs); assert [(s["articles"][0]["id"], s["update_of"]) for s in s6["pending"]] == [("a8", ""), ("a7", "b")]
+# what this pass just ran is on the list the boss checks against
+import inspect; assert "boss_rounds(team, published()," in inspect.getsource(W.run)
+
 # links
 W.vendor_pages = lambda s: PAGES
 W.listed_page = lambda s: []
