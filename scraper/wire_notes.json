@@ -72,10 +72,10 @@
   {
    "since": "2026-12-19",
    "by": "boss",
-   "repeats": 3,
-   "note": "Write the action last, only from guidance a cited source states. Point to a fix or advisory only if the facts show one, keep every required step, and name prerequisites first.",
-   "why": "I wrote actions from habit, not the source. I pointed readers to an advisory and fixes that were absent from the facts, and dropped half of a required action.",
-   "last": "2026-12-19"
+   "repeats": 4,
+   "note": "Write the action last, only from cited guidance; cite fixes only if shown; keep every step, prerequisites first; make it work for every affected version, unsupported included; call workarounds partial unless stated complete.",
+   "why": "I wrote the action for supported branches only and presented a workaround as complete. I didn't check it against every affected version or against the sources' stated limits.",
+   "last": "2026-12-20"
   }
  ],
  "checker": [
