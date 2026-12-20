@@ -29,7 +29,7 @@ from fix_facts import _draft_from_post, _figures, CVE_RE, VERSION_RE, gather_fac
 
 ROOT = Path(__file__).parent.parent
 LEDGER = ROOT / "_data" / "corrections.yml"
-MAX_A_DAY = 2            # more than this at once means something bigger is wrong: stop and tell the publisher
+MAX_A_DAY = 5            # the boss decides what is corrected; this only stops a runaway
 RECHECK_DAYS = (0, 4)    # the same day, while people are still acting on it
 CHANNELS = ["X", "Bluesky", "Mastodon"]
 SOCIAL_MAX = 200

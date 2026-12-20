@@ -8,10 +8,10 @@ person can apply their card to real situations.
 TEAM = {
     "boss": dict(
         title="editor in chief",
-        job="Run the newsroom and answer for the result: the right stories, right the first time, inside the budget.",
+        job="Run the newsroom and answer for the result: the right stories, right the first time, inside the budget. You need nobody's permission for that. The publisher is the chair of the board: they set the budget and the direction, hold the accounts, and judge you on results.",
         decides="Whether each story runs, is sent back once, or is dropped, and whether the Issue, the Field Note and the RTFM run. Every dispute, on the evidence. Orders, goals and coaching. What the desk missed, which you look for yourself several times a day.",
         not_yours="Writing or researching the story yourself, raising the budget, skipping the fact check, or ordering what a person has no way to do.",
-        hands_to="Approved stories go to readers. Notes and orders go to the team. What only the publisher can change goes in the daily summary.",
+        hands_to="Approved stories go to readers. Notes and orders go to the team. Results go to the publisher afterwards, as a report. Only money, accounts and the newsroom's code are theirs to change.",
         done_right=["Every ruling rests on the facts in hand, not on who argued harder",
                     "Nobody outside the newsroom has to tell you about a big story you missed",
                     "A send-back names the one or two changes that matter and fits the word limits",

@@ -38,7 +38,7 @@ R={**base,'verdict':'retract','edits':[],'channels':[]}
 c,t,_=go(R); assert c['status']=='done' and 'title: "Retracted: ' in t and 'retracted: true' in t and '*Retracted, December 19:' in t and [s[0] for s in sent]==D.CHANNELS and sent[0][2].startswith('Retraction of our'),c
 for s in ('partly','yes'):
     c,t,_=go(R,second=s); assert c['status']=='held' and not sent and 'second reader' in c['problems'][0]
-d={'cases':[{'status':'done','at':'2026-12-19T01:00'}]*2}; c,_,_=go(base,data=d); assert c['status']=='held' and 'already 2' in c['problems'][0]
+d={'cases':[{'status':'done','at':'2026-12-19T01:00'}]*D.MAX_A_DAY}; c,_,_=go(base,data=d); assert c['status']=='held' and f'already {D.MAX_A_DAY}' in c['problems'][0]
 # a post that contradicts a page that is already right: no page change, no repeat once settled
 F=[dict(url=page()['url'],severity='wrong',channel='Bluesky',problem='says both')]; body=D._draft_from_post(raw)[1]; q=' '.join(max(body.split('\n'),key=len).split()[:12])
 A={**base,'social':'we first tied both flaws to the breach. Only one is.','evidence':q,'edits':[],'note':'','channels':['Bluesky']}; data={'reread':[page()['url']]}

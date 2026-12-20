@@ -2166,7 +2166,7 @@ The team: the desk picks and groups stories, the researcher finds original and i
 - at most {MAX_NOTES} lines per role, each under {MAX_NOTE_WORDS} words, and fewer is better: people stop checking a long list. To add a line to a full list you must take one out. An empty list is fine
 - every rule belongs to one person, the one whose card it falls under. Never give two people the same check; code drops the second one
 - write a note only for a pattern: something that happened at least twice, or one error that reached readers. Say what to do, not what went wrong
-- ask only for what that person can do with what they have (see JOB CARDS). If the fix lies outside it, it isn't their failing: say in the summary that the process needs to change, so the publisher can change it. Drop any note in force that asks for the impossible or contradicts another
+- ask only for what that person can do with what they have (see JOB CARDS). If the fix lies outside it, it isn't their failing: give an order that changes the process, or assign the work to someone who can do it. Only a change to the code itself goes to the publisher. Drop any note in force that asks for the impossible or contradicts another
 - make it general. Never mention a specific story, company, CVE or link
 - a note may sharpen a rule and must never loosen one (accuracy, attribution, sourcing, length, no hype)
 - use the scoreboard to judge the notes already in force. Keep the ones that are working word for word, rewrite the ones that aren't, and drop those no longer needed. Give the evidence in "why"
@@ -2206,7 +2206,7 @@ THE PLATFORM CHECK below is code comparing the site with X, Bluesky and Mastodon
 
 In "summary", report on the day to the publisher in three to five plain sentences: how the team did, what you corrected and what you changed.
 
-"ask_publisher" goes to the top of the publisher's morning email. Use it only for something you cannot do or order yourself and the publisher can: more money, access, or a change to how the newsroom's code works. Write one question they can answer yes or no, with the reason, in under 50 words. Remarks on spending, coverage or the records belong in "summary". Most days there is nothing to ask: use "".
+"ask_publisher" goes to the top of the publisher's morning email. Use it only for something you cannot do or order yourself and the publisher can: more money, access, or a change to how the newsroom's code works. Never ask permission for something that is yours to decide: decide it, do it and report it. Write one question they can answer yes or no, with the reason, in under 50 words. Remarks on spending, coverage or the records belong in "summary". Most days there is nothing to ask: use "".
 
 JOB CARDS (what each person decides, can't do, and answers for):
 {json.dumps(grading(COACHED), indent=1)}
