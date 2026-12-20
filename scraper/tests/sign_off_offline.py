@@ -87,6 +87,7 @@ claude_client.generate = live; data = {'reread': ['u']}
 desk = lambda c, r, p, s, **k: jobs.append(p) or dict(verdict='right', what_was_wrong='', evidence='', edits=[], note='', social='', channels=[])
 for _ in range(2): D.work(desk, None, data, [page], {}, [], now, False)
 assert calls == ['sign_off'] and len(jobs) == 1 and 'WANTS THESE PUT RIGHT' in jobs[0] and 'The patch is missing' in jobs[0] and data['boss_read'] == ['u'], (calls, len(jobs))
+owed = {'boss_read': ['u'], 'cases': [dict(url='u', status='refused', page_wrong=True), dict(url='u', status='right')]}; assert D.unsigned(page, owed, now) and not D.unsigned(page, {'boss_read': ['u']}, now)
 S.remember('issue', 'Unsigned', 'run', 'fine', at=now); assert not D.unsigned(page, {}, now)
 S.FILE.write_text('[]', encoding='utf-8'); claude_client.generate = lambda *a, **k: ('no json', R); data = {}; D.work(desk, None, data, [page], {}, [], now, False); assert not data.get('boss_read') and data['reread'] == ['u']  # no answer: asked again
 # the rest of a thread is read with its first post

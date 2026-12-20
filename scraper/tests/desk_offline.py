@@ -47,7 +47,7 @@ c,_,_=go(A,findings=F,whole=False,settled=['Bluesky'],data={'reread':[page()['ur
 c,_,_=go({**base,'verdict':'right'}); assert c['status']=='right' and asked==['standards editor']
 c,t,_=go(base,ruling={**ok,'note':'This note first said 9.1 was fixed. The fix is 9.1.6.','social':'Correction: we first said 9.1.5 fixes it. It is 9.1.6.'}); assert c['status']=='done' and 'post: we first' in sent[0][2],c
 c,t,_=go(base,ruling={**ok,'note':''}); assert c['status']=='done' and c['note']==base['note']
-c,t,_=go(base,ruling={**ok,'note':'See https://x.test'}); assert c['status']=='held' and asked.count('boss')==2
+c,t,_=go(base,ruling={**ok,'note':'See https://x.test'}); assert c['status']=='held' and asked.count('boss')==4
 # the official record beats an article: a right number is never 'corrected'
 sc=dict(edits=[dict(find='CVE-2026-152654 (CVSS 9.8)',replace='CVE-2026-152654 (CVSS 9.6)')],note='This note first said 9.8. The score is 9.6.',evidence=Q); RN={**ok,'note':sc['note'],'social':''}; FACTS+=' It scored 9.6.'
 NVD['CVE-2026-152654']='CVSS 9.8 (psirt)'; c,t,_=go({**base,**sc,'channels':[]},ruling=RN); assert c['status']=='held' and 'official record supports' in ' '.join(c['problems']),c
@@ -64,4 +64,8 @@ c,_,data=go(base); D.REPLY['X']=lambda p,t:(sent.append(('X',p['id'],t)),'id')[1
 pg=page(); c=dict(base,verdict='correct'); one=D.new_page(pg,c,'December 19'); assert one.count('last_modified_at: ')==1
 pg['path'].write_text(one.replace('Vendor 9.1.6',w),encoding='utf-8'); assert D.new_page(pg,c,'December 20').count('last_modified_at: ')==1
 (T/'_posts').mkdir(); f=T/'_posts/2026-12-18-x.md'; f.write_text(raw,encoding='utf-8'); i=D.new_page(dict(pg,path=f),c,'December 19'); assert 'corrected_on: ' in i and 'last_modified_at' not in i
+# a refusal sends the correction back once, with the reason; the second version can run
+says=[{**ok,'approve':False,'why':'name the version'},ok]; asked.clear(); sent.clear(); seen=[]
+def ask2(c,role,prompt,schema,**k): asked.append(role); seen.append(prompt); return copy.deepcopy(base if role=='standards editor' else says.pop(0))
+pg=page(); c=D.work(ask2,None,{},[pg],D.CHANNELS,[],now,True,pages=[pg])[-1]; assert c['status']=='done' and asked==['standards editor','boss']*2 and 'meet this objection: name the version' in seen[2] and len(sent)==2,(c,asked)
 print('DESK OK')
