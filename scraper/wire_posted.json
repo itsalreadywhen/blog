@@ -415,5 +415,27 @@
    "Mastodon": 1
   },
   "x_link": "2026-12-19"
+ },
+ "2026-12-19-2102-alberta-says-about-350-000-people-may-be-affected-by-governm": {
+  "at": "2026-12-19T21:03:46.764523+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2134394496854966348"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n52fwk5yfx2g",
+    "cid": "bafyreiairaapvbhdatj65m5ta6cngrutfcwkaavecddcnnxpbszabtsue4"
+   },
+   "Mastodon": {
+    "id": "117815003118034537"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-19 day"
  }
 }
