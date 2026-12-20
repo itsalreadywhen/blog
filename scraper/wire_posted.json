@@ -644,5 +644,27 @@
    "Mastodon": 1
   },
   "x_link": "2026-12-20 night"
+ },
+ "2026-12-20-1451-advancedmd-shuts-down-ehr-and-e-prescribing-over-security-co": {
+  "at": "2026-12-20T14:52:46.127641+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2134663520461402470"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n54bo3lhvg2g",
+    "cid": "bafyreid3qmrlsbsmfm7etubooxultxpvsgn6nl42r32cord5nsvm65sjay"
+   },
+   "Mastodon": {
+    "id": "117819206581600491"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-20 day"
  }
 }
