@@ -2404,13 +2404,13 @@ def look_past_the_desk(team, briefs, articles, now):
     down or never saw it, and sends what readers need to the team. Each item is shown once."""
     state, since = team.state, (now - timedelta(days=3)).isoformat()
     ran = [b for b in briefs if b["date"] > now - timedelta(hours=MEMORY_HOURS)]
-    had = set(state.setdefault("boss_read", [])) | set(team.joined)
+    had = set(state.setdefault("boss_has_read", [])) | set(team.joined)
     used = {s["url"] for b in briefs for s in b.get("sources") or []} | {a["url"] for s in state["pending"] for a in s["articles"]}
     passed, showed = {a["id"] for a in state["skipped"]}, set(state.get("desk_saw", []))
     left = {a["id"]: a for a in [*state["skipped"], *articles] if a["published_at"] > since and a["published_at"] <= (now + timedelta(hours=1)).isoformat()
             and a["id"] not in had and a["url"] not in used and (a["id"] in passed or a["id"] not in showed)}
     left = sorted(left.values(), key=lambda a: a["published_at"], reverse=True)[:LOOK_AT_MOST]
-    full, taken, sent = False, set(), 0
+    full, again, taken, sent = False, False, set(), 0
     if left:
         listing = "\n".join(f"[{n}] {a['published_at'][:16]}Z | {a['source']} | {'the desk passed on it' if a['id'] in passed else 'the desk has not seen it'} | "
                             f"{a['title']}\n    {a['summary'][:200]}" for n, a in enumerate(left, 1))
@@ -2448,10 +2448,12 @@ NOT COVERED:
             team.log("desk_missed" if any(a["id"] in passed for a in arts) else "slipped_past", arts[0]["title"], s["why"])
             print(f"[wire:boss] sent to the team: {arts[0]['title']} ({s['why']})")
         state["pending"].sort(key=lambda s: not s["urgent"])
-        # three picks is the limit and not the end of the list: the rest is read again on the next pass, four looks a day at most this way
-        full = sent >= LOOK_PICKS and state["costs"].get(team.day, {}).get("lookback", [0])[0] < 4
-    state["boss_read"] = (state["boss_read"] + [a["id"] for n, a in enumerate(left, 1) if not full or n in taken])[-3000:]
-    if full:
+        # three picks is the limit and not the end of the list: the rest is read again, on the next pass
+        # up to four looks a day, and after that at the next regular one
+        full = sent >= LOOK_PICKS
+        again = full and state["costs"].get(team.day, {}).get("lookback", [0])[0] < 4
+    state["boss_has_read"] = (state["boss_has_read"] + [a["id"] for n, a in enumerate(left, 1) if not full or n in taken])[-3000:]
+    if again:
         state.pop("looked_at", None)
     else:
         state["looked_at"] = now.isoformat()
