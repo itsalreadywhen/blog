@@ -554,5 +554,39 @@
    }
   },
   "tries": {}
+ },
+ "2026-12-20-0430-redis-breach-exposed-backups-of-26-customer-databases": {
+  "at": "2026-12-20T06:56:41.260674+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2134517695135572223"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n53bbwj6cz2d",
+    "cid": "bafyreif6sdymcdlj5lzhong55ajm5kyxn7khvlped5cctkqkha4fkoyuje"
+   },
+   "Mastodon": {
+    "id": "117816928026903946"
+   }
+  },
+  "tries": {}
+ },
+ "2026-12-20-0608-1password-traces-customer-data-theft-to-fake-recruiter-s-cod": {
+  "at": "2026-12-20T07:53:18.172186+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2134532005891039341"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n53ehmloch2c",
+    "cid": "bafyreicr6eia33omszrjm5l2rmbvzlqrtl5kifhic5fz5ch7elzidzemge"
+   },
+   "Mastodon": {
+    "id": "117817151652493301"
+   }
+  },
+  "tries": {}
  }
 }
