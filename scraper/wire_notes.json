@@ -61,9 +61,9 @@
    "repeats": 0
   },
   {
-   "note": "Write every sentence fresh. Never reuse or closely paraphrase a source's headline, subhead, advisory or record text.",
-   "why": "No issue today; kept word for word.",
-   "since": "2026-12-19",
+   "note": "For each claim, find its source sentence and compare its strength and scope word by word: no inferred outcome, no dropped condition, no upgraded hedge or quantifier, no narrowed or widened set of affected systems.",
+   "why": "I wrote claims stronger than the source: inferred outcomes, dropped 'by default', upgraded 'multiple' to 'all' and 'may reduce' to 'mitigates', and narrowed scope the advisory gave wider.",
+   "since": "2026-12-21",
    "by": "reporter",
    "repeats": 0
   },

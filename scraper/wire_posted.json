@@ -621,7 +621,8 @@
     "id": "117817769978017350"
    }
   },
-  "tries": {}
+  "tries": {},
+  "x_link": "2026-12-20 day"
  },
  "2026-12-20-1037-oracle-patches-database-xml-db-flaw-allowing-code-execution": {
   "at": "2026-12-20T10:41:05.175253+00:00",
@@ -658,6 +659,28 @@
    },
    "Mastodon": {
     "id": "117819206581600491"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-20 day"
+ },
+ "2026-12-20-1921-abbott-mails-breach-notices-for-former-exact-sciences-cancer": {
+  "at": "2026-12-20T19:23:25.486782+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2134731673447043320"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n54qsdewaj2o",
+    "cid": "bafyreigqtdcimef7wjnstbk2kp3er4jduxqb6sxifwziaoe4qxshnbenva"
+   },
+   "Mastodon": {
+    "id": "117820271438934326"
    }
   },
   "tries": {
