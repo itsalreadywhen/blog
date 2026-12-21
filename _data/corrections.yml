@@ -1,3 +1,8 @@
+- date: December 21
+  kind: correction
+  title: Mitel Confirms Eight MiCollab and MiVoice Flaws Exploited in Attacks
+  url: /field-notes/2026/12/19/field-note/
+  text: Our card said 9.0 was the highest CVSS among the exploited Mitel flaws. The highest is 9.9, for CVE-2026-146868; CVE-2026-146888 is rated 9.0.
 - date: December 20
   kind: correction
   title: Mitel Confirms Eight MiCollab and MiVoice Flaws Exploited in Attacks

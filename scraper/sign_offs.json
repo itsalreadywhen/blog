@@ -37,5 +37,14 @@
    "Only the 4.25 branch fix is named. Fixed releases for the 4.24 and 4.23 branches are left out, and the posted patches apply against 4.25.3."
   ],
   "lesson": "When an action names fixed versions, list every branch the maker's advisory or our record names, or send readers to the advisory for all of them. Never name only some."
+ },
+ {
+  "at": "2026-12-21T20:50:51+00:00",
+  "kind": "note",
+  "title": "Mitel Confirms Eight MiCollab and MiVoice Flaws Exploited in Attacks",
+  "decision": "correct",
+  "why": "The X card said 9.0 was the highest CVSS score among the exploited Mitel flaws. The highest is 9.9, for CVE-2026-146868; the 9.0 score belongs to CVE-2026-146888.",
+  "changes": [],
+  "lesson": "Check every number and superlative on a card against the published page before it goes out, and confirm that words like highest, first or only are true across all the items covered."
  }
 ]
