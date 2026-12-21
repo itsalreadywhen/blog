@@ -98,6 +98,14 @@ wire.save_state(st,now); assert json.loads(wire.STATE.read_text(encoding='utf-8'
 # the platform check knows the Wire
 T.ROOT=tmp; pages=T.site_posts(now.date()-timedelta(days=2)); assert len(pages)==len(B) and all(p['draft'].strip() and p['kind']=='wire' for p in pages); print(pages[0]['url'])
 assert D.repost_missing([{**pages[0],'social':{}}],{'Mastodon':1},now+timedelta(days=1),True)==[]
+# every story of a pass is on the record after the real save, and stories found already posted don't take a new one's place
+four=[{**fresh[0],'id':f'pass-{i}','title':f'Pass story {i}','urgent':False,'sources':[]} for i in range(4)]; one,page=P.one,S.card
+P.one=lambda k,path:{'url':'u','tags':[],'title':path.stem}; S.card=lambda path,b:__file__; S.PER_PASS=3; sent.clear()
+v={**{'seen':{},'spend':{}},'last_pass':four[0]['date'].isoformat()}; S.post_new(v,four,now,False,save=lambda:wire.save_state(v,now)); wire.save_state(v,now)
+disk=json.loads(wire.STATE.read_text(encoding='utf-8'))['posted']; assert [len(disk[b['id']]['ids']) for b in four]==[3,3,3,0],disk
+OUT.update({c:[{'id':'9','cid':'q','text':b['title'],'at':b['date']} for b in four[:3]] for c in S.CHANNELS}); sent.clear()
+v={'seen':{},'spend':{}}; S.post_new(v,four,now,False,save=lambda:wire.save_state(v,now)); assert {i for _,i in sent}=={'pass-3'} and len(sent)==3,sent
+P.one,S.card=one,page
 S.send=real
 for b in fresh[:3]:
     post=P.one('wire',wire.WIRE_DIR/f"{b['id']}.md")

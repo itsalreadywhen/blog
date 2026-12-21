@@ -201,7 +201,9 @@ def save_state(state, now):
     state["budget_log"] = state.get("budget_log", [])[-60:]
     state["decisions"] = state.get("decisions", [])[-60:]
     state["files"] = dict(list(state.get("files", {}).items())[-80:])
-    state["posted"] = dict(list(state.get("posted", {}).items())[-300:])
+    posted = state.setdefault("posted", {})  # trimmed in place: wire_social.py is still writing to it
+    for k in list(posted)[:-300]:
+        del posted[k]
     fresh = STATE.with_suffix(".new")  # swapped in whole, so a run cut off here can't leave half a file
     fresh.write_text(json.dumps(state, indent=1), encoding="utf-8")
     os.replace(fresh, STATE)

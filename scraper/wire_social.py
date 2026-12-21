@@ -238,6 +238,7 @@ def post_new(state, briefs, now, dry, wait=240, save=lambda: None):
         row = posted.setdefault(b["id"], new())
         linked = gets_link(state, b, now)
         out += 1
+        before = dict(row["tries"])
         for c in todo:
             if c in down:
                 continue
@@ -268,6 +269,8 @@ def post_new(state, briefs, now, dry, wait=240, save=lambda: None):
             except Exception as e:
                 down.add(c)  # a network that is down or over its limit rests until the next pass
                 print(f"::warning::{c} did not take {b['id']}: {type(e).__name__}: {str(e)[:120]}")
+        if not down and row["tries"] == before:  # every post was already there, so nothing new took a place
+            out -= 1
 
 
 def correct(state, briefs, dry, now=None, save=lambda: None):
