@@ -852,5 +852,49 @@
    "Bluesky": 1,
    "Mastodon": 1
   }
+ },
+ "2026-12-21-1404-gemini-cli-other-open-source-builds-ran-attacker-code-from-u": {
+  "at": "2026-12-21T14:07:28.374475+00:00",
+  "urgent": true,
+  "ids": {
+   "X": {
+    "id": "2135014635598233655"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n56pmvxcyo23",
+    "cid": "bafyreick6iqyqxphf5e7bnf35twiiibdjgig62m6keiycf2hvqbjgjdp6m"
+   },
+   "Mastodon": {
+    "id": "117824692755782347"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-21 day"
+ },
+ "2026-12-21-1404-fake-ai-agent-skills-on-skills-sh-push-windows-infostealer-j": {
+  "at": "2026-12-21T14:07:28.374475+00:00",
+  "urgent": true,
+  "ids": {
+   "X": {
+    "id": "2135014653650485252"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n56pmzqp5c2f",
+    "cid": "bafyreif5ohhirhqwmkczxopbscoxdbblcv53akwmwezjzfbp5yowzoysnu"
+   },
+   "Mastodon": {
+    "id": "117824693033090276"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-21 day"
  }
 }
