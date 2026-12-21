@@ -25,5 +25,17 @@
   "why": "We said no PingAM fix was publicly confirmed and gave no patch step, but Ping's advisory SECADV202609 (login required) lists fixed versions for PingAM 8.1.1 and earlier. We also said Mitel's CVE-2026-146888 needs no login without saying the attacker must know an active conference call identifier.",
   "changes": [],
   "lesson": "When a vendor advisory is behind a login, never tell readers no fix exists; direct them to apply the vendor's fixes, name affected versions, and keep every condition the official record gives for exploitation."
+ },
+ {
+  "at": "2026-12-21T14:43:05+00:00",
+  "kind": "note",
+  "title": "Keycloak brokering flaw suspected in attacks; update to 26.8.3",
+  "decision": "sent back, then run",
+  "why": "Both requested fixes are in and match the record and the makers' pages. The VMware line adds the 8.0 build and points readers to Broadcom's advisory for other products. The Samba line names all three fixed branches, and the 15-CVE count matches samba.org's 4.25.4 release notes. The rest of the piece holds up against the facts.",
+  "changes": [
+   "The line leaves out the ESX 8.0 fix, so standalone vSphere 8 hosts have no path to a patch. It also omits Telco Cloud products.",
+   "Only the 4.25 branch fix is named. Fixed releases for the 4.24 and 4.23 branches are left out, and the posted patches apply against 4.25.3."
+  ],
+  "lesson": "When an action names fixed versions, list every branch the maker's advisory or our record names, or send readers to the advisory for all of them. Never name only some."
  }
 ]
