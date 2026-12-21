@@ -72,10 +72,10 @@
   {
    "since": "2026-12-19",
    "by": "boss",
-   "repeats": 1,
-   "note": "When you name a source, name the document that states that fact: 'X, citing Y' when one outlet reports another's work. Never merge details from two sources into one credited sentence.",
-   "why": "It came back once today, on a date credited to the wrong document, and has not yet been sharpened three times, so it is kept word for word.",
-   "last": "2026-12-19"
+   "repeats": 2,
+   "note": "For every claim in brief and post_line, list which sources state it. If only one does, or another disputes it, attribute it there as 'X, citing Y' when relayed. Never merge two sources.",
+   "why": "I stated the count and detection date as settled fact in brief and post_line, though only one outlet reported them and another source said the dates were unpublished.",
+   "last": "2026-12-21"
   },
   {
    "since": "2026-12-20",

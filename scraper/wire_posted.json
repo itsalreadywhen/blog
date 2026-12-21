@@ -810,5 +810,26 @@
    "Mastodon": 1
   },
   "x_link": "2026-12-21 night"
+ },
+ "2026-12-21-0758-fbi-says-north-korea-linked-fake-firm-cita-lab-lured-crypto": {
+  "at": "2026-12-21T08:00:20.391552+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2134922200985768397"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n56345bgnf2v",
+    "cid": "bafyreidm2tzbsdql3kos3uk2nxm4lpyntv5hehuzqjq2dfh4pg7tmh42aq"
+   },
+   "Mastodon": {
+    "id": "117823248518564192"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  }
  }
 }
