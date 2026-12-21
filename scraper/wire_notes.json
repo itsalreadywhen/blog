@@ -10,9 +10,10 @@
   {
    "since": "2026-12-20",
    "by": "boss",
-   "repeats": 0,
-   "note": "Slate first any exploited or critical no-login flaw in edge devices, core runtimes or enterprise platforms, and any breach or outage at a widely used vendor. Before closing, look once more for a breach, outage, arrest or agency action you passed over.",
-   "why": "Adopted from the desk's huddle proposal, credited to them. It sharpens the closing sweep, after two desk misses yesterday and an urgency reversal today."
+   "repeats": 1,
+   "note": "Slate first exploited or critical no-login flaws in edge, proxy, runtime or enterprise software, and vendor breaches or outages. Before closing, reread mailing-list forwards and patch roundups for top severity, and recheck missed breaches, arrests and agency actions.",
+   "why": "I passed over a bland mailing-list forward without reading its lines for severity, so a critical patch batch for a widely used proxy never reached the slate.",
+   "last": "2026-12-21"
   },
   {
    "note": "Assign by naming the subject and what the reader needs to know. You cannot see whether the facts hold versions or dates, so never ask for them.",
