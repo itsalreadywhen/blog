@@ -896,5 +896,27 @@
    "Mastodon": 1
   },
   "x_link": "2026-12-21 day"
+ },
+ "2026-12-21-1455-china-linked-vapor-panda-used-ai-agents-to-target-some-290-o": {
+  "at": "2026-12-21T15:00:03.717770+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2135027740852281795"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n56sjzfvqo2r",
+    "cid": "bafyreiah65z24m5wcmjpuhqv5d3dgum2sxqmus23gfvcztyix2gq5m3bki"
+   },
+   "Mastodon": {
+    "id": "117824897488625444"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-21 day"
  }
 }
