@@ -62,11 +62,12 @@
    "repeats": 0
   },
   {
-   "note": "For each claim, find its source sentence and compare its strength and scope word by word: no inferred outcome, no dropped condition, no upgraded hedge or quantifier, no narrowed or widened set of affected systems.",
-   "why": "I wrote claims stronger than the source: inferred outcomes, dropped 'by default', upgraded 'multiple' to 'all' and 'may reduce' to 'mitigates', and narrowed scope the advisory gave wider.",
+   "note": "For every claim in the brief and post_line, find its source sentence and match it word by word: keep every step of a multi-step trigger and every condition, with no inferred outcome or changed hedge or scope.",
+   "why": "I compressed a two-step trigger, 'cloned and run', into 'cloned', dropping the run condition in both the brief and the post_line, and didn't recheck it against the source sentence.",
    "since": "2026-12-21",
    "by": "reporter",
-   "repeats": 0
+   "repeats": 1,
+   "last": "2026-12-21"
   },
   {
    "since": "2026-12-19",
