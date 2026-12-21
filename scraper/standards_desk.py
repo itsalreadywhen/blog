@@ -69,10 +69,15 @@ def prefix(case):
     return f"{'Retraction of' if case['verdict'] == 'retract' else 'Correction to'} our {d:%B} {d.day} post: "
 
 
+def posted(page):
+    """What readers saw on each channel, the words on the card included."""
+    return "\n".join(f"- {c}: {p['text']}" + (f"\n  words on the card: {p['card']}" if p.get("card") else "")
+                     for c, ps in page["social"].items() for p in ps) or "(none)"
+
+
 def examine(ask, client, page, facts, now, mismatch="", found=(), refused=""):
     """The standards editor's reading of one page."""
-    posts = "\n".join(f"- {c}: {p['text']}" for c, ps in page["social"].items() for p in ps) or "(none)"
-    job = (f"A check found that a social post no longer matches its page: {mismatch}\nThe page is the record and is right, so leave \"edits\" and \"note\" empty. Decide whether the post needs a public correction."
+    job = (f"A check found that a social post no longer matches its page: {mismatch}\nThe page is the record and is right, so leave \"edits\" and \"note\" empty. Decide whether the post needs a public correction. A wrong fact on the card counts the same as one in the text: people share the picture."
            if mismatch else "Read the page again against the facts, claim by claim: names, numbers, dates, which flaw belongs to which product, what is exploited and what is only possible, who said it, version ranges, and whether each action would really work and is whole. Hold every action beside the maker's page and the Wire's record: the patch as well as the build, the step that comes first, every affected version, the check afterwards.")
     if found:
         job += ("\n\nTHE EDITOR IN CHIEF HAS READ THIS PAGE AND WANTS THESE PUT RIGHT. Check each one against the facts. Every one the facts prove goes into this one correction, worst first in the note; leave one out only when the facts contradict it or it is news from after publication. "
@@ -101,7 +106,7 @@ PAGE:
 {page['draft']}
 
 WHAT WE POSTED ABOUT IT:
-{posts}
+{posted(page)}
 
 FACTS:
 {facts}
@@ -140,6 +145,9 @@ PAGE:
 {page['draft']}
 
 {"YOU READ THIS PAGE YOURSELF AND ASKED FOR THESE FIXES. Don't refuse because one of them was left out for a good reason: putting right what is proven beats leaving readers with the error. " + json.dumps(found, ensure_ascii=False, indent=1) if found else ""}
+
+WHAT WE POSTED ABOUT IT:
+{posted(page)}
 
 THE CASE:
 {json.dumps({k: case[k] for k in ('verdict', 'what_was_wrong', 'evidence', 'edits', 'note', 'social', 'channels')}, ensure_ascii=False, indent=1)}

@@ -46,4 +46,16 @@ import platform_team as _pt
 _pg=dict(title="Konami Style Breach May Have Exposed Up to 2.24 Million Customer Records",summary="Konami says attackers may have taken customer records from its online shop. "*5)
 assert _pt.likeness("Konami Style Breach May Have Exposed Up to 2.24 Million Customer Records\n\n#CyberSecurity",_pg)>.9
 assert _pt.likeness("Drupal Core JSON:API Flaw Can Expose Restricted Data Without Login\n\n#CyberSecurity",_pg)<.45
+# the team sees what the profiles already say, so it doesn't ask for it
+_s=_pt.profiles({"X":dict(followers=5,bio="Security news.",pinned=True),"Mastodon":dict(followers=0,bio="",pinned=False),"Bluesky":dict(followers=9)})
+assert "- X: a post is pinned. Bio: Security news." in _s and "- Mastodon: nothing is pinned. Bio: (empty)" in _s and "- Bluesky: pins could not be read" in _s
+# an approved experiment that runs long is said shorter, not dropped
+_d=P.load(); _d["experiment"]=None; _old,_calls=P.ask,[]
+def _ask(client,role,prompt,schema,*a,**k):
+    if schema["required"]==["instruction"]: _calls.append(prompt); return {"instruction":"Lead with the affected product every time."}
+    r=_old(client,role,prompt,schema,*a,**k)
+    if role=="boss": r=json.loads(json.dumps(r)); r["experiment"]=dict(decision="start",idea="i",instruction="word "*120,measure="m",why="w")
+    return r
+P.ask=_ask; P.weekly(None,_d,[],ch(X=6),[],[],NOW); P.ask=_old
+assert len(_calls)==1 and _d["experiment"]["instruction"].startswith("Lead with")
 print("GROWTH OK")

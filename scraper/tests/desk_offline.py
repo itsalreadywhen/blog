@@ -68,4 +68,8 @@ pg['path'].write_text(one.replace('Vendor 9.1.6',w),encoding='utf-8'); assert D.
 says=[{**ok,'approve':False,'why':'name the version'},ok]; asked.clear(); sent.clear(); seen=[]
 def ask2(c,role,prompt,schema,**k): asked.append(role); seen.append(prompt); return copy.deepcopy(base if role=='standards editor' else says.pop(0))
 pg=page(); c=D.work(ask2,None,{},[pg],D.CHANNELS,[],now,True,pages=[pg])[-1]; assert c['status']=='done' and asked==['standards editor','boss']*2 and 'meet this objection: name the version' in seen[2] and len(sent)==2,(c,asked)
+# both who judge a post see the words on its card; a wrong card with right text was once cleared because nobody showed it to them
+pg=page(); pg['draft']='d'; pg['social']['X'][0]['card']='9.0 Highest score'; saw=[]
+D.examine(lambda c,r,p,s,**k:saw.append(p),None,pg,'f',now,'X: the card is wrong'); D.rule(lambda c,r,p,s,**k:saw.append(p),None,pg,{**base,'page_wrong':False},'f',None,now)
+assert len(saw)==2 and all('- X: t\n  words on the card: 9.0 Highest score\n- Bluesky: t' in p for p in saw)
 print('DESK OK')

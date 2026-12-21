@@ -69,3 +69,8 @@ get = W.requests.get; W.requests.get = lambda *a, **k: Rec(); assert W._cna_link
 W.kev_catalog = lambda: {"CVE-1": {"cveID": "CVE-1", "dateAdded": "2022-02-10", "dueDate": "2022-08-10"}, "CVE-2": {"cveID": "CVE-2", "dateAdded": "2026-12-18", "dueDate": "2027-01-01"}}
 assert "August 10, 2022" in W.kev_status(["CVE-1"], now) and W.kev_status(["CVE-2"], now).endswith("January 1.")
 print("LOOK OK")
+
+# a story the desk never saw says how old it was when code first read it; a new one says nothing, so a real leak would show
+s7 = new(seen={"a1": now.isoformat(), "a30": now.isoformat()})
+assert "ran 37 hours before code first read" in W.why_unseen(s7, art(1, 37)) and W.why_unseen(s7, art(30, 2)) == "" and W.why_unseen(s7, art(31, 40)) == ""
+assert "ran 37 hours before" in st["log"][0]["detail"] and "ran" not in s2["log"][0]["detail"]
