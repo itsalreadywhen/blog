@@ -711,5 +711,82 @@
    "Mastodon": 1
   },
   "x_link": "2026-12-21 night"
+ },
+ "2026-12-21-0237-woolworths-keeps-online-shopping-offline-until-2027-after-cy": {
+  "at": "2026-12-21T02:40:59.950057+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2134841752108359756"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n55jaj4lh42y",
+    "cid": "bafyreidfxvryl2tjd4hxuowshr7l67ouaswaispub7kysq5oukb7nyejj4"
+   },
+   "Mastodon": {
+    "id": "117821991469739975"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-21 night"
+ },
+ "2026-12-21-0130-samba-fixes-flaws-allowing-domain-takeover-some-without-a-lo": {
+  "at": "2026-12-21T03:04:54.383162+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2134825560677179729"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n55fngphzv2y",
+    "cid": "bafyreib4ktdrhcdipd4d4dz3tianbdgwyeqpcxx437pxxlxwiqcxct4sda"
+   },
+   "Mastodon": {
+    "id": "117821738408256249"
+   }
+  },
+  "tries": {}
+ },
+ "2026-12-21-0130-senate-adjourns-without-vote-on-kirsten-davies-for-national": {
+  "at": "2026-12-21T03:04:54.383162+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2134825572819701822"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n55fnjmo4d2d",
+    "cid": "bafyreic3r3fv7lxb54kpz2u4tml3oc4dmbxwiuwx7hfuemawxn3yfbttxe"
+   },
+   "Mastodon": {
+    "id": "117821738597287081"
+   }
+  },
+  "tries": {}
+ },
+ "2026-12-21-0130-senate-passes-short-term-fisa-section-702-renewal-in-73-25-v": {
+  "at": "2026-12-21T03:04:54.383162+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2134847568563839398"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n55kjt4nev23",
+    "cid": "bafyreiew2vnk4hwaecschawhr4gakgd2nizdge3htafgwvtbvtwkujwe5u"
+   },
+   "Mastodon": {
+    "id": "117822082312426450"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  }
  }
 }
