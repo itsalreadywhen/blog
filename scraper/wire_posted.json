@@ -1092,5 +1092,48 @@
    "Bluesky": 1,
    "Mastodon": 1
   }
+ },
+ "2026-12-22-0953-kaspersky-criminals-use-coruna-darksword-kits-to-steal-iphon": {
+  "at": "2026-12-22T09:56:23.272128+00:00",
+  "urgent": true,
+  "ids": {
+   "X": {
+    "id": "2135313706992967750"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5arzwwjtb2b",
+    "cid": "bafyreihj66igysllorqdsi2xfcza45lsagumxidtica3t4zswjxsh5gepi"
+   },
+   "Mastodon": {
+    "id": "117829365741302785"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-22 night"
+ },
+ "2026-12-22-0953-openwrt-fixes-pre-login-root-command-flaw-in-uhttpd-web-serv": {
+  "at": "2026-12-22T09:56:23.272128+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2135313721761120519"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5arzzmbug2y",
+    "cid": "bafyreibqvymcqi7n37zv7mc4redxbsxtgxlweyo4txgsmrf2lzs7rjs6yy"
+   },
+   "Mastodon": {
+    "id": "117829365958062859"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  }
  }
 }
