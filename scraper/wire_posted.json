@@ -941,5 +941,91 @@
    "Mastodon": 1
   },
   "x_link": "2026-12-21 day"
+ },
+ "2026-12-22-0010-coinbase-customer-id-data-exposed-in-au10tix-vendor-breach": {
+  "at": "2026-12-22T00:17:10.641527+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2135167943864397928"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n57ro7n6i62r",
+    "cid": "bafyreifn3x6g2u75wgvyn6xmzm3rkmska5ax5saf344az6r4a5jbvgtxmm"
+   },
+   "Mastodon": {
+    "id": "117827088156423700"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-22 night"
+ },
+ "2026-12-22-0010-dutch-prosecutors-say-shinyhunters-suspect-sought-researcher": {
+  "at": "2026-12-22T00:17:10.641527+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2135167957676224684"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n57rocsyz32y",
+    "cid": "bafyreicclzlzin2u3brwwkjgw7epuvl6llfd6gln2rlmlnj4kjhxslotvm"
+   },
+   "Mastodon": {
+    "id": "117827088389387500"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-22 night"
+ },
+ "2026-12-22-0010-social-security-severs-state-unemployment-system-links-after": {
+  "at": "2026-12-22T00:17:10.641527+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2135167972247294055"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n57rofzxwl2y",
+    "cid": "bafyreihakoyyxl2mwvfcv6oqqoae5qntp7jyeai5x46e5v4ivzqvwf3pdq"
+   },
+   "Mastodon": {
+    "id": "117827088670952119"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  }
+ },
+ "2026-12-22-0010-apache-traffic-server-patches-request-smuggling-and-acl-bypa": {
+  "at": "2026-12-22T00:17:10.641527+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2135179419673145516"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n57u7rhnqy2y",
+    "cid": "bafyreiepybuv4wifvp6gvvnzmvyzn6ynvlmo2r6ueano4pss5o2ttwozpq"
+   },
+   "Mastodon": {
+    "id": "117827267499557670"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  }
  }
 }
