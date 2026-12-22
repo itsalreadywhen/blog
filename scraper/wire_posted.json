@@ -1027,5 +1027,49 @@
    "Bluesky": 1,
    "Mastodon": 1
   }
+ },
+ "2026-12-22-0352-apple-patches-iphone-and-ipad-flaw-that-may-have-been-exploi": {
+  "at": "2026-12-22T03:55:05.087779+00:00",
+  "urgent": true,
+  "ids": {
+   "X": {
+    "id": "2135222785517539340"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5a5tvxpk524",
+    "cid": "bafyreiad23kjvdbfqwxoatteike4kzspkhwiqj5i6pbm47p6vbuzexvtny"
+   },
+   "Mastodon": {
+    "id": "117827945168064898"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-22 night"
+ },
+ "2026-12-22-0352-microsoft-ties-ivanti-credential-abuse-to-storm-3429-campaig": {
+  "at": "2026-12-22T03:55:05.087779+00:00",
+  "urgent": true,
+  "ids": {
+   "X": {
+    "id": "2135222807239741851"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5a5u2rmjw2r",
+    "cid": "bafyreiaowvuwivlxuiiqlbqzx2jwq7vlampaab5xypiauxj3wzuzvsc6zy"
+   },
+   "Mastodon": {
+    "id": "117827945433226630"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-22 night"
  }
 }
