@@ -851,7 +851,8 @@
    "X": 1,
    "Bluesky": 1,
    "Mastodon": 1
-  }
+  },
+  "x_link": "2026-12-21 day"
  },
  "2026-12-21-1404-gemini-cli-other-open-source-builds-ran-attacker-code-from-u": {
   "at": "2026-12-21T14:07:28.374475+00:00",
@@ -910,6 +911,28 @@
    },
    "Mastodon": {
     "id": "117824897488625444"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-21 day"
+ },
+ "2026-12-21-1947-ivanti-suspends-cloud-itsm-after-attackers-access-customer-c": {
+  "at": "2026-12-21T19:50:25.833075+00:00",
+  "urgent": true,
+  "ids": {
+   "X": {
+    "id": "2135100815723434395"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n57cralw2e2c",
+    "cid": "bafyreidi73ahp22rqinpnztm35ecd55rz5ymoghnwk2huci7fj5w6o6pye"
+   },
+   "Mastodon": {
+    "id": "117826039332233728"
    }
   },
   "tries": {
