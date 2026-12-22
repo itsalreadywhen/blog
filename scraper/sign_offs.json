@@ -46,5 +46,18 @@
   "why": "The X card said 9.0 was the highest CVSS score among the exploited Mitel flaws. The highest is 9.9, for CVE-2026-146868; the 9.0 score belongs to CVE-2026-146888.",
   "changes": [],
   "lesson": "Check every number and superlative on a card against the published page before it goes out, and confirm that words like highest, first or only are true across all the items covered."
+ },
+ {
+  "at": "2026-12-22T14:40:05+00:00",
+  "kind": "note",
+  "title": "Rotate credentials shared with Ivanti's cloud ITSM today",
+  "decision": "sent back, then run",
+  "why": "All three requested changes are in. The Ivanti date now matches our record, the Keycloak line carries the record's full fix and its before and after steps, and the Apple line now covers older iPhones and iPads, which closes the gap I sent back. The Keycloak line has no source number, and none exists in the piece, the record or the facts; that leaves nothing a reader would get wrong, and the rest of the piece matches the facts and the record.",
+  "changes": [
+   "Wrong date. The suspension was announced on December 20, and our record says so. The piece would tell readers something different from what we already published.",
+   "The Keycloak authentication bypass is left out. It is suspected in attacks, a proof-of-concept is public, and it lets brokered users log in as realm admins in a widely run identity product. It is an act-today item in our record.",
+   "Apple's 27.3.1 update covers only iPhone 11 and later and recent iPads. Owners of older iPhones and iPads on older iOS branches are not clearly pointed to their fixes."
+  ],
+  "lesson": "Take every date from the maker's notice or our record, never from a later report. Before filling space with lower-urgency items, make sure every act-today flaw under suspected attack is in the piece."
  }
 ]
