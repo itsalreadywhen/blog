@@ -1,28 +1,4 @@
 {
- "boss": [
-  {
-   "note": "Rule the same way twice on the same sentence, unless the facts changed. If you change your mind, say which fact changed it.",
-   "why": "Merged from the practice rounds.",
-   "since": "2026-12-19",
-   "by": "boss",
-   "repeats": 0
-  },
-  {
-   "note": "Change one thing at a time and let an order run to its date. Reverse it early only when errors reach readers.",
-   "why": "Merged from the practice rounds.",
-   "since": "2026-12-19",
-   "by": "boss",
-   "repeats": 0
-  },
-  {
-   "note": "When too few stories run, look at what is waiting and what money is unspent before blaming a slow news day.",
-   "why": "Merged from the practice rounds.",
-   "since": "2026-12-19",
-   "by": "boss",
-   "repeats": 0
-  }
- ],
- "standards": [],
  "desk": [
   {
    "since": "2026-12-22",
@@ -102,10 +78,10 @@
   {
    "since": "2026-12-20",
    "by": "boss",
-   "repeats": 1,
-   "note": "For every date, quote the source clause and confirm the date attaches to the same verb and event in my sentence; if the source's grammar is ambiguous, tie it to the event the source names first.",
-   "why": "No date errors today, so it is kept word for word.",
-   "last": "2026-12-20"
+   "repeats": 2,
+   "note": "For every date, quote each source clause dating that event and confirm it attaches to the same verb in my sentence. If sources disagree or the grammar is ambiguous, drop the date or credit the source in-sentence.",
+   "why": "I pinned an event date given by only one source while another source tied the same decision to a different date, and picked silently instead of dropping or attributing it.",
+   "last": "2026-12-22"
   },
   {
    "since": "2026-12-22",
@@ -188,5 +164,29 @@
    "by": "engineer",
    "repeats": 0
   }
- ]
+ ],
+ "boss": [
+  {
+   "note": "Rule the same way twice on the same sentence, unless the facts changed. If you change your mind, say which fact changed it.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "boss",
+   "repeats": 0
+  },
+  {
+   "note": "Change one thing at a time and let an order run to its date. Reverse it early only when errors reach readers.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "boss",
+   "repeats": 0
+  },
+  {
+   "note": "When too few stories run, look at what is waiting and what money is unspent before blaming a slow news day.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "boss",
+   "repeats": 0
+  }
+ ],
+ "standards": []
 }
