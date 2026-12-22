@@ -1,28 +1,4 @@
 {
- "boss": [
-  {
-   "note": "Rule the same way twice on the same sentence, unless the facts changed. If you change your mind, say which fact changed it.",
-   "why": "Merged from the practice rounds.",
-   "since": "2026-12-19",
-   "by": "boss",
-   "repeats": 0
-  },
-  {
-   "note": "Change one thing at a time and let an order run to its date. Reverse it early only when errors reach readers.",
-   "why": "Merged from the practice rounds.",
-   "since": "2026-12-19",
-   "by": "boss",
-   "repeats": 0
-  },
-  {
-   "note": "When too few stories run, look at what is waiting and what money is unspent before blaming a slow news day.",
-   "why": "Merged from the practice rounds.",
-   "since": "2026-12-19",
-   "by": "boss",
-   "repeats": 0
-  }
- ],
- "standards": [],
  "desk": [
   {
    "note": "File a different vendor's flaw as its own brief. An update slot carries only new facts about the earlier story's own subject.",
@@ -49,6 +25,13 @@
    "note": "Before marking any flaw not urgent, ask: does it need no login, sit in software most companies run, and have a fix available now? If all three are true, mark it urgent.",
    "why": "The desk's own rule, with no urgency reversals today, so it is kept word for word.",
    "since": "2026-12-20",
+   "by": "desk",
+   "repeats": 0
+  },
+  {
+   "note": "Before marking any flaw urgent, confirm that most readers run the affected product on systems they manage, and that it is either under attack or exploitable without login with a fix out now. Niche firmware alone is not enough.",
+   "why": "I applied my no-login/fix-available test mechanically and marked urgent without asking whether most defenders actually run this embedded router firmware or whether attacks were reported.",
+   "since": "2026-12-22",
    "by": "desk",
    "repeats": 0
   }
@@ -94,9 +77,10 @@
   {
    "since": "2026-12-21",
    "by": "boss",
-   "repeats": 0,
-   "note": "Name the sources for each figure, date and finding; if only one states it or another disputes it, credit it in the sentence ('X, citing Y'). Never merge sources. The post_line, read alone, keeps every qualifier and attribution the brief has.",
-   "why": "Single-outlet figures went out as settled again today (repeat 2), and post_lines dropped qualifiers twice. This adds the reporter's post_line proposal, credited to them."
+   "repeats": 1,
+   "note": "Name the source for each figure, date, finding and status, including fix or support status in the action, with the party and date. Credit sole or disputed sources in the sentence. Never merge sources. post_line keeps all qualifiers.",
+   "why": "In the action I stated that no fix exists as plain fact, from a news report. I did not credit the maker and the date it said so; my attribution check skipped the action line.",
+   "last": "2026-12-22"
   },
   {
    "since": "2026-12-20",
@@ -187,5 +171,29 @@
    "by": "engineer",
    "repeats": 0
   }
- ]
+ ],
+ "boss": [
+  {
+   "note": "Rule the same way twice on the same sentence, unless the facts changed. If you change your mind, say which fact changed it.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "boss",
+   "repeats": 0
+  },
+  {
+   "note": "Change one thing at a time and let an order run to its date. Reverse it early only when errors reach readers.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "boss",
+   "repeats": 0
+  },
+  {
+   "note": "When too few stories run, look at what is waiting and what money is unspent before blaming a slow news day.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "boss",
+   "repeats": 0
+  }
+ ],
+ "standards": []
 }
