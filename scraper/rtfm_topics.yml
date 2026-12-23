@@ -129,7 +129,7 @@
   framework_url: https://owasp.org/www-project-non-human-identities-top-10/
   angle: Service accounts, API keys and bot tokens outnumber your people and nobody
     runs an access review on them
-  used: false
+  used: true
 - topic: Securing AI Agents and LLM Integrations
   framework: OWASP Top 10 for LLM Applications
   framework_url: https://genai.owasp.org/llm-top-10/

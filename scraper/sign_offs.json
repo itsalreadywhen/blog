@@ -59,5 +59,17 @@
    "Apple's 27.3.1 update covers only iPhone 11 and later and recent iPads. Owners of older iPhones and iPads on older iOS branches are not clearly pointed to their fixes."
   ],
   "lesson": "Take every date from the maker's notice or our record, never from a later report. Before filling space with lower-urgency items, make sure every act-today flaw under suspected attack is in the piece."
+ },
+ {
+  "at": "2026-12-23T14:51:52+00:00",
+  "kind": "rtfm",
+  "title": "Non-Human Identities Nobody Owns",
+  "decision": "sent back, then run",
+  "why": "Both requested changes are done. The summary now says \"many environments\" and credits the OWASP list only with naming the risks. The overbroad Azure and GCP policy claim is cut, which was one of the two fixes offered. On a second read, the advice, the standard's ten risks and the platform features named are accurate and hedged where they need to be.",
+  "changes": [
+   "The summary is surer than the body, which says \"many environments\" and gives no source for a ratio. It also credits the OWASP list with explaining access reviews, but the list describes ten risks. The access-review analysis is the writer's own.",
+   "This implies all three tools can enforce an owner tag on roles and service accounts. Azure Policy evaluates Azure Resource Manager resources, so it cannot require tags on Entra ID service principals or app registrations; only user-assigned managed identities are in its scope. GCP service accounts do not take labels, so Organization Policy cannot require an owner label on them. A reader following this would build controls that do not cover the identities in question."
+  ],
+  "lesson": "Keep the summary no stronger than the body, attribute to a standard only what it actually says, and check that every control tool you name actually governs the object you recommend it for."
  }
 ]
