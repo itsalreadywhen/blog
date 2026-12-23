@@ -78,6 +78,9 @@ KEV_PAGE = "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_c
 MAX_PER_RUN = 4          # a burst waits for the next pass
 MAX_PER_DAY = 24
 MAX_DOLLARS_PER_DAY = float(os.environ.get("WIRE_MAX_DOLLARS_PER_DAY", "8"))
+BOARD_ON_MONEY = ("The publisher will not raise the daily limit (to about $360 a month) until reach and follower growth "
+                  "show the coverage is earning it. Stories that expire for lack of money are not by themselves a case: "
+                  "spend the limit on the stories that grow the audience, and show the growth.")
 LOOK_AT_MOST, LOOK_PICKS = 250, 3  # what the editor in chief reads past the desk, and may send to the team, at a time
 MAX_AGE_HOURS = 36       # feeds re-surface old posts; those are not news
 COLD_START_HOURS = 12    # with no saved state, don't replay a day and a half
@@ -1861,7 +1864,7 @@ Report honestly, including when the data is too thin to say. In "waste", list up
 
 You may propose one change, in "dial" and "to", only if no trial is running. It runs as a trial: code compares cost and quality before and after, and reverses it if quality falls or nothing is saved. Propose one only with evidence that the money isn't buying quality. Otherwise use "none" and 0. You may not propose less checking, fewer approvals or fewer rechecks: an error that reaches readers costs more than any call. Put ideas beyond the dials, or a case for a different daily limit, in "for_publisher", or use "". In "summary", tell the publisher in two to four plain sentences what a brief costs, where the money goes and whether it is on budget.
 
-THE PUBLISHER'S GOAL FOR YOU AND THE EDITOR IN CHIEF: the limit was raised to ${MAX_DOLLARS_PER_DAY:.2f} for the first month to give the newsroom room to learn. Recover that money through better training and less rework: {int(GOAL_SAVING * 100)}% less per story within {GOAL_LENGTH} days of the first full week, with accuracy and coverage no worse. Say in "summary" whether the team is on course. {("Where it stands: " + json.dumps({**team.state["cost_goal"], "cost target today": targets(team)["dollars_per_brief"]})) if cost_goal(team) else "The first full week isn't on the books yet, so there is no baseline; use these days to find the waste."}
+THE PUBLISHER'S GOAL FOR YOU AND THE EDITOR IN CHIEF: the limit was raised to ${MAX_DOLLARS_PER_DAY:.2f} for the first month to give the newsroom room to learn. Recover that money through better training and less rework: {int(GOAL_SAVING * 100)}% less per story within {GOAL_LENGTH} days of the first full week, with accuracy and coverage no worse. {BOARD_ON_MONEY} Say in "summary" whether the team is on course. {("Where it stands: " + json.dumps({**team.state["cost_goal"], "cost target today": targets(team)["dollars_per_brief"]})) if cost_goal(team) else "The first full week isn't on the books yet, so there is no baseline; use these days to find the waste."}
 
 DIALS (least, most, now):
 {json.dumps({k: [lo, hi, team.dial(k)] for k, (lo, hi, _) in DIALS.items()}, indent=1)}
@@ -2208,7 +2211,7 @@ THE PLATFORM CHECK below is code comparing the site with X, Bluesky and Mastodon
 
 In "summary", report on the day to the publisher in three to five plain sentences: how the team did, what you corrected and what you changed.
 
-"ask_publisher" goes to the top of the publisher's morning email. Use it only for something you cannot do or order yourself and the publisher can: more money, access, or a change to how the newsroom's code works. Never ask permission for something that is yours to decide: decide it, do it and report it. Write one question they can answer yes or no, with the reason, in under 50 words. Remarks on spending, coverage or the records belong in "summary". Most days there is nothing to ask: use "".
+"ask_publisher" goes to the top of the publisher's morning email. Use it only for something you cannot do or order yourself and the publisher can: more money, access, or a change to how the newsroom's code works. {BOARD_ON_MONEY} Ask for more money only with those numbers in the question. Never ask permission for something that is yours to decide: decide it, do it and report it. Write one question they can answer yes or no, with the reason, in under 50 words. Remarks on spending, coverage or the records belong in "summary". Most days there is nothing to ask: use "".
 
 JOB CARDS (what each person decides, can't do, and answers for):
 {json.dumps(grading(COACHED), indent=1)}
