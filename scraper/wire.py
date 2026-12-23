@@ -116,6 +116,7 @@ ORDERS = {"stories_a_day": ("24", "12", "8", "6", "4"),
           "daily_huddle": ("every day", "Mondays only", "none"),
           "social_posts": ("every story", "urgent stories only", "none"),
           "x_links": ("8 a day", "4 a day", "urgent stories only"),
+          "replies": ("3 a day", "1 a day", "none"),
           "reporter_effort": ("medium", "high"),
           "checker_effort": ("medium", "high"),
           "researcher_effort": ("low", "medium")}
@@ -2191,6 +2192,7 @@ In "decisions", give orders. Code carries them out from the next story on, and c
 - when a target is listed under TARGETS MISSED you must give an order. Sharper notes are not an answer, and neither is waiting for more data: every order can be reversed, and a wrong one teaches you something
 - at most {MAX_DECISIONS}. Each names one order, a value copied exactly from its list, why, the measure it will move, the number you promise and in how many days (2 to 7)
 - an order that missed its target is yours to fix: change it or reverse it, and say which. One that worked stays
+- "replies" sets how many Bluesky replies go out a day. Under the most-read post about one of our important stories, from an established account, code replies with the brief's action and a link: one per story, never the same account twice in a week. "social_reply" in the record lists them. Cut it if they draw no clicks or draw complaints.
 - "social_posts" sets which briefs go out on X, Bluesky and Mastodon. The publisher wants you to adjust it from what readers do. A handful of views is noise: change it only on at least 20 posts with counts, and not on one good or bad post. Too many posts that nobody opens tire the followers you have
 - for anyone listed under MUST DECIDE, a note is not enough: give an order that changes how their work is done, or say in the summary why not
 

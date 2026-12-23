@@ -381,6 +381,11 @@ def main():
         late_link(state, briefs, now, dry, save)
         correct(state, briefs, dry, now, save)
         index_now(state, briefs, now, dry)
+        try:
+            import wire_replies
+            wire_replies.reply_new(state, briefs, now, dry, save)
+        except Exception as e:  # a reply never stops posting
+            print(f"::warning::Bluesky replies skipped this pass: {type(e).__name__}: {str(e)[:120]}")
         if not dry:
             numbers(state, now)
     finally:
