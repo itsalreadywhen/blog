@@ -1,9 +1,10 @@
-"""Replies on Bluesky. When we run an important story, find the most-read post about it from an established
-account and reply under it with the brief's action line and a link to the brief.
+"""Quote posts on Bluesky. When we run an important story, find the most-read post about it from an established
+person or newsroom and quote it on our own feed with the brief's action line and a link to the brief.
 
-The publisher approved replies with a small daily cap (2026-12-22). Only Bluesky: X's API lets an account reply
-only where it was mentioned or quoted first, and Mastodon's servers set rules on AI-run accounts.
-The reply carries only words the fact checker and the boss already passed (the brief's action), nothing new.
+The publisher approved this with a small daily cap (2026-12-22), first as replies, then as quote posts so we never
+step into someone else's thread uninvited, and never quoting automated relay or bot accounts. Only Bluesky: X's API
+limits what automated accounts may do, and Mastodon's servers set rules on AI-run accounts.
+The quote carries only words the fact checker and the boss already passed (the brief's action), nothing new.
 """
 import re
 from datetime import timedelta
@@ -17,6 +18,7 @@ BSKY = post_social.BSKY
 TIMEOUT = 30
 PER_DAY = {"3 a day": 3, "1 a day": 1, "none": 0}
 MIN_FOLLOWERS = 2000      # an established account, not a stranger's chat
+RELAY = re.compile(r"\b(relay|bots?|automated|auto-?post\w*|aggregat\w*|rss|mirror\w*|feed of|headlines from)\b", re.I)
 MIN_LIKES = 5             # a post people are reading
 FRESH_HOURS = 12          # a story still in the news
 SAME_ACCOUNT_DAYS = 7     # never the same account twice in a week
@@ -58,16 +60,24 @@ def text_for(b):
     return post_social._trim(b.get("action") or b.get("post_line") or "", 290)
 
 
+def relay(profile):
+    """An automated news relay or bot: quoting it reaches nobody and reads as a bot quoting a bot."""
+    if any(lab.get("val") == "bot" for lab in profile.get("labels", [])):
+        return True
+    return bool(RELAY.search(" ".join(str(profile.get(k, "")) for k in ("displayName", "handle", "description"))))
+
+
 def pick(b, posts, profiles, me, recent_dids, now):
-    """The most-read post about the story that we may reply to."""
+    """The most-read post about the story that we may quote."""
     ok = []
     for p in posts:
         a, rec = p.get("author", {}), p.get("record", {})
         if a.get("did") == me or a.get("did") in recent_dids or a.get("viewer", {}).get("blockedBy"):
             continue
-        if rec.get("reply") or p.get("viewer", {}).get("replyDisabled"):
-            continue  # top-level posts only, and only where replies are open
-        if profiles.get(a.get("did"), 0) < MIN_FOLLOWERS or p.get("likeCount", 0) < MIN_LIKES:
+        if rec.get("reply") or p.get("viewer", {}).get("embeddingDisabled"):
+            continue  # top-level posts only, and only where the author allows quotes
+        prof = profiles.get(a.get("did"), {})
+        if prof.get("followersCount", 0) < MIN_FOLLOWERS or p.get("likeCount", 0) < MIN_LIKES or relay(prof):
             continue
         if not about(b, rec.get("text", "")):
             continue
@@ -111,18 +121,20 @@ def followers(auth, dids):
         r = requests.get(f"{BSKY}/app.bsky.actor.getProfiles", headers=auth, timeout=TIMEOUT,
                          params=[("actors", d) for d in dids[i:i + 25]])
         r.raise_for_status()
-        out.update({p["did"]: p.get("followersCount", 0) for p in r.json().get("profiles", [])})
+        out.update({p["did"]: p for p in r.json().get("profiles", [])})
     return out
 
 
 def send(auth, me, b, parent, now):
     post = post_social.one("wire", wire.WIRE_DIR / f"{b['id']}.md")
-    link = post_social.utm(post["url"], "wire_reply", source="bluesky")
+    link = post_social.utm(post["url"], "wire_quote", source="bluesky")
+    card = {"$type": "app.bsky.embed.external",
+            "external": {"uri": link, "title": b["title"], "description": post_social._trim(b.get("summary", ""), 280)}}
     record = {"$type": "app.bsky.feed.post", "text": text_for(b), "langs": ["en"],
               "createdAt": now.strftime("%Y-%m-%dT%H:%M:%S.%fZ"),
-              "reply": {"root": {"uri": parent["uri"], "cid": parent["cid"]}, "parent": {"uri": parent["uri"], "cid": parent["cid"]}},
-              "embed": {"$type": "app.bsky.embed.external",
-                        "external": {"uri": link, "title": b["title"], "description": post_social._trim(b.get("summary", ""), 280)}}}
+              "embed": {"$type": "app.bsky.embed.recordWithMedia",
+                        "record": {"$type": "app.bsky.embed.record", "record": {"uri": parent["uri"], "cid": parent["cid"]}},
+                        "media": card}}
     r = requests.post(f"{BSKY}/com.atproto.repo.createRecord", headers=auth, timeout=TIMEOUT,
                       json={"repo": me, "collection": "app.bsky.feed.post", "record": record})
     r.raise_for_status()
@@ -130,9 +142,9 @@ def send(auth, me, b, parent, now):
 
 
 def reply_new(state, briefs, now, dry, save=lambda: None, net=None):
-    """At most the boss's daily number of replies, one per story, newest important stories first."""
+    """At most the boss's daily number of quote posts, one per story, most important stories first."""
     team = wire.Team(None, state, now)
-    cap = PER_DAY.get(team.order("replies"), 0)
+    cap = PER_DAY.get(team.order("quote_posts"), 0)
     done = state.setdefault("replies", [])
     del done[:-200]
     today = [r for r in done if r["at"][:10] == now.strftime("%Y-%m-%d")]
@@ -157,20 +169,20 @@ def reply_new(state, briefs, now, dry, save=lambda: None, net=None):
         posts = net["search"](auth, q, (now - timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ"))
         target = pick(b, posts, net["followers"](auth, [p["author"]["did"] for p in posts if "author" in p]), me, recent, now)
         if not target:
-            print(f"[bluesky reply] {b['id']}: no post about it from an established account")
+            print(f"[bluesky quote] {b['id']}: no post about it from an established person or newsroom")
             continue
         who = target["author"].get("handle", "")
         if dry:
-            print(f"[bluesky reply] would reply to @{who} ({target['uri']}):\n{text_for(b)}")
+            print(f"[bluesky quote] would quote @{who} ({target['uri']}):\n{text_for(b)}")
             uri = "test"
         else:
             uri = net["send"](auth, me, b, target, now)
-            print(f"[bluesky reply] replied to @{who}: {uri}")
+            print(f"[bluesky quote] quoted @{who}: {uri}")
         row = {"at": now.isoformat(), "brief": b["id"], "to": who, "to_did": target["author"]["did"],
-               "parent": target["uri"], "uri": uri, "their_likes": target.get("likeCount", 0)}
+               "parent": target["uri"], "uri": uri, "their_likes": target.get("likeCount", 0), "kind": "quote"}
         done.append(row)
         sent.append(row)
         recent.add(row["to_did"])
-        team.log("social_reply", b["title"], f"Bluesky reply under @{who}'s post ({target.get('likeCount', 0)} likes)", brief=b["id"])
+        team.log("social_quote", b["title"], f"Bluesky quote of @{who}'s post ({target.get('likeCount', 0)} likes)", brief=b["id"])
         save()
     return sent

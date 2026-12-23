@@ -384,8 +384,8 @@ def main():
         try:
             import wire_replies
             wire_replies.reply_new(state, briefs, now, dry, save)
-        except Exception as e:  # a reply never stops posting
-            print(f"::warning::Bluesky replies skipped this pass: {type(e).__name__}: {str(e)[:120]}")
+        except Exception as e:  # a quote post never stops posting
+            print(f"::warning::Bluesky quote posts skipped this pass: {type(e).__name__}: {str(e)[:120]}")
         if not dry:
             numbers(state, now)
     finally:
