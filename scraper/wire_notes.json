@@ -1,172 +1,4 @@
 {
- "desk": [
-  {
-   "since": "2026-12-22",
-   "by": "boss",
-   "repeats": 0,
-   "note": "Before slating, check what already ran. If the event ran, slate it only as an update naming the new fact a defender would act on; otherwise drop it. File a different vendor's flaw as its own brief.",
-   "why": "Two already-covered events were slated today, a second Apple brief that was killed and a third Ivanti item with no source, while breaches expired. This adopts the desk's huddle proposal, credited to them, and folds in the earlier one-vendor rule."
-  },
-  {
-   "since": "2026-12-21",
-   "by": "boss",
-   "repeats": 0,
-   "note": "Slate first exploited or critical no-login flaws in widely used software, and vendor breaches or outages. Before closing, read every mailing-list forward and patch-roundup headline for a top severity score and slate any hit; recheck missed breaches, arrests and agency actions.",
-   "why": "Three vendor breaches expired today; the rule already puts them first, and the duplicate check above frees money for them. Kept word for word."
-  },
-  {
-   "since": "2026-12-21",
-   "by": "boss",
-   "repeats": 0,
-   "note": "Assign by naming the subject and what the reader needs to know. Never prescribe attribution, credit, certainty or characterizing words, versions or dates; the reporter settles wording from the facts and the checker verifies it.",
-   "why": "No upheld challenges against the desk today, so it is working and kept word for word."
-  },
-  {
-   "note": "Before marking any story urgent, flaw or breach, confirm most readers run the affected product on systems they manage and can act today: under attack, or no-login exploitable with fix out. Niche products fail.",
-   "why": "I marked a niche signage vendor's breach urgent, applying my urgency check only to flaws and not to breaches. Most readers don't run that product.",
-   "since": "2026-12-22",
-   "by": "desk",
-   "repeats": 1,
-   "last": "2026-12-23"
-  }
- ],
- "researcher": [
-  {
-   "since": "2026-12-22",
-   "by": "boss",
-   "repeats": 0,
-   "note": "Search every pass, first for the vendor's, company's or regulator's own statement unless code opened it; list it first, or say none was found and name the searches. Before handoff, match each page your note names to a listed URL exactly, or cut it.",
-   "why": "An unlisted page was named to the reporter again today, after twice on 12-21. This adds the exact-URL match from the researcher's huddle proposal, credited to them."
-  },
-  {
-   "note": "Challenge only on a page you list, so code opens it and everyone can read it. Leave headline wording and exploitation framing to others.",
-   "why": "Today's challenge rested on listed pages; I overruled it on the merits, not on its method. Kept word for word.",
-   "since": "2026-12-19",
-   "by": "boss",
-   "repeats": 0
-  },
-  {
-   "since": "2026-12-20",
-   "by": "boss",
-   "repeats": 0,
-   "note": "Before leaving out a related advisory, check whether the original source's extract points to it for fixes or scope; if unsure, list it and say why in the handoff. Never tell the reporter to drop a page.",
-   "why": "No breach today, so it is kept word for word."
-  }
- ],
- "reporter": [
-  {
-   "note": "Copy every version character for character. Name affected branches or cite the advisory's list, merge no spans and add no unstated bound or 'and older'.",
-   "why": "There were no version-string errors today; the reporter's own rule is kept word for word.",
-   "since": "2026-12-19",
-   "by": "reporter",
-   "repeats": 0
-  },
-  {
-   "since": "2026-12-22",
-   "by": "boss",
-   "repeats": 0,
-   "note": "Compare each claim with its source sentence word by word: no inferred outcome, dropped condition, upgraded hedge or quantifier, or changed set of affected systems. Hand over any claim you flag as unsure in the weaker form its source supports.",
-   "why": "Upgraded hedges recurred in four briefs today, and the goal was missed twice. Each one had been flagged as unsure but sent strong, so the line now settles the doubt before handoff."
-  },
-  {
-   "since": "2026-12-21",
-   "by": "boss",
-   "repeats": 1,
-   "note": "Name the source for each figure, date, finding and status, including fix or support status in the action, with the party and date. Credit sole or disputed sources in the sentence. Never merge sources. post_line keeps all qualifiers.",
-   "why": "It repeated once today, and the reporter's own fix already covers the action line. One repeat doesn't justify rewriting it, so it is kept word for word.",
-   "last": "2026-12-22"
-  },
-  {
-   "since": "2026-12-20",
-   "by": "boss",
-   "repeats": 2,
-   "note": "For every date, quote each source clause dating that event and confirm it attaches to the same verb in my sentence. If sources disagree or the grammar is ambiguous, drop the date or credit the source in-sentence.",
-   "why": "I pinned an event date given by only one source while another source tied the same decision to a different date, and picked silently instead of dropping or attributing it.",
-   "last": "2026-12-22"
-  },
-  {
-   "since": "2026-12-22",
-   "by": "boss",
-   "repeats": 1,
-   "note": "Before the action, list each required step and every credential or access the source says was taken. Each one must be named or covered by the brief, and the action must revoke or close it, not merely replace it.",
-   "why": "I wrote an action that replaced credentials without revoking the old ones, and I never listed every credential the source said was taken. Stolen access stayed open and went unreported.",
-   "last": "2026-12-23"
-  }
- ],
- "checker": [
-  {
-   "note": "When correcting a version range, use only bounds the source states, and name an excluded branch outright. Then reread the brief and action together.",
-   "why": "Version corrections today used stated bounds only; the checker's own rule is kept word for word.",
-   "since": "2026-12-19",
-   "by": "checker",
-   "repeats": 0
-  },
-  {
-   "since": "2026-12-19",
-   "by": "boss",
-   "repeats": 0,
-   "note": "Before approving a revised brief, tick off every item in the send-back. Never cut a sentence the facts support or an ordered addition; if length forces a cut, flag it to the editor and leave the choice to them.",
-   "why": "Both revisions today carried every ordered change, so it is kept word for word."
-  },
-  {
-   "since": "2026-12-19",
-   "by": "boss",
-   "repeats": 0,
-   "note": "If an order, rule or ordered wording looks wrong, file a challenge citing it and the fact before changing it. Never bring ordered-out text back in new words.",
-   "why": "The checker kept my ordered wording today and flagged the dropped qualifier openly, so it is kept word for word."
-  },
-  {
-   "note": "Quote in each fix the fact that supports every sentence you add or change. Flag to the editor a warning the facts only suggest.",
-   "why": "Every fix today quoted its fact; the checker's own rule is kept word for word.",
-   "since": "2026-12-19",
-   "by": "checker",
-   "repeats": 0
-  },
-  {
-   "since": "2026-12-22",
-   "by": "boss",
-   "repeats": 0,
-   "note": "Before passing a vendor advisory brief or note, list every no-login flaw, affected configuration, and affected and fixed branch the source names; confirm each is in the text or flag the cut to the editor.",
-   "why": "For the second review running, a note reached me missing fixed branches. This extends the line with the checker's own huddle proposal, credited to them."
-  }
- ],
- "engineer": [
-  {
-   "note": "Never let evidence collection delay patching an exploited flaw. Take quick captures before the upgrade starts and run longer collection alongside.",
-   "why": "No work today, nothing against it; kept word for word.",
-   "since": "2026-12-19",
-   "by": "engineer",
-   "repeats": 0
-  },
-  {
-   "note": "Use no IPs, hashes, paths or versions unless the facts hold them character for character. Never put placeholder text in a rule field; say in the limits what the reader must supply.",
-   "why": "No work today, nothing against it; kept word for word.",
-   "since": "2026-12-19",
-   "by": "engineer",
-   "repeats": 0
-  },
-  {
-   "note": "Bound a hunt by the earliest possible exposure, never by when a vendor learned of exploitation.",
-   "why": "No work today, nothing against it; kept word for word.",
-   "since": "2026-12-19",
-   "by": "engineer",
-   "repeats": 0
-  },
-  {
-   "since": "2026-12-21",
-   "by": "boss",
-   "repeats": 0,
-   "note": "For each flaw named, map every access path, fixed version and exploitation precondition in the facts to a step or a blunt stated limit. Never call a fix absent unless the facts say so. Warn readers to inventory legitimate use before restricting.",
-   "why": "No work today, nothing against it; kept word for word."
-  },
-  {
-   "note": "For any step that clears a reader as not exposed, compare its scope with the source's exposure condition term by term; any named default, implicit or built-in object it omits makes the step wrong.",
-   "why": "The engineer's own rule, no repeats; kept word for word.",
-   "since": "2026-12-20",
-   "by": "engineer",
-   "repeats": 0
-  }
- ],
  "boss": [
   {
    "note": "Rule the same way twice on the same sentence, unless the facts changed. If you change your mind, say which fact changed it.",
@@ -190,5 +22,172 @@
    "repeats": 0
   }
  ],
- "standards": []
+ "standards": [],
+ "desk": [
+  {
+   "since": "2026-12-22",
+   "by": "boss",
+   "repeats": 0,
+   "note": "Before slating, check what already ran. If the event ran, slate it only as an update naming the new fact a defender would act on; otherwise drop it. File a different vendor's flaw as its own brief.",
+   "why": "No duplicate was slated today, so it is working and kept word for word."
+  },
+  {
+   "since": "2026-12-23",
+   "by": "boss",
+   "repeats": 0,
+   "note": "Slate first exploited or no-login critical flaws in widely used software, and vendor breaches or outages. Before closing, read mailing-list forwards and roundup headlines for top scores; list every expiring breach, outage, arrest or agency action and slate it or record why not.",
+   "why": "Five breaches of large firms expired today while a niche breach ran. This adopts the desk's own huddle proposal for a recorded call on each expiring breach, credited to them."
+  },
+  {
+   "since": "2026-12-23",
+   "by": "boss",
+   "repeats": 0,
+   "note": "Assign by naming the subject and what the reader needs to know. Never prescribe the lead, KEV status or deadlines, attribution, credit, certainty, characterizing words, versions or dates; the reporter settles wording from the facts and the checker verifies it.",
+   "why": "The desk prescribed a KEV-deadline lead and the reporter's challenge was upheld. The lead is the reporter's call, settled from the facts. This sharpens the line with the desk's own huddle proposal."
+  },
+  {
+   "note": "Before marking any story urgent, flaw or breach, confirm most readers run the affected product on systems they manage and can act today: under attack, or no-login exploitable with fix out. Niche products fail.",
+   "why": "The desk's own rule, written within the hour of its miss and repeated once. It is the right test, so it is kept word for word.",
+   "since": "2026-12-22",
+   "by": "desk",
+   "repeats": 1,
+   "last": "2026-12-23"
+  }
+ ],
+ "researcher": [
+  {
+   "since": "2026-12-23",
+   "by": "boss",
+   "repeats": 0,
+   "note": "Write the URL list before the handoff note. Search every pass for the maker's, victim's or regulator's own page and list it first unless code opened it; if absent, write 'not found' and name the searches. Name only listed pages.",
+   "why": "The maker's page was missing twice today, searches went unnamed once, and unlisted advisories were named in handoffs. Writing the list first makes the match mechanical. This adopts the researcher's own huddle proposal, credited."
+  },
+  {
+   "note": "Challenge only on a page you list, so code opens it and everyone can read it. Leave headline wording and exploitation framing to others.",
+   "why": "The researcher made no challenge today and nothing went against this rule; kept word for word.",
+   "since": "2026-12-19",
+   "by": "boss",
+   "repeats": 0
+  },
+  {
+   "since": "2026-12-20",
+   "by": "boss",
+   "repeats": 0,
+   "note": "Before leaving out a related advisory, check whether the original source's extract points to it for fixes or scope; if unsure, list it and say why in the handoff. Never tell the reporter to drop a page.",
+   "why": "Nothing went against it today; kept word for word."
+  }
+ ],
+ "reporter": [
+  {
+   "since": "2026-12-23",
+   "by": "boss",
+   "repeats": 0,
+   "note": "Copy every version character for character. Name affected branches or cite the advisory's list, merge no spans and add no unstated bound or 'and older'. Send readers only to releases a source says fix the flaw.",
+   "why": "His own rule, extended with his huddle proposal and credited to him. Older branches were twice pointed to updates that don't list the fix."
+  },
+  {
+   "since": "2026-12-22",
+   "by": "boss",
+   "repeats": 0,
+   "note": "Compare each claim with its source sentence word by word: no inferred outcome, dropped condition, upgraded hedge or quantifier, or changed set of affected systems. Hand over any claim you flag as unsure in the weaker form its source supports.",
+   "why": "Hedges were still upgraded and scope widened today, but the line is one day old. Kept word for word while two orders run."
+  },
+  {
+   "since": "2026-12-21",
+   "by": "boss",
+   "repeats": 1,
+   "note": "Name the source for each figure, date, finding and status, including fix or support status in the action, with the party and date. Credit sole or disputed sources in the sentence. Never merge sources. post_line keeps all qualifiers.",
+   "why": "One uncredited lead today, with no further repeat counted; kept word for word.",
+   "last": "2026-12-22"
+  },
+  {
+   "since": "2026-12-23",
+   "by": "boss",
+   "repeats": 0,
+   "note": "For every date, quote each source clause dating that event and its verb. If sources differ or the grammar is ambiguous, drop the date; if only one source gives it, credit that source in the sentence. Resolve every flagged date doubt before handoff.",
+   "why": "This rule repeated again today: a disputed date was flagged, then pinned anyway. Conflicting dates are now always dropped, and a flag no longer stands in for the fix."
+  },
+  {
+   "since": "2026-12-22",
+   "by": "boss",
+   "repeats": 1,
+   "note": "Before the action, list each required step and every credential or access the source says was taken. Each one must be named or covered by the brief, and the action must revoke or close it, not merely replace it.",
+   "why": "It repeated once, on the day it was written. One repeat is not yet a pattern, so it is kept word for word.",
+   "last": "2026-12-23"
+  }
+ ],
+ "checker": [
+  {
+   "note": "When correcting a version range, use only bounds the source states, and name an excluded branch outright. Then reread the brief and action together.",
+   "why": "The checker's own rule, with no repeats; kept word for word.",
+   "since": "2026-12-19",
+   "by": "checker",
+   "repeats": 0
+  },
+  {
+   "since": "2026-12-19",
+   "by": "boss",
+   "repeats": 0,
+   "note": "Before approving a revised brief, tick off every item in the send-back. Never cut a sentence the facts support or an ordered addition; if length forces a cut, flag it to the editor and leave the choice to them.",
+   "why": "Both revisions today carried every ordered change; kept word for word."
+  },
+  {
+   "since": "2026-12-23",
+   "by": "boss",
+   "repeats": 0,
+   "note": "If an order, rule or ordered wording looks wrong, file a challenge citing it and the fact before changing it; never reword ordered-out text back in. In longer pieces, check dates and figures against the sources, not past briefs; drop or attribute conflicts.",
+   "why": "A contested date I ordered reached readers in a longer piece unchallenged. This merges the checker's own huddle proposal, credited, into the challenge rule."
+  },
+  {
+   "note": "Quote in each fix the fact that supports every sentence you add or change. Flag to the editor a warning the facts only suggest.",
+   "why": "Every fix today quoted its fact; the checker's own rule is kept word for word.",
+   "since": "2026-12-19",
+   "by": "checker",
+   "repeats": 0
+  },
+  {
+   "since": "2026-12-22",
+   "by": "boss",
+   "repeats": 0,
+   "note": "Before passing a vendor advisory brief or note, list every no-login flaw, affected configuration, and affected and fixed branch the source names; confirm each is in the text or flag the cut to the editor.",
+   "why": "It worked today: the checker caught that all three appliance flaws need no login. Kept word for word."
+  }
+ ],
+ "engineer": [
+  {
+   "note": "Never let evidence collection delay patching an exploited flaw. Take quick captures before the upgrade starts and run longer collection alongside.",
+   "why": "No work today and nothing against it; kept word for word.",
+   "since": "2026-12-19",
+   "by": "engineer",
+   "repeats": 0
+  },
+  {
+   "note": "Use no IPs, hashes, paths or versions unless the facts hold them character for character. Never put placeholder text in a rule field; say in the limits what the reader must supply.",
+   "why": "No work today and nothing against it; kept word for word.",
+   "since": "2026-12-19",
+   "by": "engineer",
+   "repeats": 0
+  },
+  {
+   "note": "Bound a hunt by the earliest possible exposure, never by when a vendor learned of exploitation.",
+   "why": "No work today and nothing against it; kept word for word.",
+   "since": "2026-12-19",
+   "by": "engineer",
+   "repeats": 0
+  },
+  {
+   "since": "2026-12-21",
+   "by": "boss",
+   "repeats": 0,
+   "note": "For each flaw named, map every access path, fixed version and exploitation precondition in the facts to a step or a blunt stated limit. Never call a fix absent unless the facts say so. Warn readers to inventory legitimate use before restricting.",
+   "why": "No work today and nothing against it; kept word for word."
+  },
+  {
+   "note": "For any step that clears a reader as not exposed, compare its scope with the source's exposure condition term by term; any named default, implicit or built-in object it omits makes the step wrong.",
+   "why": "The engineer's own rule, with no repeats; kept word for word.",
+   "since": "2026-12-20",
+   "by": "engineer",
+   "repeats": 0
+  }
+ ]
 }
