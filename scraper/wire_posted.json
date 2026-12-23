@@ -1158,5 +1158,77 @@
    "Mastodon": 1
   },
   "x_link": "2026-12-22 day"
+ },
+ "2026-12-23-0011-malicious-pymilvus-release-on-pypi-tried-to-steal-developer": {
+  "at": "2026-12-23T00:16:48.802472+00:00",
+  "urgent": true,
+  "ids": {
+   "X": {
+    "id": "2135530283046727777"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5cc4s76622a",
+    "cid": "bafyreigmnvov5fja22zp5n6whs7souwcocuq75danopemezlrfrcwe4cjm"
+   },
+   "Mastodon": {
+    "id": "117832749724060312"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-23 night"
+ },
+ "2026-12-23-0011-cisa-describes-apple-ios-backup-flaw-as-sql-injection-in-mob": {
+  "at": "2026-12-23T00:16:48.802472+00:00",
+  "urgent": true,
+  "ids": {
+   "X": {
+    "id": "2135530296971755940"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5cc4vchww2t",
+    "cid": "bafyreifi5wtkjkyaw5wxgsiejoexku6u5yagb5xtrziiffrv5jtkx4oucm"
+   },
+   "Mastodon": {
+    "id": "117832749925806756"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-23 night"
+ },
+ "2026-12-23-0011-servicenow-sandbox-escape-draws-cisa-patch-and-forensics-ord": {
+  "at": "2026-12-23T00:16:48.802472+00:00",
+  "urgent": true,
+  "ids": {
+   "X": {
+    "id": "2135530311039553796"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5cc4yrbrl2e",
+    "cid": "bafyreib3qk43dyfgbvut23ofrep63csts554vwrthect3bq3d2y6h5wh44"
+   },
+   "Mastodon": {
+    "id": "117832750159328992"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-23 night"
+ },
+ "2026-12-23-0011-yodeck-cloud-breach-pushed-malicious-code-to-customer-signag": {
+  "at": "2026-12-23T00:16:48.802472+00:00",
+  "urgent": false,
+  "ids": {},
+  "tries": {}
  }
 }
