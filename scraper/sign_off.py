@@ -76,8 +76,11 @@ def told(b):
                                 f"Corrected, {b['corrected']}" if b.get("corrected") else "") if x)
 
 
-def record_of(briefs):
-    return "\n\n".join(f"{b['date']:%B %d, %H:%M} UTC{', ACT TODAY' if b.get('urgent') else ''}: {b['title']}\n{told(b)}" for b in briefs) or "(no stories)"
+def record_of(briefs, numbers=None):
+    """numbers: a story's id to the number the writer cites it by, shown as [n] so a rewrite can cite it too."""
+    numbers = numbers or {}
+    tag = lambda b: f"[{numbers[b['id']]}] " if b.get("id") in numbers else ""
+    return "\n\n".join(f"{tag(b)}{b['date']:%B %d, %H:%M} UTC{', ACT TODAY' if b.get('urgent') else ''}: {b['title']}\n{told(b)}" for b in briefs) or "(no stories)"
 
 
 def lately(days, now=None, briefs=None):
@@ -124,7 +127,7 @@ def rewrite_prompt(kind, headline, summary, content, changes, facts, record):
 
 - check each change against the facts first. If the facts contradict it, leave the text alone and say so in CHANGES with the words that prove it
 - fix the same problem wherever it appears, the summary and the short lists included
-- keep the same ## headings, the voice, the length and the italic closing line. Keep every story number in square brackets at the end of an action; code turns it into a link
+- keep the same ## headings, the voice, the length and the italic closing line. Keep every story number in square brackets at the end of an action; code turns it into a link. A story in the record shows its number as [n] when it has one: cite a new action with that number. A story without one gets no number. Never write a placeholder such as [?]
 - no URLs, no em dashes, and no CVE ID, version or number that isn't in the piece, the record or the facts
 
 {_REPLY_FORMAT.format(meta='''HEADLINE: the headline
@@ -163,10 +166,10 @@ def ask_boss(client, generate, prompt):
     raise Held(f"ERROR: the editor in chief could not be asked ({type(error).__name__}), so nothing runs.")
 
 
-def sign_off(client, generate, kind, headline, summary, content, facts="", briefs=(), max_words=1650, quality=None, now=None):
+def sign_off(client, generate, kind, headline, summary, content, facts="", briefs=(), max_words=1650, quality=None, now=None, numbers=None):
     """(headline, summary, content) as the boss approved them. Raises Held if the boss won't run it."""
     now = now or datetime.now(timezone.utc)
-    record, asked, lessons, before = record_of(briefs) if briefs else "", [], [], ""
+    record, asked, lessons, before = record_of(briefs, numbers) if briefs else "", [], [], ""
     for look in range(SEND_BACKS + 1):
         last = look == SEND_BACKS
         r = ask_boss(client, generate, boss_prompt(kind, headline, summary, content, facts, record, now, before, last))

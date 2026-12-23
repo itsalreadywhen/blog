@@ -360,7 +360,8 @@ def main():
                                             extra=official_records([briefs[i - 1] for i in used]) if briefs else (), keep=facts)
     # Nothing runs without the editor in chief. A held note fails the run, and the next hour's run starts over.
     headline, summary, content = sign_off.sign_off(client, generate, "note", headline, summary, content, facts[0],
-                                                   sign_off.lately(2), max_words=460, quality=_quality_problems)
+                                                   sign_off.lately(2), max_words=460, quality=_quality_problems,
+                                                   numbers={b["id"]: i for i, b in enumerate(briefs or [], 1) if b.get("id") and i <= len(articles)})
 
     content = link_items(content, articles)
     records = build_resources_section(content, heading="## Resources")  # for the flaws the note is about, not the whole deadline list
