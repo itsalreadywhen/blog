@@ -77,11 +77,9 @@ defaults:
       type: "rtfm"
     values:
       layout: "rtfm"
-  # Briefs are short, so they stay out of search indexes; /wire/ is indexed.
+  # Briefs are indexed and in the sitemap, so searches for a breach can find them (2026-12-22).
   - scope:
       path: ""
       type: "wire"
     values:
       layout: "wire"
-      sitemap: false
-      noindex: true

@@ -9,13 +9,13 @@ layout: null
   <updated>{{ site.time | date_to_xmlschema }}</updated>
   <id>{{ "/all-feed.xml" | absolute_url }}</id>
   <title type="html">{{ site.title | smartify }} (everything)</title>
-  <subtitle>Weekly Issues, daily Field Notes and weekly RTFM in one feed.</subtitle>
+  <subtitle>The Wire, weekly Issues, daily Field Notes and weekly RTFM in one feed.</subtitle>
   <author>
     <name>{{ site.author.name }}</name>
   </author>
-  {% assign everything = site.posts | concat: site.field_notes | concat: site.rtfm | sort: 'date' | reverse %}
-  {% for item in everything limit: 30 %}
-  {% if item.collection == "field_notes" %}{% assign kind = "Field Note" %}{% elsif item.collection == "rtfm" %}{% assign kind = "RTFM" %}{% else %}{% assign kind = "Issue" %}{% endif %}
+  {% assign everything = site.posts | concat: site.field_notes | concat: site.rtfm | concat: site.wire | sort: 'date' | reverse %}
+  {% for item in everything limit: 60 %}
+  {% if item.collection == "wire" %}{% assign kind = "Wire" %}{% elsif item.collection == "field_notes" %}{% assign kind = "Field Note" %}{% elsif item.collection == "rtfm" %}{% assign kind = "RTFM" %}{% else %}{% assign kind = "Issue" %}{% endif %}
   <entry>
     <title type="html">{{ item.title | smartify | xml_escape }}</title>
     <link href="{{ item.url | absolute_url }}" rel="alternate" type="text/html" title="{{ item.title | smartify | xml_escape }}" />
@@ -23,8 +23,8 @@ layout: null
     <updated>{{ item.last_modified_at | default: item.corrected_on | default: item.date | date_to_xmlschema }}</updated>
     <id>{{ item.url | absolute_url }}</id>
     <category term="{{ kind }}" />
-    <content type="html" xml:base="{{ item.url | absolute_url }}">{{ item.content | xml_escape }}</content>
-    {% if item.summary %}<summary type="html">{{ item.summary | xml_escape }}</summary>{% endif %}
+    {% if item.collection == "wire" %}<content type="text">{{ item.summary | xml_escape }}{% if item.action and item.action != "" %} Do this: {{ item.action | xml_escape }}{% endif %}{% if item.corrected %} Correction, {{ item.corrected | xml_escape }}{% endif %}</content>{% else %}<content type="html" xml:base="{{ item.url | absolute_url }}">{{ item.content | xml_escape }}</content>{% endif %}
+    {% if item.summary and item.collection != "wire" %}<summary type="html">{{ item.summary | xml_escape }}</summary>{% endif %}
     <author>
       <name>{{ site.author.name }}</name>
     </author>
