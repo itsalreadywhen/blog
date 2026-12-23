@@ -1091,7 +1091,8 @@
    "X": 1,
    "Bluesky": 1,
    "Mastodon": 1
-  }
+  },
+  "x_link": "2026-12-22 day"
  },
  "2026-12-22-0953-kaspersky-criminals-use-coruna-darksword-kits-to-steal-iphon": {
   "at": "2026-12-22T09:56:23.272128+00:00",
@@ -1135,5 +1136,27 @@
    "Bluesky": 1,
    "Mastodon": 1
   }
+ },
+ "2026-12-22-1552-ivanti-says-attack-ruled-out-disaster-recovery-for-itsm-clou": {
+  "at": "2026-12-22T15:55:50.137541+00:00",
+  "urgent": true,
+  "ids": {
+   "X": {
+    "id": "2135404123256471556"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5bg4epmtc2v",
+    "cid": "bafyreigoztjhuduek4sigkrxpiljbbkymnw5ks3sdc24w2won5soztdsea"
+   },
+   "Mastodon": {
+    "id": "117830778454580618"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-22 day"
  }
 }

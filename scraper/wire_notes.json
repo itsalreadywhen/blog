@@ -22,11 +22,12 @@
    "why": "No upheld challenges against the desk today, so it is working and kept word for word."
   },
   {
-   "note": "Before marking any flaw urgent, confirm that most readers run the affected product on systems they manage, and that it is either under attack or exploitable without login with a fix out now. Niche firmware alone is not enough.",
-   "why": "The desk's own rule after the reversed urgent mark, kept word for word and credited to them. It replaces the older three-question test, which it contains and which the desk applied mechanically.",
+   "note": "Before marking any story urgent, flaw or breach, confirm most readers run the affected product on systems they manage and can act today: under attack, or no-login exploitable with fix out. Niche products fail.",
+   "why": "I marked a niche signage vendor's breach urgent, applying my urgency check only to flaws and not to breaches. Most readers don't run that product.",
    "since": "2026-12-22",
    "by": "desk",
-   "repeats": 0
+   "repeats": 1,
+   "last": "2026-12-23"
   }
  ],
  "researcher": [
