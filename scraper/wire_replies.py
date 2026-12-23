@@ -169,7 +169,9 @@ def reply_new(state, briefs, now, dry, save=lambda: None, net=None):
         posts = net["search"](auth, q, (now - timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ"))
         target = pick(b, posts, net["followers"](auth, [p["author"]["did"] for p in posts if "author" in p]), me, recent, now)
         if not target:
-            print(f"[bluesky quote] {b['id']}: no post about it from an established person or newsroom")
+            about_it = [p for p in posts if about(b, p.get("record", {}).get("text", ""))]
+            print(f"[bluesky quote] {b['id']}: no post about it from an established person or newsroom "
+                  f"(search '{q}': {len(posts)} posts, {len(about_it)} about the story, best {max([p.get('likeCount', 0) for p in about_it], default=0)} likes)")
             continue
         who = target["author"].get("handle", "")
         if dry:
