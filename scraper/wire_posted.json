@@ -1228,7 +1228,65 @@
  "2026-12-23-0011-yodeck-cloud-breach-pushed-malicious-code-to-customer-signag": {
   "at": "2026-12-23T00:16:48.802472+00:00",
   "urgent": false,
-  "ids": {},
-  "tries": {}
+  "ids": {
+   "X": {
+    "id": "2135543631901769987"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5cf3ndbsz2d",
+    "cid": "bafyreidynzkrumymmzpvisjeauupzgcrehlhw3fzn2wb2awt7bufrz2nmi"
+   },
+   "Mastodon": {
+    "id": "117832958326623328"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  }
+ },
+ "2026-12-23-0107-vercel-pulls-malicious-surge-sh-skills-as-jfrog-says-attack": {
+  "at": "2026-12-23T01:10:06.735801+00:00",
+  "urgent": true,
+  "ids": {
+   "X": {
+    "id": "2135543611215519748"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5cf3ithdo2k",
+    "cid": "bafyreibhogszvplba4virsfra3puukhj6ha6f7iwmqnt2tic4paq2pymyu"
+   },
+   "Mastodon": {
+    "id": "117832958015712410"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-23 night"
+ },
+ "2026-12-23-0107-usps-confirms-cyberattack-as-the-cabal-claims-customer-data": {
+  "at": "2026-12-23T01:10:06.735801+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2135543649828315539"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5cf3rjbwz2r",
+    "cid": "bafyreif6aiqkzmrl2xjsmkn4gcwaggc3wfhrlubnojbpiezvgzabhyd63a"
+   },
+   "Mastodon": {
+    "id": "117832958562605298"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  }
  }
 }
