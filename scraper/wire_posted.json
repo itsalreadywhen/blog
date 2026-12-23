@@ -1288,5 +1288,26 @@
    "Bluesky": 1,
    "Mastodon": 1
   }
+ },
+ "2026-12-23-0353-dicker-data-says-attackers-accessed-partner-microsoft-tenanc": {
+  "at": "2026-12-23T03:55:03.839587+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2135585164591829423"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5cocqpic62d",
+    "cid": "bafyreido76u23rq7e2neiibcywpsgy3drv3gsjtvx3fnaco4mjhcyl7mhm"
+   },
+   "Mastodon": {
+    "id": "117833607226307211"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  }
  }
 }
