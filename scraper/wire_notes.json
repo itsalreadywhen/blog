@@ -87,9 +87,10 @@
   {
    "since": "2026-12-22",
    "by": "boss",
-   "repeats": 0,
-   "note": "Before the action, list each required step with its source sentence and every affected version from the advisory's ranges. If the route or stolen access stays open, add the step that closes it. Call workarounds partial unless stated complete; never target an affected build.",
-   "why": "Two actions today left access open: a still-open build route and stolen cookies. Two others missed a branch. This adopts the reporter's huddle proposal, credited to them."
+   "repeats": 1,
+   "note": "Before the action, list each required step and every credential or access the source says was taken. Each one must be named or covered by the brief, and the action must revoke or close it, not merely replace it.",
+   "why": "I wrote an action that replaced credentials without revoking the old ones, and I never listed every credential the source said was taken. Stolen access stayed open and went unreported.",
+   "last": "2026-12-23"
   }
  ],
  "checker": [
