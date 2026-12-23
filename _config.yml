@@ -83,3 +83,5 @@ defaults:
       type: "wire"
     values:
       layout: "wire"
+      seo:
+        type: "NewsArticle"

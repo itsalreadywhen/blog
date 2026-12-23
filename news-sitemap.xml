@@ -1,0 +1,23 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+{%- comment -%} Google News reads only the last two days, so this lists Wire briefs and Issues from then. The site rebuilds with every new brief. {%- endcomment -%}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+{%- assign since = site.time | date: '%s' | minus: 172800 -%}
+{%- assign recent = site.wire | concat: site.posts | sort: 'date' | reverse -%}
+{%- for item in recent -%}
+{%- assign at = item.date | date: '%s' | plus: 0 -%}
+{%- if at >= since %}
+  <url>
+    <loc>{{ item.url | absolute_url }}</loc>
+    <news:news>
+      <news:publication><news:name>{{ site.title | xml_escape }}</news:name><news:language>en</news:language></news:publication>
+      <news:publication_date>{{ item.date | date_to_xmlschema }}</news:publication_date>
+      <news:title>{{ item.title | xml_escape }}</news:title>
+    </news:news>
+  </url>
+{%- endif -%}
+{%- endfor %}
+</urlset>

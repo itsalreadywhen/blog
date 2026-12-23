@@ -135,7 +135,12 @@ def late_link(state, briefs, now, dry, save=lambda: None):
     save()
 
 
+FEED_TAGS = ["InfoSec"]  # Mastodon has no algorithm and Bluesky's security feeds follow tags: #InfoSec is where defenders look
+
+
 def send(channel, post, b, picture, dry, linked=True):
+    if channel != "X":
+        post = {**post, "tags": post["tags"] + [t for t in FEED_TAGS if t not in post["tags"]]}
     tags = " ".join("#" + t for t in post["tags"])
     if channel == "X":
         text = with_link(words(b["title"], b["summary"], 276 - 23 - len("Full brief") - len(tags) - 6, b.get("post_line", "")), "Full brief", utm(post["url"], "wire"), tags) if linked else \
@@ -342,6 +347,31 @@ def numbers(state, now):
     state["social_counted"] = f"{now:%Y-%m-%d}"
 
 
+INDEXNOW_KEY = "be073091bb999ff599ff6b3d98ec3eb5"  # the same key sits at the site root as be073091bb999ff599ff6b3d98ec3eb5.txt
+
+
+def index_now(state, briefs, now, dry):
+    """Bing, DuckDuckGo, Yandex and the AI search tools that use Bing hear of a new brief once it is on the site."""
+    told = state.setdefault("indexed", [])
+    urls = [u for u in (post_social.one("wire", wire.WIRE_DIR / f"{b['id']}.md")["url"] for b in briefs
+            if timedelta(0) <= now - b["date"] <= timedelta(days=1)) if u not in told]
+    urls = [u for u in urls if dry or live(u)]
+    if not urls or dry:
+        return urls
+    try:
+        r = requests.post("https://api.indexnow.org/indexnow", timeout=20, json={
+            "host": "itsalreadywhen.com", "key": INDEXNOW_KEY,
+            "keyLocation": f"https://itsalreadywhen.com/{INDEXNOW_KEY}.txt", "urlList": urls})
+        if r.status_code in (200, 202):
+            told.extend(urls)
+            del told[:-200]
+        else:
+            print(f"::warning::IndexNow said {r.status_code} for {len(urls)} pages")
+    except requests.RequestException as e:
+        print(f"::warning::IndexNow could not be reached: {type(e).__name__}")
+    return urls
+
+
 def main():
     now, dry = datetime.now(timezone.utc), os.environ.get("SOCIAL_DRY_RUN") == "1"
     state, briefs = wire.load_state(), wire.published()
@@ -350,6 +380,7 @@ def main():
         post_new(state, briefs, now, dry, save=save)
         late_link(state, briefs, now, dry, save)
         correct(state, briefs, dry, now, save)
+        index_now(state, briefs, now, dry)
         if not dry:
             numbers(state, now)
     finally:
