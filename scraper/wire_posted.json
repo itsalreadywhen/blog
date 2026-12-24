@@ -1462,5 +1462,26 @@
    "Bluesky": 1,
    "Mastodon": 1
   }
+ },
+ "2026-12-24-0811-cegid-takes-bank-links-offline-as-qonto-reports-account-test": {
+  "at": "2026-12-24T08:13:59.820854+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2136012715907056121"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5fnap6jng2x",
+    "cid": "bafyreibmpqjlpakouh76q7nw2w5h6jmpgfdw2z4iflghmbucdx2swtqa2m"
+   },
+   "Mastodon": {
+    "id": "117840287765174604"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  }
  }
 }
