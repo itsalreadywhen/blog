@@ -87,9 +87,10 @@
   {
    "since": "2026-12-24",
    "by": "boss",
-   "repeats": 0,
-   "note": "Quote every source clause and verb dating each event; date the event, not its announcement, converting weekdays to dates. If sources differ or the grammar is ambiguous, drop the date; if one source gives it, credit it. Resolve flagged doubts before handoff.",
-   "why": "Two dates were wrong today: a status given 'as of' a weekday was dated to the announcement, and a publication date was given to the earlier commits."
+   "repeats": 1,
+   "note": "Quote each source clause dating an event or status. Every ongoing status (suspended, paused, down, restored) carries the date the organization stated it, credited to it. If sources differ or grammar is ambiguous, drop the date.",
+   "why": "I reported the prepaid-card suspension as an open-ended status without the date the company stated it, though the facts gave that announcement date.",
+   "last": "2026-12-24"
   },
   {
    "since": "2026-12-24",
