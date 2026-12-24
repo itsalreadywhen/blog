@@ -1376,5 +1376,91 @@
    "Mastodon": 1
   },
   "x_link": "2026-12-23 day"
+ },
+ "2026-12-24-0009-cisa-adds-four-exploited-movable-type-and-quantum-catdv-flaw": {
+  "at": "2026-12-24T00:16:37.825697+00:00",
+  "urgent": true,
+  "ids": {
+   "X": {
+    "id": "2135892624280096776"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5eslffpf22t",
+    "cid": "bafyreihx2pbbcyaqghl4lzshdn6fu6djksiyqzq2twbz5q6fakwfizjmte"
+   },
+   "Mastodon": {
+    "id": "117838411320884624"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-24 night"
+ },
+ "2026-12-24-0009-pyxcp-maintainer-s-github-repos-still-serve-windows-malware": {
+  "at": "2026-12-24T00:16:37.825697+00:00",
+  "urgent": true,
+  "ids": {
+   "X": {
+    "id": "2135892640776216981"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5esliuuvw2d",
+    "cid": "bafyreibjzzskn5ifr4nr6jprunaegoimkx7wibyst35jmdkyvblzcmpdaa"
+   },
+   "Mastodon": {
+    "id": "117838411569314243"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-24 night"
+ },
+ "2026-12-24-0009-bangladesh-bank-says-servers-down-at-13-of-14-institutions-a": {
+  "at": "2026-12-24T00:16:37.825697+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2135892655053676620"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5esllxib52x",
+    "cid": "bafyreia3lqgy4sv3guttjvzqoizg3v7xxmkvzxaeisgqp5m6yumw4mhd6m"
+   },
+   "Mastodon": {
+    "id": "117838411792775131"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  }
+ },
+ "2026-12-24-0009-total-waste-solutions-hack-exposes-id-data-from-flemish-recy": {
+  "at": "2026-12-24T00:16:37.825697+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2135903999572222270"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5ev47qsdb2h",
+    "cid": "bafyreigr7xbxougib4zv7j4fck4okk3a6sk5wxzesczryjzkcwby64g3gq"
+   },
+   "Mastodon": {
+    "id": "117838589037851558"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  }
  }
 }
