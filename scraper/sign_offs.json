@@ -84,5 +84,14 @@
    "This gives the wrong reason for hunting with Trellix's check or an offline disk image. Trellix recommends those because checks run on the appliance itself may not be reliable once it is compromised, not because the flaws need no login."
   ],
   "lesson": "Credit each instruction only to the source that actually gave it, and give the reason that source gives. Before filing, check that every exploited flaw in widely used products from today's record has a line."
+ },
+ {
+  "at": "2026-12-24T14:38:01+00:00",
+  "kind": "note",
+  "title": "Patch Movable Type and Quantum CatDV, four flaws on CISA's KEV",
+  "decision": "run",
+  "why": "Every action matches the maker's guidance and our record: the Movable Type and CatDV steps are complete or point to the advisory, and the pyxcp cleanup and Cegid steps rest on the facts. Telling readers to diff scripts instead of relying on QuickFetch indicators is backed by Sansec's note that the group keeps registering new domains, so it refines the record rather than contradicting it.",
+  "changes": [],
+  "lesson": ""
  }
 ]
