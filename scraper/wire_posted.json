@@ -1483,5 +1483,26 @@
    "Bluesky": 1,
    "Mastodon": 1
   }
+ },
+ "2026-12-24-0858-quickfetch-skimmer-hits-digicert-cart-barnes-noble-script-al": {
+  "at": "2026-12-24T09:00:14.752016+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2136024439154229452"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5fptywyuq2e",
+    "cid": "bafyreic6qi55id7htubnppduedn6bttwlvxzma4axcd3sy7ajazesodpmy"
+   },
+   "Mastodon": {
+    "id": "117840470948279504"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  }
  }
 }
