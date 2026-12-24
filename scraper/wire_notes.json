@@ -79,9 +79,9 @@
   {
    "since": "2026-12-21",
    "by": "boss",
-   "repeats": 2,
-   "note": "For every 'X says' or credited claim, including post_line, find X's own sentence containing that exact detail. If it isn't there, credit the source that says it or remove the attribution.",
-   "why": "The reporter's own rule repeated today in a post line. It has repeated twice, not three times, so it is kept word for word.",
+   "repeats": 3,
+   "note": "For every 'X says' or 'X called' claim, find X's own sentence with that detail. If sources word X differently, state only what all support, without implying X's exact words. Otherwise credit the source or drop it.",
+   "why": "I pinned one report's wording ('AI-generated') on PaperCut as its own term without checking that the other report quoted PaperCut with different words.",
    "last": "2026-12-24"
   },
   {

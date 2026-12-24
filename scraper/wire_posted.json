@@ -1526,5 +1526,27 @@
    "Mastodon": 1
   },
   "x_link": "2026-12-24 day"
+ },
+ "2026-12-24-1453-kfc-japan-data-breach-may-affect-up-to-17-45-million-app-use": {
+  "at": "2026-12-24T14:55:56.854044+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2136113911367602195"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5gdppyusm2k",
+    "cid": "bafyreidtoogfjkasrhmbiz5hbuywt4jspculhey4whwmqdewnujkliloiq"
+   },
+   "Mastodon": {
+    "id": "117841868902584125"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-24 day"
  }
 }
