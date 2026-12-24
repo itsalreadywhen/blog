@@ -1308,7 +1308,8 @@
    "X": 1,
    "Bluesky": 1,
    "Mastodon": 1
-  }
+  },
+  "x_link": "2026-12-23 day"
  },
  "2026-12-23-0703-trellix-hx-appliances-hit-by-zero-day-attacks-canada-warns": {
   "at": "2026-12-23T07:07:28.022661+00:00",
@@ -1353,5 +1354,27 @@
    "Mastodon": 1
   },
   "x_link": "2026-12-23 night"
+ },
+ "2026-12-23-1853-sompo-japan-vendor-breach-may-have-exposed-up-to-27-57-milli": {
+  "at": "2026-12-23T18:58:35.515902+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2135812590106497298"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5easq4xjd2r",
+    "cid": "bafyreicxxyqel5rrwagqwt3n54kcncz3mmfow6lcdkyp6gtawb4g2u4n5i"
+   },
+   "Mastodon": {
+    "id": "117837160821268547"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-23 day"
  }
 }
