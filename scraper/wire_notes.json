@@ -91,6 +91,13 @@
    "note": "Action closes or revokes every access and credential the source says was taken, persistence first. Each fix, guidance, product or group in it must be named in the facts; else leave action empty.",
    "why": "It repeated once, with an action pointing to guidance no source showed exists. The rule is right. Kept word for word.",
    "last": "2026-12-24"
+  },
+  {
+   "note": "For every absolute claim (always, without, every, enough) in body and action, scan the facts for any setting, exception or open route that changes the outcome; state it or narrow the claim.",
+   "why": "I wrote absolute claims without testing them against protective settings and open routes the facts named, and left a research finding unattributed.",
+   "since": "2026-12-25",
+   "by": "reporter",
+   "repeats": 0
   }
  ],
  "checker": [
