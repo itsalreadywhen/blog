@@ -87,10 +87,10 @@
   {
    "since": "2026-12-24",
    "by": "boss",
-   "repeats": 1,
-   "note": "Action closes or revokes every access and credential the source says was taken, persistence first. Each fix, guidance, product or group in it must be named in the facts; else leave action empty.",
-   "why": "It repeated once, with an action pointing to guidance no source showed exists. The rule is right. Kept word for word.",
-   "last": "2026-12-24"
+   "repeats": 2,
+   "note": "Action revokes or rotates every credential, key or access the source says was taken, persistence first, and includes any step the source says a fix needs to work. Names only fixes in the facts; else empty.",
+   "why": "I wrote the action from the mitigation steps and skipped the source's warning that patching leaves stolen machine keys valid and needs a restart to take effect.",
+   "last": "2026-12-25"
   },
   {
    "note": "For every absolute claim (always, without, every, enough) in body and action, scan the facts for any setting, exception or open route that changes the outcome; state it or narrow the claim.",
@@ -199,6 +199,13 @@
   {
    "note": "Before approving, match each exploited flaw in the story to the fixed version or workaround the action names; if any flaw's fix is not covered by the stated versions, send it back.",
    "why": "I approved an action naming fixed versions without checking they covered every exploited flaw the story listed; the named releases left one exploited flaw open.",
+   "since": "2026-12-25",
+   "by": "boss",
+   "repeats": 0
+  },
+  {
+   "note": "Before approving, read the action as a defender who does only what it says; if the facts say any step leaves access open or incomplete, and the action implies it is enough, send it back.",
+   "why": "I approved an action that read as complete remediation without checking it against the source's statement that patching alone leaves stolen keys valid and needs a restart.",
    "since": "2026-12-25",
    "by": "boss",
    "repeats": 0
