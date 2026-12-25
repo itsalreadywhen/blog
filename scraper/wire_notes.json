@@ -87,9 +87,9 @@
   {
    "since": "2026-12-24",
    "by": "boss",
-   "repeats": 2,
-   "note": "Action revokes or rotates every credential, key or access the source says was taken, persistence first, and includes any step the source says a fix needs to work. Names only fixes in the facts; else empty.",
-   "why": "I wrote the action from the mitigation steps and skipped the source's warning that patching leaves stolen machine keys valid and needs a restart to take effect.",
+   "repeats": 3,
+   "note": "Action revokes every credential or key the source says was taken or captured, including typed passwords, persistence first. Hunts cover every host, path and persistence route the source names. Includes required fix steps; facts only.",
+   "why": "I built the hunt from the main machine's paths and one persistence route only. I also left keylogger-captured passwords out of the credential step.",
    "last": "2026-12-25"
   },
   {

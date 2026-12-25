@@ -1642,6 +1642,12 @@
    "Bluesky": 1,
    "Mastodon": 1
   },
+  "corrected": {
+   "X": "2136563365887586725",
+   "Bluesky": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5jhjbi55m2n",
+   "Mastodon": "117848891580254610"
+  },
+  "corrected_note": "December 25: The action said to check for web shells and apply Microsoft's mitigations; patching alone does not fully fix NemesIIS, so servers must be restarted and ASP.NET machine keys rotated.",
   "x_link": "2026-12-25 night"
  },
  "2026-12-25-0010-nhg-health-crm-breach-reached-data-of-about-1-1-million-peop": {
@@ -1705,7 +1711,8 @@
    "X": 1,
    "Bluesky": 1,
    "Mastodon": 1
-  }
+  },
+  "x_link": "2026-12-25 day"
  },
  "2026-12-25-1716-ubuntu-ships-reverted-anacron-builds-for-stonking-and-tenaci": {
   "at": "2026-12-25T17:18:49.674823+00:00",
