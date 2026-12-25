@@ -1397,6 +1397,12 @@
    "Bluesky": 1,
    "Mastodon": 1
   },
+  "corrected": {
+   "X": "2136254993011298325",
+   "Bluesky": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5hd25fdv62c",
+   "Mastodon": "117844073214950411"
+  },
+  "corrected_note": "December 25: The action said to update Movable Type to 9.3.2, 9.0.12 or 8.8.8; the exploited Data API flaw is fixed only in 9.3.3, 9.0.13 or 8.8.9.",
   "x_link": "2026-12-24 night"
  },
  "2026-12-24-0009-pyxcp-maintainer-s-github-repos-still-serve-windows-malware": {
@@ -1593,5 +1599,70 @@
    "Mastodon": 1
   },
   "x_link": "2026-12-24 day"
+ },
+ "2026-12-25-0010-anacron-backdoor-trigger-file-grows-past-4-kb-once-fired-res": {
+  "at": "2026-12-25T00:16:24.068173+00:00",
+  "urgent": true,
+  "ids": {
+   "X": {
+    "id": "2136254954297848283"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5hczvfw4g2h",
+    "cid": "bafyreief46vb4y6lxkgubcpxgjz2zplimj7jmq5gk4bcdigxis5kvahoee"
+   },
+   "Mastodon": {
+    "id": "117844072694083373"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-25 night"
+ },
+ "2026-12-25-0010-artex-ai-agents-attacked-or-probed-51-us-government-bodies": {
+  "at": "2026-12-25T00:16:24.068173+00:00",
+  "urgent": true,
+  "ids": {
+   "X": {
+    "id": "2136254967035924876"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5hczy3zz423",
+    "cid": "bafyreicqdy2qz5hndk5aeprzb7d4a52nqe2hr3trtxujj5l2l4glfnbwpe"
+   },
+   "Mastodon": {
+    "id": "117844072887804840"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-25 night"
+ },
+ "2026-12-25-0010-nhg-health-crm-breach-reached-data-of-about-1-1-million-peop": {
+  "at": "2026-12-25T00:16:24.068173+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2136254983108497819"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5hd23lzxr2m",
+    "cid": "bafyreiah6sj7d2lww2zmtk4vab2sdanbiwjtd7icdlilx5n3aufx7lotay"
+   },
+   "Mastodon": {
+    "id": "117844073127607392"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  }
  }
 }
