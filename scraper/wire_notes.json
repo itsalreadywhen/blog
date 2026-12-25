@@ -71,9 +71,10 @@
   {
    "since": "2026-12-25",
    "by": "boss",
-   "repeats": 0,
-   "note": "Before handoff, list each claim, status and action element beside the exact source sentence supporting it, with its date and speaker. Where sources word a party differently, state only what all support. Keep the original's hedges, conditions and test setups; drop anything without one.",
-   "why": "The attribution rule repeated after three sharpenings and the claim-matching rule repeated again. This replaces both with the reporter's own huddle method, credited."
+   "repeats": 1,
+   "note": "Before handoff, check every claim in body, action and social line against its source sentence. Keep each qualifier and scope word. Apply each fix only to the branch or range the source ties it to.",
+   "why": "I dropped the source's 'generally' hedge on local access, and I sent all Debian users to a fix the facts tie only to the affected range and unstable.",
+   "last": "2026-12-25"
   },
   {
    "since": "2026-12-24",
