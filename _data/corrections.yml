@@ -1,3 +1,8 @@
+- date: December 25
+  kind: correction
+  title: CISA Adds Four Exploited Movable Type and Quantum CatDV Flaws to KEV
+  url: /wire/2026/12/24/0009-cisa-adds-four-exploited-movable-type-and-quantum-catdv-flaw/
+  text: The action said to update Movable Type to 9.3.2, 9.0.12 or 8.8.8; the exploited Data API flaw is fixed only in 9.3.3, 9.0.13 or 8.8.9.
 - date: December 21
   kind: correction
   title: Mitel Confirms Eight MiCollab and MiVoice Flaws Exploited in Attacks

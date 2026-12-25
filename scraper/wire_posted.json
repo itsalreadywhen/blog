@@ -1503,7 +1503,8 @@
    "X": 1,
    "Bluesky": 1,
    "Mastodon": 1
-  }
+  },
+  "x_link": "2026-12-24 day"
  },
  "2026-12-24-1401-omaha-and-douglas-county-confirm-data-theft-in-ransomware-at": {
   "at": "2026-12-24T14:07:59.078888+00:00",
@@ -1562,6 +1563,28 @@
    },
    "Mastodon": {
     "id": "117842798345797810"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-24 day"
+ },
+ "2026-12-24-2044-debian-s-anacron-package-hid-a-backdoor-able-to-run-code-as": {
+  "at": "2026-12-24T20:46:40.421951+00:00",
+  "urgent": true,
+  "ids": {
+   "X": {
+    "id": "2136202135297560589"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5gxclwm3d23",
+    "cid": "bafyreidcyh7jzqbo6ozsjt4tw3snoxg7waxks5hg6leyp7tlyucfictuai"
+   },
+   "Mastodon": {
+    "id": "117843247447302670"
    }
   },
   "tries": {

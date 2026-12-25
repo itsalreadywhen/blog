@@ -29,6 +29,13 @@
    "by": "desk",
    "repeats": 1,
    "last": "2026-12-23"
+  },
+  {
+   "note": "Before merging two items, confirm they share the same incident: same attacker, same victims and same disclosure. If the victims, campaign or source report differ, slate it as its own story.",
+   "why": "I folded the ARTEX attacks on 51 US government bodies into another story instead of checking whether it was a separate event with its own victims, actor and findings.",
+   "since": "2026-12-25",
+   "by": "desk",
+   "repeats": 0
   }
  ],
  "researcher": [
@@ -72,9 +79,10 @@
   {
    "since": "2026-12-24",
    "by": "boss",
-   "repeats": 0,
-   "note": "Compare each claim with its source sentence word by word: no inferred outcome, dropped condition, upgraded hedge or quantifier, or widened scope; unsure claims go in the weaker form. Never cut a hedge (preliminary, claimed, up to, possible) for length; cut something else.",
-   "why": "A 'preliminary' was dropped to save words, and an action widened who was affected. With the goal missed twice, this adds the reporter's own huddle proposal, credited."
+   "repeats": 1,
+   "note": "Match each claim to its source sentence: no inferred outcome or link, dropped condition, test setup, upgraded hedge or quantifier, or widened scope. Prefer the original's hedge over firmer news wording; never cut hedges.",
+   "why": "I compared claims loosely with their sources. I dropped the test condition behind a number and stated a link as fact where the original source only drew it.",
+   "last": "2026-12-25"
   },
   {
    "since": "2026-12-21",
@@ -194,6 +202,13 @@
    "note": "When too few stories run, look at what is waiting and what money is unspent before blaming a slow news day.",
    "why": "Merged from the practice rounds.",
    "since": "2026-12-19",
+   "by": "boss",
+   "repeats": 0
+  },
+  {
+   "note": "Before approving, match each exploited flaw in the story to the fixed version or workaround the action names; if any flaw's fix is not covered by the stated versions, send it back.",
+   "why": "I approved an action naming fixed versions without checking they covered every exploited flaw the story listed; the named releases left one exploited flaw open.",
+   "since": "2026-12-25",
    "by": "boss",
    "repeats": 0
   }
