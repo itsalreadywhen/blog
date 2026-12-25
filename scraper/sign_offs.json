@@ -93,5 +93,14 @@
   "why": "Every action matches the maker's guidance and our record: the Movable Type and CatDV steps are complete or point to the advisory, and the pyxcp cleanup and Cegid steps rest on the facts. Telling readers to diff scripts instead of relying on QuickFetch indicators is backed by Sansec's note that the group keeps registering new domains, so it refines the record rather than contradicting it.",
   "changes": [],
   "lesson": ""
+ },
+ {
+  "at": "2026-12-25T14:37:40+00:00",
+  "kind": "note",
+  "title": "PaperCut NG/MF under active attack: pull servers off the internet",
+  "decision": "run",
+  "why": "Every action matches the maker's guidance and our checked record: PaperCut branches and the version-24 path, the NemesIIS KEV date, the anacron range with testing now at 2.3-53.1 per the Debian tracker, the Adoptium pause and the Samba pre-check. The exploited flaws in widely run software since the last edition are covered, and nothing is overstated.",
+  "changes": [],
+  "lesson": ""
  }
 ]
