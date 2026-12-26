@@ -1757,5 +1757,27 @@
    "Mastodon": 1
   },
   "x_link": "2026-12-25 day"
+ },
+ "2026-12-25-2245-lazarus-uses-rewritten-blindingcan-to-steal-browser-keys-gen": {
+  "at": "2026-12-25T22:47:12.942553+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2136594899684483517"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5jojemw5t23",
+    "cid": "bafyreihe5qiggj543rjlwrqe7pjgrxt7gceimph4rwp3vphqzxsudstcyq"
+   },
+   "Mastodon": {
+    "id": "117849384423149796"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-25 day"
  }
 }
