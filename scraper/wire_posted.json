@@ -1779,5 +1779,48 @@
    "Mastodon": 1
   },
   "x_link": "2026-12-25 day"
+ },
+ "2026-12-26-0005-frappe-says-attacker-harvested-secrets-across-frappe-cloud-s": {
+  "at": "2026-12-26T00:12:02.533404+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2136616248288890882"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5jtb2etvv2e",
+    "cid": "bafyreifjjau5dcmhx7bbdgzfr3swzrckkeped6dxfejug5wrwkc4ar7uv4"
+   },
+   "Mastodon": {
+    "id": "117849717942142189"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-26 night"
+ },
+ "2026-12-26-0005-korea-customs-service-says-attack-may-have-exposed-860-000-t": {
+  "at": "2026-12-26T00:12:02.533404+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2136616263480676671"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5jtb5paqk2c",
+    "cid": "bafyreied33xlscgdd3cthzmxk5fw4dgoob5l6iomufgv6pp7feeyrg62p4"
+   },
+   "Mastodon": {
+    "id": "117849718166020592"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  }
  }
 }
