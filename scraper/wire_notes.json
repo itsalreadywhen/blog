@@ -71,9 +71,9 @@
   {
    "since": "2026-12-26",
    "by": "boss",
-   "repeats": 1,
-   "note": "Before handoff, check every claim in body, action and social line against its source sentence. Carry each hedge (may, provisional, up to) and its attribution (who says it) into every field that repeats it. Keep scope words.",
-   "why": "I stated claims without the source that made them: the post_line dropped Dvuln's credit for the data list, and a single-outlet detail went in without naming that outlet.",
+   "repeats": 2,
+   "note": "Before handoff, check every claim in body, action and social line against its source sentence. Carry each hedge (may, about, roughly, up to) and its attribution into every field that repeats it. Convert counts exactly; keep scope words.",
+   "why": "I wrote the account count as a bare 11,000, dropping the source's 'about' (ほど). I also didn't make clear that 1.1万 converts to 11,000, which invited a wrong deletion.",
    "last": "2026-12-26"
   },
   {

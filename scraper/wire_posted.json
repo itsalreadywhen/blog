@@ -1929,5 +1929,27 @@
    "Mastodon": 1
   },
   "x_link": "2026-12-26 day"
+ },
+ "2026-12-26-1710-orlando-health-believes-artex-attack-is-contained-recovery-p": {
+  "at": "2026-12-26T17:12:04.834042+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2136872908060266573"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5lmapqj4s2m",
+    "cid": "bafyreiepz2o2y53xaknl6maqvbj7ltedjd7ngwmzotivq5d74raq7bi6em"
+   },
+   "Mastodon": {
+    "id": "117853728236365020"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-26 day"
  }
 }
