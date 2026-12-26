@@ -79,10 +79,10 @@
   {
    "since": "2026-12-24",
    "by": "boss",
-   "repeats": 2,
-   "note": "Every ongoing status (unpatched, patch pending, exploited or not, suspended, down, restored), in body and action, carries who said it and its stated date. No bare absolutes. If sources differ, drop the date.",
-   "why": "I wrote patch status as undated and uncredited in the body, and as a bare absolute in the action. I did not apply my status-dating check to the action line.",
-   "last": "2026-12-25"
+   "repeats": 3,
+   "note": "Before handoff, confirm body states the latest status the facts give (contained, unpatched, exploited, restored), with who said it and when. No bare absolutes; if sources differ, drop the date.",
+   "why": "I wrote the breach details but never checked the facts for the incident's latest stated status, so the brief left out that Nexi said the incident was contained.",
+   "last": "2026-12-26"
   },
   {
    "since": "2026-12-24",
