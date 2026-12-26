@@ -102,5 +102,17 @@
   "why": "Every action matches the maker's guidance and our checked record: PaperCut branches and the version-24 path, the NemesIIS KEV date, the anacron range with testing now at 2.3-53.1 per the Debian tracker, the Adoptium pause and the Samba pre-check. The exploited flaws in widely run software since the last edition are covered, and nothing is overstated.",
   "changes": [],
   "lesson": ""
+ },
+ {
+  "at": "2026-12-26T14:22:30+00:00",
+  "kind": "note",
+  "title": "Frappe Cloud breach: rotate every site's secrets today",
+  "decision": "sent back, then run",
+  "why": "Both requested changes are made and match the record: the Lazarus item is replaced by a PaperCut NG/MF item, and the anacron item now includes the /tmp file check. On a final read, every action, version and attribution matches the record or the maker's pages.",
+  "changes": [
+   "PaperCut NG/MF is under active attack and recently updated releases remain vulnerable. The only protection before December 28 is to block internet access, which readers will not do unless we tell them. Make room by cutting the Lazarus item, which covers three machines in Japan and the Philippines.",
+   "Upgrading removes the backdoor but does not show whether it already ran as root. The record gives the check to do afterwards."
+  ],
+  "lesson": "Before filing, check the record for any flaw under active attack that is still unpatched and include its interim step, cutting narrower items to make room. Give each fix the check readers do afterwards."
  }
 ]
