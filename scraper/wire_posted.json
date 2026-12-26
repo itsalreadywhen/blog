@@ -1822,5 +1822,26 @@
    "Bluesky": 1,
    "Mastodon": 1
   }
+ },
+ "2026-12-26-0656-coinbase-says-attackers-exploited-deposit-bug-to-take-corpor": {
+  "at": "2026-12-26T06:58:21.578811+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2136718501993668819"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5kjxm7lfc2n",
+    "cid": "bafyreibdb7pfcjmnhimpuuu5tsqwzwjknttyq6te5afokx27n3ejr23ty4"
+   },
+   "Mastodon": {
+    "id": "117851315679079554"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  }
  }
 }

@@ -71,10 +71,10 @@
   {
    "since": "2026-12-25",
    "by": "boss",
-   "repeats": 1,
-   "note": "Before handoff, check every claim in body, action and social line against its source sentence. Keep each qualifier and scope word. Apply each fix only to the branch or range the source ties it to.",
-   "why": "I dropped the source's 'generally' hedge on local access, and I sent all Debian users to a fix the facts tie only to the affected range and unstable.",
-   "last": "2026-12-25"
+   "repeats": 2,
+   "note": "Before handoff, check every claim in body, action and social line against its source sentence. Carry each qualifier (provisional, estimated, up to, alleged) to every figure and claim it covers. Keep scope words.",
+   "why": "I attached the source's 'provisional' qualifier only to the seizure total and stated the other operation counts as firm, without checking which figures the qualifier covered.",
+   "last": "2026-12-26"
   },
   {
    "since": "2026-12-24",
