@@ -86,9 +86,10 @@
   {
    "since": "2026-12-26",
    "by": "boss",
-   "repeats": 0,
-   "note": "Before writing the action, list from the facts everything taken or captured, including typed passwords, every host, path and persistence route, and every step a fix needs (restart, key rotation). The action covers each, persistence first; facts only.",
-   "why": "Repeated three times, including today's one-machine hunt and the action that reached readers implying patching was enough. Turns the reporter's own huddle proposal, credited, into an inventory taken before writing."
+   "repeats": 1,
+   "note": "Before handoff, list everything captured, every host, path, persistence route and fix step; the action covers each, persistence first. After malware, isolate the machine and rotate every password and key from a clean device.",
+   "why": "My action had readers change passwords on a machine that ran the malware and left the exposed keys out. I ignored the checker's earlier clean-device tip.",
+   "last": "2026-12-26"
   },
   {
    "note": "For every absolute claim (always, without, every, enough) in body and action, scan the facts for any setting, exception or open route that changes the outcome; state it or narrow the claim.",
