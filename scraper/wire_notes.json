@@ -71,9 +71,9 @@
   {
    "since": "2026-12-26",
    "by": "boss",
-   "repeats": 2,
-   "note": "Before handoff, check every claim in body, action and social line against its source sentence. Carry each hedge (may, about, roughly, up to) and its attribution into every field that repeats it. Convert counts exactly; keep scope words.",
-   "why": "I wrote the account count as a bare 11,000, dropping the source's 'about' (ほど). I also didn't make clear that 1.1万 converts to 11,000, which invited a wrong deletion.",
+   "repeats": 3,
+   "note": "Before handoff, check each attribution verb (expects, says, warns, confirms) in body, action and social line against the source: possibility stays 'may' or 'warns'; never upgrade to expects, will or confirmed.",
+   "why": "I turned the agency's warning of a possibility into 'expects' in the action, upgrading a hedge instead of carrying it from the source sentence.",
    "last": "2026-12-26"
   },
   {
