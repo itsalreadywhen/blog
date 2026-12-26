@@ -1,42 +1,4 @@
 {
- "boss": [
-  {
-   "note": "Rule the same way twice on the same sentence, unless the facts changed. If you change your mind, say which fact changed it.",
-   "why": "Merged from the practice rounds.",
-   "since": "2026-12-19",
-   "by": "boss",
-   "repeats": 0
-  },
-  {
-   "note": "Change one thing at a time and let an order run to its date. Reverse it early only when errors reach readers.",
-   "why": "Merged from the practice rounds.",
-   "since": "2026-12-19",
-   "by": "boss",
-   "repeats": 0
-  },
-  {
-   "note": "When too few stories run, look at what is waiting and what money is unspent before blaming a slow news day.",
-   "why": "Merged from the practice rounds.",
-   "since": "2026-12-19",
-   "by": "boss",
-   "repeats": 0
-  },
-  {
-   "note": "Before approving, match each exploited flaw in the story to the fixed version or workaround the action names; if any flaw's fix is not covered by the stated versions, send it back.",
-   "why": "I approved an action naming fixed versions without checking they covered every exploited flaw the story listed; the named releases left one exploited flaw open.",
-   "since": "2026-12-25",
-   "by": "boss",
-   "repeats": 0
-  },
-  {
-   "note": "Before approving, read the action as a defender who does only what it says; if the facts say any step leaves access open or incomplete, and the action implies it is enough, send it back.",
-   "why": "I approved an action that read as complete remediation without checking it against the source's statement that patching alone leaves stolen keys valid and needs a restart.",
-   "since": "2026-12-25",
-   "by": "boss",
-   "repeats": 0
-  }
- ],
- "standards": [],
  "desk": [
   {
    "since": "2026-12-25",
@@ -109,9 +71,10 @@
   {
    "since": "2026-12-26",
    "by": "boss",
-   "repeats": 0,
-   "note": "Before handoff, check every claim in body, action and social line against its source sentence. Carry each qualifier or hedge (generally, may, provisional, estimated, up to, alleged) to every figure and claim it covers, in every field. Keep scope words.",
-   "why": "It repeated twice today: a dropped 'generally' and a 'provisional' applied to one figure only. Sharpened to name hedges and every field."
+   "repeats": 1,
+   "note": "Before handoff, check every claim in body, action and social line against its source sentence. Carry each hedge (may, provisional, up to) and its attribution (who says it) into every field that repeats it. Keep scope words.",
+   "why": "I stated claims without the source that made them: the post_line dropped Dvuln's credit for the data list, and a single-outlet detail went in without naming that outlet.",
+   "last": "2026-12-26"
   },
   {
    "since": "2026-12-26",
@@ -208,5 +171,43 @@
    "note": "When a detection rule matches requests for a resource the reader may have removed, include response-status handling in the rule or state exactly which codes to triage. Don't leave it only as a note.",
    "why": "No repeats. Kept word for word."
   }
- ]
+ ],
+ "boss": [
+  {
+   "note": "Rule the same way twice on the same sentence, unless the facts changed. If you change your mind, say which fact changed it.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "boss",
+   "repeats": 0
+  },
+  {
+   "note": "Change one thing at a time and let an order run to its date. Reverse it early only when errors reach readers.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "boss",
+   "repeats": 0
+  },
+  {
+   "note": "When too few stories run, look at what is waiting and what money is unspent before blaming a slow news day.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "boss",
+   "repeats": 0
+  },
+  {
+   "note": "Before approving, match each exploited flaw in the story to the fixed version or workaround the action names; if any flaw's fix is not covered by the stated versions, send it back.",
+   "why": "I approved an action naming fixed versions without checking they covered every exploited flaw the story listed; the named releases left one exploited flaw open.",
+   "since": "2026-12-25",
+   "by": "boss",
+   "repeats": 0
+  },
+  {
+   "note": "Before approving, read the action as a defender who does only what it says; if the facts say any step leaves access open or incomplete, and the action implies it is enough, send it back.",
+   "why": "I approved an action that read as complete remediation without checking it against the source's statement that patching alone leaves stolen keys valid and needs a restart.",
+   "since": "2026-12-25",
+   "by": "boss",
+   "repeats": 0
+  }
+ ],
+ "standards": []
 }

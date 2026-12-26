@@ -1885,5 +1885,27 @@
    "Bluesky": 1,
    "Mastodon": 1
   }
+ },
+ "2026-12-26-1346-blackboard-pulls-its-lms-offline-while-it-investigates-secur": {
+  "at": "2026-12-26T13:52:45.108636+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2136822829509226911"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5lb4vryyg2t",
+    "cid": "bafyreihugy3pphinf5z2gezommtgwdy7dys37daq62v4hwyltx2vwshmte"
+   },
+   "Mastodon": {
+    "id": "117852945777747331"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-26 night"
  }
 }
