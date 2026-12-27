@@ -2067,5 +2067,27 @@
    "Bluesky": 1,
    "Mastodon": 1
   }
+ },
+ "2026-12-27-1609-rogers-notifies-internet-and-tv-customers-of-internal-system": {
+  "at": "2026-12-27T16:10:38.358872+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2137219872484479222"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5nzc2lusx2r",
+    "cid": "bafyreibrn44mbus3exkneh7difb6y4plx2it7utirdkhicqnwh2hnw7aem"
+   },
+   "Mastodon": {
+    "id": "117859149740545282"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-27 day"
  }
 }
