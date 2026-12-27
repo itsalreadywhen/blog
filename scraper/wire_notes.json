@@ -80,9 +80,10 @@
   {
    "since": "2026-12-26",
    "by": "boss",
-   "repeats": 0,
-   "note": "Write the status sentence first: copy the latest status the facts give (unpatched, patch pending, exploited, contained, restored) with who said it and the date, then reuse it wherever status appears, action included. No bare absolutes; if sources differ, drop the date.",
-   "why": "The old line was sharpened three times and still repeated twice today, once undated in body and action, once with containment left out. This replaces the check with a different way of working."
+   "repeats": 1,
+   "note": "Copy the latest status with who said it and the event's own date, never a publication date. Where sources differ on scope or timing, keep both, each with its source, or drop the claim.",
+   "why": "I used the publication date as the event date instead of the date the source gave, and dropped the company's own narrower scope estimate while keeping a third party's wider claim.",
+   "last": "2026-12-27"
   },
   {
    "since": "2026-12-26",
@@ -190,9 +191,9 @@
    "repeats": 0
   },
   {
-   "note": "When too few stories run, look at what is waiting and what money is unspent before blaming a slow news day.",
-   "why": "Merged from the practice rounds.",
-   "since": "2026-12-19",
+   "note": "Before approving, check that each date matches the source's own timeline, not its publication date. Check any third-party scope claim against the affected party's statement. Send it back if they conflict or the brief drops the conflict.",
+   "why": "I approved without checking the event date against the source's relative wording, or a third party's worldwide scope claim against the vendor's own narrower statement.",
+   "since": "2026-12-27",
    "by": "boss",
    "repeats": 0
   },

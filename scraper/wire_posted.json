@@ -1996,5 +1996,27 @@
    "Mastodon": 1
   },
   "x_link": "2026-12-26 day"
+ },
+ "2026-12-27-0002-apache-mina-sshd-fixes-five-flaws-including-pre-auth-memory": {
+  "at": "2026-12-27T00:05:45.490270+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2136976967220228559"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5mde47w2t2t",
+    "cid": "bafyreicqjoima3kwqlvp5yagsyixcvf7jy73a72fa7tjvpmxmz3klmoe3y"
+   },
+   "Mastodon": {
+    "id": "117855354151781305"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-27 night"
  }
 }
