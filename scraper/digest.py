@@ -279,9 +279,10 @@ def main():
     client = anthropic.Anthropic(api_key=api_key)
     # A ~1200-word post runs well past 2000 tokens (that cap truncated Issue
     # #002 mid-sentence), and on Opus 5.5 thinking also counts toward
-    # max_tokens, so leave generous room for both.
+    # max_tokens, so leave generous room for both. 16000 ran out on
+    # 2026-12-27 with 65 articles, so 32000 (the call is streamed).
     raw, response = generate(client, build_prompt(articles, recent),
-                             max_tokens=16000, effort="medium", label="digest")
+                             max_tokens=32000, effort="medium", label="digest")
 
     # Never publish a partial digest. If the model hit the token ceiling the
     # post will be cut off mid-sentence, so fail loudly instead of shipping it.
