@@ -1907,6 +1907,12 @@
    "Bluesky": 1,
    "Mastodon": 1
   },
+  "corrected": {
+   "X": "2137130278682239042",
+   "Bluesky": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5nffgivcu2e",
+   "Mastodon": "117857749608781043"
+  },
+  "corrected_note": "December 27: The brief said Blackboard took its LMS offline on December 26; it went offline December 25, and Blackboard says a limited group of customers is affected.",
   "x_link": "2026-12-26 night"
  },
  "2026-12-26-1537-supr-says-over-32-000-customers-card-details-may-have-been-s": {
