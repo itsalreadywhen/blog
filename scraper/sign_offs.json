@@ -114,5 +114,19 @@
    "Upgrading removes the backdoor but does not show whether it already ran as root. The record gives the check to do afterwards."
   ],
   "lesson": "Before filing, check the record for any flaw under active attack that is still unpatched and include its interim step, cutting narrower items to make room. Give each fix the check readers do afterwards."
+ },
+ {
+  "at": "2026-12-27T14:23:51+00:00",
+  "kind": "note",
+  "title": "Warn staff about FaceStealer's fake audio-fix video call lure",
+  "decision": "sent back, then run",
+  "why": "All four PaperCut cuts are made, and the new closing line is supported by The Block's account of the recorded-victim, audio-fix lure. Every remaining action matches the wire's record and the facts.",
+  "changes": [
+   "Nothing we have supports this action. The exploitation claim, the build numbers, the release time and the 24-to-26 upgrade path are all unchecked, and readers would patch and plan their exposure around them.",
+   "This states exploitation and a fix date with no supporting record or source.",
+   "The claim is unsupported. It also tells readers something different from the action line: 'offline' in the summary, 'blocked from the internet' in the action.",
+   "The patch claim is unsupported, and 'The attackers are already there' is hype that goes beyond any fact we hold."
+  ],
+  "lesson": "Every action must trace to a checked record entry or supplied source; if nothing supports an item's versions, dates or exploitation claim, leave it out rather than fill it in."
  }
 ]
