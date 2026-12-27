@@ -128,5 +128,19 @@
    "The patch claim is unsupported, and 'The attackers are already there' is hype that goes beyond any fact we hold."
   ],
   "lesson": "Every action must trace to a checked record entry or supplied source; if nothing supports an item's versions, dates or exploitation claim, leave it out rather than fill it in."
+ },
+ {
+  "at": "2026-12-27T17:56:04+00:00",
+  "kind": "issue",
+  "title": "Storm-3429 Added Its Own Secrets to Entra Apps After Ivanti Theft",
+  "decision": "sent back, then run",
+  "why": "All four requested changes are made and match the record: the merged Samba/Windows item, the Adoptium warning with Blackboard and the others cut, the 10,000 count, and the VMware action. The writer was right to drop my unsupported 'many organizations run' wording. On a full reread, every action names the fix or points to the maker's advisory.",
+  "changes": [
+   "The Samba signing flaw and the unpatched Windows SMB flaw are the same flaw, CVE-2026-126983, but the piece lists them as two. Samba readers also get no fix, and the step that must come first is missing.",
+   "The Adoptium compromise is left out. Leaked CI secrets included a signing key that re-signed a Temurin listing pointing at an outside host, and Temurin is a Java distribution many organizations run. Readers installing from its repository get no warning.",
+   "The count is stale and contradicts our own later checked reporting. We would be telling readers two different numbers.",
+   "The piece names the fixes but gives readers running ESX, Workstation or Fusion no action. A reader who does only what our line says stays exposed."
+  ],
+  "lesson": "When two sources describe one flaw in different products, report it once with each product's fix. Every flaw a piece lists needs its fix, or a pointer to the maker's advisory, and the step that must come first."
  }
 ]
