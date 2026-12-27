@@ -64,9 +64,10 @@
   {
    "since": "2026-12-24",
    "by": "boss",
-   "repeats": 0,
-   "note": "Copy every version character for character. Name affected branches or cite the advisory's list, merge no spans and add no unstated bound or 'and older'. For each flaw named, send readers only to a release a source says fixes that flaw.",
-   "why": "No version-copy repeat today. Kept word for word."
+   "repeats": 1,
+   "note": "Copy every version character for character; merge no spans and add no unstated bound. Point readers only to releases a source says fix that flaw. For bundling products, say ask the vendor for a fixed build.",
+   "why": "I promised downstream vendor fixes the facts never showed, paraphrased a version label, and failed to check each flaw's CVSS privilege requirement when grouping them.",
+   "last": "2026-12-27"
   },
   {
    "since": "2026-12-26",

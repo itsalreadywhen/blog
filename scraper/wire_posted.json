@@ -1884,7 +1884,8 @@
    "X": 1,
    "Bluesky": 1,
    "Mastodon": 1
-  }
+  },
+  "x_link": "2026-12-26 day"
  },
  "2026-12-26-1346-blackboard-pulls-its-lms-offline-while-it-investigates-secur": {
   "at": "2026-12-26T13:52:45.108636+00:00",
@@ -1965,6 +1966,28 @@
    },
    "Mastodon": {
     "id": "117854777618711922"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-26 day"
+ },
+ "2026-12-26-2208-north-korean-hackers-breached-binance-staff-computers-wsj-re": {
+  "at": "2026-12-26T22:10:31.537996+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2136948012832481459"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5m4wf26br2t",
+    "cid": "bafyreiafxhaieddtf6f6e2cpblv3d4jki5z53a2ej5zu4k5wulwbgwnf6q"
+   },
+   "Mastodon": {
+    "id": "117854901779625092"
    }
   },
   "tries": {
