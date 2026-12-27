@@ -2024,5 +2024,48 @@
    "Mastodon": 1
   },
   "x_link": "2026-12-27 night"
+ },
+ "2026-12-27-1348-springer-nature-takes-publishing-systems-offline-after-secur": {
+  "at": "2026-12-27T13:54:19.483328+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2137185567980814381"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5nroci3sz2m",
+    "cid": "bafyreicshntbuhclyh3j7bvqds3rq63ovof5jmygw7xpfgqyhnthlku7si"
+   },
+   "Mastodon": {
+    "id": "117858613533126956"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-27 night"
+ },
+ "2026-12-27-1348-nuist-says-ransomware-left-files-unrecoverable-at-several-un": {
+  "at": "2026-12-27T13:54:19.483328+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2137185580517560828"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5nrof45eo2d",
+    "cid": "bafyreigazls55arjn5yy3c5435ftshewmzrk3gtinnxzhyl4b3xfye2d3e"
+   },
+   "Mastodon": {
+    "id": "117858613715399456"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  }
  }
 }

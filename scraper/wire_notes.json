@@ -79,9 +79,10 @@
   {
    "since": "2026-12-27",
    "by": "boss",
-   "repeats": 0,
-   "note": "Every brief states the latest status the facts give, with who said it and the event's own date; convert relative dates (yesterday, Friday) from the source's publication date. Where sources differ on scope or timing, keep both, each attributed, or drop the claim.",
-   "why": "Blackboard's date and scope reached readers, and Nexi and Supré lacked a status line. This adopts the reporter's proposal, credited."
+   "repeats": 1,
+   "note": "For every date in the brief, name the exact event the source shows on that date; drop began, first, started or since unless a source states that onset.",
+   "why": "I wrote 'began notifying' from one dated email copy, turning evidence of a single sent notice into a claim about when notification started.",
+   "last": "2026-12-27"
   },
   {
    "since": "2026-12-26",
