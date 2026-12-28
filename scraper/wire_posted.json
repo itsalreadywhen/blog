@@ -1,26 +1,4 @@
 {
- "2026-12-19-0800-freshbooks-isolates-systems-after-security-threat-halting-cu": {
-  "at": "2026-12-19T08:43:25.395661+00:00",
-  "urgent": false,
-  "ids": {
-   "X": {
-    "id": "2134208005633880564"
-   },
-   "Bluesky": {
-    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n4z4jhnuib2b",
-    "cid": "bafyreiglqw7p4hxy3tg7s4lhpwdlo2wfs3sscqpwohvli5sh26fvpjeca4"
-   },
-   "Mastodon": {
-    "id": "117812089166852417"
-   }
-  },
-  "tries": {
-   "X": 1,
-   "Bluesky": 1,
-   "Mastodon": 1
-  },
-  "x_link": "2026-12-19"
- },
  "2026-12-19-0800-quest-diagnostics-says-lab-portal-breach-affected-about-2-45": {
   "at": "2026-12-19T09:15:43.281291+00:00",
   "urgent": false,
@@ -2152,5 +2130,27 @@
    "Bluesky": 1,
    "Mastodon": 1
   }
+ },
+ "2026-12-28-1410-krakow-city-hall-cyberattack-knocks-out-most-electronic-serv": {
+  "at": "2026-12-28T14:16:42.988749+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2137553633533407250"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5qdflkio52x",
+    "cid": "bafyreibkanrp3qbblv63akzg5vhlc3wx4gb5m37p56ut7dcd4acmlc2wre"
+   },
+   "Mastodon": {
+    "id": "117864364800532759"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-28 day"
  }
 }
