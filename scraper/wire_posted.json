@@ -1,26 +1,4 @@
 {
- "2026-12-19-0813-gl-inet-wi-fi-fix-still-allows-password-free-wpa2-logins-res": {
-  "at": "2026-12-19T09:15:43.281291+00:00",
-  "urgent": false,
-  "ids": {
-   "X": {
-    "id": "2134216111025451352"
-   },
-   "Bluesky": {
-    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n4z6d27le72y",
-    "cid": "bafyreick4cryfw7kqgj6ubradaiuzick2o4egurvk4ntlurmmw4zm6if6a"
-   },
-   "Mastodon": {
-    "id": "117812215844605937"
-   }
-  },
-  "tries": {
-   "X": 1,
-   "Bluesky": 1,
-   "Mastodon": 1
-  },
-  "x_link": "2026-12-19"
- },
  "2026-12-19-0813-linux-kernel-tcp-flaw-reached-over-plain-tcp-in-project-zero": {
   "at": "2026-12-19T09:15:43.281291+00:00",
   "urgent": false,
@@ -2138,6 +2116,28 @@
    },
    "Mastodon": {
     "id": "117864993475524147"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-28 day"
+ },
+ "2026-12-28-1749-coinbase-exploit-funds-partly-frozen-at-bybit-researcher-say": {
+  "at": "2026-12-28T17:52:24.099635+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2137607914697416995"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5qphb6uqb2c",
+    "cid": "bafyreiczeumgupednb62wtzmlwbvwaf7ezaii7zbq4yovchmtqw2bdveeu"
+   },
+   "Mastodon": {
+    "id": "117865213026493323"
    }
   },
   "tries": {
