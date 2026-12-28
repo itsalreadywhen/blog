@@ -1,26 +1,4 @@
 {
- "2026-12-19-0800-apache-druid-flaw-gives-users-with-read-access-code-executio": {
-  "at": "2026-12-19T08:43:25.395661+00:00",
-  "urgent": false,
-  "ids": {
-   "X": {
-    "id": "2134207988944744717"
-   },
-   "Bluesky": {
-    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n4z4jdkfb62o",
-    "cid": "bafyreieohrpgc6dsvj2boseelqmveklzrcpgaat2q6uwtezbxpjqcgxsv4"
-   },
-   "Mastodon": {
-    "id": "117812088884902219"
-   }
-  },
-  "tries": {
-   "X": 1,
-   "Bluesky": 1,
-   "Mastodon": 1
-  },
-  "x_link": "2026-12-19"
- },
  "2026-12-19-0800-freshbooks-isolates-systems-after-security-threat-halting-cu": {
   "at": "2026-12-19T08:43:25.395661+00:00",
   "urgent": false,
@@ -2146,6 +2124,27 @@
    },
    "Mastodon": {
     "id": "117863075903963832"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  }
+ },
+ "2026-12-28-1001-blackboard-says-hackers-used-sso-configuration-issue-begins": {
+  "at": "2026-12-28T10:06:36.380492+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2137490607715332205"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5pvfr2tuk2c",
+    "cid": "bafyreibkanapy4c2yttrgiafotb3i3syvenas64xkyjbwa6v27oquikswy"
+   },
+   "Mastodon": {
+    "id": "117863379934007500"
    }
   },
   "tries": {
