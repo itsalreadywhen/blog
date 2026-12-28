@@ -93,11 +93,11 @@
    "last": "2026-12-26"
   },
   {
-   "note": "For every safeguard in the action, check whether a source says it leaves any route open. If so, lead with the safest step the vendor advised. Keep every condition the source attaches, or narrow the claim.",
-   "why": "I offered blocking two endpoints as an equal alternative to going offline, without checking that the vendor had advised taking servers down and had confirmed more valid flaws.",
+   "note": "Keep every safeguard's scope words exactly: who, which systems, what condition. Never widen (off the internet is not offline). If a source says the safeguard leaves a route open, lead with the vendor's safest step.",
+   "why": "I paraphrased scope words: I wrote 'offline' for the source's 'off the internet' and 'older major versions' for '24 or earlier', which broadened both claims beyond the source.",
    "since": "2026-12-25",
    "by": "reporter",
-   "repeats": 2,
+   "repeats": 3,
    "last": "2026-12-28"
   }
  ],

@@ -1,48 +1,4 @@
 {
- "2026-12-19-0747-acronis-backup-cpanel-plugin-flaws-exploited-added-to-cisa-k": {
-  "at": "2026-12-19T08:23:22.610665+00:00",
-  "urgent": true,
-  "ids": {
-   "X": {
-    "id": "2134202926281228775"
-   },
-   "Bluesky": {
-    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n4z3femv6r2f",
-    "cid": "bafyreihmuz44wyugis33zwh7fdo6wx3h5nsraofnie4ugy4eqzvkoyos2u"
-   },
-   "Mastodon": {
-    "id": "117812009804451587"
-   }
-  },
-  "tries": {
-   "X": 1,
-   "Bluesky": 1,
-   "Mastodon": 1
-  },
-  "x_link": "2026-12-19"
- },
- "2026-12-19-0747-state-department-pulls-some-systems-offline-after-possible-i": {
-  "at": "2026-12-19T08:23:22.610665+00:00",
-  "urgent": true,
-  "ids": {
-   "X": {
-    "id": "2134202945323311110"
-   },
-   "Bluesky": {
-    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n4z3fj23a42r",
-    "cid": "bafyreictepcczaoc2lst4og6jds5p3ostp2hnl2cvnnksdtljpz4y3csgm"
-   },
-   "Mastodon": {
-    "id": "117812010081683196"
-   }
-  },
-  "tries": {
-   "X": 1,
-   "Bluesky": 1,
-   "Mastodon": 1
-  },
-  "x_link": "2026-12-19"
- },
  "2026-12-19-0747-1password-extension-can-leak-vault-emails-to-websites-resear": {
   "at": "2026-12-19T08:23:22.610665+00:00",
   "urgent": false,
@@ -2134,5 +2090,69 @@
    "Mastodon": 1
   },
   "x_link": "2026-12-28 night"
+ },
+ "2026-12-28-0511-halo-takes-hosted-halopsa-offline-after-no-login-exploit-cha": {
+  "at": "2026-12-28T05:17:28.376249+00:00",
+  "urgent": true,
+  "ids": {
+   "X": {
+    "id": "2137417842987507838"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5pfapqthr2t",
+    "cid": "bafyreicnfwky4pywfo4wm7t4e5h2lwcuwk6vp3j5nqhhpohs22hrndbpfy"
+   },
+   "Mastodon": {
+    "id": "117862242846600779"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-28 night"
+ },
+ "2026-12-28-0511-apache-activemq-flaw-may-allow-code-execution-without-login": {
+  "at": "2026-12-28T05:17:28.376249+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2137417857264988457"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5pfat2sdy23",
+    "cid": "bafyreidpfk3valk5sm3ro63fdvaww27nerd5qhx5drwfwhp5bbmlqlrhu4"
+   },
+   "Mastodon": {
+    "id": "117862243125074930"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  }
+ },
+ "2026-12-28-0511-mistral-ai-says-intruder-accessed-some-vibe-sandboxes-in-nov": {
+  "at": "2026-12-28T05:17:28.376249+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2137417879444410480"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5pfay32me2d",
+    "cid": "bafyreibkvwecxgaywgsn25ztgwl6y6hhu7a42p77pmo42taf67w2cir4nq"
+   },
+   "Mastodon": {
+    "id": "117862243411042528"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  }
  }
 }
