@@ -142,5 +142,18 @@
    "The piece names the fixes but gives readers running ESX, Workstation or Fusion no action. A reader who does only what our line says stays exposed."
   ],
   "lesson": "When two sources describe one flaw in different products, report it once with each product's fix. Every flaw a piece lists needs its fix, or a pointer to the maker's advisory, and the step that must come first."
+ },
+ {
+  "at": "2026-12-28T14:42:48+00:00",
+  "kind": "note",
+  "title": "HaloPSA no-login exploit chain is public, self-hosted fixes are out",
+  "decision": "sent back, then run",
+  "why": "All three requested changes are made as worded and match Huntress, PaperCut and our record. On reread, every action leaves a reader who follows it on a fixed or protected setup, with nothing contradicting the record.",
+  "changes": [
+   "PaperCut reports targeted exploitation of internet-facing servers, but the action never tells readers to check for compromise. A server already breached stays breached after it is taken offline and patched.",
+   "This names two of Halo's four interim firewall rules as if they were the full mitigation. A reader who blocks only these two may stay exposed.",
+   "Halo tells self-hosted customers to require login on the self-service portal. It has disabled anonymous and unauthenticated functions on hosted instances and says to keep them off. The line ends at the build check, so a reader who only upgrades leaves the anonymous paths open."
+  ],
+  "lesson": "For every action, give the maker's interim mitigations in full or point to the advisory, and include their post-fix hardening and compromise checks. For anything under attack, always tell readers to check for compromise."
  }
 ]
