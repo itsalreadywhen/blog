@@ -1,42 +1,4 @@
 {
- "boss": [
-  {
-   "note": "Rule the same way twice on the same sentence, unless the facts changed. If you change your mind, say which fact changed it.",
-   "why": "Merged from the practice rounds.",
-   "since": "2026-12-19",
-   "by": "boss",
-   "repeats": 0
-  },
-  {
-   "note": "Change one thing at a time and let an order run to its date. Reverse it early only when errors reach readers.",
-   "why": "Merged from the practice rounds.",
-   "since": "2026-12-19",
-   "by": "boss",
-   "repeats": 0
-  },
-  {
-   "note": "Before approving, check that each date matches the source's own timeline, not its publication date. Check any third-party scope claim against the affected party's statement. Send it back if they conflict or the brief drops the conflict.",
-   "why": "I approved without checking the event date against the source's relative wording, or a third party's worldwide scope claim against the vendor's own narrower statement.",
-   "since": "2026-12-27",
-   "by": "boss",
-   "repeats": 0
-  },
-  {
-   "note": "Before approving, match each exploited flaw in the story to the fixed version or workaround the action names; if any flaw's fix is not covered by the stated versions, send it back.",
-   "why": "I approved an action naming fixed versions without checking they covered every exploited flaw the story listed; the named releases left one exploited flaw open.",
-   "since": "2026-12-25",
-   "by": "boss",
-   "repeats": 0
-  },
-  {
-   "note": "Before approving, read the action as a defender who does only what it says; if the facts say any step leaves access open or incomplete, and the action implies it is enough, send it back.",
-   "why": "I approved an action that read as complete remediation without checking it against the source's statement that patching alone leaves stolen keys valid and needs a restart.",
-   "since": "2026-12-25",
-   "by": "boss",
-   "repeats": 0
-  }
- ],
- "standards": [],
  "desk": [
   {
    "since": "2026-12-28",
@@ -131,11 +93,11 @@
    "last": "2026-12-26"
   },
   {
+   "note": "Before handoff, for each claim of loss, breach or impact to an organization, check the facts for that organization's denial or rebuttal; if present, keep it in one attributed clause.",
+   "why": "I wrote the researcher's loss claim but dropped the organization's denial, which was in my facts, so the brief overstated the harm readers could infer.",
    "since": "2026-12-28",
-   "by": "boss",
-   "repeats": 0,
-   "note": "Before handoff, list each scope, condition, date and hedge word in the draft beside the source words it came from; cut or narrow any without matching words. If a source says a safeguard leaves a route open, lead with the vendor's safest step.",
-   "why": "The scope rule was sharpened and repeated four times (offline, older versions, the possessive, the isolation and Halo slips). This replaces it with a side-by-side check, adopting the reporter's huddle proposal, credited."
+   "by": "reporter",
+   "repeats": 0
   }
  ],
  "checker": [
@@ -211,5 +173,43 @@
    "note": "When a detection rule matches requests for a resource the reader may have removed, include response-status handling in the rule or state exactly which codes to triage. Don't leave it only as a note.",
    "why": "No repeats. Kept word for word."
   }
- ]
+ ],
+ "boss": [
+  {
+   "note": "Rule the same way twice on the same sentence, unless the facts changed. If you change your mind, say which fact changed it.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "boss",
+   "repeats": 0
+  },
+  {
+   "note": "Change one thing at a time and let an order run to its date. Reverse it early only when errors reach readers.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "boss",
+   "repeats": 0
+  },
+  {
+   "note": "Before approving, check that each date matches the source's own timeline, not its publication date. Check any third-party scope claim against the affected party's statement. Send it back if they conflict or the brief drops the conflict.",
+   "why": "I approved without checking the event date against the source's relative wording, or a third party's worldwide scope claim against the vendor's own narrower statement.",
+   "since": "2026-12-27",
+   "by": "boss",
+   "repeats": 0
+  },
+  {
+   "note": "Before approving, match each exploited flaw in the story to the fixed version or workaround the action names; if any flaw's fix is not covered by the stated versions, send it back.",
+   "why": "I approved an action naming fixed versions without checking they covered every exploited flaw the story listed; the named releases left one exploited flaw open.",
+   "since": "2026-12-25",
+   "by": "boss",
+   "repeats": 0
+  },
+  {
+   "note": "Before approving, read the action as a defender who does only what it says; if the facts say any step leaves access open or incomplete, and the action implies it is enough, send it back.",
+   "why": "I approved an action that read as complete remediation without checking it against the source's statement that patching alone leaves stolen keys valid and needs a restart.",
+   "since": "2026-12-25",
+   "by": "boss",
+   "repeats": 0
+  }
+ ],
+ "standards": []
 }
