@@ -2066,7 +2066,8 @@
    "X": 1,
    "Bluesky": 1,
    "Mastodon": 1
-  }
+  },
+  "x_link": "2026-12-27 day"
  },
  "2026-12-27-1609-rogers-notifies-internet-and-tv-customers-of-internal-system": {
   "at": "2026-12-27T16:10:38.358872+00:00",
@@ -2081,6 +2082,28 @@
    },
    "Mastodon": {
     "id": "117859149740545282"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-27 day"
+ },
+ "2026-12-27-1711-vodafone-uk-confirms-breach-affecting-fewer-than-25-000-cust": {
+  "at": "2026-12-27T17:12:56.194957+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2137235551002693881"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5o4rhpf6b2k",
+    "cid": "bafyreieh7sjonxeao2fyoua7swdqsb4x5vfjnkoeoitjpmxxksi3ajv4zq"
+   },
+   "Mastodon": {
+    "id": "117859394559698680"
    }
   },
   "tries": {
