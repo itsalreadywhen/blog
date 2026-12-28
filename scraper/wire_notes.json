@@ -93,12 +93,12 @@
    "last": "2026-12-26"
   },
   {
-   "note": "For every absolute claim and every safeguard in the body and action, check the facts for each condition, setting, exception or open route that changes the outcome. Keep every condition the source attaches, or narrow the claim.",
-   "why": "I shortened the source's backup guidance and dropped its physical-isolation condition. The action then allowed still-connected offsite backups, which ransomware can encrypt.",
+   "note": "For every safeguard in the action, check whether a source says it leaves any route open. If so, lead with the safest step the vendor advised. Keep every condition the source attaches, or narrow the claim.",
+   "why": "I offered blocking two endpoints as an equal alternative to going offline, without checking that the vendor had advised taking servers down and had confirmed more valid flaws.",
    "since": "2026-12-25",
    "by": "reporter",
-   "repeats": 1,
-   "last": "2026-12-27"
+   "repeats": 2,
+   "last": "2026-12-28"
   }
  ],
  "checker": [

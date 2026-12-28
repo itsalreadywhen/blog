@@ -2112,5 +2112,27 @@
    "Mastodon": 1
   },
   "x_link": "2026-12-27 day"
+ },
+ "2026-12-28-0358-vim-crafted-files-can-run-commands-despite-strict-modeline-s": {
+  "at": "2026-12-28T04:01:03.403920+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2137398656412307793"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5payg2g2c2s",
+    "cid": "bafyreia73lxru5g73cvj2mnndati3sb3ydrn5fh2zkulilig44p72qxtye"
+   },
+   "Mastodon": {
+    "id": "117861943161336590"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-28 night"
  }
 }
