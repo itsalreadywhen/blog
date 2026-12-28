@@ -55,9 +55,10 @@
   {
    "since": "2026-12-24",
    "by": "boss",
-   "repeats": 0,
-   "note": "In each handoff, credit every detail to the listed page whose extract states it. Mark any detail resting on one secondhand page as such, and never assign a claim to an official page unless its extract shows it.",
-   "why": "The handoffs marked relays and unseen extracts honestly. Kept word for word."
+   "repeats": 1,
+   "note": "In each handoff, credit each detail to the listed page whose extract states it, and mark details resting on one secondhand page. Flag any timing or detail where listed pages' extracts disagree, and name the primary page.",
+   "why": "I let the earlier story rest on a secondhand page whose timeline was wrong. I did not put Blackboard's own status page first or flag that the pages' extracts disagreed on timing.",
+   "last": "2026-12-28"
   }
  ],
  "reporter": [
@@ -79,10 +80,10 @@
   {
    "since": "2026-12-27",
    "by": "boss",
-   "repeats": 1,
-   "note": "For every date in the brief, name the exact event the source shows on that date; drop began, first, started or since unless a source states that onset.",
-   "why": "I wrote 'began notifying' from one dated email copy, turning evidence of a single sent notice into a claim about when notification started.",
-   "last": "2026-12-27"
+   "repeats": 2,
+   "note": "For every dated statement, quote the source words that tie that date to that exact statement. If none, drop the date. Attribute any event only one source reports, and flag a conflict with another source's timeline.",
+   "why": "I dated a statement from a neighbouring claim, and stated a single outlet's report of an event as confirmed fact, without attributing it or checking it against the other source's timeline.",
+   "last": "2026-12-28"
   },
   {
    "since": "2026-12-26",
