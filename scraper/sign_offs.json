@@ -155,5 +155,17 @@
    "Halo tells self-hosted customers to require login on the self-service portal. It has disabled anonymous and unauthenticated functions on hosted instances and says to keep them off. The line ends at the build check, so a reader who only upgrades leaves the anonymous paths open."
   ],
   "lesson": "For every action, give the maker's interim mitigations in full or point to the advisory, and include their post-fix hardening and compromise checks. For anything under attack, always tell readers to check for compromise."
+ },
+ {
+  "at": "2026-12-29T14:37:21+00:00",
+  "kind": "note",
+  "title": "Halo says attackers are exploiting self-hosted HaloPSA servers",
+  "decision": "sent back, then run",
+  "why": "Both requested changes are made and supported by the record and Huntress. The HaloPSA patch condition now covers only going offline and patching, Ansible Galaxy is in with the record's advice, and every other action matches the facts and the maker's fixes.",
+  "changes": [
+   "The condition covers every step. A reader who has already patched would skip the Self Service Portal login settings and the compromise check, but the exploit was public before the fix and patching does not remove earlier access.",
+   "The Ansible Galaxy breach is an act-today story that reaches anyone who ever signed in to Galaxy with GitHub, and the piece leaves it out."
+  ],
+  "lesson": "When an action applies only to readers who haven't patched, keep compromise checks and lasting configuration steps outside that condition, because readers who already patched still need them."
  }
 ]
