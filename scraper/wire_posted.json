@@ -1,67 +1,4 @@
 {
- "2026-12-19-1410-deloitte-says-september-hack-exposed-payroll-data-of-389-450": {
-  "at": "2026-12-19T14:11:47.800783+00:00",
-  "urgent": false,
-  "ids": {
-   "X": {
-    "id": "2134290818269679865"
-   },
-   "Bluesky": {
-    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n4zovuj2oi2v",
-    "cid": "bafyreiheuw5kghaqaag4zxweuwrlfsd6lm53mqk6wsrvicsjdcckb44gym"
-   },
-   "Mastodon": {
-    "id": "117813383068022331"
-   }
-  },
-  "tries": {
-   "X": 1,
-   "Bluesky": 1,
-   "Mastodon": 1
-  }
- },
- "2026-12-19-1438-elastic-details-rust-backdoor-suomirat-spread-via-clickfix-l": {
-  "at": "2026-12-19T14:39:21.218549+00:00",
-  "urgent": false,
-  "ids": {
-   "X": {
-    "id": "2134297753651966414"
-   },
-   "Bluesky": {
-    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n4zqh5mali2i",
-    "cid": "bafyreih4oewbydfkrhinmvgu4dqyfzgdhawju7glswdpr6dwvxwyh2xqke"
-   },
-   "Mastodon": {
-    "id": "117813491544468628"
-   }
-  },
-  "tries": {
-   "X": 1,
-   "Bluesky": 1,
-   "Mastodon": 1
-  }
- },
- "2026-12-19-1536-konami-style-breach-may-have-exposed-up-to-2-24-million-cust": {
-  "at": "2026-12-19T15:38:08.786046+00:00",
-  "urgent": false,
-  "ids": {
-   "X": {
-    "id": "2134312637961994415"
-   },
-   "Bluesky": {
-    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n4ztqvvuc52q",
-    "cid": "bafyreif5mccu44cbwogrm7voea3f2esm37ucryjdfumzhpzzrenzbzdvkq"
-   },
-   "Mastodon": {
-    "id": "117813724037716620"
-   }
-  },
-  "tries": {
-   "X": 1,
-   "Bluesky": 1,
-   "Mastodon": 1
-  }
- },
  "2026-12-19-1606-attackers-reply-to-github-bug-reports-with-malware-laden-fak": {
   "at": "2026-12-19T16:06:58.312068+00:00",
   "urgent": false,
@@ -2142,6 +2079,72 @@
    },
    "Mastodon": {
     "id": "117867339553526271"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-29 night"
+ },
+ "2026-12-29-0501-papercut-ships-ng-mf-fixes-after-attackers-chain-flaws-for-c": {
+  "at": "2026-12-29T05:08:50.925308+00:00",
+  "urgent": true,
+  "ids": {
+   "X": {
+    "id": "2137778063102583281"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5rvab53vt2h",
+    "cid": "bafyreif4h3irep3ipjnp6hrvgqy6gp7mej5i4aqvvhhnfjakmevu4eezty"
+   },
+   "Mastodon": {
+    "id": "117867871326648204"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-29 night"
+ },
+ "2026-12-29-0501-ansible-galaxy-breach-planted-code-seeking-users-github-oaut": {
+  "at": "2026-12-29T05:08:50.925308+00:00",
+  "urgent": true,
+  "ids": {
+   "X": {
+    "id": "2137778080949457398"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5rvafdcre2a",
+    "cid": "bafyreieo3wfchphuffvjrcoacr6enhyuzz3htdi3clag437qk3zxzjz27m"
+   },
+   "Mastodon": {
+    "id": "117867871622861634"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-29 night"
+ },
+ "2026-12-29-0501-mailcow-warns-of-attacks-on-no-login-sogo-file-read-flaw": {
+  "at": "2026-12-29T05:08:50.925308+00:00",
+  "urgent": true,
+  "ids": {
+   "X": {
+    "id": "2137778102361378862"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5rvajnarq2x",
+    "cid": "bafyreibvydhtmpwycwjz2mmb6xr2zqz5vajecdynqsu4dquqoxdlgtn4bm"
+   },
+   "Mastodon": {
+    "id": "117867871909950552"
    }
   },
   "tries": {

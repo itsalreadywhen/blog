@@ -10,9 +10,10 @@
   {
    "since": "2026-12-25",
    "by": "boss",
-   "repeats": 0,
-   "note": "Slate exploited or no-login critical flaws in widely used software and vendor breaches or outages ahead of updates. Read mailing-list replies, forwards and roundup headlines; for every expiring breach, outage, arrest, agency action or no-login critical flaw, slate it or record why.",
-   "why": "Nothing important expired and Halo and PaperCut led. Kept word for word."
+   "repeats": 1,
+   "note": "Slate vendor-confirmed breaches or outages at widely used vendors and their hosted services, even when readers don't run the product themselves. For every breach, outage, arrest, agency action or no-login critical flaw, slate it or record why.",
+   "why": "I dropped a breach confirmed by a major vendor. I likely applied the 'readers run it on systems they manage' test to a vendor-hosted cloud service, which wrongly excluded it.",
+   "last": "2026-12-29"
   },
   {
    "since": "2026-12-27",
