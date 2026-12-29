@@ -1,25 +1,4 @@
 {
- "2026-12-19-1104-dragos-names-turntag-ics-malware-used-against-us-water-utili": {
-  "at": "2026-12-19T11:07:11.346566+00:00",
-  "urgent": false,
-  "ids": {
-   "X": {
-    "id": "2134244445092450424"
-   },
-   "Bluesky": {
-    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n4zemeyel223",
-    "cid": "bafyreihuonrtd2ognrlhyy2mrljh2ponsbf72accmkld3wy5xchi2hgtoi"
-   },
-   "Mastodon": {
-    "id": "117812658529438574"
-   }
-  },
-  "tries": {
-   "X": 1,
-   "Bluesky": 1,
-   "Mastodon": 1
-  }
- },
  "2026-12-19-1342-russian-tied-to-sector16-ics-hacks-sentenced-to-over-eight-y": {
   "at": "2026-12-19T13:43:44.992404+00:00",
   "urgent": false,
@@ -2148,5 +2127,27 @@
    "Mastodon": 1
   },
   "x_link": "2026-12-28 day"
+ },
+ "2026-12-29-0022-ukraine-s-nabu-asks-sbu-to-investigate-staff-data-leak-calle": {
+  "at": "2026-12-29T00:27:05.123889+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2137707151908864044"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5rfieu6km2s",
+    "cid": "bafyreid2as3brp5fullnry7xgfxbfvmkla6ewtjttzq4yaoszeb3buahza"
+   },
+   "Mastodon": {
+    "id": "117866763274049982"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-29 night"
  }
 }
