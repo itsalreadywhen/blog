@@ -1,25 +1,4 @@
 {
- "2026-12-19-1342-russian-tied-to-sector16-ics-hacks-sentenced-to-over-eight-y": {
-  "at": "2026-12-19T13:43:44.992404+00:00",
-  "urgent": false,
-  "ids": {
-   "X": {
-    "id": "2134283806743929258"
-   },
-   "Bluesky": {
-    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n4zne2lwd42i",
-    "cid": "bafyreifkxkum2hfashwnihe6isiwlwiyrfzaaula2bwpdimm2i4d7gqlh4"
-   },
-   "Mastodon": {
-    "id": "117813273596439651"
-   }
-  },
-  "tries": {
-   "X": 1,
-   "Bluesky": 1,
-   "Mastodon": 1
-  }
- },
  "2026-12-19-1410-deloitte-says-september-hack-exposed-payroll-data-of-389-450": {
   "at": "2026-12-19T14:11:47.800783+00:00",
   "urgent": false,
@@ -2141,6 +2120,28 @@
    },
    "Mastodon": {
     "id": "117866763274049982"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-29 night"
+ },
+ "2026-12-29-0250-cisa-adds-sonicwall-sma1000-movable-type-rocket-flaws-to-kev": {
+  "at": "2026-12-29T02:53:48.823037+00:00",
+  "urgent": true,
+  "ids": {
+   "X": {
+    "id": "2137744035141882128"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5rnogw7gz2r",
+    "cid": "bafyreia62y3pozcetzowgzeohp5qebgbionj6nz57iq4qn4cifrwp5ir6u"
+   },
+   "Mastodon": {
+    "id": "117867339553526271"
    }
   },
   "tries": {
