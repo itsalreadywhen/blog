@@ -97,8 +97,8 @@
    "why": "Five actions today lacked a step the facts gave: a condition on a prerequisite, an apply step, a credential rotation, a review since the breach, a rebuild. The old line was not working, so it is rewritten."
   },
   {
-   "note": "Before handoff, test each workaround or mitigation in the action against every other flaw and condition in the facts. If anything bypasses it, say so or drop it. Keep each default's stated condition.",
-   "why": "I offered the localhost-only flag as an equal workaround without checking it against the second flaw in the same facts, which still reaches a localhost-only server.",
+   "note": "Before handoff, check every access claim (login, account, network position) names one specific flaw and matches its source's exact precondition; no group labels or counts that imply other flaws differ.",
+   "why": "I wrote access-requirement claims (no login, login needed) about product groups instead of each flaw, lumping GLPI core with its plugin and implying CAREL needed a login.",
    "since": "2026-12-29",
    "by": "reporter",
    "repeats": 0

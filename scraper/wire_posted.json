@@ -1,26 +1,4 @@
 {
- "2026-12-19-1927-barracuda-esg-command-injection-flaw-exploited-for-root-acce": {
-  "at": "2026-12-19T19:32:12.313572+00:00",
-  "urgent": true,
-  "ids": {
-   "X": {
-    "id": "2134371452421914817"
-   },
-   "Bluesky": {
-    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n52assooza2b",
-    "cid": "bafyreiao23glhzauhs5ryhpcz46xyw7v55oakvpyhcehosu3xw2geexmbe"
-   },
-   "Mastodon": {
-    "id": "117814642990435802"
-   }
-  },
-  "tries": {
-   "X": 1,
-   "Bluesky": 1,
-   "Mastodon": 1
-  },
-  "x_link": "2026-12-19"
- },
  "2026-12-19-1927-drupal-core-json-api-flaw-can-expose-restricted-data-without": {
   "at": "2026-12-19T19:32:12.313572+00:00",
   "urgent": true,
@@ -2154,5 +2132,27 @@
    "Mastodon": 1
   },
   "x_link": "2026-12-29 night"
+ },
+ "2026-12-29-1552-bytedance-ui-tars-mcp-servers-under-attack-vulncheck-says": {
+  "at": "2026-12-29T15:55:07.787712+00:00",
+  "urgent": true,
+  "ids": {
+   "X": {
+    "id": "2137940703988596911"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5szduzmg423",
+    "cid": "bafyreiaq2svhjarzjftm2s2nrhbjrjew2bu6q7kuwxu4kv7y7o5qs5uhcu"
+   },
+   "Mastodon": {
+    "id": "117870412582057324"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-29 day"
  }
 }
