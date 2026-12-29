@@ -1,25 +1,4 @@
 {
- "2026-12-19-0813-linux-kernel-tcp-flaw-reached-over-plain-tcp-in-project-zero": {
-  "at": "2026-12-19T09:15:43.281291+00:00",
-  "urgent": false,
-  "ids": {
-   "X": {
-    "id": "2134216131875328151"
-   },
-   "Bluesky": {
-    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n4z6d6o6o723",
-    "cid": "bafyreigzku6oyvr2qpbelb3mftukbsaa7pmckmv7hpqsl2q2vvoala3tg4"
-   },
-   "Mastodon": {
-    "id": "117812216072742135"
-   }
-  },
-  "tries": {
-   "X": 1,
-   "Bluesky": 1,
-   "Mastodon": 1
-  }
- },
  "2026-12-19-1104-dragos-names-turntag-ics-malware-used-against-us-water-utili": {
   "at": "2026-12-19T11:07:11.346566+00:00",
   "urgent": false,
@@ -1994,7 +1973,8 @@
    "X": 1,
    "Bluesky": 1,
    "Mastodon": 1
-  }
+  },
+  "x_link": "2026-12-28 day"
  },
  "2026-12-28-0511-mistral-ai-says-intruder-accessed-some-vibe-sandboxes-in-nov": {
   "at": "2026-12-28T05:17:28.376249+00:00",
@@ -2138,6 +2118,28 @@
    },
    "Mastodon": {
     "id": "117865213026493323"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-28 day"
+ },
+ "2026-12-28-2044-halo-says-attackers-now-exploiting-self-hosted-halopsa-serve": {
+  "at": "2026-12-28T20:46:50.504852+00:00",
+  "urgent": true,
+  "ids": {
+   "X": {
+    "id": "2137651730162860288"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5qz6m3gf62k",
+    "cid": "bafyreiaudkkaunkffg3anhdqhv2bdtodopdsmpydwrqqfa5dwrndirbtwq"
+   },
+   "Mastodon": {
+    "id": "117865897408570213"
    }
   },
   "tries": {
