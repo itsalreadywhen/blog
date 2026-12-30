@@ -215,5 +215,13 @@
    "repeats": 0
   }
  ],
- "standards": []
+ "standards": [
+  {
+   "note": "Before correcting, quote the exact source sentence the published text contradicts; if the published line matches the official record, it stands unless that record itself is shown wrong.",
+   "why": "I issued a correction rewriting an action line that faithfully quoted the official KEV required action, preferring vendor advice over the official record without a contradicting sentence.",
+   "since": "2026-12-30",
+   "by": "standards",
+   "repeats": 0
+  }
+ ]
 }
