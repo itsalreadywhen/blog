@@ -92,9 +92,10 @@
   {
    "since": "2026-12-29",
    "by": "boss",
-   "repeats": 0,
-   "note": "Build the action from the source's own steps, persistence first: every fix and when it applies, the apply step, rotating exposed credentials, reviewing activity since exposure, rebuilding if compromised. After malware, isolate and rotate every password and key from a clean device.",
-   "why": "Five actions today lacked a step the facts gave: a condition on a prerequisite, an apply step, a credential rotation, a review since the breach, a rebuild. The old line was not working, so it is rewritten."
+   "repeats": 1,
+   "note": "Build the action from the source's own steps: every fix and when it applies, each workaround's scope, persistence and gaps, any disruption it causes, credential rotation, activity review, and rebuilding if compromised.",
+   "why": "I wrote the workaround as one bare step and skipped the source's limits: per-namespace scope, loss on reboot, gaps it leaves, and the service disruption from its companion rule.",
+   "last": "2026-12-30"
   },
   {
    "note": "Before handoff, check every access claim (login, account, network position) names one specific flaw and matches its source's exact precondition; no group labels or counts that imply other flaws differ.",

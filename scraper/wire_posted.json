@@ -1,48 +1,4 @@
 {
- "2026-12-19-1927-mitel-micollab-and-mivoice-flaws-exploited-in-attacks-cisa-s": {
-  "at": "2026-12-19T19:32:12.313572+00:00",
-  "urgent": true,
-  "ids": {
-   "X": {
-    "id": "2134371480485941544"
-   },
-   "Bluesky": {
-    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n52asz4ax32o",
-    "cid": "bafyreicds7swtm3zua2t4skzgrpyeoocktetoiha6zt2xq7xwf5q5jcnam"
-   },
-   "Mastodon": {
-    "id": "117814643422641649"
-   }
-  },
-  "tries": {
-   "X": 1,
-   "Bluesky": 1,
-   "Mastodon": 1
-  },
-  "x_link": "2026-12-19"
- },
- "2026-12-19-1927-ping-identity-pingam-registration-flaw-exploited-for-elevate": {
-  "at": "2026-12-19T20:02:53.738488+00:00",
-  "urgent": true,
-  "ids": {
-   "X": {
-    "id": "2134378965502501147"
-   },
-   "Bluesky": {
-    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n52ci7gph42f",
-    "cid": "bafyreifqkq5dzgpi2cztumigulfpcf6jnsidhmok733cxemddq5dvo4dsy"
-   },
-   "Mastodon": {
-    "id": "117814760414908513"
-   }
-  },
-  "tries": {
-   "X": 1,
-   "Bluesky": 1,
-   "Mastodon": 1
-  },
-  "x_link": "2026-12-19"
- },
  "2026-12-19-2102-alberta-says-about-350-000-people-may-be-affected-by-governm": {
   "at": "2026-12-19T21:03:46.764523+00:00",
   "urgent": false,
@@ -2154,5 +2110,49 @@
    "Mastodon": 1
   },
   "x_link": "2026-12-29 day"
+ },
+ "2026-12-30-0012-google-says-attacker-stole-gemini-4-model-code-from-cloud-te": {
+  "at": "2026-12-30T00:16:46.291123+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2138066947203887399"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5tvev3u4a2e",
+    "cid": "bafyreif4ayeym4g5p57l3kxeq2xkloyaeqjtlauhet645hyzyskpftt3lm"
+   },
+   "Mastodon": {
+    "id": "117872385114196976"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-30 night"
+ },
+ "2026-12-30-0012-phoenix-contact-takes-it-systems-offline-after-cyberattack-d": {
+  "at": "2026-12-30T00:16:46.291123+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2138066964115267700"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5tveynrpm23",
+    "cid": "bafyreibfol55epjcgtrkz2cjiohdkiqk6hohpbw44lokqqowd3zvcp4tsy"
+   },
+   "Mastodon": {
+    "id": "117872385343365638"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2026-12-30 night"
  }
 }
