@@ -167,5 +167,14 @@
    "The Ansible Galaxy breach is an act-today story that reaches anyone who ever signed in to Galaxy with GitHub, and the piece leaves it out."
   ],
   "lesson": "When an action applies only to readers who haven't patched, keep compromise checks and lasting configuration steps outside that condition, because readers who already patched still need them."
+ },
+ {
+  "at": "2026-12-30T14:42:50+00:00",
+  "kind": "note",
+  "title": "Update iPhones to iOS 27.3.1 as P7 stealer hides servers in logos",
+  "decision": "run",
+  "why": "Every action matches the maker's guidance and our record: iOS builds for each device tier, the npm packages with no fix, GLPI pointed to its advisories, the Nu checker interim block, and Syncope's JAR removal and restart on any version. Claims stay within the facts, and no exploited flaw in widely run software from today's record is missing.",
+  "changes": [],
+  "lesson": ""
  }
 ]
