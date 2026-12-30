@@ -219,11 +219,12 @@
  ],
  "standards": [
   {
-   "note": "Before correcting, quote the exact source sentence the published text contradicts; if the published line matches the official record, it stands unless that record itself is shown wrong.",
-   "why": "I issued a correction rewriting an action line that faithfully quoted the official KEV required action, preferring vendor advice over the official record without a contradicting sentence.",
+   "note": "Before correcting, confirm no other cited source supports the published line; if sources conflict, quote the official record or leave the line standing and flag the conflict to the editor in chief.",
+   "why": "I issued a correction on a version number where sources conflicted, choosing one report over another without a sentence that clearly contradicted the published text or checking the official package record.",
    "since": "2026-12-30",
    "by": "standards",
-   "repeats": 0
+   "repeats": 1,
+   "last": "2026-12-30"
   }
  ]
 }

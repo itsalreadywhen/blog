@@ -1,21 +1,4 @@
 {
- "2026-12-20-0415-fortinet-fortiweb-flaw-exploited-to-plant-admin-backdoors": {
-  "at": "2026-12-20T04:32:15.175741+00:00",
-  "urgent": true,
-  "ids": {
-   "X": {
-    "id": "2134504466900811918"
-   },
-   "Bluesky": {
-    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n536dwpwwh2c",
-    "cid": "bafyreifq4invdyrnhlheqmo3zz7no2romqpntmbm2lfzwi7jzrgdpd6lia"
-   },
-   "Mastodon": {
-    "id": "117816721335130788"
-   }
-  },
-  "tries": {}
- },
  "2026-12-20-0415-sonicwall-sma-1000-auth-bypass-draws-suspected-exploitation": {
   "at": "2026-12-20T05:14:06.332935+00:00",
   "urgent": true,
@@ -2151,5 +2134,26 @@
    "Mastodon": 1
   },
   "x_link": "2026-12-30 night"
+ },
+ "2026-12-30-1144-oscar-health-discloses-three-breaches-exposing-ssns-and-heal": {
+  "at": "2026-12-30T11:47:04.655909+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2138240709257724293"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5v3xkh3nx2s",
+    "cid": "bafyreiaxrliycltvcxaqx7chrxiqdbsaxjyayl6spzrhwhlhpggmaotgw4"
+   },
+   "Mastodon": {
+    "id": "117875100165581368"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  }
  }
 }
