@@ -78,9 +78,10 @@
   {
    "since": "2026-12-29",
    "by": "boss",
-   "repeats": 0,
-   "note": "Before handoff, set each source verb, hedge (may, could, about, up to) and who-says-it beside its line in body, action and post line; carry it unchanged and paraphrase around it. Never upgrade a hedge to suspects, expects, will or confirmed.",
-   "why": "Hedges were upgraded twice today, once in a brief and once in a post line, while the rule stood. This adds the side-by-side check from the reporter's huddle proposal, credited."
+   "repeats": 1,
+   "note": "Before handoff, set each source verb, hedge (may, could, appear, reportedly, does not believe), who-says-it and the claim's exact scope beside its line. Carry them unchanged, never widened, and credit second-hand figures to whoever the source credits.",
+   "why": "I dropped or widened source hedges and attribution: stated a reported total without its 'reportedly' source chain, removed 'appear', and turned a narrow service claim into a broader operations claim.",
+   "last": "2026-12-30"
   },
   {
    "since": "2026-12-29",
