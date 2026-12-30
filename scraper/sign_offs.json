@@ -176,5 +176,18 @@
   "why": "Every action matches the maker's guidance and our record: iOS builds for each device tier, the npm packages with no fix, GLPI pointed to its advisories, the Nu checker interim block, and Syncope's JAR removal and restart on any version. Claims stay within the facts, and no exploited flaw in widely run software from today's record is missing.",
   "changes": [],
   "lesson": ""
+ },
+ {
+  "at": "2026-12-30T14:53:17+00:00",
+  "kind": "rtfm",
+  "title": "Securing AI Agents and LLM Integrations",
+  "decision": "sent back, then run",
+  "why": "All three requested fixes are in: the OWASP entry is now System Prompt Leakage and the invented definition is cut, the summary no longer puts 'only' in OWASP's mouth, and the closing matches the body's accurate wording. A full reread found nothing else that would mislead a reader or leave one exposed.",
+  "changes": [
+   "OWASP's Top 10 for LLM Applications has no entry called \"Hidden Context Exposure.\" A reader who opens the list won't find it. The guidance attributed to it (don't use the system prompt to enforce controls or hold credentials) is OWASP's System Prompt Leakage entry. That entry does not define the broader \"hidden context\" scope the piece gives it.",
+   "OWASP does not say that only defenses outside the model hold. Its prompt injection mitigations include constraining model behavior through instructions, alongside external controls. The \"only\" is the writer's conclusion presented as the standard's.",
+   "This states more than OWASP does. OWASP says it is unclear whether fool-proof prevention exists. It does not call injection \"a property of the medium.\""
+  ],
+  "lesson": "When naming entries or quoting conclusions from a standard, use its exact entry titles and its own hedges. Keep your own conclusions clearly separate from what the document says."
  }
 ]

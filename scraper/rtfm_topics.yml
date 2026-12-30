@@ -135,7 +135,7 @@
   framework_url: https://genai.owasp.org/llm-top-10/
   angle: An agent with tool access is a privileged identity that takes instructions
     from whatever text it reads
-  used: false
+  used: true
 - topic: MFA That Survives a Phone Call
   framework: OWASP Multifactor Authentication Cheat Sheet
   framework_url: https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html
