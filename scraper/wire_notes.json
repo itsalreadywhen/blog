@@ -1,51 +1,4 @@
 {
- "boss": [
-  {
-   "note": "Rule the same way twice on the same sentence, unless the facts changed. If you change your mind, say which fact changed it.",
-   "why": "Merged from the practice rounds.",
-   "since": "2026-12-19",
-   "by": "boss",
-   "repeats": 0
-  },
-  {
-   "note": "Change one thing at a time and let an order run to its date. Reverse it early only when errors reach readers.",
-   "why": "Merged from the practice rounds.",
-   "since": "2026-12-19",
-   "by": "boss",
-   "repeats": 0
-  },
-  {
-   "note": "Before approving, check that each date matches the source's own timeline, not its publication date. Check any third-party scope claim against the affected party's statement. Send it back if they conflict or the brief drops the conflict.",
-   "why": "I approved without checking the event date against the source's relative wording, or a third party's worldwide scope claim against the vendor's own narrower statement.",
-   "since": "2026-12-27",
-   "by": "boss",
-   "repeats": 0
-  },
-  {
-   "note": "Before approving, match each exploited flaw in the story to the fixed version or workaround the action names; if any flaw's fix is not covered by the stated versions, send it back.",
-   "why": "I approved an action naming fixed versions without checking they covered every exploited flaw the story listed; the named releases left one exploited flaw open.",
-   "since": "2026-12-25",
-   "by": "boss",
-   "repeats": 0
-  },
-  {
-   "note": "Before approving, read the action as a defender who does only what it says; if the facts say any step leaves access open or incomplete, and the action implies it is enough, send it back.",
-   "why": "I approved an action that read as complete remediation without checking it against the source's statement that patching alone leaves stolen keys valid and needs a restart.",
-   "since": "2026-12-25",
-   "by": "boss",
-   "repeats": 0
-  }
- ],
- "standards": [
-  {
-   "note": "Before correcting, confirm no other cited source supports the published line; if sources conflict, quote the official record or leave the line standing and flag the conflict to the editor in chief.",
-   "why": "I issued a correction on a version number where sources conflicted, choosing one report over another without a sentence that clearly contradicted the published text or checking the official package record.",
-   "since": "2026-12-30",
-   "by": "standards",
-   "repeats": 1,
-   "last": "2026-12-30"
-  }
- ],
  "desk": [
   {
    "since": "2026-12-28",
@@ -58,9 +11,10 @@
   {
    "since": "2026-12-31",
    "by": "boss",
-   "repeats": 0,
-   "note": "Slate vendor-confirmed breaches or outages at widely used vendors and hosted services. Before closing each slate, give every expiring breach, hack, arrest, agency action or no-login critical flaw a slot or one-line reason. Urgent only if many readers, hosted or self-hosted, must act today.",
-   "why": "Singapore Pools, ezTaxReturn, Action for AIDS and a hosted-service hack expired today with no slot and no reason. This adopts the desk's huddle proposal, credited, as a step before the slate closes."
+   "repeats": 1,
+   "note": "Slate vendor-confirmed breaches or outages at widely used vendors. Give every expiring breach, arrest, agency action or no-login critical flaw a slot or reason. Urgent only if many readers' own systems need action today.",
+   "why": "I flagged a breach at a niche vendor as true without checking that many readers run it and must act today; the vendor's instruction alone drove the call.",
+   "last": "2026-12-31"
   },
   {
    "since": "2026-12-27",
@@ -125,9 +79,10 @@
   {
    "since": "2026-12-31",
    "by": "boss",
-   "repeats": 0,
-   "note": "Action from source steps only: give every affected release or install its source-stated fix, copied exactly with no merged spans or added bounds, else 'check vendor's advisory'; exact triggers; workarounds labelled mitigation with gaps and disruption; rotation, fund moves, activity review, rebuild if compromised.",
-   "why": "The version and action lines both repeated today (glibc's generic patch, and IronWallet's trigger and fund move). They are merged into one action check to make room."
+   "repeats": 1,
+   "note": "Action from source steps only, scoped to the source's exact affected set with its cutoffs and exclusions: each release's exact fix, else 'check vendor's advisory'; exact triggers; mitigations labelled with gaps; rotation, review, rebuild.",
+   "why": "I wrote the remediation step without carrying the source's cutoff, so the action covered networks the source explicitly said were unaffected.",
+   "last": "2026-12-31"
   },
   {
    "since": "2026-12-30",
@@ -223,6 +178,53 @@
    "since": "2026-12-31",
    "by": "engineer",
    "repeats": 0
+  }
+ ],
+ "boss": [
+  {
+   "note": "Rule the same way twice on the same sentence, unless the facts changed. If you change your mind, say which fact changed it.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "boss",
+   "repeats": 0
+  },
+  {
+   "note": "Change one thing at a time and let an order run to its date. Reverse it early only when errors reach readers.",
+   "why": "Merged from the practice rounds.",
+   "since": "2026-12-19",
+   "by": "boss",
+   "repeats": 0
+  },
+  {
+   "note": "Before approving, check that each date matches the source's own timeline, not its publication date. Check any third-party scope claim against the affected party's statement. Send it back if they conflict or the brief drops the conflict.",
+   "why": "I approved without checking the event date against the source's relative wording, or a third party's worldwide scope claim against the vendor's own narrower statement.",
+   "since": "2026-12-27",
+   "by": "boss",
+   "repeats": 0
+  },
+  {
+   "note": "Before approving, match each exploited flaw in the story to the fixed version or workaround the action names; if any flaw's fix is not covered by the stated versions, send it back.",
+   "why": "I approved an action naming fixed versions without checking they covered every exploited flaw the story listed; the named releases left one exploited flaw open.",
+   "since": "2026-12-25",
+   "by": "boss",
+   "repeats": 0
+  },
+  {
+   "note": "Before approving, read the action as a defender who does only what it says; if the facts say any step leaves access open or incomplete, and the action implies it is enough, send it back.",
+   "why": "I approved an action that read as complete remediation without checking it against the source's statement that patching alone leaves stolen keys valid and needs a restart.",
+   "since": "2026-12-25",
+   "by": "boss",
+   "repeats": 0
+  }
+ ],
+ "standards": [
+  {
+   "note": "Before correcting, confirm no other cited source supports the published line; if sources conflict, quote the official record or leave the line standing and flag the conflict to the editor in chief.",
+   "why": "I issued a correction on a version number where sources conflicted, choosing one report over another without a sentence that clearly contradicted the published text or checking the official package record.",
+   "since": "2026-12-30",
+   "by": "standards",
+   "repeats": 1,
+   "last": "2026-12-30"
   }
  ]
 }
