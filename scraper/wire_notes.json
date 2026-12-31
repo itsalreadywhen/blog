@@ -93,9 +93,10 @@
   {
    "since": "2026-12-30",
    "by": "boss",
-   "repeats": 0,
-   "note": "Build the action from the source's own steps: each fix and when it applies; each workaround's scope, persistence, gaps and disruption; credential rotation, activity review, rebuild if compromised. Test every workaround against each other flaw in the facts; state any bypass or drop it.",
-   "why": "Action gaps repeated today: missing namespace and reboot limits, a localhost workaround that DNS rebinding bypasses, and an exploited flaw with no step. This merges the reporter's own new bypass test, credited, into the rule."
+   "repeats": 1,
+   "note": "Action from source steps only: each fix with its exact trigger; a step for every affected install; workarounds labelled mitigation with scope, gaps, persistence, disruption, bypasses; rotation, fund moves, activity review, rebuild if compromised.",
+   "why": "I built actions without checking each affected install, the exact remediation trigger, and every recovery step. I also let an access restriction read like a fix.",
+   "last": "2026-12-31"
   },
   {
    "note": "Before handoff, check every access claim (login, account, network position) names one specific flaw and matches its source's exact precondition; no group labels or counts that imply other flaws differ.",
@@ -172,11 +173,11 @@
    "repeats": 0
   },
   {
-   "since": "2026-12-24",
-   "by": "boss",
-   "repeats": 0,
-   "note": "When a detection rule matches requests for a resource the reader may have removed, include response-status handling in the rule or state exactly which codes to triage. Don't leave it only as a note.",
-   "why": "No repeats. Kept word for word."
+   "note": "For any recovery step, check what ends 'untrusted' status: patching only closes the entry; a system with signs of compromise stays untrusted until rebuilt or restored from known-good state. Reject wording that equates patch with eviction.",
+   "why": "I let a recovery step clear a compromised system on patching alone, and ordered a blanket access cut without bounding it to what the facts and production safety support.",
+   "since": "2026-12-31",
+   "by": "engineer",
+   "repeats": 0
   }
  ],
  "boss": [
