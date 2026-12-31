@@ -1,21 +1,4 @@
 {
- "2026-12-20-0608-1password-traces-customer-data-theft-to-fake-recruiter-s-cod": {
-  "at": "2026-12-20T07:53:18.172186+00:00",
-  "urgent": false,
-  "ids": {
-   "X": {
-    "id": "2134532005891039341"
-   },
-   "Bluesky": {
-    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n53ehmloch2c",
-    "cid": "bafyreicr6eia33omszrjm5l2rmbvzlqrtl5kifhic5fz5ch7elzidzemge"
-   },
-   "Mastodon": {
-    "id": "117817151652493301"
-   }
-  },
-  "tries": {}
- },
  "2026-12-20-0654-php-closes-two-mod-php-memory-bugs-that-may-let-attackers-ru": {
   "at": "2026-12-20T08:47:22.759365+00:00",
   "urgent": false,
@@ -2171,5 +2154,26 @@
    "Mastodon": 1
   },
   "x_link": "2026-12-31 night"
+ },
+ "2026-12-31-0159-us-agencies-name-four-algorithms-for-faster-post-quantum-mig": {
+  "at": "2026-12-31T02:02:58.133077+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2138456100626370995"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n5wlrygwow2r",
+    "cid": "bafyreigz7vnwicvjximzwaume275xtupiecy4zesabyap4hngy7bx2czta"
+   },
+   "Mastodon": {
+    "id": "117878465659552557"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  }
  }
 }
