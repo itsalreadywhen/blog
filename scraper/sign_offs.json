@@ -189,5 +189,18 @@
    "This states more than OWASP does. OWASP says it is unclear whether fool-proof prevention exists. It does not call injection \"a property of the medium.\""
   ],
   "lesson": "When naming entries or quoting conclusions from a standard, use its exact entry titles and its own hedges. Keep your own conclusions clearly separate from what the document says."
+ },
+ {
+  "at": "2026-12-31T14:45:31+00:00",
+  "kind": "note",
+  "title": "Exploited Trellix HX Console flaws need patching and a hunt",
+  "decision": "sent back, then run",
+  "why": "All three requested changes are in. The PaperCut line and its deadlines match CISA's KEV entries, the glibc line now tells readers to update and covers every listed release, and the new closing line adds no claim beyond the Field Note. Every other action line matches the record and the makers' steps.",
+  "changes": [
+   "PaperCut NG/MF is widely run and has four newly KEV-listed exploited flaws, one needing no login with a January 2 deadline. The piece cites the record that covers them but omits them, while giving lines to lower-priority items.",
+   "The line never tells readers to update. It covers only three distributions, although glibc 2.2 to 2.44 is affected and the exploit worked on Amazon Linux, Fedora, Arch and openSUSE. Debian 11 is affected with no fix status. Readers on those systems are left with no instruction.",
+   "This repeats the Field Note and claims more than the facts. Trellix confirmed exploitation at a small number of HX customers, not that attackers were in readers' systems. The deadline applies only to US federal agencies, and only to some of the listed flaws."
+  ],
+  "lesson": "Check every exploited-list batch you cite for products you left out. For each fix line, tell readers on every affected platform what to do, not only those on the releases you name."
  }
 ]
