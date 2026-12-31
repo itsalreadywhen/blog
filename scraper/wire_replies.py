@@ -57,7 +57,7 @@ def about(b, text):
 
 
 def text_for(b):
-    return post_social._trim(b.get("action") or b.get("post_line") or "", 290)
+    return post_social._trim(b.get("action") or b.get("post_line") or "", 290, b.get("post_line") or b["title"])
 
 
 def relay(profile):

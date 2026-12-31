@@ -20,6 +20,7 @@ from note_quality import HOUSE_STYLE, headline_case
 from fix_facts import fact_check, stories_used
 from field_note import from_the_wire, link_items, official_records, original_sources
 import sign_off
+from x_thread import SUMMARY_MAX
 from resources import (build_resources_section, insert_before_signoff, build_related_section,
                        extract_sources, build_sources_section, add_concept_links)
 
@@ -196,7 +197,7 @@ Rules:
 
 Also provide, before the post content, these three lines (all three will be stripped from the post):
 - "HEADLINE: <a specific, curiosity-driving headline for this week's issue, 40 to 70 characters, no issue number, no date, no clickbait lies; lead with the week's single most interesting concrete thing>"
-- "SUMMARY: <one dry sentence for the blog index>"
+- "SUMMARY: <one dry sentence for the blog index and the social posts, at most 28 words and {SUMMARY_MAX} characters so it fits whole>"
 - "SOURCES: <comma-separated bracketed numbers of the 4 to 8 articles the post relies on most, e.g. 3, 7, 12; never write URLs yourself>"
 
 Headline variety: these are the most recent Issue headlines, newest first.

@@ -37,14 +37,38 @@ def _plain(line):
     return re.sub(r"\s+", " ", line).strip()
 
 
-def _clip(text, room):
-    if x_len(text) <= room:
+SUMMARY_MAX = 190    # an Issue's, Field Note's or RTFM's summary fits whole in an X post beside its link and tags
+ABBREVIATION = re.compile(r"(?:\b(?:U\.S|U\.K|Inc|Corp|Co|Ltd|No|vs|v|St|Dr|Mr|Ms|Mrs|Jr|Sr|Prof|Gov|Sen|Rep|Sens|Reps|Gen|Lt|Col|Capt|Sgt|Maj|Adm|"
+                          r"Pres|Dept|Jan|Feb|Aug|Sept?|Oct|Nov|Dec|e\.g|i\.e|approx|a\.m|p\.m)|\b[A-Z])\.$")
+
+
+def sentences(text):
+    out = []
+    for part in re.split(r"(?<=[.!?])\s+", text.strip()):
+        if out and (ABBREVIATION.search(out[-1]) or part[:1].islower()):
+            out[-1] += " " + part
+        else:
+            out.append(part)
+    return out
+
+
+def whole(text, limit):
+    """As many whole sentences as fit; failing that, as many whole statements between semicolons. "" if not even one fits."""
+    text = text.strip()
+    if x_len(text) <= limit:
         return text
-    cut = text[: max(0, room - 3)]
-    stop = max(cut.rfind(". "), cut.rfind("; "))
-    if stop > room * 0.5:
-        return cut[: stop + 1]
-    return cut[: cut.rfind(" ")].rstrip(",;:") + "..."
+    said = ""
+    for s in sentences(text):
+        if x_len(f"{said} {s}".strip()) > limit:
+            break
+        said = f"{said} {s}".strip()
+    if said:
+        return said
+    for s in sentences(text)[0].split("; ")[:-1]:
+        if x_len(f"{said}; {s}." if said else f"{s}.") > limit:
+            break
+        said = f"{said}; {s}" if said else s
+    return f"{said}." if said else ""
 
 
 def patch_now_bullets(post_text):
@@ -77,7 +101,10 @@ def patch_now_thread(post_text):
     tweets, cur = [], ""
     dropped = 0
     for b in bullets:
-        line = "- " + _clip(b, room - 2)
+        said = whole(b, room - 2)
+        if not said:  # counted below as one of the "more in the full Issue"
+            continue
+        line = "- " + said
         if not cur:
             cur = line
         elif x_len(cur + "\n" + line) <= room:
@@ -91,7 +118,7 @@ def patch_now_thread(post_text):
         tweets.append(cur)
     used = sum(t.count("\n- ") + 1 for t in tweets)
     dropped = max(0, len(bullets) - used)
-    if dropped:
+    if dropped and tweets:
         more = f"\n(+{dropped} more in the full Issue)"
         if x_len(tweets[-1] + more) <= room:
             tweets[-1] += more
@@ -99,24 +126,20 @@ def patch_now_thread(post_text):
     return [f"Patch. Now. ({i}/{n})\n\n{t}" for i, t in enumerate(tweets, 1)]
 
 
-def trim(text, limit):
-    """Shorten to whole sentences when enough survives, otherwise to whole words."""
-    text = text.strip()
-    if len(text) <= limit:
-        return text
-    cut = text[:limit + 1]
-    end = max(cut.rfind(x) for x in (". ", "! ", "? "))
-    if end >= limit * 0.5:
-        return cut[:end + 1]
-    cut = text[: limit - 2].rsplit(" ", 1)[0].rstrip(" ,;:(")
-    return cut + "..."
+def trim(text, limit, instead=""):
+    """Never cut mid-sentence: whole sentences, or else the line in instead (a title) if it fits.
+    Only a link card's small print, which has neither, ends in dots."""
+    said = whole(text, limit)
+    if not said and instead and x_len(instead.strip()) <= limit:
+        said = instead.strip()
+    return said or text.strip()[: limit - 2].rsplit(" ", 1)[0].rstrip(" ,;:(") + "..."
 
 
-def with_link(words, label, link, tags):
+def with_link(words, label, link, tags, instead=""):
     """One X post: what happened, then the link, then the tags. X counts any link as 23 characters."""
     words = unlinked(words.strip())
     room = 276 - 23 - len(label) - len(tags) - 6  # two blank lines, ": " and the link
-    return f"{trim(words, room)}\n\n{label}: {link}\n\n{tags}"
+    return f"{trim(words, room, unlinked(instead))}\n\n{label}: {link}\n\n{tags}"
 
 
 def unlinked(text):

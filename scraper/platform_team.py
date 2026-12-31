@@ -140,7 +140,9 @@ def from_bluesky(days):
     posts = [{"channel": "Bluesky", "id": p["uri"], "cid": p["cid"], "notice": bool(NOTICE.match(p["record"]["text"])),
               "reply_to": p["record"].get("reply", {}).get("parent", {}).get("uri", ""), "at": datetime.fromisoformat(p["record"]["createdAt"].replace("Z", "+00:00")),
               "text": p["record"]["text"], "views": None, "likes": p.get("likeCount", 0), "reposts": p.get("repostCount", 0),
-              "card": ""} for p in (x["post"] for x in got if "reason" not in x)]
+              "card": "", "quote": p["record"].get("embed", {}).get("$type") == "app.bsky.embed.recordWithMedia",
+              "page": (p["record"].get("embed", {}).get("external") or p["record"].get("embed", {}).get("media", {}).get("external") or {}).get("uri", "").split("?")[0]}
+             for p in (x["post"] for x in got if "reason" not in x)]
     who = who.json()
     return {"followers": who.get("followersCount", 0), "bio": who.get("description", ""), "pinned": bool(who.get("pinnedPost"))}, posts
 
@@ -195,8 +197,9 @@ def collect(days):
     for p in [p for p in posts if not p.get("notice") and not p.get("reply_to") and not p["text"].replace("\u2019", "'").lstrip().startswith(intro)]:
         near = [s for s in site if abs((p["at"].date() - s["date"]).days) <= 1]
         score = lambda s: likeness(p["text"], s)
-        best = max(near, key=score, default=None)
-        if best and score(best) > 0.45:
+        linked = next((s for s in site if s["url"] == p.get("page")), None)  # a quote post says what to do, not the headline
+        best = linked or max(near, key=score, default=None)
+        if linked or best and score(best) > 0.45:
             best["social"].setdefault(p["channel"], []).append(p)
         else:
             problems.append(f"{p['channel']}, {p['at']:%B %d}: this post matches no page on the site: {p['text'][:90]!r}")
@@ -217,7 +220,7 @@ def collect(days):
     for s in site:
         if s["date"] > since.date() and s["date"] < today:
             for c in channels:
-                n = len(s["social"].get(c, []))
+                n = sum(not p.get("quote") for p in s["social"].get(c, []))
                 if n > 1 or (not n and s["kind"] != "wire"):  # how many briefs go out is the boss's call
                     problems.append(f"{c}: {'no post' if not n else f'{n} posts'} for {s['url']}")
     for url in [f"{SITE}/", f"{SITE}/archive/", f"{SITE}/sitemap.xml", f"{SITE}/all-feed.xml"] + [s["url"] for s in site]:
@@ -425,6 +428,7 @@ THE GROWTH DIRECTOR'S PROPOSAL:
 NOTES IN FORCE: {json.dumps({k: data[k] for k in ('art_director', 'growth_director')}, ensure_ascii=False)}
 OPEN MOVES: {json.dumps(data['moves'], ensure_ascii=False)}
 LAST PRIORITIES: {json.dumps(data['priorities'], ensure_ascii=False)}
+FROM THE PUBLISHER (December 31, 2026): the posting code now ends every post on a whole sentence, and matches Bluesky quote posts to their page. Nothing can rewrite a post that is already live, so posts cut off before January 1, 2027 stay as they are: don't make them a priority. A cut-off post after that is a new fault; report it.
 LAST REVIEW: {json.dumps(data['reviews'][-1:], ensure_ascii=False)}
 
 {record}

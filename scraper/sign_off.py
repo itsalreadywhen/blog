@@ -19,6 +19,7 @@ from pathlib import Path
 import wire
 from fix_facts import _REPLY_FORMAT, _revise, check_revision, structure_problems
 from newsroom import card
+from x_thread import SUMMARY_MAX
 
 FILE = Path(__file__).parent / "sign_offs.json"
 NAMES = {"issue": "weekly Issue", "note": "Field Note", "rtfm": "weekly RTFM article"}
@@ -131,7 +132,7 @@ def rewrite_prompt(kind, headline, summary, content, changes, facts, record):
 - no URLs, no em dashes, and no CVE ID, version or number that isn't in the piece, the record or the facts
 
 {_REPLY_FORMAT.format(meta='''HEADLINE: the headline
-SUMMARY: the one-sentence summary
+SUMMARY: the one-sentence summary, at most ''' + str(SUMMARY_MAX) + ''' characters so it fits whole in a post
 ''')}
 
 WHAT TO CHANGE:
@@ -198,7 +199,7 @@ def sign_off(client, generate, kind, headline, summary, content, facts="", brief
                 bad.append(f"headline missing or {len(h)} characters")
             if summary and not s:
                 bad.append("summary missing")
-            return bad, []
+            return bad, [f"the summary is {len(s)} characters; cut it to {SUMMARY_MAX} or fewer"] if len(s) > SUMMARY_MAX else []
 
         done = _revise(client, generate, rewrite_prompt(kind, headline, summary, content, r["changes"], facts, record), judge,
                        label="rewrite", max_tokens=60000 if kind != "note" else 24000, on_failure="the boss decides on the piece as it stands.")

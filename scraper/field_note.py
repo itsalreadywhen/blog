@@ -25,6 +25,7 @@ from note_quality import HOUSE_STYLE, headline_case
 from resources import (build_resources_section, insert_before_signoff, build_related_section,
                        extract_sources, build_sources_section, add_concept_links)
 from scraper import init_db
+from x_thread import SUMMARY_MAX
 from note_quality import assess
 from fix_facts import CVE_RE, fact_check
 
@@ -204,7 +205,7 @@ Rules:
 {HOUSE_STYLE}
 {sign_off.coaching()}- End with a single italicized one-line sign-off that fits the brand voice
 
-Also provide, on the very first line before the content, a one-sentence summary (for the blog index and the social posts) prefixed with "SUMMARY:". Say what to act on this morning, in under 35 words. This line will be stripped from the post.
+Also provide, on the very first line before the content, a one-sentence summary (for the blog index and the social posts) prefixed with "SUMMARY:". Say what to act on this morning, in at most 28 words and {SUMMARY_MAX} characters, so it fits whole in a post. Name the two or three things that matter most, not every story. This line will be stripped from the post.
 
 On the second line, before the content, provide the post's headline prefixed with "HEADLINE:". It will be stripped from the post and used as its title. The headline must be 40 to 70 characters, lead with the single most concrete thing to act on today (a named vendor, product, threat actor or number), contain no date and no "Field Note" label, use no em dashes, not repeat an earlier note's headline, and never overstate what the stories say. Prefer a plain statement over a question or a pun.
 

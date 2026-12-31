@@ -66,12 +66,17 @@ def extract_topic_tag(text):
     return None
 
 
-def build_tweet(issue_num, summary, url):
+def title_of(path):
+    m = re.search(r'^title:\s*"(.+)"', path.read_text(encoding="utf-8"), re.M)
+    return m.group(1) if m else ""
+
+
+def build_tweet(issue_num, summary, url, title=""):
     """One post: the hook, the link, the tags. The link used to sit in a reply because
     X was thought to hide posts with links; X says it doesn't, and a reply is easy to miss."""
     topic_tag = extract_topic_tag(summary)
     tags = "#CyberSecurity #ThreatIntel" + (f" {topic_tag}" if topic_tag else "")
-    return with_link(summary, "Full Issue", utm(url, "issue"), tags)
+    return with_link(summary, "Full Issue", utm(url, "issue"), tags, title)
 
 
 def main():
@@ -86,7 +91,7 @@ def main():
         return
 
     issue_num, summary, post_date, url = parse_post(post_path)
-    tweet = build_tweet(issue_num, summary, url)
+    tweet = build_tweet(issue_num, summary, url, title_of(post_path))
 
     # The card: the art director picks its words, x_card.py draws it.
     thumb_path = None

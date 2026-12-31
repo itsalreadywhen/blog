@@ -69,7 +69,7 @@ def build_tweet(title, summary, url):
     link = utm(url, "rtfm")
     whole = f"{title}\n\n{summary}"
     room = 276 - 23 - len("Full RTFM") - len(tags) - 6
-    return with_link(whole if len(unlinked(whole)) <= room else summary, "Full RTFM", link, tags)  # the card carries the headline
+    return with_link(whole if len(unlinked(whole)) <= room else summary, "Full RTFM", link, tags, title)  # the card carries the headline
 
 
 def main():

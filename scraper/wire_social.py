@@ -21,7 +21,7 @@ import requests
 
 import post_social
 import wire
-from x_thread import unlinked, utm, with_link, x_len
+from x_thread import sentences, unlinked, utm, with_link, x_len
 
 FRESH = timedelta(hours=6)   # older than this is not news on a timeline
 MAX_TRIES = 3
@@ -31,17 +31,6 @@ X_LINKS = {"8 a day": {"day": 6, "night": 2}, "4 a day": {"day": 3, "night": 1},
 DAY_STARTS, HOLD_ENDS, DAY_ENDS = 7, 15, 17  # Mountain; from 3pm nothing is held back any more
 BIG = 4                      # the desk's importance, 1 to 5: half of each share waits for stories from here up
 CHANNELS = ("X", "Bluesky", "Mastodon")
-ABBREVIATION = re.compile(r"(?:\b(?:U\.S|U\.K|Inc|Corp|Co|Ltd|No|vs|St|Dr|Mr|Ms|e\.g|i\.e|approx)|\b[A-Z])\.$")
-
-
-def sentences(text):
-    out = []
-    for part in re.split(r"(?<=[.!?])\s+", text.strip()):
-        if out and ABBREVIATION.search(out[-1]):
-            out[-1] += " " + part
-        else:
-            out.append(part)
-    return out
 
 
 def words(title, brief, room, line=""):
@@ -290,7 +279,7 @@ def correct(state, briefs, dry, now=None, save=lambda: None):
             told.clear()
             row.update(corrected_note=b["corrected"], corrected_tries={})
         tries = row.setdefault("corrected_tries", {})
-        text = post_social._trim("Correction: " + b["corrected"].split(": ", 1)[-1], 278)
+        text = post_social._trim("Correction: " + b["corrected"].split(": ", 1)[-1], 278, "Correction: we have corrected this brief. The page says what was wrong.")
         for c, p in row["ids"].items():
             if c in told or tries.get(c, 0) >= MAX_TRIES:
                 continue

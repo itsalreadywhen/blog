@@ -82,9 +82,9 @@ def one(kind, path):
             "summary": summary, "tags": tags, "label": label, "campaign": campaign}
 
 
-def _trim(text, limit):
+def _trim(text, limit, instead=""):
     from x_thread import trim
-    return trim(text, limit)
+    return trim(text, limit, instead)
 
 
 # --- Bluesky ------------------------------------------------------------------
@@ -94,7 +94,7 @@ BSKY_LIMIT = 300            # graphemes; plain chars is a safe stand-in here
 
 def bluesky_text(post):
     tag_line = " ".join("#" + t for t in post["tags"])
-    body = _trim(post["summary"] or post["title"], BSKY_LIMIT - len(tag_line) - 2)
+    body = _trim(post["summary"] or post["title"], BSKY_LIMIT - len(tag_line) - 2, post["title"])
     return f"{body}\n\n{tag_line}"
 
 
@@ -173,7 +173,7 @@ def mastodon_text(post):
     link = utm(post["url"], post["campaign"], source="mastodon")
     tag_line = " ".join("#" + t for t in post["tags"])
     room = MASTO_LIMIT - 23 - len(tag_line) - 4
-    body = _trim(post["summary"] or post["title"], room)
+    body = _trim(post["summary"] or post["title"], room, post["title"])
     return f"{body}\n\n{link}\n\n{tag_line}"
 
 

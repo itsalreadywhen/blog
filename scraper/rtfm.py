@@ -22,6 +22,7 @@ from note_quality import HOUSE_STYLE
 from fix_facts import check_standards
 import sign_off
 from resources import build_related_section
+from x_thread import SUMMARY_MAX
 
 TOPICS_PATH = Path(__file__).parent / "rtfm_topics.yml"
 RTFM_DIR = Path(__file__).parent.parent / "_rtfm"
@@ -71,7 +72,7 @@ Rules:
 {sign_off.coaching()}- Cite standards by name and describe what they say; never cite section, page or paragraph numbers, and never quote wording you are not certain appears in the document
 - End with a single italicized sign-off line that fits the brand voice
 
-Also provide, on the very first line before the article content, a one-sentence summary (for the blog index) prefixed with "SUMMARY:" — this will be stripped from the post.
+Also provide, on the very first line before the article content, a one-sentence summary (for the blog index and the social posts, at most 28 words and {SUMMARY_MAX} characters so it fits whole) prefixed with "SUMMARY:" — this will be stripped from the post.
 """
 
 
