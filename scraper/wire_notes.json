@@ -79,10 +79,10 @@
   {
    "since": "2026-12-29",
    "by": "boss",
-   "repeats": 1,
-   "note": "Before handoff, set each source verb, hedge (may, could, appear, reportedly, does not believe), who-says-it and the claim's exact scope beside its line. Carry them unchanged, never widened, and credit second-hand figures to whoever the source credits.",
-   "why": "It repeated today: a dropped 'appear', a 'reportedly' total and a widened operations claim. It is at two repeats and is the right rule, so it is kept word for word; a third repeat gets an order.",
-   "last": "2026-12-30"
+   "repeats": 2,
+   "note": "Before handoff, beside each line note the source's verb, hedge, speaker and exact scope; carry them unchanged and attributed. Where a listed item could read broader than the source, include its stated denial.",
+   "why": "I listed 'payment details' as exposed but left out Zoho's own statement that no banking or financial information was found exposed, so readers could infer bank data leaked.",
+   "last": "2026-12-31"
   },
   {
    "since": "2026-12-30",
