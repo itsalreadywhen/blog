@@ -3,9 +3,10 @@
   {
    "since": "2026-12-28",
    "by": "boss",
-   "repeats": 0,
-   "note": "For an update, slate only items absent from the earlier brief; drop it if nothing actionable remains. From a roundup or retelling, slate only when extracts show an original source and a named victim or vendor; otherwise hold and record why.",
-   "why": "No update or roundup slip today. Kept word for word."
+   "repeats": 1,
+   "note": "For an update, slate only what the earlier brief lacked. A roundup or retelling naming a widely used product with public exploit or attack: slate the event, assigning vendor advisories as source; hold others lacking original source.",
+   "why": "I held or dropped a roundup FAQ on a public root exploit in a core Linux library, applying my roundup rule instead of slating the event from the vendors' advisories.",
+   "last": "2026-12-31"
   },
   {
    "since": "2026-12-29",
