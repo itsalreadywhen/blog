@@ -1,47 +1,4 @@
 {
- "2026-12-21-0130-senate-passes-short-term-fisa-section-702-renewal-in-73-25-v": {
-  "at": "2026-12-21T03:04:54.383162+00:00",
-  "urgent": false,
-  "ids": {
-   "X": {
-    "id": "2134847568563839398"
-   },
-   "Bluesky": {
-    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n55kjt4nev23",
-    "cid": "bafyreiew2vnk4hwaecschawhr4gakgd2nizdge3htafgwvtbvtwkujwe5u"
-   },
-   "Mastodon": {
-    "id": "117822082312426450"
-   }
-  },
-  "tries": {
-   "X": 1,
-   "Bluesky": 1,
-   "Mastodon": 1
-  }
- },
- "2026-12-21-0436-keycloak-flaw-suspected-in-attacks-lets-brokered-users-log-i": {
-  "at": "2026-12-21T04:39:36.972934+00:00",
-  "urgent": true,
-  "ids": {
-   "X": {
-    "id": "2134871645462331559"
-   },
-   "Bluesky": {
-    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n55puvic4l2b",
-    "cid": "bafyreibawqa76zjbmlwpdfolzwk5pylxowf2dx2mcmcwphuo4puk4oykoi"
-   },
-   "Mastodon": {
-    "id": "117822458561106723"
-   }
-  },
-  "tries": {
-   "X": 1,
-   "Bluesky": 1,
-   "Mastodon": 1
-  },
-  "x_link": "2026-12-21 night"
- },
  "2026-12-21-0758-fbi-says-north-korea-linked-fake-firm-cita-lab-lured-crypto": {
   "at": "2026-12-21T08:00:20.391552+00:00",
   "urgent": false,
@@ -2177,5 +2134,49 @@
   "urgent": false,
   "ids": {},
   "tries": {}
+ },
+ "2027-01-01-1240-projectdiscovery-s-nuclei-templates-v10-5-6-shipped-a-creden": {
+  "at": "2027-01-01T12:49:40.777934+00:00",
+  "urgent": true,
+  "ids": {
+   "X": {
+    "id": "2138981152941601150"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n62aeovf7r2k",
+    "cid": "bafyreighdwic3xxznw5mo6uzdjx66oxumpfxlhi7y4ipp5xwqgi3ahhdua"
+   },
+   "Mastodon": {
+    "id": "117886669712102821"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2027-01-01 night"
+ },
+ "2027-01-01-1240-foxit-tells-admin-console-customers-to-revoke-microsoft-entr": {
+  "at": "2027-01-01T12:49:40.777934+00:00",
+  "urgent": true,
+  "ids": {
+   "X": {
+    "id": "2138981180212969908"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n62aew67jx2x",
+    "cid": "bafyreidkp3paqzixzfjhtc222mvw5rz3xpkx4gvtyti76nihxxl36grquy"
+   },
+   "Mastodon": {
+    "id": "117886670015360121"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2027-01-01 night"
  }
 }

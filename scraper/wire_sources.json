@@ -10,7 +10,7 @@
   "name": "safedep.io",
   "url": "https://safedep.io/rss.xml",
   "category": "news",
-  "trial": true,
+  "trial": false,
   "since": "2026-12-25"
  }
 ]
