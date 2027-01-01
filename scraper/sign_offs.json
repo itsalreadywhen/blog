@@ -202,5 +202,18 @@
    "This repeats the Field Note and claims more than the facts. Trellix confirmed exploitation at a small number of HX customers, not that attackers were in readers' systems. The deadline applies only to US federal agencies, and only to some of the listed flaws."
   ],
   "lesson": "Check every exploited-list batch you cite for products you left out. For each fix line, tell readers on every affected platform what to do, not only those on the releases you name."
+ },
+ {
+  "at": "2027-01-01T14:39:58+00:00",
+  "kind": "note",
+  "title": "Foxit Admin Console customers should revoke Entra app secrets",
+  "decision": "sent back, then run",
+  "why": "All three requested changes are made and match record [2], record [1] and record [5]. The writer was right to keep the tagline under the standing instructions and right to list glibc versions exactly as the record gives them. Every other line matches the facts and the record.",
+  "changes": [
+   "The record says to block any case. The flawed endpoint is /api/Tickets, so a case-sensitive rule matching only '/api/tickets' would not stop the attack.",
+   "Source [1], glibc local root with public exploit code, is in today's set but gets no line. It affects Debian, Ubuntu and RHEL fleets that most defenders run, and fixes are out.",
+   "'Pre-notice' gives the reader no date, so they cannot tell which networks to recreate."
+  ],
+  "lesson": "Keep every qualifier that makes a mitigation work, such as letter case, scope and dates. Give each cited source its action line, or state plainly why it was dropped."
  }
 ]
