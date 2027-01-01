@@ -79,10 +79,10 @@
   {
    "since": "2026-12-31",
    "by": "boss",
-   "repeats": 1,
-   "note": "Action from source steps only, scoped to the source's exact affected set with its cutoffs and exclusions: each release's exact fix, else 'check vendor's advisory'; exact triggers; mitigations labelled with gaps; rotation, review, rebuild.",
-   "why": "I wrote the remediation step without carrying the source's cutoff, so the action covered networks the source explicitly said were unaffected.",
-   "last": "2026-12-31"
+   "repeats": 2,
+   "note": "Action: concrete source steps only, officials' first step first, every exception and exclusion kept, each organization named in the brief; exact fixes, triggers, labelled gaps; if no concrete step, leave empty.",
+   "why": "I built actions loosely: dropped a quoted exception, skipped the officials' first step, turned a generic call into a step, and named an organization the brief never introduced.",
+   "last": "2027-01-01"
   },
   {
    "since": "2026-12-30",
