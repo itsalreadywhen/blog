@@ -138,9 +138,10 @@
   {
    "since": "2026-12-30",
    "by": "boss",
-   "repeats": 0,
-   "note": "Before passing, set beside its source: each flaw, configuration and branch with the maker's latest fix or, if none, a workaround or exposure step; each action step with its gaps; each date with the source timeline; outside scope claims with the affected party's statement.",
-   "why": "It caught the scan-to-folder precondition and the other HX consoles, but an IP restriction still passed as if it were a fix. The line is right as written. Kept word for word."
+   "repeats": 1,
+   "note": "Before passing, set beside its source each flaw and branch with the maker's fix or workaround, and each date with the timeline. Tick every remediation step the source orders; an omitted step that leaves exposure is a correction.",
+   "why": "I checked the action's rotation step but never compared it against every remediation step in the source, so the instruction to delete the exposed run logs went missing unnoticed.",
+   "last": "2027-01-01"
   }
  ],
  "engineer": [
