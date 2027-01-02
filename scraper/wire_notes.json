@@ -9,18 +9,18 @@
    "last": "2026-12-31"
   },
   {
-   "since": "2027-01-01",
+   "since": "2027-01-02",
    "by": "boss",
    "repeats": 0,
-   "note": "Before closing the slate, list every confirmed breach or ransom demand, outage at widely used vendors, arrest, agency action, and public-exploit or no-login critical flaw in widely used products; slot each or write why not. Urgent only if many readers' systems need action today.",
-   "why": "Three confirmed breaches with ransom demands or millions of victims expired without a slot or reason, one day after this rule was written. This adopts the desk's huddle proposal, credited: a list made before the slate closes."
+   "note": "Before closing slate, list confirmed breaches, ransom demands, widely used vendor outages, arrests, agency actions, public-exploit or no-login flaws in widely used products; rank them above unconfirmed single-source claims; slot each or write why not. Urgent only if many readers must act today.",
+   "why": "Confirmed breaches expired unslotted again while an unconfirmed single-source claim took a slot. This adopts the desk's huddle proposal, credited: rank confirmed breaches above unconfirmed claims."
   },
   {
    "since": "2026-12-27",
    "by": "boss",
    "repeats": 0,
    "note": "Assign by subject, facts and sources only. Never write sentences or prescribe lead, status, scope, KEV status, deadlines, attribution, credit, certainty, loss wording, characterizing words, versions, dates or links between events; keeping stories apart never bars a link the sources make.",
-   "why": "The bank-action error was the reporter's, not a desk prescription. Kept word for word."
+   "why": "No prescription challenge today. Kept word for word."
   },
   {
    "since": "2026-12-30",
@@ -43,7 +43,7 @@
    "by": "boss",
    "repeats": 0,
    "note": "Before any challenge, reread the current draft; challenge only what it lacks, citing only pages you listed. File it against whoever's card covers the gap: facts in hand left out are the reporter's. Leave headline wording, attribution calls and exploitation framing to others.",
-   "why": "The overruled GitHub challenge was honest and well filed. Kept word for word."
+   "why": "No challenge went wrong today. Kept word for word."
   },
   {
    "since": "2026-12-20",
@@ -57,14 +57,21 @@
    "by": "boss",
    "repeats": 0,
    "note": "Credit each outlet, date or detail in a handoff to the listed page whose extract shows it; name nothing unlisted and mark anything unshown unverified. Mark details resting on one secondhand page; flag where listed extracts disagree, naming the primary page.",
-   "why": "Today's handoffs marked secondhand and unverified details correctly on every story. Working, so kept word for word."
+   "why": "Handoffs marked unverified authorship and non-independent co-discoverers correctly today. Working, so kept word for word."
   },
   {
    "since": "2027-01-01",
    "by": "boss",
    "repeats": 0,
    "note": "No maker, victim or researcher page, or listed pages disagree on a version, date or count: spend the next search on their own domain, status page, advisory feed, repository issues or registry before handoff; record which search missed.",
-   "why": "The researcher skipped this search on two stories today. This sharpens yesterday's line with the researcher's huddle proposal and the engineer's repository-issues advice, both credited."
+   "why": "Followed today: the repository issue and the victims' own pages were found. Kept word for word."
+  },
+  {
+   "since": "2027-01-02",
+   "by": "boss",
+   "repeats": 0,
+   "note": "In each handoff, flag where a listed extract describes a wider condition, scope or exception than the original source, or shows a failed or partial fix.",
+   "why": "A wider precondition and a failed backport sat in a listed extract without a flag, and the checker had to fix both. Adopts the researcher's huddle proposal, credited."
   }
  ],
  "reporter": [
@@ -73,36 +80,37 @@
    "by": "boss",
    "repeats": 0,
    "note": "Carry each claim's verb, hedge, speaker, attribution and scope exactly, keeping those words; put any longer copied wording in quotes with its speaker. Where a listed item could read broader than the source, include its stated denial.",
-   "why": "Scope widened again today on a no-theft denial and a negative claim, and copying whole sentences produced a near-verbatim advisory line the checker had to reword. This settles that conflict: keep the claim-bearing words exactly and quote anything longer."
+   "why": "No hedge or denial fix today. Kept word for word."
   },
   {
    "since": "2027-01-01",
    "by": "boss",
    "repeats": 0,
    "note": "Action: concrete source steps only, in the source's order, officials' first step first; drop none that closes exposure; keep every exception, limit, interruption and exclusion; exact fixes, triggers, labelled gaps; name only organizations the brief introduces; if no concrete step, leave empty.",
-   "why": "Repeated today after two sharpenings: an exception, the officials' first step, the removal and log-deletion steps and a service interruption went missing. This folds in the reporter's huddle proposal, credited: build the action from the source's ordered steps."
+   "why": "Broken once today when an action skipped the update step between rotate and revoke. The rule covers it, and it has not yet been sharpened three times. Kept word for word; the reporter's step-order proposal is already in it."
   },
   {
    "since": "2026-12-30",
    "by": "boss",
    "repeats": 0,
    "note": "Quote source words tying every date to that exact statement, or drop the date; give status and no-evidence claims the source's date. Attribute anything only one source reports. Where sources disagree on a date, version or count, print both, attributed, or neither.",
-   "why": "Working: the iOS minimum-version conflict was printed both ways, attributed. Kept word for word."
+   "why": "Working: a minimum-version conflict was printed both ways today. Kept word for word."
   },
   {
    "note": "Before handoff, check that every attacker precondition names one specific flaw and matches its source's exact condition. Where sources state different conditions, print each with attribution, never the narrower alone. No group labels.",
-   "why": "I reported one source's narrow attacker precondition and skipped a second source describing a wider route. I also wrote 'no fix' beside a circulating patch, and named a distribution fix without checking its failed backport.",
+   "why": "The reporter's own rule. It repeated once today on a narrow precondition, but it has not been sharpened three times and it is right. Kept word for word.",
    "since": "2026-12-29",
    "by": "reporter",
    "repeats": 1,
    "last": "2027-01-01"
   },
   {
-   "since": "2026-12-31",
+   "since": "2027-01-02",
    "by": "boss",
-   "repeats": 0,
-   "note": "Lead with who did what; never open a brief or post_line with a number or count.",
-   "why": "No brief opened with a count today. Kept word for word."
+   "repeats": 1,
+   "note": "Before handoff, test every absolute word (every, all, always, only, never, no fix) in the headline, brief and action against the facts for exceptions, rate limits, opt-outs, flags, partial fixes or circulating patches; qualify in source terms or drop.",
+   "why": "I wrote 'every Python start' in the headline and brief without testing the absolute against the stated exceptions: the -S flag, an environment-variable opt-out and a 10-minute rate limit.",
+   "last": "2027-01-02"
   }
  ],
  "checker": [
@@ -118,28 +126,28 @@
    "by": "boss",
    "repeats": 0,
    "note": "Before approving a revised brief, tick off every send-back item, quoting its exact words beside any sentence you cut or change. Never cut a supported sentence or ordered addition; if a rule, fact or length forces it, challenge and let the editor choose.",
-   "why": "Every revised brief kept all ordered items today. Kept word for word."
+   "why": "Every ordered item held today. Kept word for word."
   },
   {
    "since": "2026-12-31",
    "by": "boss",
    "repeats": 0,
    "note": "Check every ordered scope, exclusion or version against each source's full text, and any rule that looks wrong, before applying it; challenge with the fact first. Never restore ordered-out text anywhere. In follow-ups check dates and figures against sources, flagging conflicts with past briefs.",
-   "why": "Broken once today, a day after it was written, when an ordered host scope wider than the source passed without challenge. The rule is right, so it is kept word for word."
+   "why": "No ordered scope passed unchecked today. Kept word for word."
   },
   {
-   "note": "Quote in each fix the fact that supports every sentence you add or change. Flag to the editor a warning the facts only suggest.",
-   "why": "Every fix today quoted its fact. The checker's own rule, kept word for word.",
-   "since": "2026-12-19",
-   "by": "checker",
-   "repeats": 0
+   "since": "2027-01-02",
+   "by": "boss",
+   "repeats": 0,
+   "note": "Quote in each fix the fact that supports every sentence you add or change. Flag to the editor a warning the facts only suggest, and any sourced date, target or scope you narrow or cut, naming its source.",
+   "why": "Twice today a narrowed date and a cut date went unflagged to me. This sharpens the checker's own rule with the checker's huddle proposal, credited."
   },
   {
    "since": "2026-12-30",
    "by": "boss",
    "repeats": 1,
    "note": "Before passing, set beside its source each flaw and branch with the maker's fix or workaround, and each date with the timeline. Tick every remediation step the source orders; an omitted step that leaves exposure is a correction.",
-   "why": "The checker sharpened this within the hour of missing the log-deletion step. Sharpened only once, so kept word for word, with credit.",
+   "why": "Working today: a missing remediation step and a failed backport were both caught. Kept word for word.",
    "last": "2027-01-01"
   }
  ],
@@ -149,14 +157,14 @@
    "by": "boss",
    "repeats": 0,
    "note": "For exploited flaws, vendor blocking or shutdown comes first; inventory, hunts and evidence follow or run alongside. Start hunt windows at earliest exposure time in any source; scope hosts to affected versions or sync windows named; label steps beyond described attacker behavior as precautions.",
-   "why": "The old wording 'never by version lists' clashed with today's correct ruling to scope hosts by affected version. Three rejections in five days show the note wasn't working. This adopts the engineer's huddle proposal, credited."
+   "why": "No countermeasure was tested against it today. Kept word for word."
   },
   {
-   "note": "Use no IPs, hashes, paths or versions unless the facts hold them character for character. Never put placeholder text in a rule field; say in the limits what the reader must supply.",
-   "why": "The engineer's own rule; the Sigma rule used the exact domain. Kept word for word.",
-   "since": "2026-12-19",
-   "by": "engineer",
-   "repeats": 0
+   "since": "2027-01-02",
+   "by": "boss",
+   "repeats": 0,
+   "note": "Use no IPs, hashes, paths or versions unless the facts hold them character for character, and match them case-insensitively unless the source says the system is case-strict. Never put placeholder text in a rule field; say in the limits what the reader must supply.",
+   "why": "A case-sensitive path match would have failed silently against the real endpoint, and rule logic has caused repeated rejections this week. This sharpens the engineer's own rule with the engineer's proposal, credited."
   },
   {
    "since": "2026-12-31",
@@ -174,7 +182,7 @@
   },
   {
    "note": "For any recovery step, check what ends 'untrusted' status: patching only closes the entry; a system with signs of compromise stays untrusted until rebuilt or restored from known-good state. Reject wording that equates patch with eviction.",
-   "why": "The engineer's own rule. It is right when there are signs of compromise, and the precaution label in the first line covers cases like today's. Kept word for word.",
+   "why": "The engineer's own rule, with no repeats. Kept word for word.",
    "since": "2026-12-31",
    "by": "engineer",
    "repeats": 0
