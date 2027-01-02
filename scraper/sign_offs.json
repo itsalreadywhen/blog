@@ -215,5 +215,14 @@
    "'Pre-notice' gives the reader no date, so they cannot tell which networks to recreate."
   ],
   "lesson": "Keep every qualifier that makes a mitigation work, such as letter case, scope and dates. Give each cited source its action line, or state plainly why it was dropped."
+ },
+ {
+  "at": "2027-01-02T16:34:24+00:00",
+  "kind": "note",
+  "title": "Dagster PyPI releases 1.13.36 and 0.29.36 carry a credential stealer",
+  "decision": "run",
+  "why": "Every action matches the makers' steps and our record: Dagster's cleanup order, fixed versions and secret rotation; Apple's update builds; Zapier's steps covering deleted Zaps; and the Qt patch status. Nothing under attack from this period is missing, and the claims keep their hedges.",
+  "changes": [],
+  "lesson": ""
  }
 ]
