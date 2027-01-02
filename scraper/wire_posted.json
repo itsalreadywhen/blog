@@ -1,47 +1,4 @@
 {
- "2026-12-21-0758-fbi-says-north-korea-linked-fake-firm-cita-lab-lured-crypto": {
-  "at": "2026-12-21T08:00:20.391552+00:00",
-  "urgent": false,
-  "ids": {
-   "X": {
-    "id": "2134922200985768397"
-   },
-   "Bluesky": {
-    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n56345bgnf2v",
-    "cid": "bafyreidm2tzbsdql3kos3uk2nxm4lpyntv5hehuzqjq2dfh4pg7tmh42aq"
-   },
-   "Mastodon": {
-    "id": "117823248518564192"
-   }
-  },
-  "tries": {
-   "X": 1,
-   "Bluesky": 1,
-   "Mastodon": 1
-  }
- },
- "2026-12-21-1000-guitar-center-payment-card-breach-affects-nearly-4-4-million": {
-  "at": "2026-12-21T10:02:33.685366+00:00",
-  "urgent": false,
-  "ids": {
-   "X": {
-    "id": "2134952917379502565"
-   },
-   "Bluesky": {
-    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n56bwehhub2b",
-    "cid": "bafyreibocscyllegiaggmsutpidp2wk42mi5uvr3hd46k66oidybfx47fe"
-   },
-   "Mastodon": {
-    "id": "117823728387373246"
-   }
-  },
-  "tries": {
-   "X": 1,
-   "Bluesky": 1,
-   "Mastodon": 1
-  },
-  "x_link": "2026-12-21 day"
- },
  "2026-12-21-1404-gemini-cli-other-open-source-builds-ran-attacker-code-from-u": {
   "at": "2026-12-21T14:07:28.374475+00:00",
   "urgent": true,
@@ -2178,5 +2135,49 @@
    "Mastodon": 1
   },
   "x_link": "2027-01-01 night"
+ },
+ "2027-01-01-2028-attackers-test-safari-exploit-kit-for-iphones-on-live-websit": {
+  "at": "2027-01-01T20:37:01.160587+00:00",
+  "urgent": true,
+  "ids": {
+   "X": {
+    "id": "2139098808101539866"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n632ip5mri2k",
+    "cid": "bafyreifleudsnyikgq7xgfz2ozzhqo5kcq6lyfzylbcstvcfinyfdoavlm"
+   },
+   "Mastodon": {
+    "id": "117888508222937157"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2027-01-01 day"
+ },
+ "2027-01-01-2028-qt-tls-certificate-check-can-be-bypassed-for-ipv6-connection": {
+  "at": "2027-01-01T20:37:01.160587+00:00",
+  "urgent": false,
+  "ids": {
+   "X": {
+    "id": "2139098849113432338"
+   },
+   "Bluesky": {
+    "id": "at://did:plc:m6xf7lcuvljh6jqmh7e6lprs/app.bsky.feed.post/3n632iysabc2r",
+    "cid": "bafyreihlpnx7ntdgrufdclcqlnxbwxekw2gme7zvhh2pughnofmbty63sq"
+   },
+   "Mastodon": {
+    "id": "117888508665412253"
+   }
+  },
+  "tries": {
+   "X": 1,
+   "Bluesky": 1,
+   "Mastodon": 1
+  },
+  "x_link": "2027-01-01 day"
  }
 }
