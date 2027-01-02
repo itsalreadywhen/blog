@@ -71,7 +71,7 @@ _at=wire.article_text; wire.team_sources=lambda:[dict(name='Src',url='https://x.
 assert wire.gather({'articles':[art(1)]})[0]=='' and wire.gather({'articles':[art(1)],'research':[dict(title='t',url='https://v.test',source='v',kind='original')]})[0]
 import importlib; wire.team_sources=lambda:json.loads(wire.SOURCES_FILE.read_text()) if wire.SOURCES_FILE.exists() else []
 # challenges: upheld ones force a rewrite even if the boss says publish; each gets a ruling
-DISPUTE='The facts say 1,200 hosts.'; RU=lambda n,x,c: dict(challenge=n,ruling=x,changes_brief=c,why='Restore the count.')
+DISPUTE='The facts say 1,200 hosts.'; RU=lambda n,x,c: dict(challenge=n,ruling=x,changes_brief=c,owner='reporter' if x=='upheld' else 'none',why='Restore the count.')
 script={**base(),'checker':{**ok,'changes':['Removed the count.'],'objection':'Thin story.'},'boss':[{**boss('publish'),'rulings':[RU(1,'overruled',False),RU(2,'upheld',True)]},{**boss('publish'),'rulings':[RU(1,'overruled',False)]}]}
 prompts.clear(); w=wire.run(None,st,now+timedelta(minutes=2),[art(600)]); C6=st['conflicts']; assert len(w)==1 and [c['ruling'] for c in C6]==['overruled','upheld','overruled','overruled'],C6
 assert 'Restore the count.' in [x for r_,x in prompts if r_=='reporter'][1] and '2. reporter against checker' in [x for r_,x in prompts if r_=='boss'][0]
@@ -285,12 +285,16 @@ assert wire.INDEX_PAGE.search('/category/vulnerabilities-threat-research') and n
 # people teach themselves: the right person learns, repeats sharpen the rule, excuses go to the boss
 LS={'spend':{},'pending':[]}; lt=wire.Team(None,LS,AT(9)); learned.clear()
 lt.log('checker_fix','Acme story','The draft said all versions.'); lt.log('recheck_material_error','Old story','Wrong fix version.')
-lt.rule('B',[{'from':'reporter','against':'desk and researcher','text':'Wrong angle.'}],[dict(challenge=1,ruling='upheld',why='Facts say so.',changes_brief=True)])
-lt.rule('C',[{'from':'reporter','against':'desk','text':'Fine already.'}],[dict(challenge=1,ruling='upheld',why='Yes.',changes_brief=False)])
-assert {r:len(m) for r,m in wire.own_mistakes(lt.events).items()}=={'reporter':2,'checker':1,'boss':1,'desk':1,'researcher':1}
+lt.rule('B',[{'from':'reporter','against':'desk and researcher','text':'Wrong angle.'}],[dict(challenge=1,ruling='upheld',why='Facts say so.',changes_brief=True,owner='researcher')])
+lt.rule('C',[{'from':'reporter','against':'desk','text':'Fine already.'}],[dict(challenge=1,ruling='upheld',why='Yes.',changes_brief=False,owner='desk')])
+assert {r:len(m) for r,m in wire.own_mistakes(lt.events).items()}=={'reporter':2,'checker':1,'boss':1,'researcher':1}  # only the owner the boss named, though the desk was listed too
+PP=[{'what':'published_first_time'}]; assert wire.measure('desk',PP,LS['conflicts'])==0 and wire.measure('researcher',PP,LS['conflicts'])==1
+assert wire.measure('desk',PP,[{'against':'desk and reporter','ruling':'upheld'}])==1  # rulings from before owners were named still count
+ne=wire.Team(None,{'spend':{},'pending':[]},AT(9)); assert wire.report(ne,{'articles':[art(9300)],'tries':0,'urgent':False,'update_of':'','why':'Big.','to_reporter':''},None,[],('',[]),AT(9))==('held',None)
+assert 'no full article' in wire.own_mistakes(ne.events)['researcher'][0] and wire.own_mistakes([{'what':'no_source','title':'X','detail':''}])=={}
 wire.NOTES.unlink(missing_ok=True)
 LEARN=dict(mine=True,cause='I merged two ranges.',rule='Read every version range against the advisory before filing.',repeat_of=0,replaces=0,tell='checker',tell_what='Check ranges against the branch list every time.')
-wire.learn_all(lt); ck=wire.load_notes(); assert len(learned)==5 and sum(map(len,ck.values()))==1 and len(ck['reporter'])==1,ck  # one rule, one owner
+wire.learn_all(lt); ck=wire.load_notes(); assert len(learned)==4 and sum(map(len,ck.values()))==1 and len(ck['reporter'])==1,ck  # one rule, one owner
 assert 'Read every version' in wire.coaching('reporter') and wire.coaching('engineer')=='' and 'Check ranges' in lt.inbox('checker')
 LEARN={**LEARN,'rule':'Copy each version range from the advisory, then compare it again before filing.','repeat_of':1}
 t2=wire.Team(None,LS,AT(11)); t2.log('checker_fix','Next','Range again.'); wire.learn_all(t2); ck=wire.load_notes()['reporter']; assert len(ck)==1 and ck[0]['repeats']==1 and ck[0]['note'].startswith('Copy each')

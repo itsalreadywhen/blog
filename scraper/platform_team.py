@@ -29,7 +29,7 @@ import requests
 import yaml
 
 from claude_client import generate, make_client
-from newsroom import card
+from newsroom import LIVE_POSTS, card
 
 ROOT = Path(__file__).parent.parent
 NOTES = Path(__file__).parent / "platform_notes.json"
@@ -428,7 +428,7 @@ THE GROWTH DIRECTOR'S PROPOSAL:
 NOTES IN FORCE: {json.dumps({k: data[k] for k in ('art_director', 'growth_director')}, ensure_ascii=False)}
 OPEN MOVES: {json.dumps(data['moves'], ensure_ascii=False)}
 LAST PRIORITIES: {json.dumps(data['priorities'], ensure_ascii=False)}
-FROM THE PUBLISHER (December 31, 2026): the posting code now ends every post on a whole sentence, and matches Bluesky quote posts to their page. Nothing can rewrite a post that is already live, so posts cut off before January 1, 2027 stay as they are: don't make them a priority. A cut-off post after that is a new fault; report it.
+{LIVE_POSTS}
 LAST REVIEW: {json.dumps(data['reviews'][-1:], ensure_ascii=False)}
 
 {record}

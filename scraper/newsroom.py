@@ -130,3 +130,7 @@ def card(role):
 def grading(roles):
     """What the editor in chief may hold each person to."""
     return {r: {k: TEAM[r][k] for k in ("job", "decides", "not_yours", "done_right", "answers_for")} for r in roles}
+
+
+# Both reviews that see the platform check need this: the daily one in wire.py and the weekly one in platform_team.py.
+LIVE_POSTS = """FROM THE PUBLISHER (December 31, 2026): the posting code now ends every post on a whole sentence, and matches Bluesky quote posts to their page. Nothing can rewrite a post that is already live, so posts cut off before January 1, 2027 stay as they are: don't make them a priority. A cut-off post after that is a new fault; report it."""
