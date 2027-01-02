@@ -58,6 +58,7 @@ Everything runs on GitHub Actions. No local machine, server, or cron required.
 | `daily-field-note.yml` | 14:00 daily, 15:00 catch-up | Generates a Field Note if anything clears the quality floor; pushes it; tweets with card. One note per day (the second run no-ops) |
 | `weekly-digest.yml` | Sunday 14:00 | Restores the article DB, catches up the feeds, generates the Issue; pushes; tweets with card; emails a LinkedIn draft |
 | `weekly-rtfm.yml` | Wednesday 14:00 | Picks the next RTFM topic; generates the article; pushes; tweets with card. Fails loudly if the topic list is empty |
+| `clock.yml` | Every half hour or so | Backup timer. Starts any job above, or the Wire, that GitHub's schedule skipped. Set `CLOCK_ENABLED` to `false` to stop it |
 | `deploy.yml` | Every push to `main` | Checks every post's front matter (fails on broken YAML), then builds and deploys the Jekyll site |
 | `tests.yml` | Every change to the code | Runs every offline test (`python scraper/tests/run_all.py`). Posts nothing |
 | `backup-articles-db.yml` | Sunday 18:00 | Copies the cached `articles.db` to the `db-backup` release (latest + 8 dated snapshots) after checking it is intact and current |

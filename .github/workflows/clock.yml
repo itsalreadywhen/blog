@@ -1,0 +1,44 @@
+name: Backup timer
+
+# GitHub may delay or drop scheduled runs (from 2026-12-31 it dropped most of ours). Each tick waits
+# half an hour on the "clock" environment's wait timer, which holds no runner, starts any job that is
+# overdue, and lines up the next tick. The schedule below only restarts the timer if it ever stops.
+# To switch it off, set the repository variable CLOCK_ENABLED to "false".
+on:
+  schedule:
+    - cron: '27 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  revive:
+    if: github.event_name == 'schedule' && vars.CLOCK_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 scraper/clock.py revive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WIRE_ENABLED: ${{ vars.WIRE_ENABLED }}
+
+  tick:
+    if: github.event_name == 'workflow_dispatch' && vars.CLOCK_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: clock
+    environment:
+      name: clock
+      deployment: false
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - run: python3 scraper/clock.py tick
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WIRE_ENABLED: ${{ vars.WIRE_ENABLED }}

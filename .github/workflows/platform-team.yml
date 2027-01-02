@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       review: {description: "run the weekly review now", type: boolean, default: false}
+      backup: {description: "started by the backup timer: do nothing if this one already ran", type: boolean, default: false}
 permissions:
   contents: write
 concurrency:
@@ -38,7 +39,10 @@ jobs:
           MASTODON_ACCESS_TOKEN: ${{ secrets.MASTODON_ACCESS_TOKEN }}
         run: |
           sudo apt-get install -y -qq fonts-liberation >/dev/null || true
-          if [ "${{ inputs.review }}" = "true" ] || { [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%u)" = "1" ]; }; then
+          plan=check
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.backup }}" = "true" ]; then plan=$(python scraper/clock.py platform); fi
+          if [ "$plan" = "skip" ]; then echo "Today's check is done."; exit 0; fi
+          if [ "${{ inputs.review }}" = "true" ] || [ "$plan" = "review" ]; then
             python scraper/platform_team.py --review
           else
             python scraper/platform_team.py

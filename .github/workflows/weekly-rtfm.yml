@@ -10,6 +10,10 @@ on:
     - cron: '0 14 * * 4'
   workflow_dispatch:
 
+# One at a time, each reading main as it is now: a late run then sees what an earlier one published.
+concurrency:
+  group: weekly-rtfm
+
 jobs:
   rtfm:
     runs-on: ubuntu-latest
@@ -21,6 +25,7 @@ jobs:
         uses: actions/checkout@v5
         with:
           token: ${{ secrets.GH_PAT }}
+          ref: main
 
       - name: Setup Python
         uses: actions/setup-python@v6
