@@ -85,9 +85,10 @@
   {
    "since": "2027-01-01",
    "by": "boss",
-   "repeats": 0,
-   "note": "Action: concrete source steps only, in the source's order, officials' first step first; drop none that closes exposure; keep every exception, limit, interruption and exclusion; exact fixes, triggers, labelled gaps; name only organizations the brief introduces; if no concrete step, leave empty.",
-   "why": "Broken once today when an action skipped the update step between rotate and revoke. The rule covers it, and it has not yet been sharpened three times. Kept word for word; the reporter's step-order proposal is already in it."
+   "repeats": 1,
+   "note": "Action: reword source steps in source order, official first step first; keep each step's scope word (all/affected), exact target, both halves (revoke and replace), every exception and limit; drop nothing closing exposure.",
+   "why": "I compressed vendor steps without checking scope and targets: I dropped 'all', the revoke half, the official first step and which digests to pin, and I copied source sentences nearly verbatim.",
+   "last": "2027-01-02"
   },
   {
    "since": "2026-12-30",
